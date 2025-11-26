@@ -1,0 +1,335 @@
+{
+  "$comment": "Tier 2 Aggregation Primitives - Additional aggregation functions (countif, make_list)",
+  "primitives": [
+
+    {
+      "primitive_id": "summarize.countif",
+      "operator": "summarize",
+      "description": "Count rows where condition is true - conditional counting",
+      "type_variant": "aggregation",
+      "semantic_variant": "countif",
+      "complexity": "moderate",
+      "input_requirements": {
+        "required_columns": [],
+        "optional_columns": [
+          {
+            "slot": "condition_col",
+            "types": ["any"],
+            "description": "Column used in condition expression"
+          }
+        ],
+        "required_values": [
+          {
+            "slot": "condition",
+            "type": "bool_expression",
+            "examples": ["Level == 8", "ResultType != 0", "Status == 'Failed'"],
+            "description": "Boolean condition to evaluate for each row"
+          }
+        ],
+        "optional_values": [
+          {
+            "slot": "group_col",
+            "type": "string",
+            "examples": ["Computer", "UserPrincipalName"],
+            "description": "Optional grouping column"
+          }
+        ]
+      },
+      "output_schema": {
+        "new_columns": [
+          {
+            "slot": "result_col",
+            "type": "long",
+            "description": "Count of rows where condition is true"
+          }
+        ]
+      },
+      "kql_template": "| summarize {result_col} = countif({condition}) by {group_col}",
+      "aggregation_functions": ["countif"],
+      "examples": [
+        {
+          "description": "Count failed sign-ins per user",
+          "bound_to_schema": {
+            "table": "SigninLogs",
+            "columns": {
+              "ResultType": "int",
+              "UserPrincipalName": "string"
+            }
+          },
+          "bindings": {
+            "condition": "ResultType != 0",
+            "result_col": "FailedSignIns",
+            "group_col": "UserPrincipalName"
+          },
+          "kql": "SigninLogs\n| where TimeGenerated >= ago(1h)\n| summarize FailedSignIns = countif(ResultType != 0) by UserPrincipalName"
+        },
+        {
+          "description": "Count critical events per computer",
+          "bound_to_schema": {
+            "table": "SecurityEvent",
+            "columns": {
+              "Level": "int",
+              "Computer": "string"
+            }
+          },
+          "bindings": {
+            "condition": "Level == 1 or Level == 2",
+            "result_col": "CriticalEvents",
+            "group_col": "Computer"
+          },
+          "kql": "SecurityEvent\n| where TimeGenerated >= ago(24h)\n| summarize CriticalEvents = countif(Level == 1 or Level == 2) by Computer"
+        },
+        {
+          "description": "Multiple conditional counts in one query",
+          "bound_to_schema": {
+            "table": "SecurityEvent",
+            "columns": {
+              "Level": "int",
+              "Computer": "string"
+            }
+          },
+          "bindings": {
+            "group_col": "Computer"
+          },
+          "kql": "SecurityEvent\n| where TimeGenerated >= ago(1h)\n| summarize\n    CriticalCount = countif(Level <= 2),\n    WarningCount = countif(Level == 3),\n    InfoCount = countif(Level >= 4)\n  by Computer"
+        }
+      ],
+      "tags": ["summarize", "aggregation", "conditional", "count"],
+      "usage_frequency": "low",
+      "notes": "Appears in 247 analytics rules (1.7%). Alternative to filtering then counting. Useful for multiple conditions in single query."
+    },
+
+    {
+      "primitive_id": "summarize.make_list",
+      "operator": "summarize",
+      "description": "Create dynamic array of all values (including duplicates) from a column",
+      "type_variant": "aggregation",
+      "semantic_variant": "make_list",
+      "complexity": "simple",
+      "input_requirements": {
+        "required_columns": [
+          {
+            "slot": "measure_col",
+            "types": ["any"],
+            "description": "Column to collect values from"
+          }
+        ],
+        "optional_columns": [],
+        "required_values": [],
+        "optional_values": [
+          {
+            "slot": "group_col",
+            "type": "string",
+            "examples": ["Computer", "UserPrincipalName"],
+            "description": "Optional grouping column"
+          },
+          {
+            "slot": "max_size",
+            "type": "int",
+            "examples": [100, 1000, 10000],
+            "description": "Optional maximum array size"
+          }
+        ]
+      },
+      "output_schema": {
+        "new_columns": [
+          {
+            "slot": "result_col",
+            "type": "dynamic",
+            "description": "Array of all values from measure_col"
+          }
+        ]
+      },
+      "kql_template": "| summarize {result_col} = make_list({measure_col}) by {group_col}",
+      "aggregation_functions": ["make_list"],
+      "examples": [
+        {
+          "description": "Collect all event IDs per computer",
+          "bound_to_schema": {
+            "table": "SecurityEvent",
+            "columns": {
+              "EventID": "int",
+              "Computer": "string"
+            }
+          },
+          "bindings": {
+            "measure_col": "EventID",
+            "result_col": "AllEventIDs",
+            "group_col": "Computer"
+          },
+          "kql": "SecurityEvent\n| where TimeGenerated >= ago(1h)\n| summarize AllEventIDs = make_list(EventID) by Computer"
+        },
+        {
+          "description": "Collect IP addresses with size limit",
+          "bound_to_schema": {
+            "table": "SigninLogs",
+            "columns": {
+              "IPAddress": "string",
+              "UserPrincipalName": "string"
+            }
+          },
+          "bindings": {
+            "measure_col": "IPAddress",
+            "result_col": "IPList",
+            "group_col": "UserPrincipalName",
+            "max_size": 100
+          },
+          "kql": "SigninLogs\n| where TimeGenerated >= ago(24h)\n| summarize IPList = make_list(IPAddress, 100) by UserPrincipalName"
+        },
+        {
+          "description": "Timeline of events (preserves order)",
+          "bound_to_schema": {
+            "table": "SecurityEvent",
+            "columns": {
+              "TimeGenerated": "datetime",
+              "Computer": "string"
+            }
+          },
+          "bindings": {
+            "measure_col": "TimeGenerated",
+            "result_col": "EventTimeline",
+            "group_col": "Computer"
+          },
+          "kql": "SecurityEvent\n| where TimeGenerated >= ago(1h)\n| sort by TimeGenerated asc\n| summarize EventTimeline = make_list(TimeGenerated) by Computer"
+        }
+      ],
+      "tags": ["summarize", "aggregation", "array", "dynamic", "collect"],
+      "usage_frequency": "low",
+      "notes": "Appears in 244 analytics rules (1.7%). Includes duplicates (unlike make_set). Preserves order. Use max_size to limit array."
+    },
+
+    {
+      "primitive_id": "summarize.sumif",
+      "operator": "summarize",
+      "description": "Sum values where condition is true - conditional sum",
+      "type_variant": "aggregation",
+      "semantic_variant": "sumif",
+      "complexity": "moderate",
+      "input_requirements": {
+        "required_columns": [
+          {
+            "slot": "measure_col",
+            "types": ["numeric"],
+            "description": "Numeric column to sum"
+          }
+        ],
+        "optional_columns": [
+          {
+            "slot": "condition_col",
+            "types": ["any"],
+            "description": "Column used in condition expression"
+          }
+        ],
+        "required_values": [
+          {
+            "slot": "condition",
+            "type": "bool_expression",
+            "examples": ["Status == 'Success'", "Amount > 0"],
+            "description": "Boolean condition to evaluate for each row"
+          }
+        ],
+        "optional_values": [
+          {
+            "slot": "group_col",
+            "type": "string",
+            "examples": ["Computer", "Account"],
+            "description": "Optional grouping column"
+          }
+        ]
+      },
+      "output_schema": {
+        "new_columns": [
+          {
+            "slot": "result_col",
+            "type": "real",
+            "description": "Sum of measure_col where condition is true"
+          }
+        ]
+      },
+      "kql_template": "| summarize {result_col} = sumif({measure_col}, {condition}) by {group_col}",
+      "aggregation_functions": ["sumif"],
+      "examples": [
+        {
+          "description": "Sum successful transaction amounts per account",
+          "bound_to_schema": {
+            "table": "Transactions",
+            "columns": {
+              "Amount": "real",
+              "Status": "string",
+              "Account": "string"
+            }
+          },
+          "bindings": {
+            "measure_col": "Amount",
+            "condition": "Status == 'Success'",
+            "result_col": "TotalSuccessful",
+            "group_col": "Account"
+          },
+          "kql": "Transactions\n| where TimeGenerated >= ago(24h)\n| summarize TotalSuccessful = sumif(Amount, Status == 'Success') by Account"
+        },
+        {
+          "description": "Sum bytes for failed transfers",
+          "bound_to_schema": {
+            "table": "NetworkTraffic",
+            "columns": {
+              "BytesTransferred": "long",
+              "Status": "int",
+              "Computer": "string"
+            }
+          },
+          "bindings": {
+            "measure_col": "BytesTransferred",
+            "condition": "Status != 200",
+            "result_col": "FailedBytes",
+            "group_col": "Computer"
+          },
+          "kql": "NetworkTraffic\n| summarize FailedBytes = sumif(BytesTransferred, Status != 200) by Computer"
+        }
+      ],
+      "tags": ["summarize", "aggregation", "conditional", "sum"],
+      "usage_frequency": "very_low",
+      "notes": "Appears in 46 analytics rules (0.3%). Rare but useful for conditional numeric aggregations."
+    }
+
+  ],
+  "metadata": {
+    "version": "1.0.0",
+    "tier": "tier2",
+    "category": "aggregation_functions",
+    "description": "Tier 2 aggregation primitives - additional aggregation functions beyond Tier 1",
+    "total_primitives": 3,
+    "based_on_analysis": "Aggregation function usage from 14,291 analytics rules",
+    "function_usage": {
+      "countif()": "247 files (1.7%) - Conditional counting",
+      "make_list()": "244 files (1.7%) - Collect values to array",
+      "sumif()": "46 files (0.3%) - Conditional sum"
+    },
+    "note": "Common aggregations (count, max, min, dcount, make_set, arg_max, sum, avg) covered in Tier 1",
+    "tier1_aggregations": [
+      "count() - 2228 files (15.6%)",
+      "max() - 2223 files (15.6%)",
+      "min() - 882 files (6.2%)",
+      "make_set() - 825 files (5.8%)",
+      "arg_max() - 648 files (4.5%)",
+      "dcount() - 578 files (4.0%)",
+      "sum() - 406 files (2.8%)",
+      "avg() - 143 files (1.0%)"
+    ],
+    "common_use_cases": {
+      "countif()": "Count events matching specific criteria without filtering, multiple conditions in one query",
+      "make_list()": "Collect timeline of events, gather all values for later processing, preserve order",
+      "sumif()": "Sum numeric values conditionally, calculate totals for specific subsets"
+    },
+    "key_differences": {
+      "countif_vs_count": "countif() filters in aggregation, count() counts all rows after where",
+      "make_list_vs_make_set": "make_list() includes duplicates and preserves order, make_set() returns unique values",
+      "sumif_vs_sum": "sumif() conditionally sums, sum() sums all values"
+    },
+    "performance_notes": [
+      "countif() can replace multiple where | count queries into single query",
+      "make_list() can grow large - use max_size parameter to limit",
+      "sumif() more efficient than where | sum for conditional aggregation"
+    ],
+    "cumulative_coverage": "Tier 2 complete! Combined Tier 1 + Tier 2 = 27 + 43 = 70 total primitives targeting 85-90% reconstruction coverage"
+  }
+}

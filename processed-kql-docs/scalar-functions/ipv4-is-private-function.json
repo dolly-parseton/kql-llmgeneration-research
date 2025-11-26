@@ -1,0 +1,37 @@
+{
+  "name": "ipv4_is_private()",
+  "category": "scalar_function",
+  "description": "Checks if the IPv4 string address belongs to a set of private network IPs. Private network addresses were originally defined to help delay IPv4 address exhaustion. IP packets originating from or addressed to a private IP address can't be routed through the public internet.",
+  "syntax": {
+    "pattern": "ipv4_is_private(`ip`)",
+    "input_type": "string",
+    "output_type": "bool"
+  },
+  "parameters": [
+    {
+      "name": "ip",
+      "type": "string",
+      "required": true,
+      "description": "An expression representing an IPv4 address. IPv4 strings can be masked using IP-prefix notation."
+    }
+  ],
+  "related_entities": [
+    "ipv4_is_private",
+    "ipv4_is_loopback",
+    "ipv4_is_link_local",
+    "ipv4_is_multicast"
+  ],
+  "common_patterns": [
+    "Check if an IPv4 address belongs to private network ranges",
+    "Supports IP-prefix notation for CIDR subnet masks"
+  ],
+  "examples": [
+    {
+      "code": "ipv4_is_private('192.168.1.1/24') == true\nipv4_is_private('10.1.2.3/24') == true\nipv4_is_private('202.1.2.3') == false\nipv4_is_private(\"127.0.0.1\") == false"
+    },
+    {
+      "code": "datatable(ip_string:string)\n[\n '10.1.2.3',\n '192.168.1.1/24',\n '127.0.0.1',\n]\n| extend result = ipv4_is_private(ip_string)"
+    }
+  ],
+  "source_file": "ipv4-is-private-function.md"
+}

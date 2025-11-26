@@ -1,0 +1,129 @@
+// Schema for VMComputer
+//
+// Description:
+//   Inventory data for servers collected by the Service Map and VM Insights solutions using the Dependency agent and Log analytics agent.
+//
+// Table Attributes:
+//   resource_types: microsoft.compute/virtualmachines,
+//
+// Generated from Microsoft Learn documentation
+// Generated at: 2025-11-24T13:31:40.697049Z
+
+.create-merge table VMComputer (
+    // Unique ID for the microsoft monitoring agent installed on the server.
+    AgentId: string,
+    // For cloud services the deployment id of the server.
+    AzureCloudServiceDeployment: string,
+    // For cloud services the instance name of the server.
+    AzureCloudServiceInstanceId: string,
+    // For cloud services the service name of the server.
+    AzureCloudServiceName: string,
+    // For cloud services the role name of the server.
+    AzureCloudServiceRoleName: string,
+    // For cloud services the role type of the server.
+    AzureCloudServiceRoleType: string,
+    // The fault domain for the server. Only available for Azure VMs and VMSS instances.
+    AzureFaultDomain: string,
+    // The description of the image used on the server. Only available for Azure VMs and VMSS instances.
+    AzureImageOffering: string,
+    // The publisher of the VM image used on the server. Only available for Azure VMs and VMSS instances.
+    AzureImagePublisher: string,
+    // The sku for the VM image used on the server. Only available for Azure VMs and VMSS instances.
+    AzureImageSku: string,
+    // The image version used on the server. Only available for Azure VMs and VMSS instances.
+    AzureImageVersion: string,
+    // The location of the server. Only available for Azure VMs and VMSS instances.
+    AzureLocation: string,
+    // The resource group for the server. Only available for Azure VMs and VMSS instances.
+    AzureResourceGroup: string,
+    // The Azure name for the resource.
+    AzureResourceName: string,
+    // For service fabric clusters the cluster id of the server.
+    AzureServiceFabricClusterId: string,
+    // For service fabric clusters the cluster name.
+    AzureServiceFabricClusterName: string,
+    // The size of the Azure VM. Only available for Azure VMs and VMSS instances.
+    AzureSize: string,
+    // The subscription ID of the server. Only available for Azure VMs and VMSS instances.
+    AzureSubscriptionId: string,
+    // The update domain of the server. Only available for Azure VMs and VMSS instances.
+    AzureUpdateDomain: string,
+    // The Azure ID of the server. Only available for Azure VMs and VMSS instances.
+    AzureVmId: string,
+    // For scale sets the deployment id of the server.
+    AzureVmScaleSetDeployment: string,
+    // For scale sets the instance id of the server.
+    AzureVmScaleSetInstanceId: string,
+    // For scale sets the name of the scale set.
+    AzureVmScaleSetName: string,
+    // For scale sets the resource id of the scale set.
+    AzureVmScaleSetResourceId: string,
+    // The record size in bytes
+    _BilledSize: real,
+    // The boot time in UTC
+    BootTime: datetime,
+    // The name of the computer.
+    Computer: string,
+    // The number of CPUs
+    Cpus: int,
+    // The CPU speed in MHz
+    CpuSpeed: int,
+    // The version number of the dependency agent on the server.
+    DependencyAgentVersion: string,
+    // The display name of the server.
+    DisplayName: string,
+    // An array of DNS names
+    DnsNames: dynamic,
+    // The full display name of the server.
+    FullDisplayName: string,
+    // The hosting provider for the server
+    HostingProvider: string,
+    // The host name of the server without domain.
+    HostName: string,
+    // The hypervisor id of the server.
+    HypervisorId: string,
+    // The hypervisor type of the server.
+    HypervisorType: string,
+    // A list of the server's IPv4 addresses
+    Ipv4Addresses: dynamic,
+    // A list of the server's IPv4 default gateways.
+    Ipv4DefaultGateways: dynamic,
+    // A list of the server's IPv4 subnet masks.
+    Ipv4SubnetMasks: dynamic,
+    // A list of the server's IPv6 addresses
+    Ipv6Addresses: dynamic,
+    // Specifies whether ingesting the data is billable. When _IsBillable is `false` ingestion isn't billed to your Azure account
+    _IsBillable: string,
+    // A list of the server's MAC addresses
+    MacAddresses: dynamic,
+    // AgentId with m- prepended.
+    Machine: string,
+    // Value will be windows or linux
+    OperatingSystemFamily: string,
+    // The full name of the operating system
+    OperatingSystemFullName: string,
+    // The physical memory in MB
+    PhysicalMemoryMB: long,
+    // A unique identifier for the resource that the record is associated with
+    _ResourceId: string,
+    // The type of agent the event was collected by. For example, `OpsManager` for Windows agent, either direct connect or Operations Manager, `Linux` for all Linux agents, or `Azure` for Azure Diagnostics
+    SourceSystem: string,
+    // A unique identifier for the subscription that the record is associated with
+    _SubscriptionId: string,
+    // Date and time the record was created.
+    TimeGenerated: datetime,
+    // The UTC timezone offset of the server.
+    TimeZone: string,
+    // The name of the table
+    Type: string,
+    // Values will be Unknown Physical Virtual or Hypervisor
+    VirtualizationState: string,
+    // The hypervisor id of the server.
+    VirtualMachineHypervisorId: string,
+    // The native id of the server.
+    VirtualMachineNativeId: string,
+    // The name of the VM
+    VirtualMachineNativeName: string,
+    // hyperv vmware xen and so on
+    VirtualMachineType: string
+)

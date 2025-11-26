@@ -1,0 +1,42 @@
+// Schema for ETWEvent
+//
+// Description:
+//   Attribute | Value
+//
+// Table Attributes:
+//   resource_types: -
+//   categories: Virtual Machines
+//   solutions: LogManagement
+//   basic_log: false
+//   ingestion_time_transformation: false
+//   sample_queries: -
+//
+// Generated from Microsoft Learn documentation
+// Generated at: 2025-11-24T13:31:40.614140Z
+
+.create-merge table ETWEvent (
+    AzureDeploymentID: string,
+    // The record size in bytes
+    _BilledSize: real,
+    ChannelName: string,
+    Computer: string,
+    EventId: int,
+    EventMessage: string,
+    EventSourceName: string,
+    // Specifies whether ingesting the data is billable. When _IsBillable is `false` ingestion isn't billed to your Azure account
+    _IsBillable: string,
+    KeywordName: string,
+    Level: string,
+    Message: string,
+    OpcodeName: string,
+    Pid: int,
+    ProviderGuid: string,
+    Role: string,
+    // The type of agent the event was collected by. For example, `OpsManager` for Windows agent, either direct connect or Operations Manager, `Linux` for all Linux agents, or `Azure` for Azure Diagnostics
+    SourceSystem: string,
+    TaskName: string,
+    Tid: int,
+    TimeGenerated: datetime,
+    // The name of the table
+    Type: string
+)

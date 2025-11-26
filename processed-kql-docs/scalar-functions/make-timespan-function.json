@@ -1,0 +1,47 @@
+{
+  "name": "make_timespan()",
+  "category": "scalar_function",
+  "description": "Creates a timespan scalar value from the specified time period.",
+  "syntax": {
+    "pattern": "make_timespan(`*hour*, *minute*`)",
+    "input_type": "varies",
+    "output_type": "timespan"
+  },
+  "parameters": [
+    {
+      "name": "day",
+      "type": "int",
+      "required": false,
+      "description": "The day."
+    },
+    {
+      "name": "hour",
+      "type": "int",
+      "required": true,
+      "description": "The hour. A value from 0-23."
+    },
+    {
+      "name": "minute",
+      "type": "int",
+      "required": false,
+      "description": "The minute. A value from 0-59."
+    },
+    {
+      "name": "second",
+      "type": "real",
+      "required": false,
+      "description": "The second. A value from 0 to 59.9999999."
+    }
+  ],
+  "related_entities": [
+    "timespan datatype",
+    "totimespan function"
+  ],
+  "common_patterns": [],
+  "examples": [
+    {
+      "code": "print ['timespan'] = make_timespan(1,12,30,55.123)"
+    }
+  ],
+  "source_file": "make-timespan-function.md"
+}

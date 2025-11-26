@@ -1,0 +1,36 @@
+{
+  "name": "series_divide()",
+  "category": "scalar_function",
+  "description": "Calculates the element-wise division of two numeric series inputs.",
+  "syntax": {
+    "pattern": "series_divide(`series1`, series2)`",
+    "input_type": "dynamic",
+    "output_type": "dynamic"
+  },
+  "parameters": [
+    {
+      "name": "series1",
+      "type": "dynamic",
+      "required": true,
+      "description": "The first numeric array to be divided by the second."
+    },
+    {
+      "name": "series2",
+      "type": "dynamic",
+      "required": true,
+      "description": "The second numeric array to divide the first by."
+    }
+  ],
+  "related_entities": [],
+  "common_patterns": [
+    "Performs element-wise division of two numeric arrays",
+    "Returns null for non-numeric elements or mismatched array sizes",
+    "Result is always of double type regardless of input types"
+  ],
+  "examples": [
+    {
+      "code": "range x from 1 to 3 step 1\n| extend y = x * 2\n| extend z = y * 2\n| project s1 = pack_array(x,y,z), s2 = pack_array(z, y, x)\n| extend s1_divide_s2 = series_divide(s1, s2)"
+    }
+  ],
+  "source_file": "series-divide-function.md"
+}

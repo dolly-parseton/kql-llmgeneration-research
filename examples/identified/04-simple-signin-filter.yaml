@@ -1,0 +1,9 @@
+source: ./sources/kql_queries/Sentinel-Queries/README.md
+type: KQL_QUERY
+query: |-
+  SigninLogs
+  | where TimeGenerated > ago(14d)
+  | where UserPrincipalName !contains "reprise_99"
+metadata:
+  starting_line: 252
+  num_lines: 3

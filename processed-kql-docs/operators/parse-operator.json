@@ -1,0 +1,101 @@
+{
+  "name": "parse operator",
+  "category": "tabular_operator",
+  "description": "Evaluates a string expression and parses its value into one or more calculated columns. The calculated columns return null values for unsuccessfully parsed strings.",
+  "syntax": {
+    "pattern": "*T* | parse [ kind=*kind* [ flags=*regexFlags* ]] *expression* with [ * ] *stringConstant* *columnName* [ : *columnType* ] [ * ] , ...",
+    "input_type": "table",
+    "output_type": "table"
+  },
+  "parameters": [
+    {
+      "name": "T",
+      "type": "string",
+      "required": true,
+      "description": "The tabular input to parse."
+    },
+    {
+      "name": "kind",
+      "type": "string",
+      "required": true,
+      "description": "One of the supported kind values. The default value is simple.",
+      "constraints": {
+        "allowed_values": [
+          "simple",
+          "regex",
+          "relaxed"
+        ]
+      }
+    },
+    {
+      "name": "regexFlags",
+      "type": "string",
+      "required": false,
+      "description": "If kind is regex, then you can specify regex flags to be used like U for ungreedy, m for multi-line mode, s for match new line \\n, and i for case-insensitive. More flags can be found in Flags."
+    },
+    {
+      "name": "expression",
+      "type": "string",
+      "required": true,
+      "description": "An expression that evaluates to a string."
+    },
+    {
+      "name": "stringConstant",
+      "type": "string",
+      "required": true,
+      "description": "A string constant for which to search and parse."
+    },
+    {
+      "name": "columnName",
+      "type": "string",
+      "required": true,
+      "description": "The name of a column to assign a value to, extracted from the string expression."
+    },
+    {
+      "name": "columnType",
+      "type": "string",
+      "required": false,
+      "description": "The scalar value that indicates the type to convert the value to. The default is string."
+    }
+  ],
+  "related_entities": [
+    "parse-where operator",
+    "parse-json function",
+    "extract function",
+    "extract-all function",
+    "extract-json function"
+  ],
+  "common_patterns": [
+    "parse operator is used to extract multiple values from a single string column",
+    "parse can use regex patterns in regex mode",
+    "parse supports three modes: simple, regex, and relaxed",
+    "parse returns null values for failed extractions"
+  ],
+  "examples": [
+    {
+      "code": "parse kind=regex Col with * <regex1> var1:string <regex2> var2:long"
+    },
+    {
+      "code": "let Traces = datatable(EventText: string)\n    [\n    \"Event: NotifySliceRelease (resourceName=PipelineScheduler, totalSlices=27, sliceNumber=23, lockTime=02/17/2016 08:40:01, releaseTime=02/17/2016 08:40:01, previousLockTime=02/17/2016 08:39:01)\",\n    \"Event: NotifySliceRelease (resourceName=PipelineScheduler, totalSlices=27, sliceNumber=15, lockTime=02/17/2016 08:40:00, releaseTime=02/17/2016 08:40:00, previousLockTime=02/17/2016 08:39:00)\",\n    \"Event: NotifySliceRelease (resourceName=PipelineScheduler, totalSlices=27, sliceNumber=20, lockTime=02/17/2016 08:40:01, releaseTime=02/17/2016 08:40:01, previousLockTime=02/17/2016 08:39:01)\",\n    \"Event: NotifySliceRelease (resourceName=PipelineScheduler, totalSlices=27, sliceNumber=22, lockTime=02/17/2016 08:41:01, releaseTime=02/17/2016 08:41:00, previousLockTime=02/17/2016 08:40:01)\",\n    \"Event: NotifySliceRelease (resourceName=PipelineScheduler, totalSlices=27, sliceNumber=16, lockTime=02/17/2016 08:41:00, releaseTime=02/17/2016 08:41:00, previousLockTime=02/17/2016 08:40:00)\"\n];\nTraces  \n| parse EventText with * \"resourceName=\" resourceName \", totalSlices=\" totalSlices: long * \"sliceNumber=\" sliceNumber: long * \"lockTime=\" lockTime \", releaseTime=\" releaseTime: date \",\" * \"previousLockTime=\" previousLockTime: date \")\" *  \n| project resourceName, totalSlices, sliceNumber, lockTime, releaseTime, previousLockTime"
+    },
+    {
+      "code": "let Leads=datatable(Contacts: string)\n    [\n    \"Event: LeadContact (email=john@contosohotel.com, Website=https:contosohotel.com)\",\n\t\"Event: LeadContact (email=abi@fourthcoffee.com, Website=https:www.fourthcoffee.com)\",\n\t\"Event: LeadContact (email=nevena@treyresearch.com, Website=https:treyresearch.com)\",\n\t\"Event: LeadContact (email=faruk@tailspintoys.com, Website=https:tailspintoys.com)\",\n\t\"Event: LeadContact (email=ebere@relecloud.com, Website=https:relecloud.com)\",\n];\nLeads\n| parse Contacts with * \"email=\" alias:string \"@\" domain: string \", Website=https:\" WebsiteDomain: string \")\"\n| project EmailAddress=strcat(alias, \"@\", domain), EmailAlias=alias, WebsiteDomain"
+    },
+    {
+      "code": "let Traces=datatable(EventText: string)\n    [\n    \"Event: NotifySliceRelease (resourceName=PipelineScheduler, totalSlices=27, sliceNumber=23, lockTime=02/17/2016 08:40:01, releaseTime=02/17/2016 08:40:01, previousLockTime=02/17/2016 08:39:01)\",\n    \"Event: NotifySliceRelease (resourceName=PipelineScheduler, totalSlices=27, sliceNumber=15, lockTime=02/17/2016 08:40:00, releaseTime=02/17/2016 08:40:00, previousLockTime=02/17/2016 08:39:00)\",\n    \"Event: NotifySliceRelease (resourceName=PipelineScheduler, totalSlices=27, sliceNumber=20, lockTime=02/17/2016 08:40:01, releaseTime=02/17/2016 08:40:01, previousLockTime=02/17/2016 08:39:01)\",\n    \"Event: NotifySliceRelease (resourceName=PipelineScheduler, totalSlices=27, sliceNumber=22, lockTime=02/17/2016 08:41:01, releaseTime=02/17/2016 08:41:00, previousLockTime=02/17/2016 08:40:01)\",\n    \"Event: NotifySliceRelease (resourceName=PipelineScheduler, totalSlices=27, sliceNumber=16, lockTime=02/17/2016 08:41:00, releaseTime=02/17/2016 08:41:00, previousLockTime=02/17/2016 08:40:00)\"\n];\nTraces  \n| parse kind=regex EventText with \"(.*?)[a-zA-Z]*=\" resourceName @\", totalSlices=\\s*\\d+\\s*.*?sliceNumber=\" sliceNumber: long  \".*?(previous)?lockTime=\" lockTime \".*?releaseTime=\" releaseTime \".*?previousLockTime=\" previousLockTime: date \"\\\\)\"  \n| project resourceName, sliceNumber, lockTime, releaseTime, previousLockTime"
+    },
+    {
+      "code": "let Traces=datatable(EventText: string)\n    [\n    \"Event: NotifySliceRelease (resourceName=PipelineScheduler, totalSlices=27, sliceNumber=23, lockTime=02/17/2016 08:40:01, releaseTime=02/17/2016 08:40:01, previousLockTime=02/17/2016 08:39:01)\",\n    \"Event: NotifySliceRelease (resourceName=PipelineScheduler, totalSlices=27, sliceNumber=15, lockTime=02/17/2016 08:40:00, releaseTime=02/17/2016 08:40:00, previousLockTime=02/17/2016 08:39:00)\",\n    \"Event: NotifySliceRelease (resourceName=PipelineScheduler, totalSlices=27, sliceNumber=20, lockTime=02/17/2016 08:40:01, releaseTime=02/17/2016 08:40:01, previousLockTime=02/17/2016 08:39:01)\",\n    \"Event: NotifySliceRelease (resourceName=PipelineScheduler, totalSlices=27, sliceNumber=22, lockTime=02/17/2016 08:41:01, releaseTime=02/17/2016 08:41:00, previousLockTime=02/17/2016 08:40:01)\",\n    \"Event: NotifySliceRelease (resourceName=PipelineScheduler, totalSlices=27, sliceNumber=16, lockTime=02/17/2016 08:41:00, releaseTime=02/17/2016 08:41:00, previousLockTime=02/17/2016 08:40:00)\"\n];\nTraces\n| parse kind=regex EventText with * \"resourceName=\" resourceName ',' *\n| project resourceName"
+    },
+    {
+      "code": "let Traces=datatable(EventText: string)\n    [\n    \"Event: NotifySliceRelease (resourceName=PipelineScheduler, totalSlices=27, sliceNumber=23, lockTime=02/17/2016 08:40:01, releaseTime=02/17/2016 08:40:01, previousLockTime=02/17/2016 08:39:01)\",\n    \"Event: NotifySliceRelease (resourceName=PipelineScheduler, totalSlices=27, sliceNumber=15, lockTime=02/17/2016 08:40:00, releaseTime=02/17/2016 08:40:00, previousLockTime=02/17/2016 08:39:00)\",\n    \"Event: NotifySliceRelease (resourceName=PipelineScheduler, totalSlices=27, sliceNumber=20, lockTime=02/17/2016 08:40:01, releaseTime=02/17/2016 08:40:01, previousLockTime=02/17/2016 08:39:01)\",\n    \"Event: NotifySliceRelease (resourceName=PipelineScheduler, totalSlices=27, sliceNumber=22, lockTime=02/17/2016 08:41:01, releaseTime=02/17/2016 08:41:00, previousLockTime=02/17/2016 08:40:01)\",\n    \"Event: NotifySliceRelease (resourceName=PipelineScheduler, totalSlices=27, sliceNumber=16, lockTime=02/17/2016 08:41:00, releaseTime=02/17/2016 08:41:00, previousLockTime=02/17/2016 08:40:00)\"\n];\nTraces\n| parse kind=regex flags=Ui EventText with * \"RESOURCENAME=\" resourceName ',' *\n| project resourceName"
+    },
+    {
+      "code": "let Traces=datatable(EventText: string)\n    [\n    \"Event: NotifySliceRelease (resourceName=PipelineScheduler\\ntotalSlices=27\\nsliceNumber=23\\nlockTime=02/17/2016 08:40:01\\nreleaseTime=02/17/2016 08:40:01\\npreviousLockTime=02/17/2016 08:39:01)\",\n    \"Event: NotifySliceRelease (resourceName=PipelineScheduler\\ntotalSlices=27\\nsliceNumber=15\\nlockTime=02/17/2016 08:40:00\\nreleaseTime=02/17/2016 08:40:00\\npreviousLockTime=02/17/2016 08:39:00)\",\n    \"Event: NotifySliceRelease (resourceName=PipelineScheduler\\ntotalSlices=27\\nsliceNumber=20\\nlockTime=02/17/2016 08:40:01\\nreleaseTime=02/17/2016 08:40:01\\npreviousLockTime=02/17/2016 08:39:01)\",\n    \"Event: NotifySliceRelease (resourceName=PipelineScheduler\\ntotalSlices=27\\nsliceNumber=22\\nlockTime=02/17/2016 08:41:01\\nreleaseTime=02/17/2016 08:41:00\\npreviousLockTime=02/17/2016 08:40:01)\",\n    \"Event: NotifySliceRelease (resourceName=PipelineScheduler\\ntotalSlices=27\\nsliceNumber=16\\nlockTime=02/17/2016 08:41:00\\nreleaseTime=02/17/2016 08:41:00\\npreviousLockTime=02/17/2016 08:40:00)\"\n];\nTraces\n| parse kind=regex flags=s EventText with * \"resourceName=\" resourceName: string \"(.*?)totalSlices=\" totalSlices: long \"(.*?)lockTime=\" lockTime: datetime \"(.*?)releaseTime=\" releaseTime: datetime \"(.*?)previousLockTime=\" previousLockTime: datetime \"\\\\)\" \n| project-away EventText"
+    },
+    {
+      "code": "let Traces=datatable(EventText: string)\n    [\n    \"Event: NotifySliceRelease (resourceName=PipelineScheduler, totalSlices=27, sliceNumber=23, lockTime=02/17/2016 08:40:01, releaseTime=nonValidDateTime 08:40:01, previousLockTime=02/17/2016 08:39:01)\",\n    \"Event: NotifySliceRelease (resourceName=PipelineScheduler, totalSlices=27, sliceNumber=15, lockTime=02/17/2016 08:40:00, releaseTime=nonValidDateTime, previousLockTime=02/17/2016 08:39:00)\",\n    \"Event: NotifySliceRelease (resourceName=PipelineScheduler, totalSlices=nonValidLongValue, sliceNumber=20, lockTime=02/17/2016 08:40:01, releaseTime=nonValidDateTime 08:40:01, previousLockTime=02/17/2016 08:39:01)\",\n    \"Event: NotifySliceRelease (resourceName=PipelineScheduler, totalSlices=27, sliceNumber=22, lockTime=02/17/2016 08:41:01, releaseTime=02/17/2016 08:41:00, previousLockTime=02/17/2016 08:40:01)\",\n    \"Event: NotifySliceRelease (resourceName=PipelineScheduler, totalSlices=nonValidLongValue, sliceNumber=16, lockTime=02/17/2016 08:41:00, releaseTime=02/17/2016 08:41:00, previousLockTime=02/17/2016 08:40:00)\"\n];\nTraces\n| parse kind=relaxed EventText with * \"resourceName=\" resourceName \", totalSlices=\" totalSlices: long \", sliceNumber=\" sliceNumber: long * \"lockTime=\" lockTime \", releaseTime=\" releaseTime: date \",\" * \"previousLockTime=\" previousLockTime: date \")\" *\n| project-away EventText"
+    }
+  ],
+  "source_file": "parse-operator.md"
+}

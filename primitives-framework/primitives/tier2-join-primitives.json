@@ -1,0 +1,468 @@
+{
+  "$comment": "Tier 2 Join Primitives - Table join operations (10.4% usage)",
+  "primitives": [
+
+    {
+      "primitive_id": "join.inner.single_key",
+      "operator": "join",
+      "description": "Inner join two tables on single key - returns only matching rows from both tables",
+      "type_variant": "inner",
+      "semantic_variant": "single_key",
+      "complexity": "moderate",
+      "input_requirements": {
+        "required_columns": [
+          {
+            "slot": "left_key",
+            "types": ["any"],
+            "description": "Join key column from left table",
+            "table": "left"
+          },
+          {
+            "slot": "right_key",
+            "types": ["any"],
+            "description": "Join key column from right table (must match left_key type)",
+            "table": "right"
+          }
+        ],
+        "optional_columns": [],
+        "required_values": [],
+        "optional_values": [],
+        "required_tables": [
+          {
+            "slot": "right_table",
+            "description": "Right table to join with"
+          }
+        ]
+      },
+      "output_schema": {
+        "result": "All columns from both tables where keys match"
+      },
+      "kql_template": "| join kind=inner ({right_table}) on {left_key} == {right_key}",
+      "scalar_functions": [],
+      "examples": [
+        {
+          "description": "Enrich security events with identity information",
+          "bound_to_schema": {
+            "tables": {
+              "left": "SecurityEvent",
+              "right": "IdentityInfo"
+            }
+          },
+          "bindings": {
+            "right_table": "IdentityInfo",
+            "left_key": "Account",
+            "right_key": "AccountName"
+          },
+          "kql": "SecurityEvent\n| where TimeGenerated >= ago(1h)\n| join kind=inner (IdentityInfo) on $left.Account == $right.AccountName"
+        },
+        {
+          "description": "Join sign-in logs with user risk data",
+          "bound_to_schema": {
+            "tables": {
+              "left": "SigninLogs",
+              "right": "AADUserRiskEvents"
+            }
+          },
+          "bindings": {
+            "right_table": "AADUserRiskEvents",
+            "left_key": "UserPrincipalName",
+            "right_key": "UserPrincipalName"
+          },
+          "kql": "SigninLogs\n| where TimeGenerated >= ago(24h)\n| join kind=inner (AADUserRiskEvents | where TimeGenerated >= ago(24h)) on UserPrincipalName"
+        }
+      ],
+      "tags": ["join", "inner", "multi-table", "enrichment"],
+      "usage_frequency": "high",
+      "notes": "Most common join type. Only returns rows with matches in both tables. Use when you need data from both sides and matches are expected."
+    },
+
+    {
+      "primitive_id": "join.inner.multi_key",
+      "operator": "join",
+      "description": "Inner join two tables on multiple keys - composite key matching",
+      "type_variant": "inner",
+      "semantic_variant": "multi_key",
+      "complexity": "moderate",
+      "input_requirements": {
+        "required_columns": [
+          {
+            "slot": "left_key1",
+            "types": ["any"],
+            "description": "First join key from left table",
+            "table": "left"
+          },
+          {
+            "slot": "right_key1",
+            "types": ["any"],
+            "description": "First join key from right table",
+            "table": "right"
+          },
+          {
+            "slot": "left_key2",
+            "types": ["any"],
+            "description": "Second join key from left table",
+            "table": "left"
+          },
+          {
+            "slot": "right_key2",
+            "types": ["any"],
+            "description": "Second join key from right table",
+            "table": "right"
+          }
+        ],
+        "optional_columns": [],
+        "required_values": [],
+        "optional_values": [],
+        "required_tables": [
+          {
+            "slot": "right_table",
+            "description": "Right table to join with"
+          }
+        ]
+      },
+      "output_schema": {
+        "result": "All columns from both tables where all key pairs match"
+      },
+      "kql_template": "| join kind=inner ({right_table}) on $left.{left_key1} == $right.{right_key1}, $left.{left_key2} == $right.{right_key2}",
+      "scalar_functions": [],
+      "examples": [
+        {
+          "description": "Join events by computer and time bucket",
+          "bound_to_schema": {
+            "tables": {
+              "left": "SecurityEvent",
+              "right": "Heartbeat"
+            }
+          },
+          "bindings": {
+            "right_table": "Heartbeat",
+            "left_key1": "Computer",
+            "right_key1": "Computer",
+            "left_key2": "bin(TimeGenerated, 1h)",
+            "right_key2": "bin(TimeGenerated, 1h)"
+          },
+          "kql": "SecurityEvent\n| extend TimeBin = bin(TimeGenerated, 1h)\n| join kind=inner (\n    Heartbeat\n    | extend TimeBin = bin(TimeGenerated, 1h)\n  ) on Computer, TimeBin"
+        }
+      ],
+      "tags": ["join", "inner", "multi-key", "composite-key"],
+      "usage_frequency": "moderate",
+      "notes": "Use when single key is not unique enough. All key pairs must match. Can extend to 3+ keys."
+    },
+
+    {
+      "primitive_id": "join.leftouter.single_key",
+      "operator": "join",
+      "description": "Left outer join - returns all left rows, with right table data where keys match (null if no match)",
+      "type_variant": "leftouter",
+      "semantic_variant": "single_key",
+      "complexity": "moderate",
+      "input_requirements": {
+        "required_columns": [
+          {
+            "slot": "left_key",
+            "types": ["any"],
+            "description": "Join key column from left table",
+            "table": "left"
+          },
+          {
+            "slot": "right_key",
+            "types": ["any"],
+            "description": "Join key column from right table",
+            "table": "right"
+          }
+        ],
+        "optional_columns": [],
+        "required_values": [],
+        "optional_values": [],
+        "required_tables": [
+          {
+            "slot": "right_table",
+            "description": "Right table to join with"
+          }
+        ]
+      },
+      "output_schema": {
+        "result": "All left table columns + right table columns (null where no match)"
+      },
+      "kql_template": "| join kind=leftouter ({right_table}) on {left_key} == {right_key}",
+      "scalar_functions": [],
+      "examples": [
+        {
+          "description": "Enrich alerts with optional threat intelligence data",
+          "bound_to_schema": {
+            "tables": {
+              "left": "SecurityAlert",
+              "right": "ThreatIntelligenceIndicator"
+            }
+          },
+          "bindings": {
+            "right_table": "ThreatIntelligenceIndicator",
+            "left_key": "CompromisedEntity",
+            "right_key": "NetworkIP"
+          },
+          "kql": "SecurityAlert\n| where TimeGenerated >= ago(24h)\n| join kind=leftouter (\n    ThreatIntelligenceIndicator\n    | where TimeGenerated >= ago(30d)\n  ) on $left.CompromisedEntity == $right.NetworkIP"
+        },
+        {
+          "description": "Enrich sign-ins with optional location data",
+          "bound_to_schema": {
+            "tables": {
+              "left": "SigninLogs",
+              "right": "IPGeolocation"
+            }
+          },
+          "bindings": {
+            "right_table": "IPGeolocation",
+            "left_key": "IPAddress",
+            "right_key": "IP"
+          },
+          "kql": "SigninLogs\n| join kind=leftouter (IPGeolocation) on $left.IPAddress == $right.IP\n| extend Location = coalesce(City, 'Unknown')"
+        }
+      ],
+      "tags": ["join", "leftouter", "enrichment", "optional-data"],
+      "usage_frequency": "high",
+      "notes": "Use for optional enrichment where you want all left rows regardless of match. Common pattern: join then coalesce() for default values."
+    },
+
+    {
+      "primitive_id": "join.leftanti.single_key",
+      "operator": "join",
+      "description": "Left anti join - returns left rows that do NOT have matching keys in right table (exclusion)",
+      "type_variant": "leftanti",
+      "semantic_variant": "single_key",
+      "complexity": "moderate",
+      "input_requirements": {
+        "required_columns": [
+          {
+            "slot": "left_key",
+            "types": ["any"],
+            "description": "Join key column from left table",
+            "table": "left"
+          },
+          {
+            "slot": "right_key",
+            "types": ["any"],
+            "description": "Join key column from right table to exclude against",
+            "table": "right"
+          }
+        ],
+        "optional_columns": [],
+        "required_values": [],
+        "optional_values": [],
+        "required_tables": [
+          {
+            "slot": "right_table",
+            "description": "Right table containing keys to exclude"
+          }
+        ]
+      },
+      "output_schema": {
+        "result": "Only left table columns for rows without right table matches"
+      },
+      "kql_template": "| join kind=leftanti ({right_table}) on {left_key} == {right_key}",
+      "scalar_functions": [],
+      "examples": [
+        {
+          "description": "Find sign-ins from users not in approved list",
+          "bound_to_schema": {
+            "tables": {
+              "left": "SigninLogs",
+              "right": "ApprovedUsers"
+            }
+          },
+          "bindings": {
+            "right_table": "ApprovedUsers",
+            "left_key": "UserPrincipalName",
+            "right_key": "UserPrincipalName"
+          },
+          "kql": "SigninLogs\n| where TimeGenerated >= ago(1h)\n| join kind=leftanti (ApprovedUsers) on UserPrincipalName"
+        },
+        {
+          "description": "Find computers without recent heartbeat",
+          "bound_to_schema": {
+            "tables": {
+              "left": "SecurityEvent",
+              "right": "Heartbeat"
+            }
+          },
+          "bindings": {
+            "right_table": "Heartbeat | where TimeGenerated >= ago(1h)",
+            "left_key": "Computer",
+            "right_key": "Computer"
+          },
+          "kql": "SecurityEvent\n| where TimeGenerated >= ago(24h)\n| distinct Computer\n| join kind=leftanti (\n    Heartbeat\n    | where TimeGenerated >= ago(1h)\n  ) on Computer"
+        }
+      ],
+      "tags": ["join", "leftanti", "exclusion", "filter", "not-in"],
+      "usage_frequency": "moderate",
+      "notes": "Exclusion pattern - 'give me left rows NOT in right'. More efficient than 'where !in()' for large datasets. No right table columns in output."
+    },
+
+    {
+      "primitive_id": "join.leftsemi.single_key",
+      "operator": "join",
+      "description": "Left semi join - returns left rows that DO have matching keys in right table (filter by existence)",
+      "type_variant": "leftsemi",
+      "semantic_variant": "single_key",
+      "complexity": "moderate",
+      "input_requirements": {
+        "required_columns": [
+          {
+            "slot": "left_key",
+            "types": ["any"],
+            "description": "Join key column from left table",
+            "table": "left"
+          },
+          {
+            "slot": "right_key",
+            "types": ["any"],
+            "description": "Join key column from right table to filter by",
+            "table": "right"
+          }
+        ],
+        "optional_columns": [],
+        "required_values": [],
+        "optional_values": [],
+        "required_tables": [
+          {
+            "slot": "right_table",
+            "description": "Right table containing keys to filter by"
+          }
+        ]
+      },
+      "output_schema": {
+        "result": "Only left table columns for rows with right table matches"
+      },
+      "kql_template": "| join kind=leftsemi ({right_table}) on {left_key} == {right_key}",
+      "scalar_functions": [],
+      "examples": [
+        {
+          "description": "Find sign-ins from users in high-risk list",
+          "bound_to_schema": {
+            "tables": {
+              "left": "SigninLogs",
+              "right": "HighRiskUsers"
+            }
+          },
+          "bindings": {
+            "right_table": "HighRiskUsers",
+            "left_key": "UserPrincipalName",
+            "right_key": "UserPrincipalName"
+          },
+          "kql": "SigninLogs\n| where TimeGenerated >= ago(1h)\n| join kind=leftsemi (HighRiskUsers) on UserPrincipalName"
+        },
+        {
+          "description": "Filter events to only computers with recent alerts",
+          "bound_to_schema": {
+            "tables": {
+              "left": "SecurityEvent",
+              "right": "SecurityAlert"
+            }
+          },
+          "bindings": {
+            "right_table": "SecurityAlert | where TimeGenerated >= ago(24h)",
+            "left_key": "Computer",
+            "right_key": "CompromisedEntity"
+          },
+          "kql": "SecurityEvent\n| where TimeGenerated >= ago(1h)\n| join kind=leftsemi (\n    SecurityAlert\n    | where TimeGenerated >= ago(24h)\n  ) on $left.Computer == $right.CompromisedEntity"
+        }
+      ],
+      "tags": ["join", "leftsemi", "filter", "exists-in"],
+      "usage_frequency": "moderate",
+      "notes": "Filter by existence - 'give me left rows that ARE in right'. More efficient than 'where in()' for large datasets. No right table columns in output."
+    },
+
+    {
+      "primitive_id": "join.rightouter.single_key",
+      "operator": "join",
+      "description": "Right outer join - returns all right rows, with left table data where keys match (null if no match)",
+      "type_variant": "rightouter",
+      "semantic_variant": "single_key",
+      "complexity": "moderate",
+      "input_requirements": {
+        "required_columns": [
+          {
+            "slot": "left_key",
+            "types": ["any"],
+            "description": "Join key column from left table",
+            "table": "left"
+          },
+          {
+            "slot": "right_key",
+            "types": ["any"],
+            "description": "Join key column from right table",
+            "table": "right"
+          }
+        ],
+        "optional_columns": [],
+        "required_values": [],
+        "optional_values": [],
+        "required_tables": [
+          {
+            "slot": "right_table",
+            "description": "Right table to join with"
+          }
+        ]
+      },
+      "output_schema": {
+        "result": "All right table columns + left table columns (null where no match)"
+      },
+      "kql_template": "| join kind=rightouter ({right_table}) on {left_key} == {right_key}",
+      "scalar_functions": [],
+      "examples": [
+        {
+          "description": "Find all expected devices and their recent events (if any)",
+          "bound_to_schema": {
+            "tables": {
+              "left": "SecurityEvent",
+              "right": "ExpectedDevices"
+            }
+          },
+          "bindings": {
+            "right_table": "ExpectedDevices",
+            "left_key": "Computer",
+            "right_key": "DeviceName"
+          },
+          "kql": "SecurityEvent\n| where TimeGenerated >= ago(1h)\n| join kind=rightouter (ExpectedDevices) on $left.Computer == $right.DeviceName\n| where isnull(TimeGenerated)"
+        }
+      ],
+      "tags": ["join", "rightouter", "reverse-enrichment"],
+      "usage_frequency": "low",
+      "notes": "Less common than leftouter. Use when you want all right rows. Often better to swap tables and use leftouter instead."
+    }
+
+  ],
+  "metadata": {
+    "version": "1.0.0",
+    "tier": "tier2",
+    "category": "join_operators",
+    "description": "Tier 2 join primitives - multi-table join operations for data enrichment and filtering",
+    "total_primitives": 6,
+    "based_on_analysis": "Join operator usage from 14,291 analytics rules (10.4% usage, 1,488 files)",
+    "join_kinds": {
+      "inner": "Returns only matching rows from both tables",
+      "leftouter": "All left rows + matched right rows (null if no match)",
+      "leftanti": "Left rows WITHOUT matches in right (exclusion)",
+      "leftsemi": "Left rows WITH matches in right (filter by existence)",
+      "rightouter": "All right rows + matched left rows (less common)",
+      "fullouter": "All rows from both tables (very rare - not included)"
+    },
+    "key_patterns": {
+      "single_key": "Most common - join on one column",
+      "multi_key": "Composite keys - 2+ columns must match",
+      "with_subquery": "Right table can have filters/aggregations before join"
+    },
+    "common_use_cases": {
+      "enrichment": "inner or leftouter - add columns from reference table",
+      "filtering": "leftsemi/leftanti - filter by existence/non-existence",
+      "exclusion": "leftanti - find rows not in another table",
+      "optional_enrichment": "leftouter - enrich but keep all rows"
+    },
+    "performance_notes": [
+      "leftsemi/leftanti more efficient than 'where in()' for large datasets",
+      "Place smaller table on right side when possible",
+      "Use broadcast join hint for small reference tables",
+      "Pre-filter tables before join to reduce data volume"
+    ],
+    "cumulative_coverage": "Combined with Tier 1 and other Tier 2 primitives, targeting 75-85% reconstruction coverage"
+  }
+}

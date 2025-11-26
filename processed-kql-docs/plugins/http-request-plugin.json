@@ -1,0 +1,42 @@
+{
+  "name": "http_request",
+  "category": "plugin",
+  "description": "The `http_request` plugin sends an HTTP GET request and converts the response into a table.",
+  "syntax": {
+    "pattern": "evaluate http_request (Uri [, RequestHeaders [, Options]])",
+    "input_type": "other",
+    "output_type": "table"
+  },
+  "parameters": [
+    {
+      "name": "Uri",
+      "type": "string",
+      "required": true,
+      "description": "The destination URI for the HTTPS request."
+    },
+    {
+      "name": "RequestHeaders",
+      "type": "dynamic",
+      "required": false,
+      "description": "A property bag containing HTTP headers to send with the request."
+    },
+    {
+      "name": "Options",
+      "type": "dynamic",
+      "required": false,
+      "description": "A property bag containing additional properties of the request."
+    }
+  ],
+  "related_entities": [],
+  "common_patterns": [
+    "Use HTTPS protocol for all requests",
+    "Plugin returns a table with ResponseHeaders and ResponseBody columns",
+    "Response body is automatically parsed as JSON if Content-Type is application/json"
+  ],
+  "examples": [
+    {
+      "code": "let Uri = \"https://prices.azure.com/api/retail/prices?$filter=serviceName eq 'Azure Purview' and location eq 'EU West'\";\nevaluate http_request(Uri)\n| project ResponseBody.Items\n| mv-expand ResponseBody_Items\n| evaluate bag_unpack(ResponseBody_Items)"
+    }
+  ],
+  "source_file": "http-request-plugin.md"
+}

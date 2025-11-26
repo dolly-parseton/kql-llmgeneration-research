@@ -1,0 +1,33 @@
+{
+  "name": "binary_all_and()",
+  "category": "aggregation_function",
+  "description": "Accumulates values using the binary `AND` operation for each summarization group, or in total if a group isn't specified.",
+  "syntax": {
+    "pattern": "binary_all_and (expr)",
+    "input_type": "table",
+    "output_type": "long"
+  },
+  "parameters": [
+    {
+      "name": "expr",
+      "type": "long",
+      "required": true,
+      "description": "The value used for the binary `AND` calculation."
+    }
+  ],
+  "related_entities": [
+    "binary_all_or() (aggregation function)",
+    "binary_all_xor() (aggregation function)",
+    "binary_and()"
+  ],
+  "common_patterns": [
+    "Used with summarize operator to aggregate values using binary AND operation",
+    "Returns a single aggregated value per group or total"
+  ],
+  "examples": [
+    {
+      "code": "datatable(num:long)\n[\n  0xFFFFFFFF, \n  0xFFFFF00F,\n  0xCFFFFFFD,\n  0xFAFEFFFF,\n]\n| summarize result = toupper(tohex(binary_all_and(num)))"
+    }
+  ],
+  "source_file": "binary-all-and-aggregation-function.md"
+}

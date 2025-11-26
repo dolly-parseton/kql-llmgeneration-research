@@ -1,0 +1,65 @@
+{
+  "name": "mysql_request",
+  "category": "plugin",
+  "description": "The `mysql_request` plugin sends a SQL query to an Azure MySQL Server network endpoint and returns the first rowset in the results. The query may return more than one rowset, but only the first rowset is made available for the rest of the Kusto query.",
+  "syntax": {
+    "pattern": "evaluate mysql_request (ConnectionString, SqlQuery [, SqlParameters]) : OutputSchema",
+    "input_type": "table",
+    "output_type": "table"
+  },
+  "parameters": [
+    {
+      "name": "ConnectionString",
+      "type": "string",
+      "required": true,
+      "description": "The connection string that points at the MySQL Server network endpoint. See authentication and how to specify the network endpoint."
+    },
+    {
+      "name": "SqlQuery",
+      "type": "string",
+      "required": true,
+      "description": "The query that is to be executed against the SQL endpoint. Must return one or more row sets. Only the first set is made available for the rest of the query."
+    },
+    {
+      "name": "SqlParameters",
+      "type": "dynamic",
+      "required": false,
+      "description": "A property bag object that holds key-value pairs to pass as parameters along with the query."
+    },
+    {
+      "name": "OutputSchema",
+      "type": "varies",
+      "required": false,
+      "description": "The names and types for the expected columns of the mysql_request plugin output. Syntax: (ColumnName : ColumnType [, ...] )"
+    }
+  ],
+  "related_entities": [
+    "evaluate",
+    "callout policy",
+    "plugin"
+  ],
+  "common_patterns": [
+    "The plugin is invoked with the evaluate operator",
+    "OutputSchema is highly recommended for performance and compatibility",
+    "Connection string must include User ID and Password for authentication",
+    "SslMode is unconditionally set to Required for security"
+  ],
+  "examples": [
+    {
+      "code": "[\n  {\n    \"CalloutType\": \"mysql\",\n    \"CalloutUriRegex\": \"my_endpoint1\\\\.mysql\\\\.database\\\\.azure\\\\.com\",\n    \"CanCall\": true\n  },\n  {\n    \"CalloutType\": \"mysql\",\n    \"CalloutUriRegex\": \"my_endpoint2\\\\.mysql\\\\.database\\\\.azure\\\\.com\",\n    \"CanCall\": true\n  }\n]"
+    },
+    {
+      "code": ".alter cluster policy callout @'[{\"CalloutType\": \"mysql\", \"CalloutUriRegex\": \"\\\\.mysql\\\\.database\\\\.azure\\\\.com\", \"CanCall\": true}]'"
+    },
+    {
+      "code": "evaluate mysql_request(\n    'Server=contoso.mysql.database.azure.com; Port = 3306;'\n    'Database=Fabrikam;'\n    h'UID=USERNAME;'\n    h'Pwd=PASSWORD;',\n    'select * from `dbo`.`Table`') : (Id: int, Name: string)\n| where Id > 0\n| project Name"
+    },
+    {
+      "code": "evaluate mysql_request(\n    'Server=contoso.mysql.database.azure.com; Port = 3306;'\n    'Database=Fabrikam;'\n    h'UID=USERNAME;'\n    h'Pwd=PASSWORD;',\n    'select *, @param0 as dt from `dbo`.`Table`',\n    dynamic({'param0': datetime(2020-01-01 16:47:26.7423305)})) : (Id:long, Name:string, dt: datetime)\n| where Id > 0\n| project Name"
+    },
+    {
+      "code": "evaluate mysql_request(\n    'Server=contoso.mysql.database.azure.com; Port = 3306;'\n    'Database=Fabrikam;'\n    h'UID=USERNAME;'\n    h'Pwd=PASSWORD;',\n    'select * from `dbo`.`Table`')\n| where Id > 0\n| project Name"
+    }
+  ],
+  "source_file": "mysql-request-plugin.md"
+}

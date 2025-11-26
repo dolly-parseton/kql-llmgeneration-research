@@ -1,0 +1,42 @@
+{
+  "name": "replace_regex()",
+  "category": "scalar_function",
+  "description": "Replaces all regular expression matches with a specified pattern.",
+  "syntax": {
+    "pattern": "replace_regex(`source`, `lookup_regex`, `rewrite_pattern`)",
+    "input_type": "string",
+    "output_type": "string"
+  },
+  "parameters": [
+    {
+      "name": "source",
+      "type": "string",
+      "required": true,
+      "description": "The text to search and replace."
+    },
+    {
+      "name": "lookup_regex",
+      "type": "string",
+      "required": true,
+      "description": "The regular expression to search for in *text*. The expression can contain capture groups in parentheses. To match over multiple lines, use the `m` or `s` flags. For more information on flags, see Grouping and flags."
+    },
+    {
+      "name": "rewrite_pattern",
+      "type": "string",
+      "required": true,
+      "description": "The replacement regex for any match made by *matchingRegex*. Use \\0 to refer to the whole match, \\1 for the first capture group, \\2 and so on for subsequent capture groups."
+    }
+  ],
+  "related_entities": [
+    "replace_string()",
+    "replace_strings()",
+    "translate()"
+  ],
+  "common_patterns": [],
+  "examples": [
+    {
+      "code": "range x from 1 to 5 step 1\n| extend str=strcat('Number is ', tostring(x))\n| extend replaced=replace_regex(str, @'is (\\d+)', @'was: \\1')"
+    }
+  ],
+  "source_file": "replace-regex-function.md"
+}

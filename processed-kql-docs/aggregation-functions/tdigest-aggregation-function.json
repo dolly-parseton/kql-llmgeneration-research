@@ -1,0 +1,43 @@
+{
+  "name": "tdigest()",
+  "category": "aggregation_function",
+  "description": "Calculates the intermediate results of percentiles() across the group. The results of tdigest() and tdigest_merge() can be stored and later retrieved.",
+  "syntax": {
+    "pattern": "tdigest(`*expr*` [`,` `*weight*`]`)",
+    "input_type": "varies",
+    "output_type": "varies"
+  },
+  "parameters": [
+    {
+      "name": "expr",
+      "type": "string",
+      "required": true,
+      "description": "The expression used for the aggregation calculation."
+    },
+    {
+      "name": "weight",
+      "type": "string",
+      "required": false,
+      "description": "The weights of the values for the aggregation calculation."
+    }
+  ],
+  "related_entities": [
+    "percentiles()",
+    "tdigest_merge()",
+    "percentile_tdigest()"
+  ],
+  "common_patterns": [
+    "The results of tdigest() and tdigest_merge() can be stored and later retrieved",
+    "Use tdigest_merge() to merge the output of tdigest again across another group",
+    "Use percentile_tdigest() to calculate the percentile/percentilew of the tdigest results"
+  ],
+  "examples": [
+    {
+      "code": "StormEvents\n| summarize tdigest(DamageProperty) by State"
+    },
+    {
+      "code": "let DT=datatable(V:real, W:long) [\n    1.0, 1,\n    2.0, 2\n];\nDT\n| summarize TD=tdigest(V, W)\n| project P50=percentile_tdigest(TD, 50)"
+    }
+  ],
+  "source_file": "tdigest-aggregation-function.md"
+}

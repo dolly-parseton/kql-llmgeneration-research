@@ -1,0 +1,142 @@
+// Schema for UCClient
+//
+// Description:
+//   Update Compliance - This event acts as an individual device's record, containing data like the current build installed, device's name, the OS Edition, active hours (quantitative), and so on.
+//
+// Table Attributes:
+//   resource_types: -
+//   categories: -
+//   solutions: LogManagement, WaaSUpdateInsights
+//   basic_log: false
+//   ingestion_time_transformation: true
+//   sample_queries: -
+//
+// Generated from Microsoft Learn documentation
+// Generated at: 2025-11-24T13:31:40.692975Z
+
+.create-merge table UCClient (
+    // A GUID corresponding to the AAD Tenant to which the device belongs.
+    AzureADDeviceId: string,
+    // A GUID corresponding to this device's AAD Device ID.
+    AzureADTenantId: string,
+    // The record size in bytes
+    _BilledSize: real,
+    // The last-reported location of device (city), based on IP address.
+    City: string,
+    // The last-reported location of device (country), based on IP address. Shown as country code.
+    Country: string,
+    // The device family e.g. PC, Phone.
+    DeviceFamily: string,
+    // The device form factor e.g. Notebook, Desktop, Phone.
+    DeviceFormFactor: string,
+    // The device OEM Manufacturer e.g. Hewlett-Packard.
+    DeviceManufacturer: string,
+    // The device's OEM model e.g. HP7420 Workstation.
+    DeviceModel: string,
+    // The Device given name.
+    DeviceName: string,
+    // Microsoft internal Global Device Identifier.
+    GlobalDeviceId: string,
+    // Specifies whether ingesting the data is billable. When _IsBillable is `false` ingestion isn't billed to your Azure account
+    _IsBillable: string,
+    // Specifies whether a device meets the necessary criteria to receive windows security updates without requiring a restart.
+    IsDeviceHotpatchEligible: bool,
+    // Indicates whether the device has been enrolled to receive windows security updates without requiring a restart.
+    IsDeviceHotpatchEnrolled: bool,
+    // Whether Virtual Based Security (VBS) is enabled on the device. Enabling VBS is a prerequisite for devices to recieve windows security updates without a restart.
+    IsDeviceVBSEnabled: bool,
+    // Whether device is a Virtual Device.
+    IsVirtual: bool,
+    // The last time this device performed a successful Census Scan, if any.
+    LastCensusScanTime: datetime,
+    // The last time when device was enrolled to receive security updates without restart.
+    LastHotpatchEnrolledTime: datetime,
+    // The last time this device performed a successful WU Scan, if any.
+    LastWUScanTime: datetime,
+    // The architecture of the Operating System e.g. x86.
+    OSArchitecture: string,
+    // The currently-installed Windows 10 Build in the format 'Major'.'Revision'. 'Major' corresponds to which Feature Update the device is on, whereas 'Revision' corresponds to which quality update the device is on. Mappings between Feature release and Major, as well as Revision and KBs, are available aka.ms/win10releaseinfo.
+    OSBuild: string,
+    // An integer value for the revision number of the currently-installed Windows 10 OSBuild on the device.
+    OSBuildNumber: int,
+    // The Windows 10 Edition or SKU.
+    OSEdition: string,
+    // Whether or not the device is on the latest Feature Update being Offered by WUfB DS, else NotApplicable.
+    OSFeatureUpdateComplianceStatus: string,
+    // The end of service date of the Feature Update currently installed on the device.
+    OSFeatureUpdateEOSTime: datetime,
+    // The release date of the Feature Update currently installed on the device.
+    OSFeatureUpdateReleaseTime: datetime,
+    // Whether or not the device is on the latest available Feature Update.
+    OSFeatureUpdateStatus: string,
+    // Whether or not the device is on the latest Quality Update being Offered by WUfB DS, else NotApplicable.
+    OSQualityUpdateComplianceStatus: string,
+    // The release date of the Quality Update currently installed on the device.
+    OSQualityUpdateReleaseTime: datetime,
+    // Whether or not the device is on the latest available Quality Update, for its Feature Update.
+    OSQualityUpdateStatus: string,
+    // An integer value for the revision number of the currently-installed Windows 10 OSBuild on the device.
+    OSRevisionNumber: int,
+    // Whether or not the device is on the latest Security update (QU, Classification==Security) being offered by WUfB DS, else NotApplicable.
+    OSSecurityUpdateComplianceStatus: string,
+    // Whether or not the device is on the latest available Security Update, for its Feature Update.
+    OSSecurityUpdateStatus: string,
+    // The elected Windows 10 Servicing Channel of the device.
+    OSServicingChannel: string,
+    // The version of Windows 10 as is organized on aka.ms/win10releaseinfo.
+    OSVersion: string,
+    // Free disk capacity of the primary disk in Megabytes.
+    PrimaryDiskFreeCapacityMb: int,
+    // A GUID corresponding to the SCCM Client ID on the device.
+    SCCMClientId: string,
+    // The type of agent the event was collected by. For example, `OpsManager` for Windows agent, either direct connect or Operations Manager, `Linux` for all Linux agents, or `Azure` for Azure Diagnostics
+    SourceSystem: string,
+    // The Log Analytics workspace ID
+    TenantId: string,
+    // The time the snapshot generated this specific record.
+    TimeGenerated: datetime,
+    // The name of the table
+    Type: string,
+    // Whether or not this device is maintaining a sufficiently cumulative and continuous connection to Windows Update so the update can progress optimally.
+    UpdateConnectivityLevel: string,
+    // CSP: AllowAutoUpdate &'AuOptions' Enables the IT admin to manage automatic update behavior to scan, download, and install updates.
+    WUAutomaticUpdates: int,
+    // CSP:ConfigureDeadlineNoAutoReboot. Devices will not automatically restart outside of active hours until the deadline is reached, 1 - Enabled 0 (default) - Disabled
+    WUDeadlineNoAutoRestart: int,
+    // The WU DO DownloadMode configuration, brought over from Update Compliance.
+    WUDODownloadMode: string,
+    // CSP: ConfigureDeadlineForFeatureUpdatesThe WU Feature Update deadline configuration in days. -1 indicates not configured, 0 indicates configured but set to 0. Values >0 indicate the deadline in days.
+    WUFeatureDeadlineDays: int,
+    // CSP: DeferFeatureUpdates. The WU Feature Update Deferral configuration in days. -1 indicates not configured, 0 indicates configured but set to 0. Values >0 indicate the policy setting.
+    WUFeatureDeferralDays: int,
+    // The WU grace period for feature update in days. -1 indicates not configured, 0 indicates configured and set to 0. Values greater than 0 indicate the Grace Period in days.
+    WUFeatureGracePeriodDays: int,
+    // CSP:PauseFEatureUpdatesEndTime The time WU Feature Update Pause will end, if activated, else null.
+    WUFeaturePauseEndTime: datetime,
+    // CSP: PauseFeatureUpdatesStartTime. The time WU Feature Update Pause was activated, if activated, else null.eature Updates will be paused for 35 days from the specified start date.
+    WUFeaturePauseStartTime: datetime,
+    // Indicates pause status of device for FU, possible values are Paused, NotPaused, NotConfigured.
+    WUFeaturePauseState: string,
+    // CSP: UpdateNotificationLevel. This policy allows you to define what Windows Update notifications users see. 0 (default) Use the default Windows Update notifications. 1 Turn off all notifications, excluding restart warnings. 2 Turn off all notifications, including restart warnings
+    WUNotificationLevel: int,
+    // CSP: SetDisablePauseUXAccess. This policy allows the IT admin to disable the Pause Updates feature. When this policy is enabled, the user cannot access the Pause updates' feature. Supported values 0, 1.
+    WUPauseUXDisabled: int,
+    // CSP: ConfigureDeadlineForQualityUpdates The WU Qualty Update deadline configuration in days. -1 indicates not configured, 0 indicates configured but set to 0. Values >0 indicate the deadline in days.
+    WUQualityDeadlineDays: int,
+    // CSP: DeferQualityUpdatesThe WU Quality Update Deferral configuration in days. -1 indicates not configured, 0 indicates configured but set to 0. Values >0 indicate the policy setting.
+    WUQualityDeferralDays: int,
+    // The WU grace period for quality update in days. -1 indicates not configured, 0 indicates configured and set to 0. Values greater than 0 indicate the Grace Period in days.
+    WUQualityGracePeriodDays: int,
+    // CSP:PauseQualityUpdatesEndTimeThe time WU Quality Update Pause will end, if activated, else null.
+    WUQualityPauseEndTime: datetime,
+    // CSP:PauseQualityUpdatesStartTime The time WU Quality Update Pause was activated; if activated; else null.
+    WUQualityPauseStartTime: datetime,
+    // Indicates pause status of device for QU, possible values are Paused, NotPaused, NotConfigured.
+    WUQualityPauseState: string,
+    // CSP: AutoRestartRequiredNotificationDismissal. Allows the IT Admin to specify the method by which the auto-restart required notification is dismissed.The following list shows the supported values: 1 (default) = Auto Dismissal. 2 User Dismissal.
+    WURestartNotification: int,
+    // CSP:UpdateServiceUrl. The following list shows the supported values: Not configured. The device checks for updates from Microsoft Update. Set to a URL, such as http://abcd-srv:8530. The device checks for updates from the WSUS server at the specified URL. Not configured. The device checks for updates from Microsoft Update. Set to a URL, such as http://abcd-srv:8530. The device checks for updates from the WSUS server at the specified URL.
+    WUServiceURLConfigured: string,
+    // CSP:SetDisableUXWUAccess.This policy allows the IT admin to remove access to scan Windows Update. When this policy is enabled, the user cannot access the Windows Update scan, download, and install features. Default is 0. Supported values 0, 1.
+    WUUXDisabled: int
+)

@@ -1,0 +1,30 @@
+{
+  "name": "binary_all_xor",
+  "category": "aggregation_function",
+  "description": "Accumulates values using the binary XOR operation for each summarization group, or in total if a group is not specified.",
+  "syntax": {
+    "pattern": "binary_all_xor (expr)",
+    "input_type": "table",
+    "output_type": "long"
+  },
+  "parameters": [
+    {
+      "name": "expr",
+      "type": "long",
+      "required": true,
+      "description": "The value used for the binary XOR calculation."
+    }
+  ],
+  "related_entities": [
+    "binary_all_or",
+    "binary_all_and",
+    "binary_xor"
+  ],
+  "common_patterns": [],
+  "examples": [
+    {
+      "code": "datatable(num:long)\n[\n  0x44404440,\n  0x1E1E1E1E,\n  0x90ABBA09,\n  0x000B105A,\n]\n| summarize result = toupper(tohex(binary_all_xor(num)))"
+    }
+  ],
+  "source_file": "binary-all-xor-aggregation-function.md"
+}

@@ -1,0 +1,27 @@
+{
+  "name": "Graph Visualization Overview",
+  "category": "other",
+  "description": "Learn about different approaches for visualizing graph data from KQL queries, including built-in tools and custom visualization solutions.",
+  "syntax": {
+    "pattern": "",
+    "input_type": "",
+    "output_type": ""
+  },
+  "parameters": [],
+  "related_entities": [
+    "make-graph operator",
+    "graph function",
+    "Graphistry",
+    "Kusto Explorer",
+    "custom graph visualization approaches"
+  ],
+  "common_patterns": [
+    "KQL queries ending with make-graph operator",
+    "use of graph() function",
+    "GPU-accelerated graph visualization",
+    "interactive exploration of large-scale graph datasets",
+    "complete control over visualization experience"
+  ],
+  "examples": [],
+  "source_file": "graph-visualization-overview.md"
+}

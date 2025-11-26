@@ -1,0 +1,28 @@
+{
+  "name": "estimate_data_size()",
+  "category": "scalar_function",
+  "description": "Returns an estimated data size in bytes of the selected columns of the tabular expression.",
+  "syntax": {
+    "pattern": "estimate_data_size(`columns`)",
+    "input_type": "table",
+    "output_type": "long"
+  },
+  "parameters": [
+    {
+      "name": "columns",
+      "type": "string",
+      "required": true,
+      "description": "One or more comma-separated column references in the source tabular expression to use for data size estimation. To include all columns, use the wildcard (`*`) character."
+    }
+  ],
+  "related_entities": [
+    "estimate_table_size"
+  ],
+  "common_patterns": [],
+  "examples": [
+    {
+      "code": "range x from 1 to 10 step 1                    // x (long) is 8 \n| extend Text = '1234567890'                   // Text length is 10  \n| summarize Total=sum(estimate_data_size(*))   // (8+10)x10 = 180"
+    }
+  ],
+  "source_file": "estimate-data-size-function.md"
+}

@@ -1,0 +1,38 @@
+{
+  "name": "bin_auto",
+  "category": "scalar_function",
+  "description": "Rounds values down to a fixed-size bin, with control over the bin size and starting point provided by a query property.",
+  "syntax": {
+    "pattern": "bin_auto (value)",
+    "input_type": "varies",
+    "output_type": "varies"
+  },
+  "parameters": [
+    {
+      "name": "value",
+      "type": "varies",
+      "required": true,
+      "description": "The value to round into bins."
+    },
+    {
+      "name": "query_bin_auto_size",
+      "type": "varies",
+      "required": true,
+      "description": "Indicates the size of each bin."
+    },
+    {
+      "name": "query_bin_auto_at",
+      "type": "varies",
+      "required": false,
+      "description": "Indicates one value of value which is a \"fixed point\" for which bin_auto(fixed_point) == fixed_point. Default is 0."
+    }
+  ],
+  "related_entities": [],
+  "common_patterns": [],
+  "examples": [
+    {
+      "code": "set query_bin_auto_size=1h;\nset query_bin_auto_at=datetime(2017-01-01 00:05);\nrange Timestamp from datetime(2017-01-01 00:05) to datetime(2017-01-01 02:00) step 1m\n| summarize count() by bin_auto(Timestamp)"
+    }
+  ],
+  "source_file": "bin-auto-function.md"
+}

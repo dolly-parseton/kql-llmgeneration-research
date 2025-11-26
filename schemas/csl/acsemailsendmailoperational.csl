@@ -1,0 +1,58 @@
+// Schema for ACSEmailSendMailOperational
+//
+// Description:
+//   Email Communication Services logs for send operations.
+//
+// Table Attributes:
+//   resource_types: microsoft.communication/communicationservices
+//   categories: Azure Resources
+//   solutions: LogManagement
+//   basic_log: false
+//   ingestion_time_transformation: true
+//   sample_queries: true
+//
+// Generated from Microsoft Learn documentation
+// Generated at: 2025-11-24T13:31:40.528688Z
+
+.create-merge table ACSEmailSendMailOperational (
+    // The count of attachments attached to a request.
+    AttachmentsCount: int,
+    // The count of unique recipients on the 'Bcc' line.
+    BccRecipientsCount: int,
+    // The record size in bytes
+    _BilledSize: real,
+    // The log category of the event. Logs with the same log category and resource type will have the same properties fields.
+    Category: string,
+    // The count of unique recipients on the 'Cc' line.
+    CcRecipientsCount: int,
+    // The ID for correlated events. This value is populated with the MessageID returned by Email send requests and can be used to identify correlated events between Email Operational tables.
+    CorrelationId: string,
+    // Specifies whether ingesting the data is billable. When _IsBillable is `false` ingestion isn't billed to your Azure account
+    _IsBillable: string,
+    // The location the request was processed.
+    Location: string,
+    // The operation associated with log record.
+    OperationName: string,
+    // The API-version associated with the operation or version of the operation (if there is no API version).
+    OperationVersion: string,
+    // A unique identifier for the resource that the record is associated with
+    _ResourceId: string,
+    // The size of the email in megabypes.
+    Size: real,
+    // The type of agent the event was collected by. For example, `OpsManager` for Windows agent, either direct connect or Operations Manager, `Linux` for all Linux agents, or `Azure` for Azure Diagnostics
+    SourceSystem: string,
+    // A unique identifier for the subscription that the record is associated with
+    _SubscriptionId: string,
+    // The Log Analytics workspace ID
+    TenantId: string,
+    // The timestamp (UTC) of when the log was generated.
+    TimeGenerated: datetime,
+    // The count of unique recipients on the 'To' line.
+    ToRecipientsCount: int,
+    // The traffic source of a request.
+    TrafficSource: string,
+    // The name of the table
+    Type: string,
+    // The unique count of all recipients.
+    UniqueRecipientsCount: int
+)

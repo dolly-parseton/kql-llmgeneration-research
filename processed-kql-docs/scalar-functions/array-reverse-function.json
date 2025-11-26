@@ -1,0 +1,26 @@
+{
+  "name": "array_reverse()",
+  "category": "scalar_function",
+  "description": "Reverses the order of the elements in a dynamic array.",
+  "syntax": {
+    "pattern": "array_reverse(`value`)",
+    "input_type": "dynamic",
+    "output_type": "dynamic"
+  },
+  "parameters": [
+    {
+      "name": "value",
+      "type": "dynamic",
+      "required": true,
+      "description": "The array to reverse."
+    }
+  ],
+  "related_entities": [],
+  "common_patterns": [],
+  "examples": [
+    {
+      "code": "print arr=dynamic([\"this\", \"is\", \"an\", \"example\"]) \n| project Result=array_reverse(arr)"
+    }
+  ],
+  "source_file": "array-reverse-function.md"
+}

@@ -1,0 +1,40 @@
+{
+  "name": "tohex()",
+  "category": "scalar_function",
+  "description": "Converts input to a hexadecimal string.",
+  "syntax": {
+    "pattern": "tohex(`value`, [`,` `minLength` ])",
+    "input_type": "varies",
+    "output_type": "string"
+  },
+  "parameters": [
+    {
+      "name": "value",
+      "type": "int or long",
+      "required": true,
+      "description": "The value that is converted to a hex string."
+    },
+    {
+      "name": "minLength",
+      "type": "int",
+      "required": false,
+      "description": "The value representing the number of leading characters to include in the output. Values between 1 and 16 are supported. Values greater than 16 are truncated to 16. If the string is longer than *minLength* without leading characters, then *minLength* is effectively ignored. Negative numbers are only represented at minimum by their underlying data size, so for an integer (32-bit) the *minLength* is at minimum 8, for a long (64-bit) it's at minimum 16.",
+      "constraints": {
+        "min": 1,
+        "max": 16
+      }
+    }
+  ],
+  "related_entities": [
+    "scalar-functions",
+    "tostring-function",
+    "toint-function"
+  ],
+  "common_patterns": [],
+  "examples": [
+    {
+      "code": "print\n    tohex(256) == '100',\n    tohex(-256) == 'ffffffffffffff00', // 64-bit 2's complement of -256\n    tohex(toint(-256), 8) == 'ffffff00', // 32-bit 2's complement of -256\n    tohex(256, 8) == '00000100',\n    tohex(256, 2) == '100' // Exceeds min length of 2, so min length is ignored."
+    }
+  ],
+  "source_file": "tohex-function.md"
+}

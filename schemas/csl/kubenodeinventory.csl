@@ -1,0 +1,51 @@
+// Schema for KubeNodeInventory
+//
+// Description:
+//   Table that stores Kubernetes cluster's node information.
+//
+// Table Attributes:
+//   resource_types: microsoft.containerservice/managedclusters,
+//
+// Generated from Microsoft Learn documentation
+// Generated at: 2025-11-24T13:31:40.631642Z
+
+.create-merge table KubeNodeInventory (
+    // The record size in bytes
+    _BilledSize: real,
+    // ID of the Kubernetes cluster from which the event was sourced.
+    ClusterId: string,
+    // ID of the Kubernetes cluster from which the event was sourced.
+    ClusterName: string,
+    // Computer/node name in the cluster for which the event applies. If not, computer/node name of sourcing computer.
+    Computer: string,
+    // Node created time.
+    CreationTimeStamp: datetime,
+    // Container runtime version.
+    DockerVersion: string,
+    // Specifies whether ingesting the data is billable. When _IsBillable is `false` ingestion isn't billed to your Azure account
+    _IsBillable: string,
+    // Version of Kubelet in the node.
+    KubeletVersion: string,
+    // Version of KubeProxy in the node.
+    KubeProxyVersion: string,
+    // Provider ID for Kubernetes.
+    KubernetesProviderID: string,
+    // Kubernetes Node Labels.
+    Labels: string,
+    // Last transition to or from ready condition for the node (no matter ready is true/false).
+    LastTransitionTimeReady: datetime,
+    // Node's host OS Image.
+    OperatingSystem: string,
+    // A unique identifier for the resource that the record is associated with
+    _ResourceId: string,
+    // The type of agent the event was collected by. For example, `OpsManager` for Windows agent, either direct connect or Operations Manager, `Linux` for all Linux agents, or `Azure` for Azure Diagnostics
+    SourceSystem: string,
+    // Comma separated list of node's status.conditions.type for conditions.status that are true.
+    Status: string,
+    // A unique identifier for the subscription that the record is associated with
+    _SubscriptionId: string,
+    // Date and time the record was created.
+    TimeGenerated: datetime,
+    // The name of the table
+    Type: string
+)

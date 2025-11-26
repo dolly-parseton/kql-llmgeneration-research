@@ -1,0 +1,66 @@
+{
+  "name": "postgresql_request plugin",
+  "category": "plugin",
+  "description": "The `postgresql_request` plugin sends a SQL query to an Azure PostgreSQL Server network endpoint and returns the first rowset in the results. The query may return more than one rowset, but only the first rowset is made available for the rest of the Kusto query.",
+  "syntax": {
+    "pattern": "evaluate postgresql_request (ConnectionString , SqlQuery [, SqlParameters] ) [: OutputSchema]",
+    "input_type": "varies",
+    "output_type": "table"
+  },
+  "parameters": [
+    {
+      "name": "ConnectionString",
+      "type": "string",
+      "required": true,
+      "description": "The connection string that points at the PostgreSQL Server network endpoint. See authentication and how to specify the network endpoint."
+    },
+    {
+      "name": "SqlQuery",
+      "type": "string",
+      "required": true,
+      "description": "The query that is to be executed against the SQL endpoint. Must return one or more row sets. Only the first set is made available for the rest of the query."
+    },
+    {
+      "name": "SqlParameters",
+      "type": "dynamic",
+      "required": false,
+      "description": "A property bag object that holds key-value pairs to pass as parameters along with the query."
+    },
+    {
+      "name": "OutputSchema",
+      "type": "varies",
+      "required": false,
+      "description": "The names and types for the expected columns of the postgresql_request plugin output. Syntax: ( ColumnName : ColumnType [, ...] )"
+    }
+  ],
+  "related_entities": [
+    "evaluate",
+    "callout policy",
+    "plugin"
+  ],
+  "common_patterns": [
+    "The plugin is invoked with the evaluate operator",
+    "OutputSchema is highly recommended for performance and compatibility",
+    "Connection string must include authentication details (User ID, Password)",
+    "SslMode is unconditionally set to Required for security",
+    "Callout policy must allow postgresql type calls to target endpoint"
+  ],
+  "examples": [
+    {
+      "code": "[\n  {\n    \"CalloutType\": \"postgresql\",\n    \"CalloutUriRegex\": \"my_endpoint1\\\\.postgres\\\\.database\\\\.azure\\\\.com\",\n    \"CanCall\": true\n  },\n  {\n    \"CalloutType\": \"postgresql\",\n    \"CalloutUriRegex\": \"my_endpoint2\\\\.postgres\\\\.database\\\\.azure\\\\.com\",\n    \"CanCall\": true\n  }\n]"
+    },
+    {
+      "code": ".alter cluster policy callout @'[{\"CalloutType\": \"postgresql\", \"CalloutUriRegex\": \"\\\\.postgresql\\\\.database\\\\.azure\\\\.com\", \"CanCall\": true}]'"
+    },
+    {
+      "code": "evaluate postgresql_request(\n    'Host=contoso.postgres.database.azure.com; Port = 5432;'\n    'Database=Fabrikam;'\n    h'User Id=USERNAME;'\n    h'Password=PASSWORD;',\n    'select * from public.\"Table\"') : (Id: int, Name: string)\n| where Id > 0\n| project Name"
+    },
+    {
+      "code": "evaluate postgresql_request(\n    'Server=contoso.postgres.database.azure.com; Port = 5432;'\n    'Database=Fabrikam;'\n    h'User Id=USERNAME;'\n    h'Password=PASSWORD;',\n    'select *, @param0 as dt from public.\"Table\"',\n    dynamic({'param0': datetime(2020-01-01 16:47:26.7423305)})) : (Id: int, Name: string, dt: datetime)\n| where Id > 0\n| project Name"
+    },
+    {
+      "code": "evaluate postgresql_request(\n    'Host=contoso.postgres.database.azure.com; Port = 5432;'\n    'Database=Fabrikam;'\n    h'User Id=USERNAME;'\n    h'Password=PASSWORD;',\n    'select * from public.\"Table\"')\n| where Id > 0\n| project Name"
+    }
+  ],
+  "source_file": "postgresql-request-plugin.md"
+}

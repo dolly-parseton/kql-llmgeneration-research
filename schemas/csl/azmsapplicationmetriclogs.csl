@@ -1,0 +1,53 @@
+// Schema for AZMSApplicationMetricLogs
+//
+// Description:
+//   Captures application metrics(incoming/outgoing, successful/failed, etc. message delivery) for Azure Event Hubs and Azure Service Bus.
+//
+// Table Attributes:
+//   resource_types: microsoft.servicebus/namespaces,
+//
+// Generated from Microsoft Learn documentation
+// Generated at: 2025-11-24T13:31:40.574204Z
+
+.create-merge table AZMSApplicationMetricLogs (
+    // Internal ID, used to identify the specified activity.
+    ActivityId: string,
+    // Authentication ID configured for Event Hub.
+    AuthId: string,
+    // Type of authentication (Azure Active Directory or SAS Policy).
+    AuthType: string,
+    // The record size in bytes
+    _BilledSize: real,
+    // Entity name.
+    EntityName: string,
+    // Entity type.
+    EntityType: string,
+    // Specifies whether ingesting the data is billable. When _IsBillable is `false` ingestion isn't billed to your Azure account
+    _IsBillable: string,
+    // Namespace name.
+    NamespaceName: string,
+    // Operation performed on Event Hub (ConsumerLag, ActiveConnection, IncomingMessages, Etc.).
+    OperationName: string,
+    // Result of operation. Possible values: Success/Failure.
+    Outcome: string,
+    // Metadata that are specific to the operation.
+    Properties: dynamic,
+    // Protocol used to perform the operation. Possible value: AMQP, Kafka, and SBMP.
+    Protocol: string,
+    // Event provider name. Possible values: eventhub, relay, and servicebus.
+    Provider: string,
+    // A unique identifier for the resource that the record is associated with
+    _ResourceId: string,
+    // The type of agent the event was collected by. For example, `OpsManager` for Windows agent, either direct connect or Operations Manager, `Linux` for all Linux agents, or `Azure` for Azure Diagnostics
+    SourceSystem: string,
+    // A unique identifier for the subscription that the record is associated with
+    _SubscriptionId: string,
+    // The Log Analytics workspace ID
+    TenantId: string,
+    // The event start time (UTC).
+    TimeGenerated: datetime,
+    // The name of the table
+    Type: string,
+    // Value with respect to performed operation.
+    Value: int
+)

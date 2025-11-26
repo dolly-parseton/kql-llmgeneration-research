@@ -1,0 +1,31 @@
+{
+  "name": "url_encode()",
+  "category": "scalar_function",
+  "description": "The function converts characters of the input URL into a format that can be transmitted over the internet. Differs from url_encode_component by encoding spaces as '+' and not as '%20'.",
+  "syntax": {
+    "pattern": "url_encode(`*url*`)",
+    "input_type": "string",
+    "output_type": "string"
+  },
+  "parameters": [
+    {
+      "name": "url",
+      "type": "string",
+      "required": true,
+      "description": "The URL to encode."
+    }
+  ],
+  "related_entities": [
+    "url_encode_component"
+  ],
+  "common_patterns": [
+    "Encodes spaces as '+' instead of '%20'",
+    "Converts special characters to percent-encoded format"
+  ],
+  "examples": [
+    {
+      "code": "let url = @'https://www.bing.com/hello world';\nprint original = url, encoded = url_encode(url)"
+    }
+  ],
+  "source_file": "url-encode-function.md"
+}

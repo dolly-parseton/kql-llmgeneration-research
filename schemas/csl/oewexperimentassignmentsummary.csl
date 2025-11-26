@@ -1,0 +1,56 @@
+// Schema for OEWExperimentAssignmentSummary
+//
+// Description:
+//   Experiment variant assignment summary from feature evaluation events. Used to monitor experiment activities.
+//
+// Table Attributes:
+//   resource_types: microsoft.onlineexperimentation/workspaces
+//   categories: Applications
+//   solutions: LogManagement
+//   basic_log: false
+//   ingestion_time_transformation: true
+//   sample_queries: true
+//
+// Generated from Microsoft Learn documentation
+// Generated at: 2025-11-24T13:31:40.665661Z
+
+.create-merge table OEWExperimentAssignmentSummary (
+    // The Id of the allocation used for the feature evaluation.
+    AllocationId: string,
+    // Total number of assignment events.
+    AssignmentEventCount: long,
+    // The record size in bytes
+    _BilledSize: real,
+    // The duration of assignment summary time range (in minutes).
+    BinSize: long,
+    // The bin start time of assignment summary.
+    BinStartTime: datetime,
+    // The fully qualified Id of the feature flag.
+    FeatureFlagReference: string,
+    // The name of the feature flag.
+    FeatureName: string,
+    // The timestamp of earliest assignment event in time range.
+    FirstAssignmentTimestamp: datetime,
+    // Specifies whether ingesting the data is billable. When _IsBillable is `false` ingestion isn't billed to your Azure account
+    _IsBillable: string,
+    // Whether the feature variant assigned is the control for the experiment.
+    IsControlVariant: bool,
+    // The timestamp of latest assignment event in time range.
+    LastAssignmentTimestamp: datetime,
+    // A unique identifier for the resource that the record is associated with
+    _ResourceId: string,
+    // The type of agent the event was collected by. For example, `OpsManager` for Windows agent, either direct connect or Operations Manager, `Linux` for all Linux agents, or `Azure` for Azure Diagnostics
+    SourceSystem: string,
+    // A unique identifier for the subscription that the record is associated with
+    _SubscriptionId: string,
+    // The Log Analytics workspace ID
+    TenantId: string,
+    // The ingestion time of the experiment assignment summary.
+    TimeGenerated: datetime,
+    // The name of the table
+    Type: string,
+    // The Id of the feature variant assigned.
+    Variant: string,
+    // The variant assignment percentage of the feature variant.
+    VariantAssignmentPercentage: real
+)

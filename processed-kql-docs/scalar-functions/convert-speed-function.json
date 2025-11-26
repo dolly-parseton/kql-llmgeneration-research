@@ -1,0 +1,41 @@
+{
+  "name": "convert_speed",
+  "category": "scalar_function",
+  "description": "Converts a speed value from one unit to another.",
+  "syntax": {
+    "pattern": "convert_speed(`value`, `from`, `to`)",
+    "input_type": "varies",
+    "output_type": "real"
+  },
+  "parameters": [
+    {
+      "name": "value",
+      "type": "real",
+      "required": true,
+      "description": "The value to be converted."
+    },
+    {
+      "name": "from",
+      "type": "string",
+      "required": true,
+      "description": "The unit to convert from. For possible values, see Conversion units."
+    },
+    {
+      "name": "to",
+      "type": "string",
+      "required": true,
+      "description": "The unit to convert to. For possible values, see Conversion units."
+    }
+  ],
+  "related_entities": [],
+  "common_patterns": [
+    "Converts speed values between different units",
+    "Supports various metric and imperial speed units"
+  ],
+  "examples": [
+    {
+      "code": "print result = convert_speed(1.2, 'MeterPerSecond', 'CentimeterPerHour')"
+    }
+  ],
+  "source_file": "convert-speed-function.md"
+}

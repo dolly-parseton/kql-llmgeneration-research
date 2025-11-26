@@ -1,0 +1,54 @@
+{
+  "name": "T-SQL",
+  "category": "other",
+  "description": "The query editor supports the use of T-SQL in addition to its primary query language, Kusto query language (KQL). Only Data Query Language (DQL) commands are supported.",
+  "syntax": {
+    "pattern": "DECLARE @__kql_set_{requestPropertyName} {type} = {value};",
+    "input_type": "varies",
+    "output_type": "varies"
+  },
+  "parameters": [
+    {
+      "name": "requestPropertyName",
+      "type": "string",
+      "required": true,
+      "description": "The name of the request property to set."
+    },
+    {
+      "name": "type",
+      "type": "string",
+      "required": true,
+      "description": "The T-SQL data type of the value."
+    },
+    {
+      "name": "value",
+      "type": "scalar",
+      "required": true,
+      "description": "The value to assign to the request property."
+    }
+  ],
+  "related_entities": [
+    "set statement",
+    "stored functions"
+  ],
+  "common_patterns": [
+    "T-SQL queries must begin with an empty T-SQL comment line: --",
+    "Use the keyword 'explain' before a T-SQL SELECT statement to get the equivalent KQL",
+    "Request properties are set using DECLARE statements with the prefix @__kql_set_"
+  ],
+  "examples": [
+    {
+      "code": "--\nSELECT * FROM StormEvents"
+    },
+    {
+      "code": "--\nexplain\nSELECT top(10) *\nFROM StormEvents\nORDER BY DamageProperty DESC"
+    },
+    {
+      "code": "StormEvents\n| project\n    StartTime,\n    EndTime,\n    EpisodeId,\n    EventId,\n    State,\n    EventType,\n    InjuriesDirect,\n    InjuriesIndirect,\n    DeathsDirect,\n    DeathsIndirect,\n    DamageProperty,\n    DamageCrops,\n    Source,\n    BeginLocation,\n    EndLocation,\n    BeginLat,\n    BeginLon,\n    EndLat,\n    EndLon,\n    EpisodeNarrative,\n    EventNarrative,\n    StormSummary\n| sort by DamageProperty desc nulls first\n| take int(10)"
+    },
+    {
+      "code": "SELECT * FROM kusto.MyFunction(10)"
+    }
+  ],
+  "source_file": "t-sql.md"
+}

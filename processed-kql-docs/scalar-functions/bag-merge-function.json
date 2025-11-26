@@ -1,0 +1,29 @@
+{
+  "name": "bag_merge()",
+  "category": "scalar_function",
+  "description": "The function merges multiple `dynamic` property bags into a single `dynamic` property bag object, consolidating all properties from the input bags.",
+  "syntax": {
+    "pattern": "bag_merge(`*bag1*`,`*bag2*`,`*bag3*`, ...])",
+    "input_type": "dynamic",
+    "output_type": "dynamic"
+  },
+  "parameters": [
+    {
+      "name": "bag1...bagN",
+      "type": "dynamic",
+      "required": true,
+      "description": "The property bags to merge. The function accepts between 2 to 64 arguments."
+    }
+  ],
+  "related_entities": [],
+  "common_patterns": [
+    "Merges multiple dynamic property bags into one",
+    "If a key is present in multiple input bags, the value from the leftmost argument takes precedence"
+  ],
+  "examples": [
+    {
+      "code": "print result = bag_merge(\n   dynamic({'A1':12, 'B1':2, 'C1':3}),\n   dynamic({'A2':81, 'B2':82, 'A1':1}))"
+    }
+  ],
+  "source_file": "bag-merge-function.md"
+}

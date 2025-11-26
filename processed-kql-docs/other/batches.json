@@ -1,0 +1,29 @@
+{
+  "name": "Batches",
+  "category": "other",
+  "description": "A query can include multiple tabular expression statements, as long as they're delimited by a semicolon character. The query then returns multiple tabular results, with results produced by the tabular expression statements and ordered according to the order of the statements in the query text.",
+  "syntax": {
+    "pattern": "",
+    "input_type": "",
+    "output_type": ""
+  },
+  "parameters": [],
+  "related_entities": [
+    "materialize",
+    "fork-operator"
+  ],
+  "common_patterns": [
+    "Multiple tabular results can be produced by separating statements with semicolons",
+    "Batches are useful for sharing common calculations between multiple subqueries",
+    "Materialize function can be used to execute common calculations only once"
+  ],
+  "examples": [
+    {
+      "code": "StormEvents | where State == \"FLORIDA\" | count | as ['Count of events in Florida'];\nStormEvents | where State == \"GUAM\" | count | as ['Count of events in Guam']"
+    },
+    {
+      "code": "let m = materialize(StormEvents | summarize n=count() by State);\nm | where n > 2000;\nm | where n < 10"
+    }
+  ],
+  "source_file": "batches.md"
+}

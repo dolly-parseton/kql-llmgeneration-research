@@ -1,0 +1,43 @@
+{
+  "name": "strcat()",
+  "category": "scalar_function",
+  "description": "Concatenates between 1 and 64 arguments.",
+  "syntax": {
+    "pattern": "strcat(`argument1`, argument2 [, argument3 ... ])",
+    "input_type": "varies",
+    "output_type": "string"
+  },
+  "parameters": [
+    {
+      "name": "argument1",
+      "type": "scalar",
+      "required": true,
+      "description": "The expressions to concatenate."
+    },
+    {
+      "name": "argument2",
+      "type": "scalar",
+      "required": false,
+      "description": "The expressions to concatenate."
+    },
+    {
+      "name": "argument3",
+      "type": "scalar",
+      "required": false,
+      "description": "The expressions to concatenate."
+    }
+  ],
+  "related_entities": [],
+  "common_patterns": [
+    "If the arguments aren't of string type, they'll be forcibly converted to string."
+  ],
+  "examples": [
+    {
+      "code": "print str = strcat(\"hello\", \" \", \"world\")"
+    },
+    {
+      "code": "print MultiLineString = strcat(\"Line 1\\n\", \"Line 2\\n\", \"Line 3\")"
+    }
+  ],
+  "source_file": "strcat-function.md"
+}

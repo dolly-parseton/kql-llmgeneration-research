@@ -1,0 +1,400 @@
+{
+  "$comment": "Distinct composition rules - Deduplication and sampling patterns",
+  "compositions": [
+
+    {
+      "composition_id": "distinct_before_join",
+      "description": "Deduplicate tables before join to reduce cardinality and improve performance",
+      "pattern_type": "join",
+      "primitives_used": [
+        {
+          "primitive_type": "where.*",
+          "order": 1,
+          "cardinality": "one_or_more",
+          "side": "left"
+        },
+        {
+          "primitive_type": "distinct.*",
+          "order": 2,
+          "cardinality": "one",
+          "side": "left"
+        },
+        {
+          "primitive_type": "join.*",
+          "order": 3,
+          "cardinality": "one"
+        }
+      ],
+      "constraints": {
+        "ordering_rules": [
+          {
+            "before": "where",
+            "after": "distinct",
+            "reason": "Filter before deduplication"
+          },
+          {
+            "before": "distinct",
+            "after": "join",
+            "reason": "Deduplicate before expensive join operation"
+          }
+        ],
+        "shared_bindings": {
+          "columns": ["Distinct columns must include join key"]
+        }
+      },
+      "template": "{left_table}\n| where {left_filters}\n| distinct {columns_including_join_key}\n| join kind={join_type} (\n    {right_table}\n    | where {right_filters}\n  ) on {join_keys}",
+      "examples": [
+        {
+          "description": "Find unique computers then check for recent heartbeat",
+          "bound_to_schema": {
+            "tables": {
+              "left": "SecurityEvent",
+              "right": "Heartbeat"
+            }
+          },
+          "primitives_applied": [
+            {
+              "primitive_id": "where.temporal.relative_past",
+              "bindings": {
+                "time_col": "TimeGenerated",
+                "duration": "24h"
+              }
+            },
+            {
+              "primitive_id": "distinct.by_columns",
+              "bindings": {
+                "col1": "Computer"
+              }
+            },
+            {
+              "primitive_id": "join.leftanti.single_key",
+              "bindings": {
+                "right_table": "Heartbeat",
+                "left_key": "Computer",
+                "right_key": "Computer"
+              }
+            }
+          ],
+          "kql": "SecurityEvent\n| where TimeGenerated >= ago(24h)\n| distinct Computer\n| join kind=leftanti (\n    Heartbeat\n    | where TimeGenerated >= ago(1h)\n  ) on Computer"
+        },
+        {
+          "description": "Get unique users then enrich with identity data",
+          "bound_to_schema": {
+            "tables": {
+              "left": "SigninLogs",
+              "right": "IdentityInfo"
+            }
+          },
+          "primitives_applied": [
+            {
+              "primitive_id": "where.temporal.relative_past",
+              "bindings": {
+                "time_col": "TimeGenerated",
+                "duration": "1h"
+              }
+            },
+            {
+              "primitive_id": "distinct.by_columns",
+              "bindings": {
+                "col1": "UserPrincipalName",
+                "col2": "IPAddress"
+              }
+            },
+            {
+              "primitive_id": "join.inner.single_key",
+              "bindings": {
+                "right_table": "IdentityInfo",
+                "left_key": "UserPrincipalName",
+                "right_key": "AccountName"
+              }
+            }
+          ],
+          "kql": "SigninLogs\n| where TimeGenerated >= ago(1h)\n| distinct UserPrincipalName, IPAddress\n| join kind=inner (\n    IdentityInfo\n  ) on $left.UserPrincipalName == $right.AccountName"
+        }
+      ],
+      "complexity": "moderate",
+      "frequency": "common",
+      "tags": ["distinct", "join", "deduplication", "performance"],
+      "notes": "Distinct before join reduces cardinality and improves performance. Essential for leftanti pattern."
+    },
+
+    {
+      "composition_id": "distinct_aggregate",
+      "description": "Get distinct values then aggregate metrics on the unique set",
+      "pattern_type": "sequential",
+      "primitives_used": [
+        {
+          "primitive_type": "where.*",
+          "order": 1,
+          "cardinality": "one_or_more"
+        },
+        {
+          "primitive_type": "distinct.*",
+          "order": 2,
+          "cardinality": "one"
+        },
+        {
+          "primitive_type": "summarize.*",
+          "order": 3,
+          "cardinality": "one_or_more"
+        }
+      ],
+      "constraints": {
+        "ordering_rules": [
+          {
+            "before": "where",
+            "after": "distinct",
+            "reason": "Filter before deduplication"
+          },
+          {
+            "before": "distinct",
+            "after": "summarize",
+            "reason": "Aggregate on deduplicated data"
+          }
+        ]
+      },
+      "template": "{table}\n| where {filters}\n| distinct {columns}\n| summarize {aggregations} by {dimensions}",
+      "examples": [
+        {
+          "description": "Count unique computers per event type",
+          "bound_to_schema": {
+            "table": "SecurityEvent"
+          },
+          "primitives_applied": [
+            {
+              "primitive_id": "where.temporal.relative_past",
+              "bindings": {
+                "time_col": "TimeGenerated",
+                "duration": "24h"
+              }
+            },
+            {
+              "primitive_id": "distinct.by_columns",
+              "bindings": {
+                "col1": "Computer",
+                "col2": "EventID"
+              }
+            },
+            {
+              "primitive_id": "summarize.count",
+              "bindings": {
+                "result_col": "UniqueComputers",
+                "group_col": "EventID"
+              }
+            }
+          ],
+          "kql": "SecurityEvent\n| where TimeGenerated >= ago(24h)\n| distinct Computer, EventID\n| summarize UniqueComputers = count() by EventID"
+        },
+        {
+          "description": "Get unique user-IP pairs then count by user",
+          "bound_to_schema": {
+            "table": "SigninLogs"
+          },
+          "primitives_applied": [
+            {
+              "primitive_id": "where.temporal.relative_past",
+              "bindings": {
+                "time_col": "TimeGenerated",
+                "duration": "7d"
+              }
+            },
+            {
+              "primitive_id": "where.numeric.equals",
+              "bindings": {
+                "col": "ResultType",
+                "value": 0
+              }
+            },
+            {
+              "primitive_id": "distinct.by_columns",
+              "bindings": {
+                "col1": "UserPrincipalName",
+                "col2": "IPAddress"
+              }
+            },
+            {
+              "primitive_id": "summarize.count",
+              "bindings": {
+                "result_col": "UniqueIPs",
+                "group_col": "UserPrincipalName"
+              }
+            }
+          ],
+          "kql": "SigninLogs\n| where TimeGenerated >= ago(7d)\n| where ResultType == 0\n| distinct UserPrincipalName, IPAddress\n| summarize UniqueIPs = count() by UserPrincipalName"
+        }
+      ],
+      "complexity": "moderate",
+      "frequency": "common",
+      "tags": ["distinct", "aggregate", "count", "unique"],
+      "notes": "Useful for counting unique combinations. Often combined with dcount() for comparison."
+    },
+
+    {
+      "composition_id": "distinct_sample",
+      "description": "Get distinct values then sample N rows - efficient sampling pattern",
+      "pattern_type": "sequential",
+      "primitives_used": [
+        {
+          "primitive_type": "where.*",
+          "order": 1,
+          "cardinality": "one_or_more"
+        },
+        {
+          "primitive_type": "distinct.*",
+          "order": 2,
+          "cardinality": "one"
+        },
+        {
+          "primitive_type": "take.*",
+          "order": 3,
+          "cardinality": "one"
+        }
+      ],
+      "constraints": {
+        "ordering_rules": [
+          {
+            "before": "where",
+            "after": "distinct",
+            "reason": "Filter before deduplication"
+          },
+          {
+            "before": "distinct",
+            "after": "take",
+            "reason": "Sample from deduplicated set"
+          }
+        ]
+      },
+      "template": "{table}\n| where {filters}\n| distinct {columns}\n| take {count}",
+      "examples": [
+        {
+          "description": "Sample 100 unique computers with recent activity",
+          "bound_to_schema": {
+            "table": "SecurityEvent"
+          },
+          "primitives_applied": [
+            {
+              "primitive_id": "where.temporal.relative_past",
+              "bindings": {
+                "time_col": "TimeGenerated",
+                "duration": "24h"
+              }
+            },
+            {
+              "primitive_id": "distinct.by_columns",
+              "bindings": {
+                "col1": "Computer"
+              }
+            },
+            {
+              "primitive_id": "take.limit",
+              "bindings": {
+                "count": 100
+              }
+            }
+          ],
+          "kql": "SecurityEvent\n| where TimeGenerated >= ago(24h)\n| distinct Computer\n| take 100"
+        },
+        {
+          "description": "Get sample of unique user-IP combinations",
+          "bound_to_schema": {
+            "table": "SigninLogs"
+          },
+          "primitives_applied": [
+            {
+              "primitive_id": "where.temporal.relative_past",
+              "bindings": {
+                "time_col": "TimeGenerated",
+                "duration": "1h"
+              }
+            },
+            {
+              "primitive_id": "where.numeric.not_equals",
+              "bindings": {
+                "col": "ResultType",
+                "value": 0
+              }
+            },
+            {
+              "primitive_id": "distinct.by_columns",
+              "bindings": {
+                "col1": "UserPrincipalName",
+                "col2": "IPAddress"
+              }
+            },
+            {
+              "primitive_id": "take.limit",
+              "bindings": {
+                "count": 50
+              }
+            }
+          ],
+          "kql": "SigninLogs\n| where TimeGenerated >= ago(1h)\n| where ResultType != 0\n| distinct UserPrincipalName, IPAddress\n| take 50"
+        },
+        {
+          "description": "Sample unique event IDs for investigation",
+          "bound_to_schema": {
+            "table": "SecurityEvent"
+          },
+          "primitives_applied": [
+            {
+              "primitive_id": "where.string.startswith",
+              "bindings": {
+                "col": "Computer",
+                "prefix": "DC"
+              }
+            },
+            {
+              "primitive_id": "distinct.by_columns",
+              "bindings": {
+                "col1": "EventID",
+                "col2": "Account"
+              }
+            },
+            {
+              "primitive_id": "take.limit",
+              "bindings": {
+                "count": 10
+              }
+            }
+          ],
+          "kql": "SecurityEvent\n| where Computer startswith \"DC\"\n| distinct EventID, Account\n| take 10"
+        }
+      ],
+      "complexity": "simple",
+      "frequency": "moderate",
+      "tags": ["distinct", "sample", "take", "limit"],
+      "notes": "Efficient sampling pattern. Distinct removes duplicates before limiting, giving more diverse sample."
+    }
+
+  ],
+  "metadata": {
+    "version": "1.0.0",
+    "description": "Distinct composition rules for deduplication and sampling patterns",
+    "total_compositions": 3,
+    "based_on_analysis": "Distinct operator usage from 14,291 analytics rules (4.1% usage, 580 files)",
+    "distinct_usage": {
+      "by_columns": "Most common - get unique combinations of specific columns",
+      "all_columns": "Rare - deduplicate entire rows",
+      "before_join": "Common pattern - reduce cardinality before joins",
+      "with_aggregate": "Moderate - count unique combinations",
+      "for_sampling": "Moderate - get diverse sample"
+    },
+    "common_patterns": {
+      "deduplication": "distinct_before_join - Reduce data before expensive operations",
+      "unique_counts": "distinct_aggregate - Count unique combinations",
+      "sampling": "distinct_sample - Get diverse sample of data"
+    },
+    "performance_tips": [
+      "Use distinct before join to reduce cardinality",
+      "distinct is more efficient than summarize for simple deduplication",
+      "Specify only needed columns in distinct (not *) for better performance",
+      "distinct + take gives more diverse sample than take alone",
+      "For counting unique values, dcount() is more efficient than distinct + count()"
+    ],
+    "pattern_comparisons": {
+      "distinct_vs_summarize": "distinct is simpler for deduplication, summarize needed for aggregations",
+      "distinct_vs_dcount": "distinct returns rows, dcount returns count only (more efficient)",
+      "distinct_take_vs_take": "distinct + take gives diverse sample, take alone may have duplicates"
+    }
+  }
+}

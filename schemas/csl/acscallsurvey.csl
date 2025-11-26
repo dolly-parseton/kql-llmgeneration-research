@@ -1,0 +1,86 @@
+// Schema for ACSCallSurvey
+//
+// Description:
+//   Call survey provides information about the call surveys submitted by the participants.
+//
+// Table Attributes:
+//   resource_types: microsoft.communication/communicationservices
+//   categories: Azure Resources
+//   solutions: LogManagement
+//   basic_log: false
+//   ingestion_time_transformation: true
+//   sample_queries: true
+//
+// Generated from Microsoft Learn documentation
+// Generated at: 2025-11-24T13:31:40.528278Z
+
+.create-merge table ACSCallSurvey (
+    // Comma separated audio issues reported by the participant.
+    AudioIssues: string,
+    // Audio experience rated by the participant.
+    AudioRatingScore: int,
+    // Minimum value of the AudioRatingScore scale.
+    AudioRatingScoreLowerBound: int,
+    // The AudioRatingScore greater than this value indicates better quality.
+    AudioRatingScoreThreshold: int,
+    // Maximum value of the AudioRatingScore scale.
+    AudioRatingScoreUpperBound: int,
+    // The record size in bytes
+    _BilledSize: real,
+    // The identifier of the call used to correlate. Can be used to identify correlated events between multiple tables.
+    CallId: string,
+    // The ID for correlated events. This field contains the participant ID that allows call survey to be correlated with other calling logs.
+    CorrelationId: string,
+    // Specifies whether ingesting the data is billable. When _IsBillable is `false` ingestion isn't billed to your Azure account
+    _IsBillable: string,
+    // The operation associated with log record.
+    OperationName: string,
+    // The API-version associated with the operation or version of the operation (if there is no API version).
+    OperationVersion: string,
+    // Comma separated overall issues reported by the participant.
+    OverallCallIssues: string,
+    // Overall call experience rated by the participant.
+    OverallRatingScore: int,
+    // Minimum value of the OverallRatingScore scale.
+    OverallRatingScoreLowerBound: int,
+    // The OverallRatingScore greater than this value indicates better quality.
+    OverallRatingScoreThreshold: int,
+    // Maximum value of the OverallRatingScore scale.
+    OverallRatingScoreUpperBound: int,
+    // ID of the participant.
+    ParticipantId: string,
+    // A unique identifier for the resource that the record is associated with
+    _ResourceId: string,
+    // Comma separated screenshare issues reported by the participant.
+    ScreenshareIssues: string,
+    // Screenshare experience rated by the participant.
+    ScreenshareRatingScore: int,
+    // Minimum value of the ScreenshareRatingScore scale.
+    ScreenshareRatingScoreLowerBound: int,
+    // The ScreenshareRatingScore greater than this value indicates better quality.
+    ScreenshareRatingScoreThreshold: int,
+    // Maximum value of the ScreenshareRatingScore scale.
+    ScreenshareRatingScoreUpperBound: int,
+    // The type of agent the event was collected by. For example, `OpsManager` for Windows agent, either direct connect or Operations Manager, `Linux` for all Linux agents, or `Azure` for Azure Diagnostics
+    SourceSystem: string,
+    // A unique identifier for the subscription that the record is associated with
+    _SubscriptionId: string,
+    // The ID of the survey uniquely identifies the call survey.
+    SurveyId: string,
+    // The Log Analytics workspace ID
+    TenantId: string,
+    // The timestamp (UTC) of when the log was generated.
+    TimeGenerated: datetime,
+    // The name of the table
+    Type: string,
+    // Comma separated video issues reported by the participant.
+    VideoIssues: string,
+    // Video experience rated by the participant.
+    VideoRatingScore: int,
+    // Minimum value of the VideoRatingScore scale.
+    VideoRatingScoreLowerBound: int,
+    // The VideoRatingScore greater than this value indicates better quality.
+    VideoRatingScoreThreshold: int,
+    // Maximum value of the VideoRatingScore scale.
+    VideoRatingScoreUpperBound: int
+)

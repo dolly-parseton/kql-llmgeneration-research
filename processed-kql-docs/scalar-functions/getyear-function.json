@@ -1,0 +1,26 @@
+{
+  "name": "getyear()",
+  "category": "scalar_function",
+  "description": "Returns the year part of the datetime argument.",
+  "syntax": {
+    "pattern": "getyear(`*date*`)",
+    "input_type": "datetime",
+    "output_type": "int"
+  },
+  "parameters": [
+    {
+      "name": "date",
+      "type": "datetime",
+      "required": true,
+      "description": "The date for which to get the year."
+    }
+  ],
+  "related_entities": [],
+  "common_patterns": [],
+  "examples": [
+    {
+      "code": "print year = getyear(datetime(2015-10-12))"
+    }
+  ],
+  "source_file": "getyear-function.md"
+}

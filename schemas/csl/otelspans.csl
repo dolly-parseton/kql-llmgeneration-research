@@ -1,0 +1,132 @@
+// Schema for OTelSpans
+//
+// Description:
+//   Spans emitted by an OpenTelemetry source.
+//
+// Table Attributes:
+//   resource_types: microsoft.operationalinsights/workspaces
+//   categories: Applications
+//   solutions: LogManagement
+//   basic_log: true
+//   ingestion_time_transformation: true
+//   sample_queries: true
+//
+// Generated from Microsoft Learn documentation
+// Generated at: 2025-11-24T13:31:40.668838Z
+
+.create-merge table OTelSpans (
+    // A collection of key-value pairs representing properties of the span.
+    Attributes: dynamic,
+    // The record size in bytes
+    _BilledSize: real,
+    // Name and version of the web browser used by the client that triggered this span.
+    ClientBrowser: string,
+    // City where the client device is located.
+    ClientCity: string,
+    // Country or region where the client device is located.
+    ClientCountryOrRegion: string,
+    // IP address of the client device.
+    ClientIP: string,
+    // Model of the client device.
+    ClientModel: string,
+    // Operating system of the client device.
+    ClientOS: string,
+    // State or province where the client device is located.
+    ClientStateOrProvince: string,
+    // Type of the client device.
+    ClientType: string,
+    // Normalized, high cardinality destination for this span (Ex. HTTP URL).
+    Data: string,
+    // Normalized type of destination for this span, if it is representing an outgoing call (Ex. HTTP, SQL).
+    DependencyType: string,
+    // The number of attributes that were discarded by the data source.
+    DroppedAttributesCount: int,
+    // The number of events that were discarded by the data source.
+    DroppedEventsCount: int,
+    // The number of links that were discarded by the data source.
+    DroppedLinksCount: int,
+    // The time elapsed between the start and end of this span, in milliseconds.
+    DurationMs: real,
+    // Date and time when the span ended.
+    EndTime: datetime,
+    // Persistent string that uniquely represents an authenticated user of the service.
+    EndUserId: string,
+    // An alternate name for this span that may be enriched with additional diagnostic information to make it more useful for aggregation and reporting purposes.
+    EnrichedName: string,
+    // Specifies whether ingesting the data is billable. When _IsBillable is `false` ingestion isn't billed to your Azure account
+    _IsBillable: string,
+    // The number of spans represented by this record. This value is greater than 1 when sampling is in effect.
+    ItemCount: int,
+    // The kind of span that this record represents. Can be Unspecified, Internal, Server, Client, Producer, or Consumer.
+    Kind: string,
+    // References from this span to other spans.
+    Links: dynamic,
+    // Application-defined measurements associated with this span.
+    Measurements: dynamic,
+    // Human-readable name of the span.
+    Name: string,
+    // Service-defined name of the overall operation.
+    OperationName: string,
+    // The identifier of the parent of this span.
+    ParentSpanId: string,
+    // A low cardinality binning of the duration of this span.
+    PerformanceBucket: string,
+    // Resource attributes emitted by an OpenTelemetry source.
+    ResourceAttributes: dynamic,
+    // Id of the matching record in the OTelResources table that contains this span's resource attributes.
+    ResourceAttributesId: string,
+    // A unique identifier for the resource that the record is associated with
+    _ResourceId: string,
+    // Normalized result code for the process this span represents (ex. HTTP status code).
+    ResultCode: string,
+    // A human-readable name of the service emitting this span. This is a simplified service identifier combining ServiceNamespace and ServiceName.
+    RoleName: string,
+    // The name of the instrumentation scope.
+    ScopeName: string,
+    // The version of the instrumentation scope.
+    ScopeVersion: string,
+    // The name and version of the SDK, agent, or other source that emitted this record.
+    SDKVersion: string,
+    // A unique identifier for the instance of the service.
+    ServiceInstanceId: string,
+    // Logical name of the service.
+    ServiceName: string,
+    // A namespace for ServiceName.
+    ServiceNamespace: string,
+    // Version information associated with the service.
+    ServiceVersion: string,
+    // Service-defined session id.
+    SessionId: string,
+    // Friendly name of the direct source of this span, when known.
+    Source: string,
+    // The type of agent the event was collected by. For example, `OpsManager` for Windows agent, either direct connect or Operations Manager, `Linux` for all Linux agents, or `Azure` for Azure Diagnostics
+    SourceSystem: string,
+    // A unique identifier for the span.
+    SpanId: string,
+    // The status of the span. Example values include OK and Error.
+    StatusCode: string,
+    // Human-readable error message for the span.
+    StatusMessage: string,
+    // A unique identifier for the subscription that the record is associated with
+    _SubscriptionId: string,
+    // Indicates whether the call completed successfully based on domain-specific criteria.
+    Success: bool,
+    // Upstream source of this span if it is well-known to be synthetic (ex. web crawlers).
+    SyntheticSource: string,
+    // Normalized, low-cardinality destination for this span, if it is representing an outgoing call (Ex. HTTP host).
+    Target: string,
+    // The Log Analytics workspace ID
+    TenantId: string,
+    // Date and time when the span began.
+    TimeGenerated: datetime,
+    // The identifier of the trace this span belongs to.
+    TraceId: string,
+    // An opaque string representing vendor-specific trace information that was propagated with this span.
+    TraceState: string,
+    // The name of the table
+    Type: string,
+    // Service-defined account associated with the user.
+    UserAccountId: string,
+    // Anonymous ID of a user accessing the service.
+    UserId: string
+)

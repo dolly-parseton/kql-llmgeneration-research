@@ -1,0 +1,60 @@
+// Schema for DatabricksLakeviewConfig
+//
+// Description:
+//   Audit logs for the Lakeview configuration service in Databricks.
+//
+// Table Attributes:
+//   resource_types: microsoft.databricks/workspaces
+//   categories: Azure Resources, Audit
+//   solutions: LogManagement
+//   basic_log: true
+//   ingestion_time_transformation: true
+//   sample_queries: -
+//
+// Generated from Microsoft Learn documentation
+// Generated at: 2025-11-24T13:31:40.594161Z
+
+.create-merge table DatabricksLakeviewConfig (
+    // The action name.
+    ActionName: string,
+    // The record size in bytes
+    _BilledSize: real,
+    // The category of the log.
+    Category: string,
+    // The identity of the user who performed the operation.
+    Identity: dynamic,
+    // Specifies whether ingesting the data is billable. When _IsBillable is `false` ingestion isn't billed to your Azure account
+    _IsBillable: string,
+    // The log ID in Databricks domain.
+    LogId: string,
+    // The operation associated with log record.
+    OperationName: string,
+    // The API version of the operation.
+    OperationVersion: string,
+    // The request ID.
+    RequestId: string,
+    // The request parameters.
+    RequestParams: dynamic,
+    // A unique identifier for the resource that the record is associated with
+    _ResourceId: string,
+    // The response.
+    Response: dynamic,
+    // The service name.
+    ServiceName: string,
+    // The session ID.
+    SessionId: string,
+    // The IP address of the client that performed the operation.
+    SourceIpAddress: string,
+    // The type of agent the event was collected by. For example, `OpsManager` for Windows agent, either direct connect or Operations Manager, `Linux` for all Linux agents, or `Azure` for Azure Diagnostics
+    SourceSystem: string,
+    // A unique identifier for the subscription that the record is associated with
+    _SubscriptionId: string,
+    // The Log Analytics workspace ID
+    TenantId: string,
+    // The timestamp (UTC) of when the log was generated.
+    TimeGenerated: datetime,
+    // The name of the table
+    Type: string,
+    // The user agent.
+    UserAgent: string
+)

@@ -1,0 +1,66 @@
+// Schema for MDCDetectionFimEvents
+//
+// Description:
+//   Events from this table are collected by the detection team in MDC.
+//
+// Table Attributes:
+//   resource_types: -
+//   categories: Security
+//   solutions: LogManagement
+//   basic_log: true
+//   ingestion_time_transformation: true
+//   sample_queries: true
+//
+// Generated from Microsoft Learn documentation
+// Generated at: 2025-11-24T13:31:40.639826Z
+
+.create-merge table MDCDetectionFimEvents (
+    // Holds Additional Data.
+    AdditionalData: dynamic,
+    // Holds the Tivan Agent Id.
+    AgentId: string,
+    // The Azure resource ID of the resource whose monitored entity was created, renamed, modified or deleted.
+    AzureResourceId: string,
+    // The record size in bytes
+    _BilledSize: real,
+    // The name of the machine on which the monitored entity was created, renamed, modified or deleted.
+    Computer: string,
+    // Holds Data PipelineMetadata.
+    DataPipelineMetadata: dynamic,
+    // The type of change that occurred on the entity. Must be either 'Created', 'Modified', 'Renamed' or 'Deleted'.
+    EventType: string,
+    // Holds the name of the file that was created, renamed, modified or deleted.
+    FileName: string,
+    // Holds the path of the file that was created, renamed, modified or deleted.
+    FilePath: string,
+    // Holds the type of the file that was created, renamed, modified or deleted. Example of possible values: Zip, PDF, Xar etc.
+    FileType: string,
+    // Holds the process Id of the initiating parents process that caused the monitored entity event.
+    InitiatingParentProcessId: string,
+    // Holds the name of the initiating parents process that caused the monitored entity event.
+    InitiatingParentProcessName: string,
+    // Holds the name of the process account domain that caused the monitored entity event.
+    InitiatingProcessAccountDomainName: string,
+    // Holds the name of the process account that caused the monitored entity event.
+    InitiatingProcessAccountName: string,
+    // Holds the process Id of the initiating process that caused the monitored entity event.
+    InitiatingProcessId: string,
+    // Holds the name of the initiating process that caused the monitored entity event.
+    InitiatingProcessName: string,
+    // Holds the Tivan Agent Id.
+    Inode: int,
+    // Specifies whether ingesting the data is billable. When _IsBillable is `false` ingestion isn't billed to your Azure account
+    _IsBillable: string,
+    // True if event is for a directory, false if event is for a file.
+    IsDir: bool,
+    // The region the resource whose monitored entity was created, renamed, modified or deleted.
+    Region: string,
+    // The type of agent the event was collected by. For example, `OpsManager` for Windows agent, either direct connect or Operations Manager, `Linux` for all Linux agents, or `Azure` for Azure Diagnostics
+    SourceSystem: string,
+    // The Log Analytics workspace ID
+    TenantId: string,
+    // The time (UTC) when the monitored entity was created, renamed, modified or deleted.
+    TimeGenerated: datetime,
+    // The name of the table
+    Type: string
+)

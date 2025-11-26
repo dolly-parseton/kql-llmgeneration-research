@@ -1,0 +1,48 @@
+// Schema for UAUpgradedComputer
+//
+// Description:
+//   Attribute | Value
+//
+// Table Attributes:
+//   resource_types: -
+//   categories: Desktop Analytics
+//   solutions: CompatibilityAssessment
+//   basic_log: false
+//   ingestion_time_transformation: false
+//   sample_queries: -
+//
+// Generated from Microsoft Learn documentation
+// Generated at: 2025-11-24T13:31:40.692700Z
+
+.create-merge table UAUpgradedComputer (
+    // The record size in bytes
+    _BilledSize: real,
+    Computer: string,
+    ComputerID: string,
+    ConfigMgrClientID: string,
+    DeploymentError: string,
+    DeploymentErrorDetails: string,
+    DeploymentStatus: string,
+    HoursToUninstall: int,
+    // Specifies whether ingesting the data is billable. When _IsBillable is `false` ingestion isn't billed to your Azure account
+    _IsBillable: string,
+    LastScan: datetime,
+    Manufacturer: string,
+    Model: string,
+    OriginBuild: string,
+    OriginOSVersion: string,
+    OSArchitecture: string,
+    OSBuild: string,
+    OSEdition: string,
+    OSVersion: string,
+    // The type of agent the event was collected by. For example, `OpsManager` for Windows agent, either direct connect or Operations Manager, `Linux` for all Linux agents, or `Azure` for Azure Diagnostics
+    SourceSystem: string,
+    TargetBuild: string,
+    TargetOSVersion: string,
+    TimeGenerated: datetime,
+    // The name of the table
+    Type: string,
+    UninstallComment: string,
+    UninstallReason: string,
+    UserAction: string
+)

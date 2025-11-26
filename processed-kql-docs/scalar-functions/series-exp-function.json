@@ -1,0 +1,26 @@
+{
+  "name": "series_exp()",
+  "category": "scalar_function",
+  "description": "Calculates the element-wise base-e exponential function (e^x) of the numeric series input.",
+  "syntax": {
+    "pattern": "series_exp(`*series*`)",
+    "input_type": "dynamic",
+    "output_type": "dynamic"
+  },
+  "parameters": [
+    {
+      "name": "series",
+      "type": "dynamic",
+      "required": true,
+      "description": "An array of numeric values whose elements are applied as the exponent in the exponential function."
+    }
+  ],
+  "related_entities": [],
+  "common_patterns": [],
+  "examples": [
+    {
+      "code": "print s = dynamic([1,2,3])\n| extend s_exp = series_exp(s)"
+    }
+  ],
+  "source_file": "series-exp-function.md"
+}

@@ -1,0 +1,46 @@
+{
+  "name": "geo_h3cell_neighbors()",
+  "category": "scalar_function",
+  "description": "Calculates the H3 cell neighbors.",
+  "syntax": {
+    "pattern": "geo_h3cell_neighbors(`h3cell`)",
+    "input_type": "string",
+    "output_type": "array"
+  },
+  "parameters": [
+    {
+      "name": "h3cell",
+      "type": "string",
+      "required": true,
+      "description": "An H3 Cell token value as it was calculated by geo_point_to_h3cell().",
+      "constraints": {}
+    }
+  ],
+  "related_entities": [
+    "geo_point_to_h3cell()",
+    "geo_h3cell_rings()"
+  ],
+  "common_patterns": [
+    "Calculates neighbors of an H3 cell",
+    "Returns array of neighbor H3 cell tokens",
+    "Handles invalid H3 cell input by returning null"
+  ],
+  "examples": [
+    {
+      "code": "print neighbors = geo_h3cell_neighbors('862a1072fffffff')"
+    },
+    {
+      "code": "let h3cell = '862a1072fffffff';\nprint cells = array_concat(pack_array(h3cell), geo_h3cell_neighbors(h3cell))"
+    },
+    {
+      "code": "let h3cell = '862a1072fffffff';\nprint cells = array_concat(pack_array(h3cell), geo_h3cell_neighbors(h3cell))\n| mv-expand cells to typeof(string)\n| project polygons = geo_h3cell_to_polygon(cells)\n| summarize arr = make_list(polygons)\n| project geojson = bag_pack(\"type\", \"Feature\",\"geometry\", bag_pack(\"type\", \"GeometryCollection\", \"geometries\", arr), \"properties\", bag_pack(\"name\", \"polygons\"))"
+    },
+    {
+      "code": "let h3cell = '862a1072fffffff';\nprint cells = array_concat(pack_array(h3cell), geo_h3cell_neighbors(h3cell))\n| mv-expand cells to typeof(string)\n| project polygons = geo_h3cell_to_polygon(cells)\n| summarize arr = make_list(polygons)\n| project polygon = geo_union_polygons_array(arr)"
+    },
+    {
+      "code": "print invalid = isnull(geo_h3cell_neighbors('abc'))"
+    }
+  ],
+  "source_file": "geo-h3cell-neighbors-function.md"
+}

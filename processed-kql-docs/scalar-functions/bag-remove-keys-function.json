@@ -1,0 +1,41 @@
+{
+  "name": "bag_remove_keys()",
+  "category": "scalar_function",
+  "description": "Removes keys and associated values from a dynamic property bag.",
+  "syntax": {
+    "pattern": "bag_remove_keys(`*bag*`, `*keys*`)",
+    "input_type": "dynamic",
+    "output_type": "dynamic"
+  },
+  "parameters": [
+    {
+      "name": "bag",
+      "type": "dynamic",
+      "required": true,
+      "description": "The property bag from which to remove keys."
+    },
+    {
+      "name": "keys",
+      "type": "dynamic",
+      "required": true,
+      "description": "List of keys to be removed from the input. The keys are the first level of the property bag. You can specify keys on the nested levels using JSONPath notation. Array indexing isn't supported."
+    }
+  ],
+  "related_entities": [
+    "jsonpath"
+  ],
+  "common_patterns": [
+    "Removes keys and associated values from a dynamic property bag",
+    "Supports JSONPath notation for nested keys",
+    "Array indexing isn't supported"
+  ],
+  "examples": [
+    {
+      "code": "datatable(input:dynamic)\n[\n    dynamic({'key1' : 123,     'key2': 'abc'}),\n    dynamic({'key1' : 'value', 'key3': 42.0}),\n]\n| extend result=bag_remove_keys(input, dynamic(['key2', 'key4']))"
+    },
+    {
+      "code": "datatable(input:dynamic)\n[\n    dynamic({'key1': 123, 'key2': {'prop1' : 'abc', 'prop2': 'xyz'}, 'key3': [100, 200]}),\n]\n| extend result=bag_remove_keys(input, dynamic(['$.key2.prop1', 'key3']))"
+    }
+  ],
+  "source_file": "bag-remove-keys-function.md"
+}

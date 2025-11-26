@@ -1,0 +1,36 @@
+{
+  "name": "gzip_decompress_from_base64_string()",
+  "category": "scalar_function",
+  "description": "Decodes the input string from base64 and performs gzip decompression.",
+  "syntax": {
+    "pattern": "gzip_decompress_from_base64_string(`*string*`)",
+    "input_type": "string",
+    "output_type": "string"
+  },
+  "parameters": [
+    {
+      "name": "string",
+      "type": "string",
+      "required": true,
+      "description": "The value that was compressed with gzip and then base64-encoded. The function accepts only one argument."
+    }
+  ],
+  "related_entities": [
+    "gzip_compress_to_base64_string()",
+    "zlib_decompress_from_base64_string"
+  ],
+  "common_patterns": [
+    "Decodes base64 string and performs gzip decompression",
+    "Returns empty result if decompression or decoding failed",
+    "Checks mandatory gzip header fields (ID1, ID2, and CM)"
+  ],
+  "examples": [
+    {
+      "code": "print res=gzip_decompress_from_base64_string(\"H4sIAAAAAAAA/wEUAOv/MTIzNDU2Nzg5MHF3ZXJ0eXVpb3A6m7f2FAAAAA==\")"
+    },
+    {
+      "code": "print res=gzip_decompress_from_base64_string(\"x0x0x0\")"
+    }
+  ],
+  "source_file": "gzip-base64-decompress.md"
+}

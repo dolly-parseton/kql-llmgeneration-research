@@ -1,0 +1,26 @@
+{
+  "name": "ceiling()",
+  "category": "scalar_function",
+  "description": "Calculates the smallest integer greater than, or equal to, the specified numeric expression.",
+  "syntax": {
+    "pattern": "ceiling( number )",
+    "input_type": "varies",
+    "output_type": "int"
+  },
+  "parameters": [
+    {
+      "name": "number",
+      "type": "int, long, or real",
+      "required": true,
+      "description": "The value to round up."
+    }
+  ],
+  "related_entities": [],
+  "common_patterns": [],
+  "examples": [
+    {
+      "code": "print c1 = ceiling(-1.1), c2 = ceiling(0), c3 = ceiling(0.9)"
+    }
+  ],
+  "source_file": "ceiling-function.md"
+}

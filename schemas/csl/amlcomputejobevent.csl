@@ -1,0 +1,80 @@
+// Schema for AmlComputeJobEvent
+//
+// Description:
+//   AmlCompute Job events
+//
+// Table Attributes:
+//   resource_types: microsoft.machinelearningservices/workspaces
+//   categories: Azure Resources
+//   solutions: LogManagement
+//   basic_log: false
+//   ingestion_time_transformation: true
+//   sample_queries: true
+//
+// Generated from Microsoft Learn documentation
+// Generated at: 2025-11-24T13:31:40.546848Z
+
+.create-merge table AmlComputeJobEvent (
+    // The record size in bytes
+    _BilledSize: real,
+    // ID of the cluster
+    ClusterId: string,
+    // Name of the Cluster
+    ClusterName: string,
+    // Resource group name of the cluster
+    ClusterResourceGroupName: string,
+    // Api version used to create the job
+    CreationApiVersion: string,
+    // SubscriptionId where Experiment and Job as submitted
+    CustomerSubscriptionId: string,
+    // Details of job error
+    ErrorDetails: string,
+    // Type of the Job event. For example, JobSubmitted, JobRunning, JobFailed, JobSucceeded.
+    EventType: string,
+    // State of the job (the Run). For example, Queued, Running, Succeeded, Failed
+    ExecutionState: string,
+    // ID of the Experiment
+    ExperimentId: string,
+    // Name of the Experiment
+    ExperimentName: string,
+    InternalOperationName: string,
+    // Specifies whether ingesting the data is billable. When _IsBillable is `false` ingestion isn't billed to your Azure account
+    _IsBillable: string,
+    // detailed message of Job error
+    JobErrorMessage: string,
+    // ID of the Job submitted
+    JobId: string,
+    // Name of the Job
+    JobName: string,
+    // ID of the node created where job is running
+    NodeId: string,
+    // Name of the operation associated with the log event
+    OperationName: string,
+    // State of the Job submission
+    ProvisioningState: string,
+    // Name of the resource group
+    ResourceGroupName: string,
+    // A unique identifier for the resource that the record is associated with
+    _ResourceId: string,
+    ResultSignature: string,
+    // Flag describing if job should be run inside a container
+    RunInContainer: string,
+    // The type of agent the event was collected by. For example, `OpsManager` for Windows agent, either direct connect or Operations Manager, `Linux` for all Linux agents, or `Azure` for Azure Diagnostics
+    SourceSystem: string,
+    // A unique identifier for the subscription that the record is associated with
+    _SubscriptionId: string,
+    // The Log Analytics workspace ID
+    TenantId: string,
+    // Count of TF parameter server
+    TFParameterServerCount: string,
+    // Count of TF workers
+    TFWorkerCount: string,
+    // Time when the log entry was generated
+    TimeGenerated: datetime,
+    // Type of tool used
+    ToolType: string,
+    // The name of the table
+    Type: string,
+    // Name of the machine learning workspace
+    WorkspaceName: string
+)

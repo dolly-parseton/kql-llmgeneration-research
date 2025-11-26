@@ -1,0 +1,46 @@
+// Schema for GCPApigee
+//
+// Description:
+//   The Google ApigeeX data connector provides the capability to ingest Audit logs into Microsoft Sentinel using the Google Apigee API. Refer to [Google Apigee API](https://cloud.google.com/apigee/docs/reference/apis/apigee/rest/?apix=true) documentation for more information.
+//
+// Table Attributes:
+//   resource_types: -
+//   categories: Security
+//   solutions: SecurityInsights
+//   basic_log: true
+//   ingestion_time_transformation: true
+//   sample_queries: -
+//
+// Generated from Microsoft Learn documentation
+// Generated at: 2025-11-24T13:31:40.615440Z
+
+.create-merge table GCPApigee (
+    // The record size in bytes
+    _BilledSize: real,
+    // Describes the resource associated with the log entry, including labels and resource type.
+    GCPResource: dynamic,
+    // A unique identifier for the log entry.
+    InsertId: string,
+    // Specifies whether ingesting the data is billable. When _IsBillable is `false` ingestion isn't billed to your Azure account
+    _IsBillable: string,
+    // The full log name including resource path.
+    LogName: string,
+    // Contains details about the operation being performed, including the operation ID, producer, and status information.
+    Operation: dynamic,
+    // Holds the structured audit log data, including authentication, method name, resource name, and service-specific information.
+    ProtoPayload: dynamic,
+    // Time the log entry was received by Cloud Logging.
+    ReceiveTimestamp: datetime,
+    // Indicates the severity level of the log entry or event
+    Severity: string,
+    // The type of agent the event was collected by. For example, `OpsManager` for Windows agent, either direct connect or Operations Manager, `Linux` for all Linux agents, or `Azure` for Azure Diagnostics
+    SourceSystem: string,
+    // The Log Analytics workspace ID
+    TenantId: string,
+    // The timestamp indicating when the log entry was created or received.
+    TimeGenerated: datetime,
+    // The original timestamp of the event as recorded by the source system.
+    Timestamp: datetime,
+    // The name of the table
+    Type: string
+)

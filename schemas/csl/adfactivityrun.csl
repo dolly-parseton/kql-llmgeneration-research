@@ -1,0 +1,60 @@
+// Schema for ADFActivityRun
+//
+// Description:
+//   Attribute | Value
+//
+// Table Attributes:
+//   resource_types: microsoft.datafactory/factories
+//   categories: Azure Resources
+//   solutions: LogManagement
+//   basic_log: false
+//   ingestion_time_transformation: true
+//   sample_queries: true
+//
+// Generated from Microsoft Learn documentation
+// Generated at: 2025-11-24T13:31:40.531480Z
+
+.create-merge table ADFActivityRun (
+    ActivityIterationCount: int,
+    ActivityName: string,
+    ActivityRunId: string,
+    ActivityType: string,
+    Annotations: string,
+    // The record size in bytes
+    _BilledSize: real,
+    Category: string,
+    CorrelationId: string,
+    EffectiveIntegrationRuntime: string,
+    End: datetime,
+    Error: string,
+    ErrorCode: string,
+    ErrorMessage: string,
+    EventMessage: string,
+    FailureType: string,
+    Input: string,
+    // Specifies whether ingesting the data is billable. When _IsBillable is `false` ingestion isn't billed to your Azure account
+    _IsBillable: string,
+    Level: string,
+    LinkedServiceName: string,
+    Location: string,
+    OperationName: string,
+    Output: string,
+    PipelineName: string,
+    PipelineRunId: string,
+    ResourceId: string,
+    // A unique identifier for the resource that the record is associated with
+    _ResourceId: string,
+    // The type of agent the event was collected by. For example, `OpsManager` for Windows agent, either direct connect or Operations Manager, `Linux` for all Linux agents, or `Azure` for Azure Diagnostics
+    SourceSystem: string,
+    Start: datetime,
+    Status: string,
+    // A unique identifier for the subscription that the record is associated with
+    _SubscriptionId: string,
+    Tags: string,
+    // The Log Analytics workspace ID
+    TenantId: string,
+    TimeGenerated: datetime,
+    // The name of the table
+    Type: string,
+    UserProperties: string
+)

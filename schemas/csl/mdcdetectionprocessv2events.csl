@@ -1,0 +1,86 @@
+// Schema for MDCDetectionProcessV2Events
+//
+// Description:
+//   K8s process events. This table is collected by the detection team in MDC.
+//
+// Table Attributes:
+//   resource_types: -
+//   categories: Security
+//   solutions: LogManagement
+//   basic_log: true
+//   ingestion_time_transformation: false
+//   sample_queries: -
+//
+// Generated from Microsoft Learn documentation
+// Generated at: 2025-11-24T13:31:40.640416Z
+
+.create-merge table MDCDetectionProcessV2Events (
+    // Additional metadata about the container event.
+    AdditionalData: dynamic,
+    // The ID of the monitoring agent tracking the container.
+    AgentId: string,
+    // The audit user ID associated with the container process.
+    Auid: string,
+    // The record size in bytes
+    _BilledSize: real,
+    // The command-line instruction that started the container.
+    Cmdline: string,
+    // The name of the executed command.
+    Comm: string,
+    // The name of the node where the container is running.
+    Computer: string,
+    // The unique identifier of the running container.
+    ContainerID: string,
+    // The name of the container.
+    ContainerName: string,
+    // The current working directory of the container process.
+    Cwd: string,
+    // The SHA-256 digest of the container image.
+    Digest: string,
+    // Indicates if there were any modifications in the container files.
+    DriftAction: string,
+    // The path to the executable running inside the container.
+    Exe: string,
+    // The group ID under which the process is running.
+    Gid: string,
+    // The group name associated with the process.
+    Group: string,
+    // Specifies whether ingesting the data is billable. When _IsBillable is `false` ingestion isn't billed to your Azure account
+    _IsBillable: string,
+    // Indicates if the container has memory file descriptor (memfd) execution.
+    Memfd: bool,
+    // The namespace where the Kubernetes pod is deployed.
+    Namespace: string,
+    // The process ID of the containerized application.
+    Pid: string,
+    // The parent process name of the containerized application.
+    Pname: string,
+    // Labels associated with the Kubernetes pod.
+    PodLabels: dynamic,
+    // The name of the Kubernetes pod.
+    PodName: string,
+    // The parent process ID of the containerized application.
+    Ppid: string,
+    // The container image repository.
+    Repository: string,
+    // The session ID of the container process.
+    Ses: string,
+    // The type of agent the event was collected by. For example, `OpsManager` for Windows agent, either direct connect or Operations Manager, `Linux` for all Linux agents, or `Azure` for Azure Diagnostics
+    SourceSystem: string,
+    // Indicates whether the command execution was successful.
+    Success: string,
+    // The tag of the container image.
+    Tag: string,
+    // The Log Analytics workspace ID
+    TenantId: string,
+    // The timestamp when the event was recorded in UTC.
+    TimeGenerated: datetime,
+    // The name of the table
+    Type: string,
+    // The user ID under which the process is running.
+    Uid: string,
+    // Indicates if the container image uses an upper layer in the overlay filesystem.
+    UpperLayer: bool,
+    // The username running the process inside the container.
+    User: string
+)

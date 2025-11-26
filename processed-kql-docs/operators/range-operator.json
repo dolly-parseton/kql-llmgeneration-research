@@ -1,0 +1,59 @@
+{
+  "name": "range operator",
+  "category": "tabular_operator",
+  "description": "Generates a single-column table of values.",
+  "syntax": {
+    "pattern": "range columnName from start to stop step step",
+    "input_type": "none",
+    "output_type": "table"
+  },
+  "parameters": [
+    {
+      "name": "columnName",
+      "type": "string",
+      "required": true,
+      "description": "The name of the single column in the output table."
+    },
+    {
+      "name": "start",
+      "type": "int, long, real, datetime, or timespan",
+      "required": true,
+      "description": "The smallest value in the output."
+    },
+    {
+      "name": "stop",
+      "type": "int, long, real, datetime, or timespan",
+      "required": true,
+      "description": "The highest value being generated in the output or a bound on the highest value if step is over this value."
+    },
+    {
+      "name": "step",
+      "type": "int, long, real, datetime, or timespan",
+      "required": true,
+      "description": "The difference between two consecutive values."
+    }
+  ],
+  "related_entities": [
+    "range function",
+    "mv-expand operator"
+  ],
+  "common_patterns": [],
+  "examples": [
+    {
+      "code": "range LastWeek from ago(7d) to now() step 1d"
+    },
+    {
+      "code": "let Range1 = range Time from datetime(2024-01-01) to datetime(2024-01-05) step 1d;\nlet Range2 = range Time from datetime(2024-01-06) to datetime(2024-01-10) step 1d;\nunion Range1, Range2\n| order by Time asc"
+    },
+    {
+      "code": "let toUnixTime = (dt:datetime) \n{ \n    (dt - datetime(1970-01-01)) / 1s \n};\nlet MyMonthStart = startofmonth(now()); //Start of month\nlet StepBy = 4.534h; //Supported timespans\nlet nn = 64000; // Row Count parametrized\nlet MyTimeline = range MyMonthHour from MyMonthStart to now() step StepBy\n| extend MyMonthHourinUnixTime = toUnixTime(MyMonthHour), DateOnly = bin(MyMonthHour,1d), TimeOnly = MyMonthHour - bin(MyMonthHour,1d)\n; MyTimeline | order by MyMonthHour asc | take nn"
+    },
+    {
+      "code": "range Steps from 1 to 8 step 3"
+    },
+    {
+      "code": "range TIMESTAMP from ago(4h) to now() step 1m\n| join kind=fullouter\n  (Traces\n      | where TIMESTAMP > ago(4h)\n      | summarize Count=count() by bin(TIMESTAMP, 1m)\n  ) on TIMESTAMP\n| project Count=iff(isnull(Count), 0, Count), TIMESTAMP\n| render timechart  "
+    }
+  ],
+  "source_file": "range-operator.md"
+}

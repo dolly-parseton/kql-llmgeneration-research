@@ -1,0 +1,25 @@
+{
+  "name": "Custom Graph Visualization Approaches",
+  "category": "other",
+  "description": "Learn how to create custom graph visualizations from KQL graph data using Plotly and D3.js for tailored, interactive network visualizations.",
+  "syntax": {
+    "pattern": "",
+    "input_type": "",
+    "output_type": ""
+  },
+  "parameters": [],
+  "related_entities": [
+    "plotly_graph_fl()",
+    "Plotly (preview)",
+    "Graph semantics overview",
+    "Graph operators",
+    "D3.js documentation"
+  ],
+  "common_patterns": [
+    "Use Plotly with python() operator for interactive graphing",
+    "Use D3.js with SVG containers and force simulations",
+    "Export KQL graph data using graph-to-table operators"
+  ],
+  "examples": [],
+  "source_file": "graph-visualization-custom.md"
+}

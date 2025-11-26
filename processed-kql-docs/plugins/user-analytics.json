@@ -1,0 +1,33 @@
+{
+  "name": "User analytics plugins",
+  "category": "plugin",
+  "description": "This section describes Kusto extensions (plugins) for user analytics scenarios.",
+  "syntax": {
+    "pattern": "",
+    "input_type": "",
+    "output_type": ""
+  },
+  "parameters": [],
+  "related_entities": [
+    "activity_counts_metrics",
+    "activity_metrics",
+    "sliding_window_counts",
+    "new_activity_metrics",
+    "active_users_count",
+    "activity_engagement",
+    "session_count",
+    "funnel_sequence",
+    "funnel_sequence_completion"
+  ],
+  "common_patterns": [
+    "Returns counts/dcounts/new counts for each time window",
+    "Returns `dcount`, retention/churn rate for each time window",
+    "For each time window, returns count and `dcount` over a lookback period",
+    "Compares between cohorts of new users",
+    "Returns distinct users for each time window",
+    "Compares between an inner time window and an outer for computing engagement",
+    "Counts sessions where a session is defined by a time period"
+  ],
+  "examples": [],
+  "source_file": "user-analytics.md"
+}

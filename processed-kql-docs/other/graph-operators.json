@@ -1,0 +1,25 @@
+{
+  "name": "Graph operators",
+  "category": "other",
+  "description": "Graph operators enable graph analysis of data by representing tabular data as a graph with nodes and edges, or by referencing persistent graph entities. This setup lets you use graph operations to study the connections and relationships between different data points.",
+  "syntax": {
+    "pattern": "",
+    "input_type": "",
+    "output_type": ""
+  },
+  "parameters": [],
+  "related_entities": [
+    "make-graph",
+    "graph",
+    "graph-match",
+    "graph-to-table",
+    "graph-shortest-paths",
+    "graph-mark-components"
+  ],
+  "common_patterns": [
+    "Graph analysis can be performed using either transient graphs (created dynamically from tabular data using make-graph) or persistent graphs (referenced using the graph function)",
+    "Once a graph is established, you can use graph operators such as graph-match, graph-shortest-paths, and graph-to-table to analyze relationships, find patterns, and transform results back into tabular form for further processing"
+  ],
+  "examples": [],
+  "source_file": "graph-operators.md"
+}

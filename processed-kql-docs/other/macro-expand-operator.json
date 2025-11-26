@@ -1,0 +1,79 @@
+{
+  "name": "macro-expand operator",
+  "category": "other",
+  "description": "The `macro-expand` operator simplifies running a subquery on a set of entities such as clusters, databases, or tables, and then combining the results into a single output. It is useful when you have data spread across multiple clusters, databases, or tables.",
+  "syntax": {
+    "pattern": "macro-expand [`kind` `=` *Kind*] [`isfuzzy` `=` *IsFuzzy*] *EntityGroup* `as` *EntityIdentifier*  `(`*Subquery*`)`",
+    "input_type": "varies",
+    "output_type": "table"
+  },
+  "parameters": [
+    {
+      "name": "Kind",
+      "type": "string",
+      "required": false,
+      "description": "Either `inner` or `outer` (default). When `kind` is set to `inner`, the results only include columns common to all the accessed scoped entities. If set to `outer`, the result includes all the columns that occur in any of the inputs. Cells not defined by an input row are set to `null`."
+    },
+    {
+      "name": "IsFuzzy",
+      "type": "bool",
+      "required": false,
+      "description": "When set to `true`, it only considers entity sources that currently exist and are accessible. If at least one entity is found, the query runs, and any missing entities generate warnings in the query status results. If no entities are found, the query can't resolve any specified entities and returns an error. The default is `false`."
+    },
+    {
+      "name": "EntityGroup",
+      "type": "varies",
+      "required": true,
+      "description": "A set of one or more entities that *EntityIdentifier* expands into when a query is run. The entity group can be a stored entity group or a defined group. It denotes one or more entities of the same type that *EntityIdentifier* expands to."
+    },
+    {
+      "name": "EntityIdentifier",
+      "type": "string",
+      "required": true,
+      "description": "An identifier that serves as a placeholder for an entity in the subquery, and which is expanded into the actual entity when the query is run. Entities that aren't explicitly scoped in *EntityIdentifier* are assumed to be part of the current in scope database. Any specific identifiers included in the query override the default assumption."
+    },
+    {
+      "name": "EntityReference",
+      "type": "string",
+      "required": false,
+      "description": "An entity included in the entity group. One or more *EntityReference* is required if an *EntityGroup* isn't specified."
+    },
+    {
+      "name": "Subquery",
+      "type": "string",
+      "required": true,
+      "description": "A single tabular expression that doesn't take input data directly. It might include references to entities through an *EntityIdentifier*, and use expressions such as let statements, stored functions, or other elements from the database in scope. *Subquery* can be preceded by one or more `let` statements. It can also reference [Subquery contextual functions](#subquery-contextual-scalars)."
+    }
+  ],
+  "related_entities": [
+    "Entity groups",
+    "join operator",
+    "union operator",
+    ".show entity_group(s) command",
+    "current_database()",
+    "current_cluster_endpoint()"
+  ],
+  "common_patterns": [
+    "The `macro-expand` operator runs the subquery separately for each entity in the group and then combines all the results into a single output",
+    "The subquery can include nested `macro-expand` operators with different identifiers to distinguish scope",
+    "The operation of the `macro-expand` operator can be modified by setting the `best_effort` request property to `true`"
+  ],
+  "examples": [
+    {
+      "code": "macro-expand entity_group [cluster('C1').database('MyDatabase'), cluster('C2').database('MyDatabase')] as X\n(\n    X.Logs\n    | where Level == 'Error'\n    | summarize Count=count() by Source\n    | join kind=inner (X.DimCluster | project SKU, Source) on Source\n)\n| summarize Sum=sum(Count) by SKU"
+    },
+    {
+      "code": "union\n  (\n    cluster('C1').database('MyDatabase').Logs\n    | where Level == 'Error'\n    | summarize Count=count() by Source\n    | join kind=inner (cluster('C1').database('MyDatabase').DimCluster | project SKU, Source) on Source\n  ),\n  (\n    cluster('C2').database('MyDatabase').Logs\n    | where Level == 'Error'\n    | summarize Count=count() by Source\n    | join kind=inner (cluster('C2').database('MyDatabase').DimCluster | project SKU, Source) on Source\n  )\n| summarize Sum=sum(Count) by SKU"
+    },
+    {
+      "code": "let GreaterDatabase = entity_group [cluster('C1').database('MyDatabase'), cluster('C2').database('MyDatabase')];\nmacro-expand GreaterDatabase as X\n(\n    X.Logs\n    | where Level == 'Error'\n    | summarize Count=count() by Source\n    | join kind=inner (X.DimCluster | project SKU, Source) on Source\n)\n| summarize Sum=sum(Count) by SKU"
+    },
+    {
+      "code": "macro-expand MyEntityGroup as X\n(\n    X.Admins\n    | extend current_database = X.$current_database, current_cluster = X.$current_cluster_endpoint\n)\n| summarize count() by current_cluster, current_database"
+    },
+    {
+      "code": "macro-expand MyEntityGroup_Outer as X\n(\n    macro-expand  MyEntityGroup_Inner as Y\n    (\n        X.Admins\n        | where Timestamp > ago(1h)\n        | extend lhs_database = X.$current_database, lhs_cluster = X.$current_cluster_endpoint\n        | join (\n            Y.Admins\n            | where Timestamp > ago(1h)\n            | extend rhs_database = Y.$current_database, rhs_cluster = Y.$current_cluster_endpoint\n        ) on Source\n    )\n)\n| summarize count() by lhs_cluster, lhs_database, rhs_cluster, rhs_database"
+    }
+  ],
+  "source_file": "macro-expand-operator.md"
+}

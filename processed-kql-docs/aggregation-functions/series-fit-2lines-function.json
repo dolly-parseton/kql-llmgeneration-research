@@ -1,0 +1,32 @@
+{
+  "name": "series_fit_2lines()",
+  "category": "aggregation_function",
+  "description": "Applies a two segmented linear regression on a series, returning multiple columns. Takes an expression containing dynamic numerical array as input and applies a two segmented linear regression in order to identify and quantify a trend change in a series.",
+  "syntax": {
+    "pattern": "project series_fit_2lines({series}) | project (rs, si, v)=series_fit_2lines({series}) | extend (rs, si, v)=series_fit_2lines({series})",
+    "input_type": "dynamic",
+    "output_type": "table"
+  },
+  "parameters": [
+    {
+      "name": "series",
+      "type": "dynamic",
+      "required": true,
+      "description": "An array of numeric values."
+    }
+  ],
+  "related_entities": [
+    "series_fit_line()",
+    "make-series"
+  ],
+  "common_patterns": [
+    "Used with make-series operator",
+    "Returns multiple columns including r-square, split index, variance, and line fit data"
+  ],
+  "examples": [
+    {
+      "code": "print\n    id=' ',\n    x=range(bin(now(), 1h) - 11h, bin(now(), 1h), 1h),\n    y=dynamic([1, 2.2, 2.5, 4.7, 5.0, 12, 10.3, 10.3, 9, 8.3, 6.2])\n| extend\n    (Slope, Interception, RSquare, Variance, RVariance, LineFit)=series_fit_line(y),\n    (RSquare2, SplitIdx, Variance2, RVariance2, LineFit2)=series_fit_2lines(y)\n| project id, x, y, LineFit, LineFit2\n| render timechart"
+    }
+  ],
+  "source_file": "series-fit-2lines-function.md"
+}

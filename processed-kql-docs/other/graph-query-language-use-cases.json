@@ -1,0 +1,199 @@
+{
+  "name": "GQL query patterns, examples, and common scenarios (preview)",
+  "category": "other",
+  "description": "This article provides Graph Query Language examples focusing on core query patterns and shows common real world use cases for GQL using realistic graph schemas and queries. It covers basic pattern matching, filtering by properties, return clauses, and advanced patterns.",
+  "syntax": {
+    "pattern": "",
+    "input_type": "",
+    "output_type": ""
+  },
+  "parameters": [],
+  "related_entities": [
+    "MATCH",
+    "WHERE",
+    "RETURN"
+  ],
+  "common_patterns": [
+    "Basic pattern matching without variables",
+    "Pattern matching with variables",
+    "Access node properties",
+    "Filter by node labels",
+    "Filter by edge labels",
+    "Filter by properties with WHERE",
+    "Inline property filters",
+    "Multiple inline conditions",
+    "Variable length paths",
+    "Unbounded variable length paths",
+    "Path functions",
+    "Range filtering with AND",
+    "Edge property filtering",
+    "String pattern matching",
+    "String contains matching",
+    "Inequality comparisons",
+    "Null value checking",
+    "Logical OR operations",
+    "Return specific properties",
+    "Return with aliases",
+    "Return property bags (JSON objects)",
+    "Return entire nodes and edges",
+    "Count matching patterns",
+    "Aggregate with MIN and MAX",
+    "Collect values into arrays",
+    "Return distinct values",
+    "Return ordered results",
+    "Limit result count",
+    "Label unions (OR)",
+    "Label intersections (AND)",
+    "Label negation (NOT)",
+    "Variable length paths with exact range",
+    "Variable length paths with open range",
+    "Zero-length paths",
+    "Named path variables",
+    "Optional matching",
+    "Multi-hop named paths",
+    "Cross product filtering with FILTER",
+    "Cross-town *likes* with company filter",
+    "Temporal data analysis with DURATION functions"
+  ],
+  "examples": [
+    {
+      "code": "MATCH ()-[]-()\nRETURN COUNT(*)"
+    },
+    {
+      "code": "MATCH (n)-[e]->(n2)\nRETURN COUNT(*)"
+    },
+    {
+      "code": "MATCH (person)-[e]->(target)\nRETURN person.name, target.name, e.lbl\nORDER BY person.name\nLIMIT 2"
+    },
+    {
+      "code": "MATCH (person:Person)\nRETURN person.name\nORDER BY person.name\nLIMIT 5"
+    },
+    {
+      "code": "MATCH (person:Person)-[works:works_at]->(company:Company)\nRETURN person.name, company.name"
+    },
+    {
+      "code": "#crp query_graph_reference=G_Doc_Transient()"
+    },
+    {
+      "code": "MATCH (p1:Person)-[:knows]->(p2:Person)\nRETURN p1.name, p2.name\nORDER BY p1.name"
+    },
+    {
+      "code": "MATCH (person:Person)\nWHERE person.properties.age > 25\nRETURN person.name, person.properties.age"
+    },
+    {
+      "code": "MATCH (person:Person {name: 'Bob'})\nRETURN person.properties.age"
+    },
+    {
+      "code": "MATCH (person:Person {name: 'Bob'})\nWHERE person.properties.age = 30\nRETURN person as Bob"
+    },
+    {
+      "code": "MATCH (s)-[]->{1,3}(e)\nRETURN s.name, e.name"
+    },
+    {
+      "code": "MATCH (center)-[]->{1,}(connected)\nWHERE center.name = 'Alice'\nRETURN DISTINCT connected.name"
+    },
+    {
+      "code": "MATCH fof = (person)-[:knows]->{2,2}()\nRETURN fof, NODES(fof) AS NodesOfPath, RELATIONSHIPS(fof) AS EdgesOfPath\nLIMIT 1"
+    },
+    {
+      "code": "MATCH (person:Person)\nWHERE person.properties.age > 26\nRETURN person.name, person.properties.age\nORDER BY person.name"
+    },
+    {
+      "code": "MATCH (person:Person)\nWHERE person.properties.age >= 28 AND person.properties.age <= 35\nRETURN person.name, person.properties.age"
+    },
+    {
+      "code": "MATCH (person:Person)-[wa:works_at]->(c:Company)\nWHERE wa.since >= 2022\nRETURN person.name, c.name, wa.since"
+    },
+    {
+      "code": "MATCH (person:Person)\nWHERE person.name STARTS WITH 'Al'\nRETURN COUNT(*)"
+    },
+    {
+      "code": "MATCH (person:Person)\nWHERE person.name CONTAINS 'i'\nRETURN person.name"
+    },
+    {
+      "code": "MATCH (person:Person)-[wa:works_at]->(company:Company)\nWHERE person.properties.age > 25 AND company.name <> 'TechCorp'\nRETURN person.name, company.name"
+    },
+    {
+      "code": "MATCH (person:Person)\nWHERE person.properties.age IS NOT NULL\nRETURN person.name, person.properties.age"
+    },
+    {
+      "code": "MATCH (person:Person)\nWHERE person.properties.age > 30 OR person.name CONTAINS 'a'\nRETURN person.name, person.properties.age"
+    },
+    {
+      "code": "MATCH (person:Person)\nRETURN person.name, person.properties.age"
+    },
+    {
+      "code": "MATCH (person:Person)-[employment:works_at]->(company:Company)\nRETURN person.name AS Employee, company.name AS Company, employment.since AS WorkingSince"
+    },
+    {
+      "code": "MATCH (person:Person)\nRETURN {age: person.properties.age, name: person.name} AS myPropertyBag\nLIMIT 1"
+    },
+    {
+      "code": "MATCH (person:Person)-[e]->(company:Company)\nWHERE person.name = 'Alice'\nRETURN person, e, company"
+    },
+    {
+      "code": "MATCH (person:Person)-[:likes]->(p2:Person)\nRETURN person.name, COUNT(*) AS LikesGiven"
+    },
+    {
+      "code": "MATCH (person:Person)\nRETURN MIN(cast(person.properties.age as int)) AS Youngest, MAX(cast(person.properties.age as int)) AS Oldest"
+    },
+    {
+      "code": "MATCH (person:Person)\nRETURN COLLECT_LIST(person.name) AS AllNames"
+    },
+    {
+      "code": "MATCH (person:Person)-[]->(company:Company)\nRETURN DISTINCT company.name"
+    },
+    {
+      "code": "MATCH (person:Person)\nRETURN person.name, person.properties.age\nORDER BY cast(person.properties.age as int) DESC"
+    },
+    {
+      "code": "MATCH (person:Person)\nWHERE person.properties.age > 25\nRETURN person.name\nORDER BY cast(person.properties.age as int)\nLIMIT 5"
+    },
+    {
+      "code": "MATCH (entity:Person | Company)\nRETURN entity"
+    },
+    {
+      "code": "MATCH (person:Person & Male)\nRETURN person.name"
+    },
+    {
+      "code": "MATCH (person:!Female)\nRETURN person.name"
+    },
+    {
+      "code": "MATCH (s)-[es]->{2,2}(e)\nRETURN s, es, e"
+    },
+    {
+      "code": "MATCH (s)-[p]->{1,}(e)\nRETURN s, e, p"
+    },
+    {
+      "code": "MATCH (n)-[]->{0,0}(same_n)\nRETURN n"
+    },
+    {
+      "code": "MATCH p = (person:Person)-[:works_at]->(company:Company)\nRETURN p"
+    },
+    {
+      "code": "MATCH (p:Person)\n    WHERE p.properties.age < 30\nOPTIONAL MATCH (p)->(c:City)\n    WHERE c.name <> 'Seattle' \nRETURN p.name as Person, c.name as City"
+    },
+    {
+      "code": "MATCH full_path = (s)-[first_edge]->(middle)-[second_edge]->(e)\nRETURN full_path, s.name, e.name"
+    },
+    {
+      "code": "MATCH (p:Person)\nMATCH (c:City)\nFILTER p.name = 'Carol' or c.name = 'Seattle'\nRETURN p.name as Person, c.name as City\nLIMIT 2"
+    },
+    {
+      "code": "MATCH  (p1:Person)-[:likes]->(p2:Person),\n       (p1)-[:located_at]->(home:City),\n       (p2)-[:located_at]->(home2:City),\n       (p2)-[:works_at]->(work:Company {name: 'TechCorp'})\nWHERE  cast(p1.properties.age as int) <> cast(p2.properties.age as int) and home.name <> home2.name and home.name starts with 'San'\nRETURN p1.name, p2.name, home.name, work.name, home2.name"
+    },
+    {
+      "code": "MATCH  (p1:Person)-[:likes]->(p2:Person),\n       (p1)-[:located_at]->(home:City),\n       (p2)-[:located_at]->(home2:City),\n       (p2)-[:works_at]->(work:Company {name: 'TechCorp'})\nWHERE  cast(p1.properties.age as int) <> cast(p2.properties.age as int) and home.name <> home2.name and home.name starts with 'San'\nRETURN AVG(cast(p2.properties.age as int)) AS AvgAgeLikedAcrossTowns"
+    },
+    {
+      "code": "MATCH (system:System)-[event:generated]->(alert:Alert)\nWHERE event.event_timestamp <= zoned_datetime(\"2012-01-01 08:00:00.0\") + DURATION({days: 3})\n    AND event.event_timestamp > zoned_datetime(\"2012-01-01 08:00:00.0\") + DURATION({minutes: 1})\nRETURN \n    system.name,\n    alert.severity,\n    event.event_timestamp,\n    DURATION_BETWEEN(zoned_datetime(\"2012-01-01 08:00:00.0\"), event.event_timestamp) AS time_since_baseline\nORDER BY event.event_timestamp"
+    },
+    {
+      "code": "    #crp query_graph_reference=graph('LDBC_SNB_Interactive')\n    "
+    },
+    {
+      "code": "    MATCH (p1:PERSON {firstName: 'Karl', lastName: 'Muller'})-[:KNOWS]-(p2:PERSON)-[:KNOWS]-(p3:PERSON),\n          (p1)-[:IS_LOCATED_IN]-(c1:PLACE),\n          (p3)-[:IS_LOCATED_IN]-(c1)\n    WHERE p1.id <> p3.id\n    RETURN DISTINCT p3.firstName, p3.lastName\n    "
+    }
+  ],
+  "source_file": "graph-query-language-use-cases.md"
+}

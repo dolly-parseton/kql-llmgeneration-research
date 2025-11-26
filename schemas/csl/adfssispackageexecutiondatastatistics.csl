@@ -1,0 +1,66 @@
+// Schema for ADFSSISPackageExecutionDataStatistics
+//
+// Description:
+//   ADF SSIS package execution data statistics
+//
+// Table Attributes:
+//   resource_types: microsoft.datafactory/factories
+//   categories: -
+//   solutions: LogManagement
+//   basic_log: false
+//   ingestion_time_transformation: true
+//   sample_queries: -
+//
+// Generated from Microsoft Learn documentation
+// Generated at: 2025-11-24T13:31:40.534382Z
+
+.create-merge table ADFSSISPackageExecutionDataStatistics (
+    // The record size in bytes
+    _BilledSize: real,
+    // The name of the log that belongs to
+    Category: string,
+    // correlation id
+    CorrelationId: string,
+    // Created time
+    CreatedTime: datetime,
+    // Data factory name
+    DataFactoryName: string,
+    // Dataflow path Id string
+    DataflowPathIdString: string,
+    // Dataflow path name
+    DataflowPathName: string,
+    // Destination component name
+    DestinationComponentName: string,
+    // Execution id
+    ExecutionId: long,
+    // Execution path
+    ExecutionPath: string,
+    // Integration runtime name
+    IntegrationRuntimeName: string,
+    // Specifies whether ingesting the data is billable. When _IsBillable is `false` ingestion isn't billed to your Azure account
+    _IsBillable: string,
+    // Verbosity level of log
+    Level: string,
+    // The name of the operation represented by this event
+    OperationName: string,
+    // Package name
+    PackageName: string,
+    // A unique identifier for the resource that the record is associated with
+    _ResourceId: string,
+    // Rows sent
+    RowsSent: long,
+    // Source somponent name
+    SourceComponentName: string,
+    // The type of agent the event was collected by. For example, `OpsManager` for Windows agent, either direct connect or Operations Manager, `Linux` for all Linux agents, or `Azure` for Azure Diagnostics
+    SourceSystem: string,
+    // A unique identifier for the subscription that the record is associated with
+    _SubscriptionId: string,
+    // Task name
+    TaskName: string,
+    // The Log Analytics workspace ID
+    TenantId: string,
+    // The timestamp (UTC) of the log
+    TimeGenerated: datetime,
+    // The name of the table
+    Type: string
+)

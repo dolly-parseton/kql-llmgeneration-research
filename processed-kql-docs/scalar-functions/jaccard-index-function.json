@@ -1,0 +1,35 @@
+{
+  "name": "jaccard_index()",
+  "category": "scalar_function",
+  "description": "Calculates the Jaccard index of two input sets. The Jaccard index formula is |set1 ∩ set2| / |set1 ∪ set2|.",
+  "syntax": {
+    "pattern": "jaccard_index(set1, set2)",
+    "input_type": "varies",
+    "output_type": "real"
+  },
+  "parameters": [
+    {
+      "name": "set1",
+      "type": "dynamic",
+      "required": true,
+      "description": "The array representing the first set for the calculation."
+    },
+    {
+      "name": "set2",
+      "type": "dynamic",
+      "required": true,
+      "description": "The array representing the second set for the calculation."
+    }
+  ],
+  "related_entities": [],
+  "common_patterns": [
+    "Jaccard index calculation",
+    "Set intersection and union operations"
+  ],
+  "examples": [
+    {
+      "code": "print set1=dynamic([1,2,3]), set2=dynamic([1,2,3,4])\n| extend jaccard=jaccard_index(set1, set2)"
+    }
+  ],
+  "source_file": "jaccard-index-function.md"
+}

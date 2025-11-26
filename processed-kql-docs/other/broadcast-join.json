@@ -1,0 +1,31 @@
+{
+  "name": "Broadcast join",
+  "category": "other",
+  "description": "Broadcast join is an execution strategy of join that distributes the join over cluster nodes. This strategy is useful when the left side of the join is small (up to several tens of MBs).",
+  "syntax": {
+    "pattern": "hint.strategy = broadcast",
+    "input_type": "table",
+    "output_type": "table"
+  },
+  "parameters": [],
+  "related_entities": [
+    "lookup operator"
+  ],
+  "common_patterns": [
+    "Use broadcast join when the left side of the join is small (up to several tens of MBs)",
+    "Broadcast join is more performant than a regular join for small datasets",
+    "Use hint.strategy = broadcast to run join in broadcast mode"
+  ],
+  "examples": [
+    {
+      "code": "> leftSide\n> | summarize sum(estimate_data_size(*))\n> "
+    },
+    {
+      "code": "leftSide \n| join hint.strategy = broadcast (factTable) on key"
+    },
+    {
+      "code": "leftSide \n| join hint.strategy = broadcast (factTable) on Key\n| summarize dcount(Messages) by Timestamp, Key"
+    }
+  ],
+  "source_file": "broadcast-join.md"
+}

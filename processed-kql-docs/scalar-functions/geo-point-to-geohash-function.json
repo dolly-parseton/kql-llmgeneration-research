@@ -1,0 +1,64 @@
+{
+  "name": "geo_point_to_geohash()",
+  "category": "scalar_function",
+  "description": "Calculates the geohash string value of a geographic location.",
+  "syntax": {
+    "pattern": "geo_point_to_geohash(`longitude`, latitude[, accuracy])",
+    "input_type": "varies",
+    "output_type": "string"
+  },
+  "parameters": [
+    {
+      "name": "longitude",
+      "type": "real",
+      "required": true,
+      "description": "Geospatial coordinate, longitude value in degrees. Valid value is a real number and in the range [-180, +180]."
+    },
+    {
+      "name": "latitude",
+      "type": "real",
+      "required": true,
+      "description": "Geospatial coordinate, latitude value in degrees. Valid value is a real number and in the range [-90, +90]."
+    },
+    {
+      "name": "accuracy",
+      "type": "int",
+      "required": false,
+      "description": "Defines the requested accuracy. Supported values are in the range [1, 18]. If unspecified, the default value `5` is used.",
+      "constraints": {
+        "min": 1,
+        "max": 18,
+        "default": 5
+      }
+    }
+  ],
+  "related_entities": [
+    "geo_geohash_to_central_point()",
+    "geo_point_to_s2cell()",
+    "geo_point_to_h3cell()"
+  ],
+  "common_patterns": [
+    "Geohash can be a useful geospatial clustering tool",
+    "Geohash has 18 accuracy levels with area coverage ranging from 25 Million km² at the highest level 1 to 0.6 μ² at the lowest level 18",
+    "Common prefixes of geohash indicate proximity of points to each other. The longer a shared prefix is, the closer the two places are. Accuracy value translates to geohash length",
+    "Geohash is a rectangular area on a plane surface"
+  ],
+  "examples": [
+    {
+      "code": "StormEvents\n| project BeginLon, BeginLat\n| summarize by hash=geo_point_to_geohash(BeginLon, BeginLat, 3)\n| project geo_geohash_to_central_point(hash)\n| render scatterchart with (kind=map)"
+    },
+    {
+      "code": "print geohash = geo_point_to_geohash(-80.195829, 25.802215, 8)"
+    },
+    {
+      "code": "datatable(location_id:string, longitude:real, latitude:real)\n[\n  \"A\", double(-122.303404), 47.570482,\n  \"B\", double(-122.304745), 47.567052,\n  \"C\", double(-122.278156), 47.566936,\n]\n| summarize count = count(),                                          // items per group count\n            locations = make_list(location_id)                        // items in the group\n            by geohash = geo_point_to_geohash(longitude, latitude)    // geohash of the group"
+    },
+    {
+      "code": "print geohash = geo_point_to_geohash(200,1,8)"
+    },
+    {
+      "code": "print geohash = geo_point_to_geohash(1,1,int(null))"
+    }
+  ],
+  "source_file": "geo-point-to-geohash-function.md"
+}

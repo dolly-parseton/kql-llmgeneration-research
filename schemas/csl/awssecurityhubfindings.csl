@@ -1,0 +1,86 @@
+// Schema for AWSSecurityHubFindings
+//
+// Description:
+//   AWS Security Hub Findings, which are collected in AWS S3 buckets, into Microsoft Sentinel. AWS Security Hub Finding is a detailed record of a security check or security-related detection, which can originate from various sources like enabled controls, integrations with other AWS services, third-party products, or custom integrations.
+//
+// Table Attributes:
+//   resource_types: -
+//   categories: Security
+//   solutions: SecurityInsights
+//   basic_log: true
+//   ingestion_time_transformation: true
+//   sample_queries: -
+//
+// Generated from Microsoft Learn documentation
+// Generated at: 2025-11-24T13:31:40.570851Z
+
+.create-merge table AWSSecurityHubFindings (
+    // The AWS account ID associated with the event.
+    AwsAccountId: string,
+    // The AWS region where the event occurred.
+    AwsRegion: string,
+    // The timestamp when the security finding was created.
+    AwsSecurityFindingCreatedAt: datetime,
+    // A detailed description of the AWS security finding.
+    AwsSecurityFindingDescription: string,
+    // The timestamp when the security finding was first observed.
+    AwsSecurityFindingFirstObservedAt: datetime,
+    // The ID of the generator that created the security finding.
+    AwsSecurityFindingGeneratorId: string,
+    // The unique identifier for the AWS security finding.
+    AwsSecurityFindingId: string,
+    // The timestamp when the security finding was last observed.
+    AwsSecurityFindingLastObservedAt: datetime,
+    // The timestamp when the security finding was processed.
+    AwsSecurityFindingProcessedAt: datetime,
+    // The Amazon Resource Name (ARN) of the product that generated the finding.
+    AwsSecurityFindingProductArn: string,
+    // Additional fields provided by the product that generated the finding.
+    AwsSecurityFindingProductFields: dynamic,
+    // The name of the product that generated the finding.
+    AwsSecurityFindingProductName: string,
+    // The severity level of the security finding.
+    AwsSecurityFindingSeverity: dynamic,
+    // The title of the AWS security finding.
+    AwsSecurityFindingTitle: string,
+    // The types or categories of the AWS security finding.
+    AwsSecurityFindingTypes: dynamic,
+    // The timestamp when the security finding was last updated.
+    AwsSecurityFindingUpdatedAt: datetime,
+    // The record size in bytes
+    _BilledSize: real,
+    // The compliance standards associated with the resource.
+    ComplianceAssociatedStandards: dynamic,
+    // The related compliance requirements.
+    ComplianceRelatedRequirements: dynamic,
+    // The ID of the security control related to compliance.
+    ComplianceSecurityControlId: string,
+    // Parameters associated with the security control.
+    ComplianceSecurityControlParameters: dynamic,
+    // The compliance status of the resource (e.g., COMPLIANT, NON_COMPLIANT).
+    ComplianceStatus: string,
+    // The reasons for the compliance status.
+    ComplianceStatusReasons: dynamic,
+    // Specifies whether ingesting the data is billable. When _IsBillable is `false` ingestion isn't billed to your Azure account
+    _IsBillable: string,
+    // The raw data associated with the finding.
+    RawData: dynamic,
+    // The state of the record (e.g., ACTIVE, ARCHIVED).
+    RecordState: string,
+    // Details about how to remediate the security finding.
+    Remediation: dynamic,
+    // The resources associated with the security finding.
+    Resources: dynamic,
+    // The version of the schema used for the finding.
+    SchemaVersion: string,
+    // The type of agent the event was collected by. For example, `OpsManager` for Windows agent, either direct connect or Operations Manager, `Linux` for all Linux agents, or `Azure` for Azure Diagnostics
+    SourceSystem: string,
+    // The Log Analytics workspace ID
+    TenantId: string,
+    // The timestamp when the event was generated.
+    TimeGenerated: datetime,
+    // The name of the table
+    Type: string,
+    // The workflow state of the finding (e.g., NEW, RESOLVED).
+    WorkflowState: string
+)

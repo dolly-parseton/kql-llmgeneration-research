@@ -1,0 +1,43 @@
+{
+  "name": "ipv6_is_in_any_range()",
+  "category": "scalar_function",
+  "description": "Checks whether an IPv6 string address is in any of the specified IPv6 address ranges.",
+  "syntax": {
+    "pattern": "ipv6_is_in_any_range( Ipv6Address , Ipv6Range [, Ipv6Range ...] )",
+    "input_type": "string",
+    "output_type": "bool"
+  },
+  "parameters": [
+    {
+      "name": "Ipv6Address",
+      "type": "string",
+      "required": true,
+      "description": "An expression representing an IPv6 address."
+    },
+    {
+      "name": "Ipv6Range",
+      "type": "string",
+      "required": true,
+      "description": "An expression representing an IPv6 range using IP-prefix notation."
+    },
+    {
+      "name": "Ipv6Ranges",
+      "type": "dynamic",
+      "required": true,
+      "description": "An array containing IPv6 ranges using IP-prefix notation."
+    }
+  ],
+  "related_entities": [
+    "ipv6_is_in_range"
+  ],
+  "common_patterns": [
+    "Check if IPv6 address belongs to any of multiple IP ranges",
+    "Use IP-prefix notation for range specification"
+  ],
+  "examples": [
+    {
+      "code": "let LocalNetworks=dynamic([\n    \"a5e:f127:8a9d:146d:e102:b5d3:c755:f6cd/112\",\n    \"0:0:0:0:0:ffff:c0a8:ac/60\"\n]);\nlet IPs=datatable(IP:string) [\n    \"a5e:f127:8a9d:146d:e102:b5d3:c755:abcd\",\n    \"a5e:f127:8a9d:146d:e102:b5d3:c755:abce\",\n    \"a5e:f127:8a9d:146d:e102:b5d3:c755:abcf\",\n    \"a5e:f127:8a9d:146d:e102:b5d3:c756:abd1\",\n];\nIPs\n| extend IsLocal=ipv6_is_in_any_range(IP, LocalNetworks)"
+    }
+  ],
+  "source_file": "ipv6-is-in-any-range-function.md"
+}

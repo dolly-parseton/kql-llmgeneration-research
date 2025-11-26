@@ -1,0 +1,52 @@
+// Schema for PFTitleAuditLogs
+//
+// Description:
+//   Provides audit logs for various types of action performed on Azure PlayFab Title.
+//
+// Table Attributes:
+//   resource_types: microsoft.playfab/titles
+//   categories: Audit, Azure Resources
+//   solutions: LogManagement
+//   basic_log: false
+//   ingestion_time_transformation: true
+//   sample_queries: -
+//
+// Generated from Microsoft Learn documentation
+// Generated at: 2025-11-24T13:31:40.670006Z
+
+.create-merge table PFTitleAuditLogs (
+    // The record size in bytes
+    _BilledSize: real,
+    // Specifies whether ingesting the data is billable. When _IsBillable is `false` ingestion isn't billed to your Azure account
+    _IsBillable: string,
+    // The severity level of the log, will be one of Informational, Warning, Error, or Critical.
+    Level: string,
+    // The region of the Azure PlayFab Title, generating the log.
+    Location: string,
+    // Player ID on which the action taken.
+    ModifiedPlayerId: string,
+    // The operation name combined with operation type represents the action performed for which the log was generated.
+    OperationName: string,
+    // The operation name combined with operation type represents the action performed for which the log was generated.
+    OperationType: string,
+    // ID of Azure PlayFab PlayerAccountPool associated with the Azure PlayFab Title for which the log was generated.
+    PlayFabPlayerAccountPoolId: string,
+    // ID of Azure PlayFab Title for which the log was generated.
+    PlayFabTitleId: string,
+    // A unique identifier for the resource that the record is associated with
+    _ResourceId: string,
+    // The type of agent the event was collected by. For example, `OpsManager` for Windows agent, either direct connect or Operations Manager, `Linux` for all Linux agents, or `Azure` for Azure Diagnostics
+    SourceSystem: string,
+    // A unique identifier for the subscription that the record is associated with
+    _SubscriptionId: string,
+    // The Log Analytics workspace ID
+    TenantId: string,
+    // Timestamp (UTC) when the log was generated.
+    TimeGenerated: datetime,
+    // The name of the table
+    Type: string,
+    // ID of the user who performed the action which generated the log.
+    UserId: string,
+    // Name or Email of the user who performed the action which generated the log.
+    UserName: string
+)

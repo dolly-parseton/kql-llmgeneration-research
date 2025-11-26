@@ -1,0 +1,73 @@
+{
+  "name": "sequence_detect plugin",
+  "category": "plugin",
+  "description": "Detects sequence occurrences based on provided predicates. The plugin is invoked with the evaluate operator.",
+  "syntax": {
+    "pattern": "*T* | evaluate sequence_detect (*TimelineColumn*, *MaxSequenceStepWindow*, *MaxSequenceSpan*, *Expr1*, *Expr2*, ..., *Dim1*, *Dim2*, ...)",
+    "input_type": "table",
+    "output_type": "table"
+  },
+  "parameters": [
+    {
+      "name": "T",
+      "type": "string",
+      "required": true,
+      "description": "The input tabular expression."
+    },
+    {
+      "name": "TimelineColumn",
+      "type": "string",
+      "required": true,
+      "description": "The column reference representing timeline, must be present in the source expression."
+    },
+    {
+      "name": "MaxSequenceStepWindow",
+      "type": "timespan",
+      "required": true,
+      "description": "The value of the max allowed timespan between 2 sequential steps in the sequence."
+    },
+    {
+      "name": "MaxSequenceSpan",
+      "type": "timespan",
+      "required": true,
+      "description": "The max timespan for the sequence to complete all steps."
+    },
+    {
+      "name": "Expr1",
+      "type": "string",
+      "required": true,
+      "description": "The boolean predicate expressions defining sequence steps."
+    },
+    {
+      "name": "Expr2",
+      "type": "string",
+      "required": true,
+      "description": "The boolean predicate expressions defining sequence steps."
+    },
+    {
+      "name": "Dim1",
+      "type": "string",
+      "required": true,
+      "description": "The dimension expressions that are used to correlate sequences."
+    },
+    {
+      "name": "Dim2",
+      "type": "string",
+      "required": true,
+      "description": "The dimension expressions that are used to correlate sequences."
+    }
+  ],
+  "related_entities": [
+    "evaluate"
+  ],
+  "common_patterns": [],
+  "examples": [
+    {
+      "code": "T | evaluate sequence_detect(datetime_column, 10m, 1h, e1 = (Col1 == 'Val'), e2 = (Col2 == 'Val2'), Dim1, Dim2)"
+    },
+    {
+      "code": "StormEvents\n| evaluate sequence_detect(\n               StartTime,\n               5d,  // step max-time\n               5d,  // sequence max-time\n               heat=(EventType == \"Excessive Heat\"), \n               wildfire=(EventType == 'Wildfire'), \n               State\n           )"
+    }
+  ],
+  "source_file": "sequence-detect-plugin.md"
+}

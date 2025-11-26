@@ -1,0 +1,26 @@
+{
+  "name": "series_abs()",
+  "category": "scalar_function",
+  "description": "Calculates the element-wise absolute value of the numeric series input.",
+  "syntax": {
+    "pattern": "series_abs(`*series*`)",
+    "input_type": "dynamic",
+    "output_type": "dynamic"
+  },
+  "parameters": [
+    {
+      "name": "series",
+      "type": "dynamic",
+      "required": true,
+      "description": "An array of numeric values over which the absolute value function is applied."
+    }
+  ],
+  "related_entities": [],
+  "common_patterns": [],
+  "examples": [
+    {
+      "code": "print arr = dynamic([-6.5,0,8.2])\n| extend arr_abs = series_abs(arr)"
+    }
+  ],
+  "source_file": "series-abs-function.md"
+}

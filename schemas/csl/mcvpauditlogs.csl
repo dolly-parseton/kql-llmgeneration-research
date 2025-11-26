@@ -1,0 +1,56 @@
+// Schema for MCVPAuditLogs
+//
+// Description:
+//   The MCVP audit logs. This table will include audit logs for MCVP service transactions.
+//
+// Table Attributes:
+//   resource_types: microsoft.connectedvehicle/platformaccounts
+//   categories: Azure Resources
+//   solutions: LogManagement
+//   basic_log: false
+//   ingestion_time_transformation: true
+//   sample_queries: -
+//
+// Generated from Microsoft Learn documentation
+// Generated at: 2025-11-24T13:31:40.639266Z
+
+.create-merge table MCVPAuditLogs (
+    // The record size in bytes
+    _BilledSize: real,
+    // The caller access level - Administrator, Writer or Reader.
+    CallerAccessLevels: string,
+    // The caller identity, user alias or email address.
+    CallerIdentities: string,
+    // IPV4 caller ip address.
+    CallerIpAddress: string,
+    // Specifies whether ingesting the data is billable. When _IsBillable is `false` ingestion isn't billed to your Azure account
+    _IsBillable: string,
+    // The operation access level of the request - Administrator, Writer or Reader.
+    OperationAccessLevel: string,
+    // The operation request categories like Provision, Connection or Claims.
+    OperationCategories: string,
+    // The operation request category general description.
+    OperationCategoryDescription: string,
+    // The operation request name where the audit log was created.
+    OperationName: string,
+    // The operation request result - Success or Fail.
+    OperationResult: string,
+    // The operation request result description. The column will contain information if the OperationResult value is other than Success or Fail.
+    OperationResultDescription: string,
+    // A unique identifier for the resource that the record is associated with
+    _ResourceId: string,
+    // The type of agent the event was collected by. For example, `OpsManager` for Windows agent, either direct connect or Operations Manager, `Linux` for all Linux agents, or `Azure` for Azure Diagnostics
+    SourceSystem: string,
+    // An identifier of the request as known by the caller.
+    SpanId: string,
+    // A unique identifier for the subscription that the record is associated with
+    _SubscriptionId: string,
+    // The Log Analytics workspace ID
+    TenantId: string,
+    // Timestamp (in UTC) when the audit log was created.
+    TimeGenerated: datetime,
+    // An identifier for distributed tracing through a system (W3C TraceContext).
+    TraceId: string,
+    // The name of the table
+    Type: string
+)

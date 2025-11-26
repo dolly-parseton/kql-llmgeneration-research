@@ -1,0 +1,66 @@
+// Schema for ABAPUserDetails
+//
+// Description:
+//   SAP User details, such as roles and profiles assigned.
+//
+// Table Attributes:
+//   resource_types: -
+//   categories: Security
+//   solutions: SecurityInsights
+//   basic_log: true
+//   ingestion_time_transformation: true
+//   sample_queries: -
+//
+// Generated from Microsoft Learn documentation
+// Generated at: 2025-11-24T13:31:40.523364Z
+
+.create-merge table ABAPUserDetails (
+    // Unique agent or integration suite identifier.
+    AgentId: string,
+    // The record size in bytes
+    _BilledSize: real,
+    // Last changed on date and time.
+    ChangedOn: datetime,
+    // The ClientId is a three-digit number that identifies a specific client within an SAP system. The ClientId is used in various SAP transactions and configuration settings to identify the client and ensure that the correct client is being accessed or configured.
+    ClientId: string,
+    // Day on which user was created.
+    CreatedOn: datetime,
+    // Email address.
+    Email: string,
+    // Specifies whether ingesting the data is billable. When _IsBillable is `false` ingestion isn't billed to your Azure account
+    _IsBillable: string,
+    // Last changed by.
+    LastChangedBy: string,
+    // User last logon.
+    LastSeen: datetime,
+    // Locked status: 0: Not Locked, 32: Locked Globally By Administrator, 64: Locked Locally By Administrator, 128: Locked Due To Incorrect Logons.
+    LockedStatus: string,
+    // List of profiles generated for the user.
+    Profiles: dynamic,
+    // List of roles assigned to user.
+    Roles: dynamic,
+    // The type of agent the event was collected by. For example, `OpsManager` for Windows agent, either direct connect or Operations Manager, `Linux` for all Linux agents, or `Azure` for Azure Diagnostics
+    SourceSystem: string,
+    // The SystemId is a unique identifier for a specific SAP system. It is a three-character alphanumeric code that is used to distinguish between different SAP systems.
+    SystemId: string,
+    // The SAP system's role.
+    SystemRole: string,
+    // Unique system identifier.
+    SystemUniqueId: string,
+    // The Log Analytics workspace ID
+    TenantId: string,
+    // Date and time when the record was sent to Sentinel.
+    TimeGenerated: datetime,
+    // User default Time zone.
+    Timezone: string,
+    // The name of the table
+    Type: string,
+    // SAP User.
+    User: string,
+    // SAP User group.
+    UserGroup: string,
+    // User Type (dialog, system).
+    UserType: string,
+    // Last valid day for login in.
+    ValidityDate: datetime
+)

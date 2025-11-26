@@ -1,0 +1,30 @@
+{
+  "name": "exp()",
+  "category": "scalar_function",
+  "description": "The base-e exponential function of x, which is e raised to the power x: e^x.",
+  "syntax": {
+    "pattern": "exp(`x`)",
+    "input_type": "real",
+    "output_type": "real"
+  },
+  "parameters": [
+    {
+      "name": "x",
+      "type": "real",
+      "required": true,
+      "description": "The value of the exponent."
+    }
+  ],
+  "related_entities": [
+    "log()",
+    "exp2()",
+    "exp10()"
+  ],
+  "common_patterns": [],
+  "examples": [
+    {
+      "code": "print result = exp(2)"
+    }
+  ],
+  "source_file": "exp-function.md"
+}

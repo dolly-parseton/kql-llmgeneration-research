@@ -1,0 +1,100 @@
+{
+  "name": "new_activity_metrics plugin",
+  "category": "plugin",
+  "description": "Calculates useful activity metrics (distinct count values, distinct count of new values, retention rate, and churn rate) for the cohort of New Users. Each cohort of New Users (all users, which were first seen in time window) is compared to all prior cohorts. Comparison takes into account all previous time windows.",
+  "syntax": {
+    "pattern": "*TabularExpression* | evaluate new_activity_metrics(*IdColumn*, *TimelineColumn*, *Start*, *End*, *Window* [, *Cohort*] [, *dim1*, *dim2*, ...] [, *Lookback*])",
+    "input_type": "table",
+    "output_type": "table"
+  },
+  "parameters": [
+    {
+      "name": "TabularExpression",
+      "type": "string",
+      "required": true,
+      "description": "The tabular expression for which to calculate activity metrics."
+    },
+    {
+      "name": "IdColumn",
+      "type": "string",
+      "required": true,
+      "description": "The name of the column with ID values that represent user activity."
+    },
+    {
+      "name": "TimelineColumn",
+      "type": "string",
+      "required": true,
+      "description": "The name of the column that represents the timeline."
+    },
+    {
+      "name": "Start",
+      "type": "scalar",
+      "required": true,
+      "description": "The value of the analysis start period."
+    },
+    {
+      "name": "End",
+      "type": "scalar",
+      "required": true,
+      "description": "The value of the analysis end period."
+    },
+    {
+      "name": "Window",
+      "type": "scalar",
+      "required": true,
+      "description": "The value of the analysis window period. Can be a numeric, datetime, or timespan value, or a string that is one of week, month or year, in which case all periods will be startofweek/startofmonth/startofyear accordingly. When using startofweek, make sure start time is a Sunday, otherwise first cohort will be empty (since startofweek is considered to be a Sunday)."
+    },
+    {
+      "name": "Cohort",
+      "type": "scalar",
+      "required": false,
+      "description": "Indicates a specific cohort. If not provided, all cohorts corresponding to the analysis time window are calculated and returned."
+    },
+    {
+      "name": "dim1",
+      "type": "dynamic",
+      "required": false,
+      "description": "An array of the dimensions columns that slice the activity metrics calculation."
+    },
+    {
+      "name": "dim2",
+      "type": "dynamic",
+      "required": false,
+      "description": "An array of the dimensions columns that slice the activity metrics calculation."
+    },
+    {
+      "name": "Lookback",
+      "type": "string",
+      "required": false,
+      "description": "A tabular expression with a set of IDs that belong to the 'look back' period."
+    }
+  ],
+  "related_entities": [
+    "evaluate",
+    "activity_metrics plugin"
+  ],
+  "common_patterns": [
+    "Used with evaluate operator",
+    "Calculates activity metrics for new user cohorts",
+    "Supports time-based analysis windows (week, month, year)",
+    "Can use lookback period to define new user cohort"
+  ],
+  "examples": [
+    {
+      "code": "Users | summarize tostring(make_set(user)) by bin(Timestamp, 1d) | order by Timestamp asc;"
+    },
+    {
+      "code": "let StartDate = datetime(2019-11-01 00:00:00);\nlet EndDate = datetime(2019-11-07 00:00:00);\nUsers \n| evaluate new_activity_metrics(user, Timestamp, StartDate, EndDate-1tick, 1d) \n| where from_Timestamp < datetime(2019-11-03 00:00:00.0000000)"
+    },
+    {
+      "code": "// Generate random data of user activities\nlet _start = datetime(2017-05-01);\nlet _end = datetime(2017-05-31);\nrange Day from _start to _end step 1d\n| extend d = tolong((Day - _start) / 1d)\n| extend r = rand() + 1\n| extend _users=range(tolong(d * 50 * r), tolong(d * 50 * r + 200 * r - 1), 1) \n| mv-expand id=_users to typeof(long) limit 1000000\n// Take only the first week cohort (last parameter)\n| evaluate new_activity_metrics(['id'], Day, _start, _end, 7d, _start)\n| project from_Day, to_Day, retention_rate, churn_rate"
+    },
+    {
+      "code": "// Generate random data of user activities\nlet _start = datetime(2017-05-01);\nlet _end = datetime(2017-05-31);\nrange Day from _start to _end step 1d\n| extend d = tolong((Day - _start) / 1d)\n| extend r = rand() + 1\n| extend _users=range(tolong(d * 50 * r), tolong(d * 50 * r + 200 * r - 1), 1) \n| mv-expand id=_users to typeof(long) limit 1000000\n// Last parameter is omitted - \n| evaluate new_activity_metrics(['id'], Day, _start, _end, 7d)\n| project from_Day, to_Day, retention_rate, churn_rate"
+    },
+    {
+      "code": "// Generate random data of user activities\nlet _lookback = datetime(2017-02-01);\nlet _start = datetime(2017-05-01);\nlet _end = datetime(2017-05-31);\nlet _data = range Day from _lookback to _end step 1d\n    | extend d = tolong((Day - _lookback) / 1d)\n    | extend r = rand() + 1\n    | extend _users=range(tolong(d * 50 * r), tolong(d * 50 * r + 200 * r - 1), 1) \n    | mv-expand id=_users to typeof(long) limit 1000000;\n//\nlet lookback_data = _data | where Day < _start | project Day, id;\n_data\n| evaluate new_activity_metrics(id, Day, _start, _end, 7d, _start, lookback_data)\n| project from_Day, to_Day, retention_rate"
+    }
+  ],
+  "source_file": "new-activity-metrics-plugin.md"
+}

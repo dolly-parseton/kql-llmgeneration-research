@@ -1,0 +1,50 @@
+{
+  "name": "row_window_session()",
+  "category": "window_function",
+  "description": "Calculates session start values of a column in a serialized row set.",
+  "syntax": {
+    "pattern": "row_window_session ( Expr , MaxDistanceFromFirst , MaxDistanceBetweenNeighbors [, Restart ] )",
+    "input_type": "varies",
+    "output_type": "varies"
+  },
+  "parameters": [
+    {
+      "name": "Expr",
+      "type": "datetime",
+      "required": true,
+      "description": "An expression whose values are grouped together in sessions. When *Expr* results in a null value, the next value starts a new session."
+    },
+    {
+      "name": "MaxDistanceFromFirst",
+      "type": "timespan",
+      "required": true,
+      "description": "Determines when a new session starts using the maximum distance between the current *Expr* value and its value at the beginning of the session."
+    },
+    {
+      "name": "MaxDistanceBetweenNeighbors",
+      "type": "timespan",
+      "required": true,
+      "description": "Another criterion for starting a new session using the maximum distance from one value of *Expr* to the next."
+    },
+    {
+      "name": "Restart",
+      "type": "bool",
+      "required": false,
+      "description": "If specified, every value that evaluates to `true` immediately restarts the session."
+    }
+  ],
+  "related_entities": [
+    "scan operator"
+  ],
+  "common_patterns": [
+    "Used to calculate session start values in serialized row sets",
+    "Session criteria based on time distances",
+    "Handles null values by starting new sessions"
+  ],
+  "examples": [
+    {
+      "code": "datatable (ID:string, Timestamp:datetime) [\n    \"1\", datetime(2024-04-11 10:00:00),\n    \"2\", datetime(2024-04-11 10:18:00),\n    \"1\", datetime(2024-04-11 11:00:00),\n    \"3\", datetime(2024-04-11 11:30:00),\n    \"2\", datetime(2024-04-11 13:30:00),\n    \"2\", datetime(2024-04-11 10:16:00)\n]\n| sort by ID asc, Timestamp asc\n| extend SessionStarted = row_window_session(Timestamp, 1h, 5m, ID != prev(ID))"
+    }
+  ],
+  "source_file": "row-window-session-function.md"
+}

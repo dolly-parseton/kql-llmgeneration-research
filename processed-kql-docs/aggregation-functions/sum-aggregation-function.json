@@ -1,0 +1,26 @@
+{
+  "name": "sum()",
+  "category": "aggregation_function",
+  "description": "Calculates the sum of *expr* across the group.",
+  "syntax": {
+    "pattern": "sum(`expr`)",
+    "input_type": "varies",
+    "output_type": "varies"
+  },
+  "parameters": [
+    {
+      "name": "expr",
+      "type": "string",
+      "required": true,
+      "description": "The expression used for the aggregation calculation."
+    }
+  ],
+  "related_entities": [],
+  "common_patterns": [],
+  "examples": [
+    {
+      "code": "StormEvents \n| summarize EventCount=count(), TotalDamages = sum(DamageCrops+DamageProperty) by State \n| sort by TotalDamages"
+    }
+  ],
+  "source_file": "sum-aggregation-function.md"
+}

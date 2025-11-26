@@ -1,0 +1,56 @@
+{
+  "name": "series_periods_validate()",
+  "category": "scalar_function",
+  "description": "Checks whether a time series contains periodic patterns of given lengths.",
+  "syntax": {
+    "pattern": "series_periods_validate(`series`, period1 [, period2 , ... ] )",
+    "input_type": "dynamic",
+    "output_type": "table"
+  },
+  "parameters": [
+    {
+      "name": "series",
+      "type": "dynamic",
+      "required": true,
+      "description": "An array of numeric values, typically the resulting output of make-series or make_list operators."
+    },
+    {
+      "name": "period1",
+      "type": "real",
+      "required": true,
+      "description": "The periods to validate in units of the bin size. For example, if the series is in 1h bins, a weekly period is 168 bins. At least one period is required.",
+      "constraints": {
+        "min": 4,
+        "max": 0
+      }
+    },
+    {
+      "name": "period2",
+      "type": "real",
+      "required": false,
+      "description": "The periods to validate in units of the bin size. For example, if the series is in 1h bins, a weekly period is 168 bins. At least one period is required.",
+      "constraints": {
+        "min": 4,
+        "max": 0
+      }
+    }
+  ],
+  "related_entities": [
+    "make-series",
+    "make-list"
+  ],
+  "common_patterns": [
+    "The function accepts up to 16 periods to validate",
+    "The minimal value for each of the period parameters is 4 and the maximal is half of the length of the input series",
+    "The input time series must be regular, that is, aggregated in constant bins, and is always the case if it has been created using make-series"
+  ],
+  "examples": [
+    {
+      "code": "print y=dynamic([80, 139, 87, 110, 68, 54, 50, 51, 53, 133, 86, 141, 97, 156, 94, 149, 95, 140, 77, 61, 50, 54, 47, 133, 72, 152, 94, 148, 105, 162, 101, 160, 87, 63, 53, 55, 54, 151, 103, 189, 108, 183, 113, 175, 113, 178, 90, 71, 62, 62, 65, 165, 109, 181, 115, 182, 121, 178, 114, 170])\n| project x=range(1, array_length(y), 1), y  \n| render linechart"
+    },
+    {
+      "code": "print y=dynamic([80, 139, 87, 110, 68, 54, 50, 51, 53, 133, 86, 141, 97, 156, 94, 149, 95, 140, 77, 61, 50, 54, 47, 133, 72, 152, 94, 148, 105, 162, 101, 160, 87, 63, 53, 55, 54, 151, 103, 189, 108, 183, 113, 175, 113, 178, 90, 71, 62, 62, 65, 165, 109, 181, 115, 182, 121, 178, 114, 170])\n| project x=range(1, array_length(y), 1), y  \n| project series_periods_validate(y, 14.0, 10.0)"
+    }
+  ],
+  "source_file": "series-periods-validate-function.md"
+}

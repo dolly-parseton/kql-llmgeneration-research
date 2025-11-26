@@ -1,0 +1,41 @@
+// Schema for KubeHealth
+//
+// Description:
+//   Attribute | Value
+//
+// Table Attributes:
+//   resource_types: -
+//   categories: -
+//   solutions: AzureResources, ContainerInsights
+//   basic_log: false
+//   ingestion_time_transformation: true
+//   sample_queries: -
+//
+// Generated from Microsoft Learn documentation
+// Generated at: 2025-11-24T13:31:40.631315Z
+
+.create-merge table KubeHealth (
+    // The record size in bytes
+    _BilledSize: real,
+    ClusterId: string,
+    Details: string,
+    // Specifies whether ingesting the data is billable. When _IsBillable is `false` ingestion isn't billed to your Azure account
+    _IsBillable: string,
+    MonitorConfig: string,
+    MonitorInstanceId: string,
+    MonitorLabels: string,
+    MonitorTypeId: string,
+    NewState: string,
+    OldState: string,
+    ParentMonitorInstanceId: string,
+    // A unique identifier for the resource that the record is associated with
+    _ResourceId: string,
+    // The type of agent the event was collected by. For example, `OpsManager` for Windows agent, either direct connect or Operations Manager, `Linux` for all Linux agents, or `Azure` for Azure Diagnostics
+    SourceSystem: string,
+    // A unique identifier for the subscription that the record is associated with
+    _SubscriptionId: string,
+    TimeFirstObserved: datetime,
+    TimeGenerated: datetime,
+    // The name of the table
+    Type: string
+)

@@ -1,0 +1,90 @@
+// Schema for UCDOStatus
+//
+// Description:
+//   Update Compliance - provides information, for a single device, on their bandwidth utilization across content types in the event they use delivery optimization.
+//
+// Table Attributes:
+//   resource_types: -
+//   categories: Desktop Analytics
+//   solutions: LogManagement, WaaSUpdateInsights
+//   basic_log: false
+//   ingestion_time_transformation: true
+//   sample_queries: true
+//
+// Generated from Microsoft Learn documentation
+// Generated at: 2025-11-24T13:31:40.693997Z
+
+.create-merge table UCDOStatus (
+    // A GUID corresponding to the AAD tenant to which the device belongs.
+    AzureADDeviceId: string,
+    // A GUID corresponding to this device's AAD device ID.
+    AzureADTenantId: string,
+    // The record size in bytes
+    _BilledSize: real,
+    // Bandwidth optimization (as a percentage of savings of total bandwidth otherwise incurred) as a result of using delivery optimization for this device, computed on a rolling 28-day basis.
+    BWOptPercent28Days: real,
+    // Bandwidth optimization (as a percentage of savings of total bandwidth otherwise incurred) as a result of using delivery optimization for this device, computed on a rolling 7-day basis.
+    BWOptPercent7Days: real,
+    // Total number of bytes downloaded from cache.
+    BytesFromCache: long,
+    // Total number of bytes downloaded from a CDN versus a peer. This counts against bandwidth optimization.
+    BytesFromCDN: long,
+    // Total number of bytes downloaded from group peers.
+    BytesFromGroupPeers: long,
+    // Total number of bytes downloaded from internet peers.
+    BytesFromIntPeers: long,
+    // Total number of bytes downloaded from peers.
+    BytesFromPeers: long,
+    // Approximate city device was in while downloading content, based on IP address.
+    City: string,
+    // Device's delivery optimization download mode that was used for this content.
+    ContentDownloadMode: int,
+    // The type of content being downloaded.
+    ContentType: string,
+    // Approximate country device was in while downloading content, based on IP address.
+    Country: string,
+    // User or organization-provided device name. If this appears as '#', then you may need to configure devices to send device name.
+    DeviceName: string,
+    // A short description of DO's status, if any.
+    DOStatusDescription: string,
+    // Device's delivery optimization download mode as configured on the device.
+    DownloadMode: string,
+    // The source of the download mode configuration.
+    DownloadModeSrc: string,
+    // Microsoft global device identifier. This is a identifier used by Microsoft internally.
+    GlobalDeviceId: string,
+    // The delivery optimization group ID.
+    GroupID: string,
+    // Specifies whether ingesting the data is billable. When _IsBillable is `false` ingestion isn't billed to your Azure account
+    _IsBillable: string,
+    // The internet service provider estimation.
+    ISP: string,
+    // A DateTime corresponding to the last time the device sent data to Microsoft. Indicates freshness of any fields of this record.
+    LastCensusSeenTime: datetime,
+    // The count of peers this device interacted with.
+    NoPeersCount: long,
+    // The version of Windows 10. This typically is of the format of the year of the version's release, following the month. In this example, `1909` corresponds to 2019-09 (September). This maps to the `Major` portion of OSBuild.
+    OSVersion: string,
+    // Total count of eligible transfers by peers.
+    PeerEligibleTransfers: long,
+    // The DO peering status.
+    PeeringStatus: string,
+    // The count of peers this device was unable to connect to.
+    PeersCannotConnectCount: long,
+    // The count of peers this device successfully connected to.
+    PeersSuccessCount: long,
+    // The count of peers for which there is an unknown relation.
+    PeersUnknownCount: long,
+    // The type of agent the event was collected by. For example, `OpsManager` for Windows agent, either direct connect or Operations Manager, `Linux` for all Linux agents, or `Azure` for Azure Diagnostics
+    SourceSystem: string,
+    // The Log Analytics workspace ID
+    TenantId: string,
+    // Time at which this event was generated.
+    TimeGenerated: datetime,
+    // The total time it took to download the content.
+    TotalTimeForDownload: string,
+    // The total count of data transfers to download this content.
+    TotalTransfers: long,
+    // The name of the table
+    Type: string
+)

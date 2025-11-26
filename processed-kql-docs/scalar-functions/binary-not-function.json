@@ -1,0 +1,26 @@
+{
+  "name": "binary_not()",
+  "category": "scalar_function",
+  "description": "Performs a bitwise negation operation on a given value.",
+  "syntax": {
+    "pattern": "binary_not(`value`)",
+    "input_type": "long",
+    "output_type": "long"
+  },
+  "parameters": [
+    {
+      "name": "value",
+      "type": "long",
+      "required": true,
+      "description": "The value to negate."
+    }
+  ],
+  "related_entities": [],
+  "common_patterns": [],
+  "examples": [
+    {
+      "code": "binary_not(100)"
+    }
+  ],
+  "source_file": "binary-not-function.md"
+}

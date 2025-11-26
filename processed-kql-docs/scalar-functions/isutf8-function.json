@@ -1,0 +1,26 @@
+{
+  "name": "isutf8",
+  "category": "scalar_function",
+  "description": "Returns true if the argument is a valid UTF8 string.",
+  "syntax": {
+    "pattern": "isutf8(`value`)",
+    "input_type": "string",
+    "output_type": "bool"
+  },
+  "parameters": [
+    {
+      "name": "value",
+      "type": "string",
+      "required": true,
+      "description": "The value to check if a valid UTF8 string."
+    }
+  ],
+  "related_entities": [],
+  "common_patterns": [],
+  "examples": [
+    {
+      "code": "print result=isutf8(\"some string\")"
+    }
+  ],
+  "source_file": "isutf8-function.md"
+}

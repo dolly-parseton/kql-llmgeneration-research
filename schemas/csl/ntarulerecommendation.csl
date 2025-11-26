@@ -1,0 +1,78 @@
+// Schema for NTARuleRecommendation
+//
+// Description:
+//   Traffic Analytics rules are recommended based on flow data for various pre-defined rules.
+//
+// Table Attributes:
+//   resource_types: -
+//   categories: Network
+//   solutions: LogManagement
+//   basic_log: false
+//   ingestion_time_transformation: false
+//   sample_queries: true
+//
+// Generated from Microsoft Learn documentation
+// Generated at: 2025-11-24T13:31:40.663062Z
+
+.create-merge table NTARuleRecommendation (
+    // Placeholder for additional properties related to the recommended rule.
+    AdditionalProperties: string,
+    // The record size in bytes
+    _BilledSize: real,
+    // Comma-separated list of destination port ranges on target resource id.
+    DestPortsRanges: string,
+    // Public destination IPs in CIDR format for outbound flows.
+    DestPublicIpCidrs: string,
+    // Service tags associated with destination traffic for outbound flows.
+    DestServiceTagsList: string,
+    // Subscription ID of the target resource id receiving the traffic.
+    DestSubscriptionId: string,
+    // End time of the flow observation window.
+    EndTime: datetime,
+    // Region information for the involved IP addresses.
+    IpRegionDetails: string,
+    // List of Urls for the malicious Ips.
+    IpUrls: string,
+    // Specifies whether ingesting the data is billable. When _IsBillable is `false` ingestion isn't billed to your Azure account
+    _IsBillable: string,
+    // Layer 4 protocol used in the traffic. Possible values are TCP, UDP.
+    L4Protocol: string,
+    // Indicates the classification of the destination port based on well-known or commonly used port ranges.
+    PortCategory: string,
+    // Recommended action on the recommended rule. Possible values are Allow, Block, Advisory.
+    RecommendedAction: string,
+    // The name of the rule being recommended.
+    RecommendedRuleName: string,
+    // Scope within which the rule applies. Possible values are SubscriptionId, VirtualNetwork.
+    RuleScope: string,
+    // Version of the schema used for this record.
+    SchemaVersion: string,
+    // The type of agent the event was collected by. For example, `OpsManager` for Windows agent, either direct connect or Operations Manager, `Linux` for all Linux agents, or `Azure` for Azure Diagnostics
+    SourceSystem: string,
+    // Public source IPs in CIDR format for inbound flows.
+    SrcPublicIpCidrs: string,
+    // Service tags associated with source traffic for inbound flows.
+    SrcServiceTagsList: string,
+    // Subscription ID of the target resource id sending the traffic.
+    SrcSubscriptionId: string,
+    // Start time of the flow observation window.
+    StartTime: datetime,
+    // Indicates how the flows were summarized by time. Possible values are Hourly, Daily.
+    SummarizationType: string,
+    // The resource targeted by the rule.
+    TargetResourceId: string,
+    // List of all targeted resource IDs covered by the rule.
+    TargetResourceIdsList: string,
+    // The Log Analytics workspace ID
+    TenantId: string,
+    // The time when the data gets ingested into the Log Analytics Workspace.
+    TimeGenerated: datetime,
+    // Total number of flows observed for this rule.
+    TotalFlowCount: int,
+    // The name of the table
+    Type: string,
+    // For unencrypted flow, it specifies the encryption level. Possible values are Unencrypted, Unsupported hardware, Software not ready, Drop due to no encryption, Discovery not supported, Destination on same host, Fall back to no encryption.
+    UnecryptedFlowDetails: string,
+    // Virtual network name targeted by rule.
+    VirtualNetworkResourceId: string
+)

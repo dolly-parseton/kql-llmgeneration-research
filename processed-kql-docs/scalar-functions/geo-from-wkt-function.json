@@ -1,0 +1,51 @@
+{
+  "name": "geo_from_wkt()",
+  "category": "scalar_function",
+  "description": "Converts Well-known text (WKT) string to GeoJSON shape.",
+  "syntax": {
+    "pattern": "geo_from_wkt(`wkt`)",
+    "input_type": "string",
+    "output_type": "dynamic"
+  },
+  "parameters": [
+    {
+      "name": "wkt",
+      "type": "string",
+      "required": true,
+      "description": "Well-known text representation string of geometry."
+    }
+  ],
+  "related_entities": [],
+  "common_patterns": [
+    "Converts WKT format to GeoJSON format",
+    "Handles various geometry types (Point, LineString, Polygon, MultiPoint, MultiLineString, MultiPolygon, GeometryCollection)",
+    "Returns null for invalid or unsupported WKT strings"
+  ],
+  "examples": [
+    {
+      "code": "print point = geo_from_wkt(\"POINT (1 2)\");"
+    },
+    {
+      "code": "print line = geo_from_wkt(\"LINESTRING (1 2, 3 4)\");"
+    },
+    {
+      "code": "print polygon = geo_from_wkt(\"POLYGON ((0 0, 2 0, 2 2, 0 0))\");"
+    },
+    {
+      "code": "print multipoint = geo_from_wkt(\"MULTIPOINT (1 1, 2 2, 3 3)\");"
+    },
+    {
+      "code": "print multiline = geo_from_wkt(\"MULTILINESTRING ((1 1, 2 2, 3 3), (4 4, 5 5))\");"
+    },
+    {
+      "code": "print multipolygon = geo_from_wkt(\"MULTIPOLYGON (((0 0, 2 0, 2 2, 0 0)),((10 10, 12 10, 12 12, 10 10)))\");"
+    },
+    {
+      "code": "print geometry_collection = geo_from_wkt(\"GEOMETRYCOLLECTION (POINT (1 1),LINESTRING (2 2, 3 3, 4 4),POLYGON ((10 10, 12 10, 12 12, 10 10)))\");"
+    },
+    {
+      "code": "print result = isnull(geo_from_wkt(\"LINESTRING\"))"
+    }
+  ],
+  "source_file": "geo-from-wkt-function.md"
+}

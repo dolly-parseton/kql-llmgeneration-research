@@ -1,0 +1,38 @@
+{
+  "name": "project-rename",
+  "category": "tabular_operator",
+  "description": "Renames columns in the output table.",
+  "syntax": {
+    "pattern": "*T* | project-rename *NewColumnName* = *ExistingColumnName* [, ...]",
+    "input_type": "table",
+    "output_type": "table"
+  },
+  "parameters": [
+    {
+      "name": "T",
+      "type": "string",
+      "required": true,
+      "description": "The input tabular data."
+    },
+    {
+      "name": "NewColumnName",
+      "type": "string",
+      "required": true,
+      "description": "The new column name."
+    },
+    {
+      "name": "ExistingColumnName",
+      "type": "string",
+      "required": true,
+      "description": "The name of the existing column to rename."
+    }
+  ],
+  "related_entities": [],
+  "common_patterns": [],
+  "examples": [
+    {
+      "code": "print a='alpha', b='bravo', c='charlie'\n| project-rename new_a=a, new_b=b, new_c=c"
+    }
+  ],
+  "source_file": "project-rename-operator.md"
+}

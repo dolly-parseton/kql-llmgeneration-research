@@ -1,0 +1,88 @@
+{
+  "name": "hll() and tdigest()",
+  "category": "aggregation_function",
+  "description": "The hll() and tdigest() functions are used to partition and compose intermediate results of aggregations, particularly for complex aggregates like dcount() and percentiles(). These functions enable efficient calculation of distinct counts and percentiles over large datasets by storing intermediate aggregation results.",
+  "syntax": {
+    "pattern": "hll( <column> [ , <accuracy> ] ) | tdigest( <column> [ , <accuracy> ] ) | hll_merge( <hll_object> ) | tdigest_merge( <tdigest_object> )",
+    "input_type": "varies",
+    "output_type": "dynamic"
+  },
+  "parameters": [
+    {
+      "name": "column",
+      "type": "varies",
+      "required": true,
+      "description": "The column to aggregate"
+    },
+    {
+      "name": "accuracy",
+      "type": "int",
+      "required": false,
+      "description": "Accuracy level (1-4), default is 3",
+      "constraints": {
+        "min": 1,
+        "max": 4
+      }
+    }
+  ],
+  "related_entities": [
+    "hll_merge",
+    "tdigest_merge",
+    "dcount_hll",
+    "percentile_tdigest",
+    "hll-aggregation-function",
+    "tdigest-aggregation-function",
+    "hll-merge-aggregation-function",
+    "tdigest-merge-aggregation-function",
+    "percentile-tdigest-function",
+    "dcount-hll-function"
+  ],
+  "common_patterns": [
+    "Using hll() and tdigest() for efficient aggregation over large datasets",
+    "Merging intermediate results with hll_merge() and tdigest_merge()",
+    "Storing dynamic objects for persistent aggregation results",
+    "Using encoding policy with bigobject type to handle large dynamic objects"
+  ],
+  "examples": [
+    {
+      "code": "range x from 1 to 1000000 step 1\n| summarize hll(x,4)\n| project sizeInMb = estimate_data_size(hll_x) / pow(1024,2)"
+    },
+    {
+      "code": ".set-or-append MyTable <| range x from 1 to 1000000 step 1\n| summarize hll(x,4)"
+    },
+    {
+      "code": "MyTable\n| project isempty(hll_x)"
+    },
+    {
+      "code": ".alter column MyTable.hll_x policy encoding type='bigobject'"
+    },
+    {
+      "code": ".set-or-append MyTable <| range x from 1 to 1000000 step 1\n| summarize hll(x,4)"
+    },
+    {
+      "code": "MyTable\n| project isempty(hll_x)"
+    },
+    {
+      "code": "PageViewsHllTDigest\n| summarize merged_hll = hll_merge(hllPage) by bin(Timestamp, 12h)\n| project Timestamp , dcount_hll(merged_hll)"
+    },
+    {
+      "code": "PageViewsHllTDigest\n| summarize merged_hll = hll_merge(hllPage) by bin(Timestamp, 1d)\n| project Timestamp , dcount_hll(merged_hll)"
+    },
+    {
+      "code": "PageViewsHllTDigest\n| summarize merged_tdigests = merge_tdigest(tdigestBytesDel) by bin(Timestamp, 12h)\n| project Timestamp , percentile_tdigest(merged_tdigests, 95, typeof(long))"
+    },
+    {
+      "code": "PageViews\n| where Timestamp > datetime(2016-05-01 18:00:00.0000000)\n| summarize percentile(BytesDelivered, 90), dcount(Page,2) by bin(Timestamp, 1d)"
+    },
+    {
+      "code": "PageViewsHllTDigest\n| summarize  percentile_tdigest(merge_tdigest(tdigestBytesDel), 90), dcount_hll(hll_merge(hllPage)) by bin(Timestamp, 1d)"
+    },
+    {
+      "code": "// Get the total pages viewed each day\nlet totalPagesPerDay = PageViewsSample\n| summarize by Page, Day = startofday(Timestamp)\n| summarize count() by Day;\n// Join the table to itself to get a grid where \n// each row shows foreach page1, in which two dates\n// it was viewed.\n// Then count the pages between each two dates to\n// get how many pages were viewed between date1 and date2.\nPageViewsSample\n| summarize by Page, Day1 = startofday(Timestamp)\n| join kind = inner\n(\n    PageViewsSample\n    | summarize by Page, Day2 = startofday(Timestamp)\n)\non Page\n| where Day2 > Day1\n| summarize count() by Day1, Day2\n| join kind = inner\n    totalPagesPerDay\non $left.Day1 == $right.Day\n| project Day1, Day2, Percentage = count_*100.0/count_1"
+    },
+    {
+      "code": "let Stats=PageViewsSample | summarize pagehll=hll(Page, 2) by day=startofday(Timestamp); // saving the hll values (intermediate results of the dcount values)\nlet day0=toscalar(Stats | summarize min(day)); // finding the min date over all dates.\nlet dayn=toscalar(Stats | summarize max(day)); // finding the max date over all dates.\nlet daycount=tolong((dayn-day0)/1d); // finding the range between max and min\nStats\n| project idx=tolong((day-day0)/1d), day, pagehll\n| mv-expand pidx=range(0, daycount) to typeof(long)\n// Extend the column to get the dcount value from hll'ed values for each date (same as totalPagesPerDay from the above query)\n| extend key1=iff(idx < pidx, idx, pidx), key2=iff(idx < pidx, pidx, idx), pages=dcount_hll(pagehll)\n// For each two dates, merge the hll'ed values to get the total dcount over each two dates, \n// This helps to get the pages viewed in both date1 and date2 (see the description below about the intersection_size)\n| summarize (day1, pages1)=arg_min(day, pages), (day2, pages2)=arg_max(day, pages), union_size=dcount_hll(hll_merge(pagehll)) by key1, key2\n| where day2 > day1\n// To get pages viewed in date1 and also date2, look at the merged dcount of date1 and date2, subtract it from pages of date1 + pages on date2.\n| project pages1, day1,day2, intersection_size=(pages1 + pages2 - union_size)\n| project day1, day2, Percentage = intersection_size*100.0 / pages1"
+    }
+  ],
+  "source_file": "using-hll-tdigest.md"
+}

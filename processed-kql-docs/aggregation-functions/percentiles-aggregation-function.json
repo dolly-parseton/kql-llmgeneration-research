@@ -1,0 +1,55 @@
+{
+  "name": "percentile(), percentiles()",
+  "category": "aggregation_function",
+  "description": "The `percentile()` function calculates an estimate for the specified nearest-rank percentile of the population defined by *expr*. The accuracy depends on the density of population in the region of the percentile. `percentiles()` works similarly to `percentile()` but can calculate multiple percentile values at once, which is more efficient.",
+  "syntax": {
+    "pattern": "percentile(`expr`, `percentile`)\", \"pattern\": \"percentiles(`expr`, `percentiles`)\" }, ",
+    "input_type": "table",
+    "output_type": "table"
+  },
+  "parameters": [
+    {
+      "name": "expr",
+      "type": "string",
+      "required": true,
+      "description": "The expression to use for aggregation calculation."
+    },
+    {
+      "name": "percentile",
+      "type": "real",
+      "required": true,
+      "description": "A constant that specifies the percentile."
+    },
+    {
+      "name": "percentiles",
+      "type": "real",
+      "required": true,
+      "description": "One or more comma-separated percentiles."
+    }
+  ],
+  "related_entities": [
+    "percentilesw()",
+    "percentiles_array()",
+    "avg function"
+  ],
+  "common_patterns": [
+    "Calculate single percentile using percentile() function",
+    "Calculate multiple percentiles using percentiles() function",
+    "Return percentiles as an array using percentiles_array() function"
+  ],
+  "examples": [
+    {
+      "code": "StormEvents | summarize percentile(DamageProperty, 95) by State"
+    },
+    {
+      "code": "StormEvents | summarize percentiles(DamageProperty, 5, 50, 95) by State"
+    },
+    {
+      "code": "TransformedSensorsData\n| summarize percentiles_array(Value, 5, 25, 50, 75, 95), avg(Value) by SensorName"
+    },
+    {
+      "code": "TransformedSensorsData\n| summarize percentiles_array(Value, dynamic([5, 25, 50, 75, 95])), avg(Value) by SensorName"
+    }
+  ],
+  "source_file": "percentiles-aggregation-function.md"
+}

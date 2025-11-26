@@ -1,0 +1,36 @@
+{
+  "name": "Syntax conventions for reference documentation",
+  "category": "other",
+  "description": "Learn about the syntax conventions for the Kusto Query Language and management command documentation.",
+  "syntax": {
+    "pattern": "",
+    "input_type": "",
+    "output_type": ""
+  },
+  "parameters": [],
+  "related_entities": [
+    "hash function",
+    "sort operator",
+    "http_request plugin"
+  ],
+  "common_patterns": [
+    "Kusto queries use a pipeline structure with pipe symbols (|) to pass data between steps",
+    "Optional parameters must be provided in order, with empty values for prior optional parameters when specifying later ones",
+    "Query statement terminator is semicolon (;)"
+  ],
+  "examples": [
+    {
+      "code": "SigninLogs                              // Get data\n| evaluate bag_unpack(LocationDetails)  // Ignore this line for now; we'll come back to it at the end.\n| where RiskLevelDuringSignIn == 'none' // Filter\n   and TimeGenerated >= ago(7d)         // Filter\n| summarize Count = count() by city     // Summarize\n| sort by Count desc                    // Sort\n| take 5                                // Select"
+    },
+    {
+      "code": "hash(\"World\")"
+    },
+    {
+      "code": "StormEvents\n| sort by State asc, StartTime desc"
+    },
+    {
+      "code": "evaluate http_request ( \"https://contoso.com/\", dynamic({}), dynamic({ EmployeeName: Nicole }) )"
+    }
+  ],
+  "source_file": "syntax-conventions.md"
+}

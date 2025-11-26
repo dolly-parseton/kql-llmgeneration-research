@@ -1,0 +1,30 @@
+{
+  "name": "Kusto Query Language overview",
+  "category": "other",
+  "description": "Kusto Query Language (KQL) is a powerful tool for exploring data and discovering patterns, identifying anomalies and outliers, creating statistical modeling, and more. It is a simple yet powerful language to query structured, semi-structured, and unstructured data.",
+  "syntax": {
+    "pattern": "",
+    "input_type": "",
+    "output_type": ""
+  },
+  "parameters": [],
+  "related_entities": [
+    "where-operator",
+    "count-operator"
+  ],
+  "common_patterns": [
+    "KQL queries are read-only requests to process data and return results",
+    "KQL queries use a data-flow model with tabular expression statements",
+    "Operators are sequenced by a pipe (|) character",
+    "KQL is case-sensitive for table names, column names, operators, and functions"
+  ],
+  "examples": [
+    {
+      "code": "StormEvents\n| where StartTime between (datetime(2007-11-01) .. datetime(2007-12-01))\n| where State == \"FLORIDA\"\n| count"
+    },
+    {
+      "code": ".create table Logs (Level:string, Text:string)"
+    }
+  ],
+  "source_file": "index.md"
+}

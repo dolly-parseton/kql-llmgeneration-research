@@ -1,0 +1,36 @@
+{
+  "name": "max_of()",
+  "category": "scalar_function",
+  "description": "Returns the maximum value of all argument expressions.",
+  "syntax": {
+    "pattern": "max_of(`arg`, arg_2, [ arg_3, ... ])",
+    "input_type": "varies",
+    "output_type": "varies"
+  },
+  "parameters": [
+    {
+      "name": "arg_i",
+      "type": "scalar",
+      "required": true,
+      "description": "The values to compare. All arguments must be of the same type. Maximum of 64 arguments is supported. Non-null values take precedence to null values."
+    }
+  ],
+  "related_entities": [],
+  "common_patterns": [
+    "All arguments must be of the same type",
+    "Maximum of 64 arguments is supported",
+    "Non-null values take precedence to null values"
+  ],
+  "examples": [
+    {
+      "code": "print result = max_of(10, 1, -3, 17) "
+    },
+    {
+      "code": "datatable (A: int, B: int)\n[\n    1, 6,\n    8, 1,\n    int(null), 2,\n    1, int(null),\n    int(null), int(null)\n]\n| project max_of(A, B)"
+    },
+    {
+      "code": "datatable (A: datetime, B: datetime)\n[\n    datetime(2024-12-15 07:15:22), datetime(2024-12-15 07:15:24),\n    datetime(2024-12-15 08:00:00), datetime(2024-12-15 09:30:00),\n    datetime(2024-12-15 10:45:00), datetime(2024-12-14 10:45:00)\n]\n| project maxDate = max_of(A, B)"
+    }
+  ],
+  "source_file": "max-of-function.md"
+}

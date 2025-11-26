@@ -1,0 +1,60 @@
+// Schema for ACSBillingUsage
+//
+// Description:
+//   Usage records across all modes of Communication Services.
+//
+// Table Attributes:
+//   resource_types: microsoft.communication/communicationservices
+//   categories: Azure Resources
+//   solutions: LogManagement
+//   basic_log: false
+//   ingestion_time_transformation: true
+//   sample_queries: true
+//
+// Generated from Microsoft Learn documentation
+// Generated at: 2025-11-24T13:31:40.525134Z
+
+.create-merge table ACSBillingUsage (
+    // The record size in bytes
+    _BilledSize: real,
+    // The log category of the event. Logs with the same log category and resource type will have the same properties fields.
+    Category: string,
+    // The ID for correlated events. Can be used to identify correlated events between multiple tables.
+    CorrelationId: string,
+    // The time when resource consumption ended. Optional, as some events are instant by nature.
+    EndTime: datetime,
+    // Specifies whether ingesting the data is billable. When _IsBillable is `false` ingestion isn't billed to your Azure account
+    _IsBillable: string,
+    // The operation associated with log record.
+    OperationName: string,
+    // The API-version associated with the operation or version of the operation (if there is no API version).
+    OperationVersion: string,
+    // Participant Id is the link between billing data and calling data.
+    ParticipantId: string,
+    // The amount of usage in terms of the specified unit.
+    Quantity: real,
+    // The unique ID for a given usage record.
+    RecordId: string,
+    // A unique identifier for the resource that the record is associated with
+    _ResourceId: string,
+    // The type of agent the event was collected by. For example, `OpsManager` for Windows agent, either direct connect or Operations Manager, `Linux` for all Linux agents, or `Azure` for Azure Diagnostics
+    SourceSystem: string,
+    // Time when the resource consumption started.
+    StartTime: datetime,
+    // A unique identifier for the subscription that the record is associated with
+    _SubscriptionId: string,
+    // The Log Analytics workspace ID
+    TenantId: string,
+    // The timestamp (UTC) of when the log was generated.
+    TimeGenerated: datetime,
+    // The name of the table
+    Type: string,
+    // The unit in which the type of usage is measured.
+    UnitType: string,
+    // The type of resource being consumed.
+    UsageType: string,
+    // User ID consuming the resource.
+    UserIdA: string,
+    // User ID consuming the resource for consumables involving two users.
+    UserIdB: string
+)

@@ -1,0 +1,48 @@
+// Schema for AHDSDicomAuditLogs
+//
+// Description:
+//   Data plane audit logs of privileged actions made against Azure Health Data DICOM service. For example, storing a DICOM instance.
+//
+// Table Attributes:
+//   resource_types: microsoft.healthcareapis/workspaces
+//   categories: Audit, Azure Resources
+//   solutions: LogManagement
+//   basic_log: true
+//   ingestion_time_transformation: true
+//   sample_queries: true
+//
+// Generated from Microsoft Learn documentation
+// Generated at: 2025-11-24T13:31:40.543700Z
+
+.create-merge table AHDSDicomAuditLogs (
+    // The record size in bytes
+    _BilledSize: real,
+    // An identifier used to group together a set of related events.
+    CorrelationId: string,
+    // Identity of the issuer of the request.
+    Identity: dynamic,
+    // Specifies whether ingesting the data is billable. When _IsBillable is `false` ingestion isn't billed to your Azure account
+    _IsBillable: string,
+    // The log's severity level. Possible values are Informational, Warning, and Error.
+    Level: string,
+    // The operation name for which the log entry was generated.
+    OperationName: string,
+    // A unique identifier for the resource that the record is associated with
+    _ResourceId: string,
+    // Indicates whether the operation started or ended.
+    ResultType: string,
+    // The type of agent the event was collected by. For example, `OpsManager` for Windows agent, either direct connect or Operations Manager, `Linux` for all Linux agents, or `Azure` for Azure Diagnostics
+    SourceSystem: string,
+    // Status code returned for the request.
+    StatusCode: int,
+    // A unique identifier for the subscription that the record is associated with
+    _SubscriptionId: string,
+    // The Log Analytics workspace ID
+    TenantId: string,
+    // Time (UTC) when the log was created.
+    TimeGenerated: datetime,
+    // The name of the table
+    Type: string,
+    // URI of the request.
+    Uri: string
+)

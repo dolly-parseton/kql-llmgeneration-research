@@ -1,0 +1,48 @@
+{
+  "name": "project",
+  "category": "tabular_operator",
+  "description": "Selects the columns to include, rename or drop, and insert new computed columns. The order of the columns in the result is specified by the order of the arguments. Only the columns specified in the arguments are included in the result.",
+  "syntax": {
+    "pattern": "*T* | project [*ColumnName* | (`*ColumnName*[`,`]`) `=`] *Expression* [`,` ...]",
+    "input_type": "table",
+    "output_type": "table"
+  },
+  "parameters": [
+    {
+      "name": "T",
+      "type": "string",
+      "required": true,
+      "description": "The tabular input for which to project certain columns."
+    },
+    {
+      "name": "ColumnName",
+      "type": "string",
+      "required": false,
+      "description": "A column name or comma-separated list of column names to appear in the output."
+    },
+    {
+      "name": "Expression",
+      "type": "string",
+      "required": false,
+      "description": "The scalar expression to perform over the input."
+    }
+  ],
+  "related_entities": [
+    "extend",
+    "series_stats"
+  ],
+  "common_patterns": [
+    "Only show specific columns",
+    "Rename columns",
+    "Create new computed columns"
+  ],
+  "examples": [
+    {
+      "code": "StormEvents\n| project EventId, State, EventType"
+    },
+    {
+      "code": "StormEvents\n| project StartLocation = BeginLocation, TotalInjuries = InjuriesDirect + InjuriesIndirect\n| where TotalInjuries > 5"
+    }
+  ],
+  "source_file": "project-operator.md"
+}

@@ -1,0 +1,109 @@
+// Schema for WireData
+//
+// Description:
+//   Network data collected by the WireData solution using by the Dependency agent and Log analytics agent.
+//
+// Table Attributes:
+//   resource_types: microsoft.compute/virtualmachines,
+//
+// Generated from Microsoft Learn documentation
+// Generated at: 2025-11-24T13:31:40.700647Z
+
+.create-merge table WireData (
+    // Type of network protocol used
+    ApplicationProtocol: string,
+    // Hold over field from old schema - attribute not collected
+    ApplicationServiceName: string,
+    // The record size in bytes
+    _BilledSize: real,
+    // Computer name where data was collected
+    Computer: string,
+    // Confidence level for Malicious IP identification. Values are 0 - 100.
+    Confidence: string,
+    // Description of the observed threat.
+    Description: string,
+    // Inbound or outbound
+    Direction: string,
+    // The first time the provider reported the threat.
+    FirstReportedDateTime: string,
+    // Threat indicator detected is one of the following values Botnet C2 CryptoMining Darknet DDos MaliciousUrl Malware Phishing Proxy PUA Watchlist.
+    IndicatorThreatType: string,
+    // IP version
+    IPVersion: string,
+    // Indicates indicators are deactivated with True or False value.
+    IsActive: string,
+    // Specifies whether ingesting the data is billable. When _IsBillable is `false` ingestion isn't billed to your Azure account
+    _IsBillable: string,
+    // The last time the indicator was seen by Interflow.
+    LastReportedDateTime: string,
+    // Hold over field from old schema - attribute not collected
+    LatencyMilliseconds: int,
+    // Hold over field from old schema - attribute not collected
+    LatencySamplingFailureRate: string,
+    // Hold over field from old schema - attribute not collected
+    LatencySamplingTimeStamp: datetime,
+    // IP address of the local computer
+    LocalIP: string,
+    // Hold over field from old schema - attribute not collected
+    LocalMAC: string,
+    // Local port number
+    LocalPortNumber: int,
+    // Subnet where data was collected
+    LocalSubnet: string,
+    // IP address of a known malicious source
+    MaliciousIP: string,
+    // Name of the Operations Manager management group
+    ManagementGroupName: string,
+    // Windows process ID
+    ProcessID: int,
+    // Path and file name of the process
+    ProcessName: string,
+    // Name of the network protocol used
+    ProtocolName: string,
+    // Amount of bytes received
+    ReceivedBytes: long,
+    // Hold over field from old schema - attribute not collected
+    ReceivedPackets: long,
+    // Remote IP address used by the remote computer
+    RemoteIP: string,
+    // Country/region of the remote IP address
+    RemoteIPCountry: string,
+    // IP latitude value
+    RemoteIPLatitude: real,
+    // IP longitude value
+    RemoteIPLongitude: real,
+    // Hold over field from old schema - attribute not collected
+    RemoteMAC: string,
+    // Port number used by the remote IP address
+    RemotePortNumber: int,
+    // A unique identifier for the resource that the record is associated with
+    _ResourceId: string,
+    // Number of bytes sent
+    SentBytes: long,
+    // Hold over field from old schema - attribute not collected
+    SentPackets: long,
+    // Hold over field from old schema - attribute not collected
+    SequenceNumber: long,
+    // End time of session
+    SessionEndTime: datetime,
+    // A unique value that identifies communication session between two IP addresses
+    SessionID: string,
+    // Start time of session
+    SessionStartTime: datetime,
+    // Connected or disconnected
+    SessionState: string,
+    // Suspected malware severity
+    Severity: int,
+    // The type of agent the event was collected by. For example, `OpsManager` for Windows agent, either direct connect or Operations Manager, `Linux` for all Linux agents, or `Azure` for Azure Diagnostics
+    SourceSystem: string,
+    // A unique identifier for the subscription that the record is associated with
+    _SubscriptionId: string,
+    // Time of the record
+    TimeGenerated: datetime,
+    // Traffic Light Protocol (TLP) Level is one of the defined values White Green Amber Red.
+    TLPLevel: string,
+    // Total number of bytes sent during session
+    TotalBytes: long,
+    // The name of the table
+    Type: string
+)

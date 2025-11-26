@@ -1,0 +1,37 @@
+// Schema for DnsInventory
+//
+// Description:
+//   Attribute | Value
+//
+// Table Attributes:
+//   resource_types: microsoft.compute/virtualmachines,
+//
+// Generated from Microsoft Learn documentation
+// Generated at: 2025-11-24T13:31:40.610173Z
+
+.create-merge table DnsInventory (
+    // The record size in bytes
+    _BilledSize: real,
+    Computer: string,
+    DnsSecSigned: string,
+    DomainName: string,
+    DynamicUpdate: string,
+    ForestName: string,
+    // Specifies whether ingesting the data is billable. When _IsBillable is `false` ingestion isn't billed to your Azure account
+    _IsBillable: string,
+    NameServers: string,
+    // A unique identifier for the resource that the record is associated with
+    _ResourceId: string,
+    ResourceRecordName: string,
+    ResourceRecordType: string,
+    ServerIPs: string,
+    // The type of agent the event was collected by. For example, `OpsManager` for Windows agent, either direct connect or Operations Manager, `Linux` for all Linux agents, or `Azure` for Azure Diagnostics
+    SourceSystem: string,
+    // A unique identifier for the subscription that the record is associated with
+    _SubscriptionId: string,
+    SubType: string,
+    TimeGenerated: datetime,
+    // The name of the table
+    Type: string,
+    ZoneName: string
+)

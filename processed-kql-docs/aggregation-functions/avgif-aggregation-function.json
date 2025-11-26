@@ -1,0 +1,36 @@
+{
+  "name": "avgif",
+  "category": "aggregation_function",
+  "description": "Calculates the average of expr in records for which predicate evaluates to true.",
+  "syntax": {
+    "pattern": "avgif (expr, predicate)",
+    "input_type": "varies",
+    "output_type": "real"
+  },
+  "parameters": [
+    {
+      "name": "expr",
+      "type": "string",
+      "required": true,
+      "description": "The expression used for aggregation calculation. Records with null values are ignored and not included in the calculation."
+    },
+    {
+      "name": "predicate",
+      "type": "string",
+      "required": true,
+      "description": "The predicate that if true, the expr calculated value is added to the average."
+    }
+  ],
+  "related_entities": [
+    "avg",
+    "minif",
+    "maxif"
+  ],
+  "common_patterns": [],
+  "examples": [
+    {
+      "code": "StormEvents\n| summarize Averagedamage=tolong(avg( DamageCrops)),AverageWhenDamage=tolong(avgif(DamageCrops,DamageCrops >0)) by State"
+    }
+  ],
+  "source_file": "avgif-aggregation-function.md"
+}

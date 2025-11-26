@@ -1,0 +1,64 @@
+// Schema for AZFWApplicationRule
+//
+// Description:
+//   Contains all Application rule log data. Each match between data plane and Application rule creates a log entry with the data plane packet and the matched rule's attributes.
+//
+// Table Attributes:
+//   resource_types: microsoft.network/azurefirewalls
+//   categories: Security
+//   solutions: LogManagement
+//   basic_log: true
+//   ingestion_time_transformation: true
+//   sample_queries: true
+//
+// Generated from Microsoft Learn documentation
+// Generated at: 2025-11-24T13:31:40.571509Z
+
+.create-merge table AZFWApplicationRule (
+    // Action taken by the firewall following the Application rule hit.
+    Action: string,
+    // When no rule is triggered for a request, this field contains the reason for the action performed by the firewall. For example: a packet dropped because no rule matched will show `Default Action`.
+    ActionReason: string,
+    // The record size in bytes
+    _BilledSize: real,
+    // Request's destination port.
+    DestinationPort: int,
+    // Request's target address in FQDN (Fully qualified Domain Name). For example: www.microsoft.com.
+    Fqdn: string,
+    // Specifies whether ingesting the data is billable. When _IsBillable is `false` ingestion isn't billed to your Azure account
+    _IsBillable: string,
+    // True if the request is received on an explicit proxy port. False otherwise.
+    IsExplicitProxyRequest: bool,
+    // True if the connection is TLS inspected. False otherwise.
+    IsTlsInspected: bool,
+    // Name of the policy in which the triggered rule resides.
+    Policy: string,
+    // Request's network protocol. For example: HTTP, HTTPS.
+    Protocol: string,
+    // A unique identifier for the resource that the record is associated with
+    _ResourceId: string,
+    // Name of the triggered rule.
+    Rule: string,
+    // Name of the rule collection in which the triggered rule resides.
+    RuleCollection: string,
+    // Name of the rule collection group in which the triggered rule resides.
+    RuleCollectionGroup: string,
+    // Request's source IP address.
+    SourceIp: string,
+    // Request's source port.
+    SourcePort: int,
+    // The type of agent the event was collected by. For example, `OpsManager` for Windows agent, either direct connect or Operations Manager, `Linux` for all Linux agents, or `Azure` for Azure Diagnostics
+    SourceSystem: string,
+    // A unique identifier for the subscription that the record is associated with
+    _SubscriptionId: string,
+    // Request's target address URL. Available only for HTTP or TLS-inspected HTTPS requests. For example: <https://www.microsoft.com/en-us/about>.
+    TargetUrl: string,
+    // The Log Analytics workspace ID
+    TenantId: string,
+    // Timestamp (UTC) when the data plane log was created.
+    TimeGenerated: datetime,
+    // The name of the table
+    Type: string,
+    // Web Category identified for the requested FQDN (Azure Firewall Standard) or URL (Azure Firewall Premium). If a web category is not available for this request, the field is empty.
+    WebCategory: string
+)

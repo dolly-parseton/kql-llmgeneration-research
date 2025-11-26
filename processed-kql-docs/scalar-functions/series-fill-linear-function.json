@@ -1,0 +1,61 @@
+{
+  "name": "series_fill_linear()",
+  "category": "scalar_function",
+  "description": "Linearly interpolates missing values in a series. Takes an expression containing dynamic numerical array as input, does linear interpolation for all instances of missing_value_placeholder, and returns the resulting array.",
+  "syntax": {
+    "pattern": "series_fill_linear(`*series*`, [ `*missing_value_placeholder*` [,`*fill_edges*` [, `*constant_value*` ]]] )",
+    "input_type": "dynamic",
+    "output_type": "dynamic"
+  },
+  "parameters": [
+    {
+      "name": "series",
+      "type": "dynamic",
+      "required": true,
+      "description": "An array of numeric values."
+    },
+    {
+      "name": "missing_value_placeholder",
+      "type": "scalar",
+      "required": false,
+      "description": "Specifies a placeholder for missing values. The default value is `double(`*null*`)`. The value can be of any type that can convert to actual element types. `double`(*null*), `long`(*null*), and `int`(*null*) have the same meaning.",
+      "constraints": {
+        "default": "double(null)"
+      }
+    },
+    {
+      "name": "fill_edges",
+      "type": "bool",
+      "required": false,
+      "description": "Indicates whether *missing_value_placeholder* at the start and end of the array should be replaced with nearest value. `true` by default. If set to `false`, then *missing_value_placeholder* at the start and end of the array is preserved.",
+      "constraints": {
+        "default": true
+      }
+    },
+    {
+      "name": "constant_value",
+      "type": "scalar",
+      "required": false,
+      "description": "Relevant only for arrays that entirely consist of *null* values. This parameter specifies a constant value with which to fill the series. Default value is 0. Setting this parameter it to `double(`*null*`)` preserves the *null* values.",
+      "constraints": {
+        "default": 0
+      }
+    }
+  ],
+  "related_entities": [
+    "make-series",
+    "series_fill_const()",
+    "series_outliers()"
+  ],
+  "common_patterns": [
+    "Use double(null) as default missing value placeholder",
+    "Use fill_edges=true to replace edge nulls with nearest values",
+    "Use constant_value to specify fill value for all-null arrays"
+  ],
+  "examples": [
+    {
+      "code": "let data = datatable(arr: dynamic)\n    [\n    dynamic([null, 111.0, null, 36.0, 41.0, null, null, 16.0, 61.0, 33.0, null, null]), // Array of double    \n    dynamic([null, 111, null, 36, 41, null, null, 16, 61, 33, null, null]), // Similar array of int\n    dynamic([null, null, null, null])                                                   // Array with missing values only\n];\ndata\n| project\n    arr, \n    without_args = series_fill_linear(arr),\n    with_edges = series_fill_linear(arr, double(null), true),\n    wo_edges = series_fill_linear(arr, double(null), false),\n    with_const = series_fill_linear(arr, double(null), true, 3.14159)  "
+    }
+  ],
+  "source_file": "series-fill-linear-function.md"
+}

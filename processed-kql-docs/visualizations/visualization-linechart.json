@@ -1,0 +1,52 @@
+{
+  "name": "Line chart",
+  "category": "visualization",
+  "description": "The line chart visual is the most basic type of chart. The first column of the query should be numeric and is used as the x-axis. Other numeric columns are the y-axes. Line charts track changes over short and long periods of time.",
+  "syntax": {
+    "pattern": "*T* | render linechart [with ( *propertyName* = *propertyValue* [, ...] )]",
+    "input_type": "table",
+    "output_type": "table"
+  },
+  "parameters": [
+    {
+      "name": "T",
+      "type": "string",
+      "required": true,
+      "description": "Input table name."
+    },
+    {
+      "name": "propertyName",
+      "type": "string",
+      "required": false,
+      "description": "A comma-separated list of key-value property pairs. See supported properties."
+    },
+    {
+      "name": "propertyValue",
+      "type": "string",
+      "required": false,
+      "description": "A comma-separated list of key-value property pairs. See supported properties."
+    }
+  ],
+  "related_entities": [
+    "render operator"
+  ],
+  "common_patterns": [
+    "Line charts track changes over short and long periods of time",
+    "When smaller changes exist, line graphs are more useful than bar graphs"
+  ],
+  "examples": [
+    {
+      "code": "StormEvents\n| where State==\"VIRGINIA\"\n| project StartTime, DamageProperty\n| render linechart "
+    },
+    {
+      "code": "StormEvents\n| where State==\"VIRGINIA\"\n| project StartTime, DamageProperty\n| render linechart\n    with (\n    title=\"Property damage from storms in Virginia\",\n    xtitle=\"Start time of storm\",\n    ytitle=\"Property damage\"\n    )"
+    },
+    {
+      "code": "StormEvents\n| where State==\"VIRGINIA\"\n| project StartTime, DamageProperty\n| render linechart with (ymin=7000, ymax=300000)"
+    },
+    {
+      "code": "StormEvents\n| where State in (\"TEXAS\", \"NEBRASKA\", \"KANSAS\") and EventType == \"Hail\"\n| summarize count() by State, bin(StartTime, 1d)\n| render linechart with (ysplit=panels)"
+    }
+  ],
+  "source_file": "visualization-linechart.md"
+}

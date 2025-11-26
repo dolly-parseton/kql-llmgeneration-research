@@ -1,0 +1,50 @@
+// Schema for ContainerImageInventory
+//
+// Description:
+//   Inventory of container images and their attributes that were discovered by the agent.
+//
+// Table Attributes:
+//   resource_types: microsoft.containerservice/managedclusters,
+//
+// Generated from Microsoft Learn documentation
+// Generated at: 2025-11-24T13:31:40.585674Z
+
+.create-merge table ContainerImageInventory (
+    // The record size in bytes
+    _BilledSize: real,
+    // Computer name/Node name
+    Computer: string,
+    // Count of containers with this image that are in failed state
+    Failed: int,
+    // Name of Container Image
+    Image: string,
+    // Image ID of the container image
+    ImageID: string,
+    // Size of the container image [amount of data (on disk) that is used for the writable layer]
+    ImageSize: string,
+    // Tag of the container image
+    ImageTag: string,
+    // Specifies whether ingesting the data is billable. When _IsBillable is `false` ingestion isn't billed to your Azure account
+    _IsBillable: string,
+    // Count of containers with this image that are in paused state
+    Paused: int,
+    Repository: string,
+    // A unique identifier for the resource that the record is associated with
+    _ResourceId: string,
+    // Count of containers with this image that are in running state
+    Running: int,
+    // The type of agent the event was collected by. For example, `OpsManager` for Windows agent, either direct connect or Operations Manager, `Linux` for all Linux agents, or `Azure` for Azure Diagnostics
+    SourceSystem: string,
+    // Count of containers with this image that are in stopped state
+    Stopped: int,
+    // A unique identifier for the subscription that the record is associated with
+    _SubscriptionId: string,
+    // Date and time the record was created.
+    TimeGenerated: datetime,
+    // Count of containers with this ContainerImage
+    TotalContainer: long,
+    // The name of the table
+    Type: string,
+    // Virtual Size of the Container Image [Total amount of disk-space used for the read-only image data]
+    VirtualSize: string
+)

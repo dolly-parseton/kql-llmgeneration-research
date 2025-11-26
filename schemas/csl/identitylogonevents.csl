@@ -1,0 +1,84 @@
+// Schema for IdentityLogonEvents
+//
+// Description:
+//   Authentication activities made through your on-premises Active Directory.
+//
+// Table Attributes:
+//   resource_types: -
+//   categories: Security
+//   solutions: SecurityInsights
+//   basic_log: true
+//   ingestion_time_transformation: true
+//   sample_queries: true
+//
+// Generated from Microsoft Learn documentation
+// Generated at: 2025-11-24T13:31:40.629386Z
+
+.create-merge table IdentityLogonEvents (
+    // Name of the account user displayed in the address book
+    AccountDisplayName: string,
+    // Domain of the account
+    AccountDomain: string,
+    // User name of the account
+    AccountName: string,
+    // Unique identifier for the account in Azure AD
+    AccountObjectId: string,
+    // Security Identifier (SID) of the account
+    AccountSid: string,
+    // User principal name (UPN) of the account
+    AccountUpn: string,
+    // Type of activity that triggered the event
+    ActionType: string,
+    // Additional information about the entity or event
+    AdditionalFields: dynamic,
+    // Application that performed the recorded action
+    Application: string,
+    // The record size in bytes
+    _BilledSize: real,
+    // Name of the device running the server application that processed the recorded action
+    DestinationDeviceName: string,
+    // IP address of the device running the server application that processed the recorded action
+    DestinationIPAddress: string,
+    // Destination port of related network communications
+    DestinationPort: string,
+    // Fully qualified domain name (FQDN) of the device
+    DeviceName: string,
+    // Type of device
+    DeviceType: string,
+    // Information explaining why the recorded action failed
+    FailureReason: string,
+    // IP address assigned to the endpoint and used during related network communications
+    IPAddress: string,
+    // Specifies whether ingesting the data is billable. When _IsBillable is `false` ingestion isn't billed to your Azure account
+    _IsBillable: string,
+    // Internet service provider (ISP) associated with the endpoint IP address
+    ISP: string,
+    // Number of days since each statistical feature for the user was last seen
+    LastSeenForUser: dynamic,
+    // City, country, or other geographic location associated with the event
+    Location: string,
+    // Type of logon session
+    LogonType: string,
+    // Platform of the operating system running on the machine
+    OSPlatform: string,
+    // TCP port used during communication
+    Port: string,
+    // Network protocol used
+    Protocol: string,
+    // Unique identifier for the event
+    ReportId: string,
+    // The type of agent the event was collected by. For example, `OpsManager` for Windows agent, either direct connect or Operations Manager, `Linux` for all Linux agents, or `Azure` for Azure Diagnostics
+    SourceSystem: string,
+    // Display name of the account that the recorded action was applied to
+    TargetAccountDisplayName: string,
+    // Fully qualified domain name (FQDN) of the device that the recorded action was applied to
+    TargetDeviceName: string,
+    // The Log Analytics workspace ID
+    TenantId: string,
+    // Date and time (UTC) when the record was generated
+    TimeGenerated: datetime,
+    // The name of the table
+    Type: string,
+    // List of features observed to be statistically uncommon for the user that performed the activity
+    UncommonForUser: dynamic
+)

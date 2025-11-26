@@ -1,0 +1,587 @@
+{
+  "$comment": "Semantic schema for DeviceEvents - Microsoft Defender for Endpoint security events",
+  "table": "DeviceEvents",
+  "csl_schema": "csl/deviceevents.csl",
+  "description": "Microsoft Defender for Endpoint security events including antivirus detections, attack surface reduction (ASR), controlled folder access, exploit protection, SmartScreen, network protection, and other security control events",
+
+  "temporal": {
+    "primary_timestamp": "TimeGenerated",
+    "normalization_required": true,
+    "description": "When the event was recorded by the MDE agent on the endpoint (UTC)"
+  },
+
+  "dimensions": [
+    {
+      "column": "DeviceId",
+      "type": "string",
+      "pattern": "guid",
+      "cardinality": "high",
+      "role": "primary_identity",
+      "description": "Unique identifier for the device in the MDE service"
+    },
+    {
+      "column": "DeviceName",
+      "type": "string",
+      "pattern": "fqdn",
+      "cardinality": "high",
+      "role": "primary_identity",
+      "description": "Fully qualified domain name (FQDN) of the device"
+    },
+    {
+      "column": "AccountName",
+      "type": "string",
+      "pattern": "string",
+      "cardinality": "high",
+      "role": "secondary_identity",
+      "description": "User name of the account associated with the event"
+    },
+    {
+      "column": "AccountDomain",
+      "type": "string",
+      "pattern": "string",
+      "cardinality": "medium",
+      "role": "secondary_identity",
+      "description": "Domain of the account"
+    },
+    {
+      "column": "AccountSid",
+      "type": "string",
+      "pattern": "string",
+      "cardinality": "high",
+      "role": "secondary_identity",
+      "description": "Security identifier (SID) of the account"
+    },
+    {
+      "column": "InitiatingProcessAccountName",
+      "type": "string",
+      "pattern": "string",
+      "cardinality": "high",
+      "role": "secondary_identity",
+      "description": "User name of the account that ran the initiating process"
+    },
+    {
+      "column": "InitiatingProcessAccountUpn",
+      "type": "string",
+      "pattern": "email",
+      "cardinality": "high",
+      "role": "secondary_identity",
+      "description": "User principal name (UPN) of the account that ran the initiating process"
+    },
+    {
+      "column": "ActionType",
+      "type": "string",
+      "pattern": "string",
+      "cardinality": "medium",
+      "role": "category",
+      "description": "Type of activity that triggered the event - primary categorization dimension"
+    },
+    {
+      "column": "MachineGroup",
+      "type": "string",
+      "pattern": "string",
+      "cardinality": "low",
+      "role": "category",
+      "description": "Machine group used by role-based access control to determine access"
+    },
+    {
+      "column": "LocalIP",
+      "type": "string",
+      "pattern": "ipv4",
+      "cardinality": "high",
+      "role": "source",
+      "description": "Local IP address used during communication"
+    },
+    {
+      "column": "RemoteIP",
+      "type": "string",
+      "pattern": "ipv4",
+      "cardinality": "high",
+      "role": "target",
+      "description": "Remote IP address being connected to"
+    },
+    {
+      "column": "RemoteUrl",
+      "type": "string",
+      "pattern": "string",
+      "cardinality": "high",
+      "role": "target",
+      "description": "URL or FQDN being connected to"
+    },
+    {
+      "column": "FileName",
+      "type": "string",
+      "pattern": "string",
+      "cardinality": "high",
+      "role": "target",
+      "description": "Name of the file involved in the event"
+    },
+    {
+      "column": "FolderPath",
+      "type": "string",
+      "pattern": "string",
+      "cardinality": "high",
+      "role": "target",
+      "description": "Full path to the folder containing the file"
+    },
+    {
+      "column": "InitiatingProcessFileName",
+      "type": "string",
+      "pattern": "string",
+      "cardinality": "medium",
+      "role": "source",
+      "description": "Name of the process that initiated the event"
+    }
+  ],
+
+  "semantic_values": {
+    "ActionType": {
+      "column": "ActionType",
+      "value_type": "categorical",
+      "known_values": {
+        "AntivirusDetection": {
+          "meaning": "Windows Defender Antivirus detected malware",
+          "category": "antivirus"
+        },
+        "AntivirusScanCompleted": {
+          "meaning": "Antivirus scan completed",
+          "category": "antivirus"
+        },
+        "AntivirusTroubleshootModeEvent": {
+          "meaning": "Antivirus troubleshoot mode event",
+          "category": "antivirus"
+        },
+        "AsrExecutableEmailContentBlocked": {
+          "meaning": "ASR blocked executable content from email",
+          "category": "asr_block"
+        },
+        "AsrOfficeCommAppChildProcessBlocked": {
+          "meaning": "ASR blocked Office communication app child process",
+          "category": "asr_block"
+        },
+        "AsrObfuscatedScriptBlocked": {
+          "meaning": "ASR blocked obfuscated script execution",
+          "category": "asr_block"
+        },
+        "AsrScriptExecutableDownloadBlocked": {
+          "meaning": "ASR blocked script executable download",
+          "category": "asr_block"
+        },
+        "AsrPersistenceThroughWmiBlocked": {
+          "meaning": "ASR blocked persistence through WMI",
+          "category": "asr_block"
+        },
+        "AsrPsexecWmiChildProcessBlocked": {
+          "meaning": "ASR blocked PsExec/WMI child process",
+          "category": "asr_block"
+        },
+        "AsrOfficeChildProcessBlocked": {
+          "meaning": "ASR blocked Office application child process",
+          "category": "asr_block"
+        },
+        "AsrOfficeMacroWin32ApiCallsBlocked": {
+          "meaning": "ASR blocked Office macro Win32 API calls",
+          "category": "asr_block"
+        },
+        "AsrExecutableOfficeContentBlocked": {
+          "meaning": "ASR blocked executable Office content",
+          "category": "asr_block"
+        },
+        "AsrOfficeProcessInjectionBlocked": {
+          "meaning": "ASR blocked Office process injection",
+          "category": "asr_block"
+        },
+        "AsrAdobeReaderChildProcessBlocked": {
+          "meaning": "ASR blocked Adobe Reader child process",
+          "category": "asr_block"
+        },
+        "AsrLsassCredentialTheftBlocked": {
+          "meaning": "ASR blocked credential theft from LSASS",
+          "category": "asr_block"
+        },
+        "AsrUntrustedExecutableBlocked": {
+          "meaning": "ASR blocked untrusted executable",
+          "category": "asr_block"
+        },
+        "AsrUntrustedUsbProcessBlocked": {
+          "meaning": "ASR blocked untrusted USB process",
+          "category": "asr_block"
+        },
+        "AsrRansomwareBlocked": {
+          "meaning": "ASR blocked ransomware behavior",
+          "category": "asr_block"
+        },
+        "AsrVulnerableSignedDriverBlocked": {
+          "meaning": "ASR blocked vulnerable signed driver",
+          "category": "asr_block"
+        },
+        "ControlledFolderAccessViolationBlocked": {
+          "meaning": "Controlled folder access blocked unauthorized modification",
+          "category": "cfa_block"
+        },
+        "ControlledFolderAccessViolationAudit": {
+          "meaning": "Controlled folder access audited (but not blocked) modification attempt",
+          "category": "cfa_audit"
+        },
+        "SmartScreenUrlWarning": {
+          "meaning": "SmartScreen warned about URL (Edge browser)",
+          "category": "smartscreen"
+        },
+        "SmartScreenUserOverride": {
+          "meaning": "User bypassed SmartScreen warning",
+          "category": "smartscreen_bypass"
+        },
+        "ExploitGuardNetworkProtectionBlocked": {
+          "meaning": "Network protection blocked access to malicious URL",
+          "category": "network_protection"
+        },
+        "NetworkProtectionUserBypassEvent": {
+          "meaning": "User bypassed network protection warning",
+          "category": "network_protection_bypass"
+        },
+        "TamperingAttempt": {
+          "meaning": "Attempt to tamper with security settings detected",
+          "category": "tampering"
+        },
+        "ProcessCreatedUsingWmiQuery": {
+          "meaning": "Process created via WMI query",
+          "category": "process_creation"
+        },
+        "ShellLinkCreateFileEvent": {
+          "meaning": "Shell link (shortcut) file created",
+          "category": "file_activity"
+        },
+        "FileCreated": {
+          "meaning": "File was created",
+          "category": "file_activity"
+        },
+        "LdapSearch": {
+          "meaning": "LDAP search query executed",
+          "category": "identity"
+        },
+        "LogonSuccess": {
+          "meaning": "Successful logon",
+          "category": "logon_success"
+        },
+        "LogonFailed": {
+          "meaning": "Failed logon attempt",
+          "category": "logon_failure"
+        },
+        "OtherAlertRelatedActivity": {
+          "meaning": "Activity related to an alert",
+          "category": "alert"
+        }
+      },
+      "extensible": true,
+      "extensibility_note": "ActionType has many values depending on the security control type. ASR rules have audit variants (ending in 'Audited' instead of 'Blocked'). New action types are added as Microsoft adds security features."
+    },
+    "ProcessTokenElevation": {
+      "column": "ProcessTokenElevation",
+      "value_type": "categorical",
+      "known_values": {
+        "TokenElevationTypeFull": {
+          "meaning": "Process running with full administrative privileges",
+          "category": "elevated"
+        },
+        "TokenElevationTypeLimited": {
+          "meaning": "Process running with limited privileges (UAC filtered)",
+          "category": "limited"
+        },
+        "TokenElevationTypeDefault": {
+          "meaning": "Process running with standard user privileges",
+          "category": "standard"
+        }
+      },
+      "extensible": false
+    },
+    "InitiatingProcessFileName": {
+      "column": "InitiatingProcessFileName",
+      "value_type": "process_name",
+      "known_values": {
+        "powershell.exe": {"meaning": "PowerShell command shell", "category": "shell"},
+        "cmd.exe": {"meaning": "Windows command prompt", "category": "shell"},
+        "rundll32.exe": {"meaning": "DLL host process", "category": "lolbin"},
+        "mshta.exe": {"meaning": "HTML application host", "category": "lolbin"},
+        "wscript.exe": {"meaning": "Windows Script Host", "category": "script"},
+        "cscript.exe": {"meaning": "Console Script Host", "category": "script"},
+        "regsvr32.exe": {"meaning": "Registry server utility", "category": "lolbin"},
+        "msiexec.exe": {"meaning": "Windows Installer", "category": "installer"},
+        "certutil.exe": {"meaning": "Certificate utility", "category": "lolbin"},
+        "bitsadmin.exe": {"meaning": "BITS administration", "category": "lolbin"},
+        "svchost.exe": {"meaning": "Service host process", "category": "system"},
+        "explorer.exe": {"meaning": "Windows Explorer", "category": "system"},
+        "services.exe": {"meaning": "Service Control Manager", "category": "system"},
+        "lsass.exe": {"meaning": "Local Security Authority", "category": "system"},
+        "winword.exe": {"meaning": "Microsoft Word", "category": "office"},
+        "excel.exe": {"meaning": "Microsoft Excel", "category": "office"},
+        "outlook.exe": {"meaning": "Microsoft Outlook", "category": "office"},
+        "chrome.exe": {"meaning": "Google Chrome browser", "category": "browser"},
+        "msedge.exe": {"meaning": "Microsoft Edge browser", "category": "browser"},
+        "firefox.exe": {"meaning": "Mozilla Firefox browser", "category": "browser"}
+      },
+      "extensible": true,
+      "extensibility_note": "Any executable can appear here"
+    },
+    "FileName": {
+      "column": "FileName",
+      "value_type": "file_name",
+      "known_values": {
+        "mimikatz.exe": {"meaning": "Credential dumping tool", "category": "malware"},
+        "psexec.exe": {"meaning": "Remote execution tool", "category": "admin_tool"},
+        "nc.exe": {"meaning": "Netcat network utility", "category": "hacking_tool"},
+        "whoami.exe": {"meaning": "User identity query", "category": "recon"},
+        "net.exe": {"meaning": "Network configuration", "category": "recon"},
+        "ipconfig.exe": {"meaning": "IP configuration", "category": "recon"},
+        "systeminfo.exe": {"meaning": "System information", "category": "recon"},
+        "tasklist.exe": {"meaning": "Process listing", "category": "recon"},
+        "reg.exe": {"meaning": "Registry editor CLI", "category": "system"},
+        "schtasks.exe": {"meaning": "Task scheduler CLI", "category": "persistence"}
+      },
+      "extensible": true,
+      "extensibility_note": "Any filename can appear here"
+    },
+    "MachineGroup": {
+      "column": "MachineGroup",
+      "value_type": "categorical",
+      "known_values": {
+        "UnassignedGroup": {"meaning": "Default unassigned group", "category": "default"},
+        "Workstations": {"meaning": "End-user workstations", "category": "endpoint"},
+        "Servers": {"meaning": "Server machines", "category": "server"},
+        "DomainControllers": {"meaning": "Active Directory DCs", "category": "critical"},
+        "HighValueAssets": {"meaning": "Critical business systems", "category": "critical"},
+        "ITAdmins": {"meaning": "IT administrator machines", "category": "privileged"},
+        "Executives": {"meaning": "Executive workstations", "category": "privileged"},
+        "Development": {"meaning": "Developer workstations", "category": "dev"},
+        "Production": {"meaning": "Production environment", "category": "prod"},
+        "Testing": {"meaning": "Test environment", "category": "test"}
+      },
+      "extensible": true,
+      "extensibility_note": "Organizations define custom machine groups"
+    }
+  },
+
+  "semantic_concepts": {
+    "antivirus_detection": {
+      "description": "Windows Defender Antivirus malware detection",
+      "filter": "ActionType == 'AntivirusDetection'"
+    },
+    "antivirus_activity": {
+      "description": "Any antivirus-related activity",
+      "filter": "ActionType startswith 'Antivirus'"
+    },
+    "asr_block": {
+      "description": "Attack surface reduction rule blocked an action",
+      "filter": "ActionType startswith 'Asr' and ActionType endswith 'Blocked'"
+    },
+    "asr_audit": {
+      "description": "Attack surface reduction rule audited (but did not block) an action",
+      "filter": "ActionType startswith 'Asr' and ActionType endswith 'Audited'"
+    },
+    "asr_any": {
+      "description": "Any attack surface reduction activity (blocked or audited)",
+      "filter": "ActionType startswith 'Asr'"
+    },
+    "controlled_folder_access_block": {
+      "description": "Controlled folder access blocked file modification",
+      "filter": "ActionType == 'ControlledFolderAccessViolationBlocked'"
+    },
+    "controlled_folder_access_audit": {
+      "description": "Controlled folder access audited file modification attempt",
+      "filter": "ActionType == 'ControlledFolderAccessViolationAudit'"
+    },
+    "controlled_folder_access_any": {
+      "description": "Any controlled folder access activity",
+      "filter": "ActionType in ('ControlledFolderAccessViolationBlocked', 'ControlledFolderAccessViolationAudit')"
+    },
+    "smartscreen_warning": {
+      "description": "SmartScreen URL warning displayed",
+      "filter": "ActionType == 'SmartScreenUrlWarning'"
+    },
+    "user_security_bypass": {
+      "description": "User bypassed a security warning (SmartScreen or Network Protection)",
+      "filter": "ActionType in ('SmartScreenUserOverride', 'NetworkProtectionUserBypassEvent')"
+    },
+    "network_protection_block": {
+      "description": "Network protection blocked malicious URL access",
+      "filter": "ActionType == 'ExploitGuardNetworkProtectionBlocked'"
+    },
+    "tampering_attempt": {
+      "description": "Attempt to tamper with MDE or security settings",
+      "filter": "ActionType == 'TamperingAttempt'"
+    },
+    "credential_theft_blocked": {
+      "description": "Credential theft attempt blocked (LSASS protection)",
+      "filter": "ActionType == 'AsrLsassCredentialTheftBlocked'"
+    },
+    "ransomware_blocked": {
+      "description": "Ransomware-like behavior blocked",
+      "filter": "ActionType == 'AsrRansomwareBlocked'"
+    },
+    "email_threat_blocked": {
+      "description": "Email-based threat blocked by ASR",
+      "filter": "ActionType in ('AsrExecutableEmailContentBlocked', 'AsrOfficeCommAppChildProcessBlocked')"
+    },
+    "script_threat_blocked": {
+      "description": "Script-based threat blocked by ASR",
+      "filter": "ActionType in ('AsrObfuscatedScriptBlocked', 'AsrScriptExecutableDownloadBlocked')"
+    },
+    "office_threat_blocked": {
+      "description": "Office application threat blocked by ASR",
+      "filter": "ActionType in ('AsrOfficeChildProcessBlocked', 'AsrOfficeMacroWin32ApiCallsBlocked', 'AsrExecutableOfficeContentBlocked', 'AsrOfficeProcessInjectionBlocked')"
+    },
+    "wmi_activity": {
+      "description": "WMI-based process creation or persistence",
+      "filter": "ActionType in ('ProcessCreatedUsingWmiQuery', 'AsrPersistenceThroughWmiBlocked', 'AsrPsexecWmiChildProcessBlocked')"
+    },
+    "logon_failure": {
+      "description": "Failed logon attempt",
+      "filter": "ActionType == 'LogonFailed'"
+    },
+    "logon_success": {
+      "description": "Successful logon",
+      "filter": "ActionType == 'LogonSuccess'"
+    },
+    "elevated_process": {
+      "description": "Process running with elevated/admin privileges",
+      "filter": "ProcessTokenElevation == 'TokenElevationTypeFull'"
+    },
+    "remote_session": {
+      "description": "Activity from a remote (RDP) session",
+      "filter": "IsInitiatingProcessRemoteSession == true or IsProcessRemoteSession == true"
+    }
+  },
+
+  "column_groups": {
+    "device_identity": [
+      "DeviceId",
+      "DeviceName",
+      "MachineGroup"
+    ],
+    "account_identity": [
+      "AccountName",
+      "AccountDomain",
+      "AccountSid"
+    ],
+    "initiating_process_identity": [
+      "InitiatingProcessAccountName",
+      "InitiatingProcessAccountDomain",
+      "InitiatingProcessAccountSid",
+      "InitiatingProcessAccountUpn",
+      "InitiatingProcessAccountObjectId"
+    ],
+    "initiating_process_info": [
+      "InitiatingProcessFileName",
+      "InitiatingProcessFolderPath",
+      "InitiatingProcessCommandLine",
+      "InitiatingProcessId",
+      "InitiatingProcessCreationTime",
+      "InitiatingProcessSessionId"
+    ],
+    "initiating_process_hashes": [
+      "InitiatingProcessMD5",
+      "InitiatingProcessSHA1",
+      "InitiatingProcessSHA256"
+    ],
+    "initiating_process_parent": [
+      "InitiatingProcessParentFileName",
+      "InitiatingProcessParentId",
+      "InitiatingProcessParentCreationTime"
+    ],
+    "initiating_process_version": [
+      "InitiatingProcessVersionInfoCompanyName",
+      "InitiatingProcessVersionInfoFileDescription",
+      "InitiatingProcessVersionInfoInternalFileName",
+      "InitiatingProcessVersionInfoOriginalFileName",
+      "InitiatingProcessVersionInfoProductName",
+      "InitiatingProcessVersionInfoProductVersion"
+    ],
+    "created_process_info": [
+      "ProcessId",
+      "ProcessCommandLine",
+      "ProcessCreationTime",
+      "ProcessTokenElevation",
+      "CreatedProcessSessionId"
+    ],
+    "file_info": [
+      "FileName",
+      "FolderPath",
+      "FileSize",
+      "MD5",
+      "SHA1",
+      "SHA256"
+    ],
+    "file_origin": [
+      "FileOriginUrl",
+      "FileOriginIP"
+    ],
+    "network": [
+      "LocalIP",
+      "LocalPort",
+      "RemoteIP",
+      "RemotePort",
+      "RemoteUrl",
+      "RemoteDeviceName"
+    ],
+    "registry": [
+      "RegistryKey",
+      "RegistryValueName",
+      "RegistryValueData"
+    ],
+    "remote_session": [
+      "IsInitiatingProcessRemoteSession",
+      "IsProcessRemoteSession",
+      "InitiatingProcessRemoteSessionDeviceName",
+      "InitiatingProcessRemoteSessionIP",
+      "ProcessRemoteSessionDeviceName",
+      "ProcessRemoteSessionIP"
+    ],
+    "session": [
+      "LogonId",
+      "InitiatingProcessLogonId",
+      "InitiatingProcessSessionId",
+      "CreatedProcessSessionId"
+    ]
+  },
+
+  "dynamic_columns": {
+    "AdditionalFields": {
+      "type": "dynamic",
+      "common_fields": [
+        "ThreatName",
+        "ScanTypeIndex",
+        "IsAudit",
+        "SmartScreen",
+        "NetworkProtection"
+      ],
+      "description": "Additional information about the event - structure varies by ActionType. Contains threat names for AV detections, audit flags for ASR rules, and detection context."
+    }
+  },
+
+  "notes": {
+    "timestamp_column": "The CSL schema shows TimeGenerated as the primary timestamp, but many real-world queries use 'Timestamp' which was the legacy MDE column name. Both should work in most environments.",
+    "actiontype_patterns": "ActionType values follow naming patterns: ASR rules start with 'Asr' and end with 'Blocked' or 'Audited'. Antivirus events start with 'Antivirus'. SmartScreen events contain 'SmartScreen'. Network protection events contain 'NetworkProtection' or 'ExploitGuard'.",
+    "additionalfields_parsing": "The AdditionalFields column contains JSON that varies by ActionType. Common pattern is to use parse_json(AdditionalFields) and access fields like ThreatName, IsAudit, ScanTypeIndex.",
+    "mde_vs_sentinel": "This table is part of Microsoft Defender for Endpoint integrated with Azure Sentinel. Some column names differ from pure MDE Advanced Hunting (e.g., TimeGenerated vs Timestamp).",
+    "asr_rules_audit_mode": "ASR rules can run in audit mode where violations are logged but not blocked. Check AdditionalFields.IsAudit or the ActionType suffix to distinguish."
+  },
+
+  "metadata": {
+    "version": "1.0.0",
+    "created": "2025-11-24",
+    "last_updated": "2025-11-24",
+    "sources": [
+      "schemas/csl/deviceevents.csl",
+      "microsoft-docs/azure-monitor-docs/articles/azure-monitor/reference/tables/deviceevents.md",
+      "Real-world KQL queries from identified-queries collection",
+      "Microsoft Defender for Endpoint documentation"
+    ],
+    "coverage": {
+      "total_columns": 59,
+      "documented_dimensions": 15,
+      "semantic_values": 2,
+      "known_action_types": 30,
+      "semantic_concepts": 23,
+      "column_groups": 14,
+      "dynamic_columns": 1
+    }
+  }
+}

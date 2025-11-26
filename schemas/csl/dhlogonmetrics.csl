@@ -1,0 +1,43 @@
+// Schema for DHLogonMetrics
+//
+// Description:
+//   Attribute | Value
+//
+// Table Attributes:
+//   resource_types: -
+//   categories: Desktop Analytics
+//   solutions: DeviceHealthProd
+//   basic_log: false
+//   ingestion_time_transformation: false
+//   sample_queries: -
+//
+// Generated from Microsoft Learn documentation
+// Generated at: 2025-11-24T13:31:40.608914Z
+
+.create-merge table DHLogonMetrics (
+    // The record size in bytes
+    _BilledSize: real,
+    Computer: string,
+    ComputerID: string,
+    Country: string,
+    // Specifies whether ingesting the data is billable. When _IsBillable is `false` ingestion isn't billed to your Azure account
+    _IsBillable: string,
+    Manufacturer: string,
+    Model: string,
+    ModelFamily: string,
+    OSArchitecture: string,
+    OSBuildNumber: int,
+    OSEdition: string,
+    OSRevisionNumber: int,
+    OSVersion: string,
+    PreferredSignInProviderId: string,
+    PreferredSignInProviderName: string,
+    ProviderId: string,
+    ProviderName: string,
+    SignInIndustrySuccessRate: real,
+    SignInSuccessRate: real,
+    TimeGenerated: datetime,
+    TotalDailySignIns: long,
+    // The name of the table
+    Type: string
+)

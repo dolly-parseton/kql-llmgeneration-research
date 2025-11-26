@@ -1,0 +1,35 @@
+{
+  "name": "infer_storage_schema plugin",
+  "category": "plugin",
+  "description": "This plugin infers the schema of external data and returns it as a CSL schema string that can be used when creating external tables. The plugin is invoked with the evaluate operator.",
+  "syntax": {
+    "pattern": "evaluate infer_storage_schema( Options )",
+    "input_type": "varies",
+    "output_type": "table"
+  },
+  "parameters": [
+    {
+      "name": "Options",
+      "type": "dynamic",
+      "required": true,
+      "description": "A property bag specifying the properties of the request."
+    }
+  ],
+  "related_entities": [
+    "infer_storage_schema_with_suggestions plugin"
+  ],
+  "common_patterns": [
+    "Used with the evaluate operator to infer schema from external data",
+    "Returns schema as CSL string for external table creation",
+    "Supports various storage authentication methods"
+  ],
+  "examples": [
+    {
+      "code": "let options = dynamic({\n  'StorageContainers': [\n    h@'https://storageaccount.blob.core.windows.net/MobileEvents;secretKey'\n  ],\n  'FileExtension': '.parquet',\n  'FileNamePrefix': 'part-',\n  'DataFormat': 'parquet'\n});\nevaluate infer_storage_schema(options)"
+    },
+    {
+      "code": ".create external table MobileEvents(\n    app_id:string, user_id:long, event_time:datetime, country:string, city:string, device_type:string, device_vendor:string, ad_network:string, campaign:string, site_id:string, event_type:string, event_name:string, organic:string, days_from_install:int, revenue:real\n)\nkind=blob\npartition by (dt:datetime = bin(event_time, 1d), app:string = app_id)\npathformat = ('app=' app '/dt=' datetime_pattern('yyyyMMdd', dt))\ndataformat = parquet\n(\n    h@'https://storageaccount.blob.core.windows.net/MovileEvents;secretKey'\n)"
+    }
+  ],
+  "source_file": "infer-storage-schema-plugin.md"
+}

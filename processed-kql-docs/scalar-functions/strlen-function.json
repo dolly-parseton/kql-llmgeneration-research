@@ -1,0 +1,32 @@
+{
+  "name": "strlen()",
+  "category": "scalar_function",
+  "description": "Returns the length, in characters, of the input string. This function counts Unicode code points.",
+  "syntax": {
+    "pattern": "strlen(`source`)",
+    "input_type": "string",
+    "output_type": "int"
+  },
+  "parameters": [
+    {
+      "name": "source",
+      "type": "string",
+      "required": true,
+      "description": "The string for which to return the length."
+    }
+  ],
+  "related_entities": [],
+  "common_patterns": [],
+  "examples": [
+    {
+      "code": "print length = strlen(\"hello\")"
+    },
+    {
+      "code": "print length = strlen(\"⒦⒰⒮⒯⒪\")"
+    },
+    {
+      "code": "print strlen('Çedilla') // the first character is a grapheme cluster\n                        // that requires 2 code points to represent"
+    }
+  ],
+  "source_file": "strlen-function.md"
+}

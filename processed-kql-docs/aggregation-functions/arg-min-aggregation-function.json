@@ -1,0 +1,53 @@
+{
+  "name": "arg_min",
+  "category": "aggregation_function",
+  "description": "Finds a row in the table that minimizes the specified expression. It returns all columns of the input table or specified columns.",
+  "syntax": {
+    "pattern": "arg_min (ExprToMinimize, * | ExprToReturn [, ...])",
+    "input_type": "table",
+    "output_type": "table"
+  },
+  "parameters": [
+    {
+      "name": "ExprToMinimize",
+      "type": "string",
+      "required": true,
+      "description": "The expression for which the minimum value is determined."
+    },
+    {
+      "name": "ExprToReturn",
+      "type": "string",
+      "required": true,
+      "description": "The expression determines which columns' values are returned, from the row that has the minimum value for ExprToMinimize. Use a wildcard * to return all columns."
+    }
+  ],
+  "related_entities": [
+    "min-aggregation-function.md",
+    "max-aggregation-function.md",
+    "avg-aggregation-function.md",
+    "percentiles-aggregation-function.md",
+    "min-of-function.md"
+  ],
+  "common_patterns": [
+    "Used with summarize operator to find row with minimum value",
+    "Can return all columns using wildcard * or specific columns"
+  ],
+  "examples": [
+    {
+      "code": "StormEvents \n| summarize arg_min(BeginLat, BeginLocation) by State"
+    },
+    {
+      "code": "StormEvents\n| where DeathsDirect > 0\n| summarize arg_min(StartTime, *) by State"
+    },
+    {
+      "code": "datatable(Fruit: string, Color: string, Version: int) [\n    \"Apple\", \"Red\", 1,\n    \"Apple\", \"Green\", int(null),\n    \"Banana\", \"Yellow\", int(null),\n    \"Banana\", \"Green\", int(null),\n    \"Pear\", \"Brown\", 1,\n    \"Pear\", \"Green\", 2,\n]\n| summarize arg_min(Version, *) by Fruit"
+    },
+    {
+      "code": "StormEvents\n| where DeathsDirect > 0\n| summarize arg_min(StartTime, *)"
+    },
+    {
+      "code": "StormEvents\n| where DeathsDirect > 0\n| summarize min(StartTime)"
+    }
+  ],
+  "source_file": "arg-min-aggregation-function.md"
+}

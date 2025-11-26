@@ -1,0 +1,60 @@
+// Schema for FileMaliciousContentInfo
+//
+// Description:
+//   This table shows files that were identified as malicious by Microsoft Defender for Office 365 in SharePoint Online, OneDrive for Business, and Microsoft Teams.
+//
+// Table Attributes:
+//   resource_types: -
+//   categories: Security
+//   solutions: SecurityInsights
+//   basic_log: true
+//   ingestion_time_transformation: true
+//   sample_queries: -
+//
+// Generated from Microsoft Learn documentation
+// Generated at: 2025-11-24T13:31:40.615084Z
+
+.create-merge table FileMaliciousContentInfo (
+    // The record size in bytes
+    _BilledSize: real,
+    // Verdict from the email filtering stack on whether the email contains malware, phishing, or other threats.
+    DetectionMethods: string,
+    // Unique identifier of the file.
+    DocumentID: string,
+    // Timestamp of the file creation.
+    FileCreationTime: datetime,
+    // Name of the file that the recorded action was applied to.
+    FileName: string,
+    // Account recorded as owner of the file.
+    FileOwnerDisplayName: string,
+    // Account recorded as owner of the file
+    FileOwnerUpn: string,
+    // Size of the file in bytes.
+    FileSize: long,
+    // Folder containing the file that the recorded action was applied to.
+    FolderPath: string,
+    // Specifies whether ingesting the data is billable. When _IsBillable is `false` ingestion isn't billed to your Azure account
+    _IsBillable: string,
+    // Date and time the item, or related metadata was last modified.
+    LastModifiedTime: datetime,
+    // Account that last modified this file.
+    LastModifyingAccountUpn: string,
+    // Unique identifier for the event.
+    ReportId: string,
+    // SHA-256 of the file that the recorded action was applied to.
+    SHA256: string,
+    // The type of agent the event was collected by. For example, `OpsManager` for Windows agent, either direct connect or Operations Manager, `Linux` for all Linux agents, or `Azure` for Azure Diagnostics
+    SourceSystem: string,
+    // The Log Analytics workspace ID
+    TenantId: string,
+    // Detection name for malware or other threats found.
+    ThreatNames: string,
+    // Verdict from the email filtering stack on whether the email contains malware, phishing, or other threats.
+    ThreatTypes: string,
+    // Date and time (UTC) when the record was generated.
+    TimeGenerated: datetime,
+    // The name of the table
+    Type: string,
+    // Information about the workload from which the URL originated from.
+    Workload: string
+)

@@ -1,0 +1,47 @@
+// Schema for AppCenterError
+//
+// Description:
+//   Attribute | Value
+//
+// Table Attributes:
+//   resource_types: -
+//   categories: -
+//   solutions: LogManagement
+//   basic_log: false
+//   ingestion_time_transformation: true
+//   sample_queries: -
+//
+// Generated from Microsoft Learn documentation
+// Generated at: 2025-11-24T13:31:40.552859Z
+
+.create-merge table AppCenterError (
+    Annotation: string,
+    // The record size in bytes
+    _BilledSize: real,
+    CreatedAt: datetime,
+    ErrorClass: string,
+    ErrorFile: string,
+    ErrorGroupId: string,
+    ErrorId: string,
+    ErrorLine: int,
+    ErrorMethod: string,
+    ErrorReason: string,
+    ErrorType: string,
+    ExceptionType: string,
+    // Specifies whether ingesting the data is billable. When _IsBillable is `false` ingestion isn't billed to your Azure account
+    _IsBillable: string,
+    JailBreak: bool,
+    LastErrorAt: datetime,
+    Model: string,
+    Oem: string,
+    OsVersion: string,
+    SchemaType: string,
+    // The type of agent the event was collected by. For example, `OpsManager` for Windows agent, either direct connect or Operations Manager, `Linux` for all Linux agents, or `Azure` for Azure Diagnostics
+    SourceSystem: string,
+    Status: string,
+    SymbolicatedAt: datetime,
+    TimeGenerated: datetime,
+    // The name of the table
+    Type: string,
+    UserString: string
+)

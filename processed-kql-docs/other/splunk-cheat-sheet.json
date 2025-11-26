@@ -1,0 +1,25 @@
+{
+  "name": "Splunk to Kusto map",
+  "category": "other",
+  "description": "Learn how to write log queries in Kusto Query Language by comparing Splunk and Kusto Query Language concept mappings.",
+  "syntax": {
+    "pattern": "",
+    "input_type": "",
+    "output_type": ""
+  },
+  "parameters": [],
+  "related_entities": [
+    "ingestion_time()",
+    "ingestion_time_function",
+    "project-operator",
+    "aggregation-functions",
+    "visualization-timechart"
+  ],
+  "common_patterns": [
+    "Comparing concepts and data structures between Splunk and Kusto logs",
+    "Mapping Splunk functions to Kusto functions",
+    "Mapping Splunk operators to Kusto operators"
+  ],
+  "examples": [],
+  "source_file": "splunk-cheat-sheet.md"
+}

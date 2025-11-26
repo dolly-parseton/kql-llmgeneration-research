@@ -1,0 +1,80 @@
+// Schema for GCPLoadBalancer
+//
+// Description:
+//   The Google Cloud Platform (GCP) GCPLoadBalancer logs, enable you to capture network inbound activity from the load balancer and Web Application Firewall (WAF) to monitor access and detect potential threats across Google Cloud Platform (GCP) resources.
+//
+// Table Attributes:
+//   resource_types: -
+//   categories: Security
+//   solutions: SecurityInsights
+//   basic_log: true
+//   ingestion_time_transformation: true
+//   sample_queries: -
+//
+// Generated from Microsoft Learn documentation
+// Generated at: 2025-11-24T13:31:40.618715Z
+
+.create-merge table GCPLoadBalancer (
+    // The backend service name in Google Cloud Platform .
+    BackendServiceName: string,
+    // The Backend Service Project Number.
+    BackendTargetProjectNumber: string,
+    // The record size in bytes
+    _BilledSize: real,
+    // Indicates whether a request was served from the cache or the backend.
+    CacheDecision: dynamic,
+    // the edge security policy rule that was enforced.
+    EnforcedEdgeSecurityPolicy: dynamic,
+    // Indicates whether a security policy (such as a WAF or access control rules) was applied to a request.
+    EnforcedSecurityPolicy: dynamic,
+    // The forwarding rule resource of the load balancer in Google Cloud Platform.
+    ForwardingRuleName: string,
+    // Optional. Providing a unique identifier for the log entry allows Logging to remove duplicate entries with the same timestamp and insertId in a single query result.
+    InsertId: string,
+    // Specifies whether ingesting the data is billable. When _IsBillable is `false` ingestion isn't billed to your Azure account
+    _IsBillable: string,
+    // The latency of the request.
+    Latency: string,
+    // Information including a suffix identifying the log sub-type (e.g., admin activity, system access, data access) and where in the hierarchy the request was made.
+    LogName: string,
+    // The remote ip address of the payload.
+    PayloadRemoteIp: string,
+    // populated if a request matches an edge security policy rule configured for preview.
+    PreviewEdgeSecurityPolicy: dynamic,
+    // Request matches a rule configured for preview (present only when a preview rule would have taken priority over the enforced rule).
+    PreviewSecurityPolicy: dynamic,
+    // The Project id in Google Cloud Platform
+    ProjectId: string,
+    // The remote ip of the request.
+    RemoteIp: string,
+    // The http method of the request.
+    RequestMethod: string,
+    // The size of the request.
+    RequestSize: string,
+    // The status code of the request.
+    RequestStatus: string,
+    // The url of the request.
+    RequestUrl: string,
+    // The security policy data of the request.
+    SecurityPolicyRequestData: dynamic,
+    // The severity of the incident.
+    Severity: string,
+    // The type of agent the event was collected by. For example, `OpsManager` for Windows agent, either direct connect or Operations Manager, `Linux` for all Linux agents, or `Azure` for Azure Diagnostics
+    SourceSystem: string,
+    // The status details of the request.
+    StatusDetails: string,
+    // The Log Analytics workspace ID
+    TenantId: string,
+    // The time the log entry was received by logging.
+    TimeGenerated: datetime,
+    // The time the event described by the log entry occurred.
+    Timestamp: datetime,
+    // The name of the table
+    Type: string,
+    // The url map resource name in Google Cloud Platform.
+    UrlMapName: string,
+    // The user agent of the request.
+    UserAgent: string,
+    // The Zone name of the Load Balancer.
+    Zone: string
+)

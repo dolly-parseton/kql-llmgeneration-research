@@ -1,0 +1,51 @@
+// Schema for ContainerRegistryRepositoryEvents
+//
+// Description:
+//   Azure Container Registry Repository Auditing Logs
+//
+// Table Attributes:
+//   resource_types: microsoft.containerregistry/registries
+//   categories: Containers
+//   solutions: LogManagement
+//   basic_log: false
+//   ingestion_time_transformation: true
+//   sample_queries: true
+//
+// Generated from Microsoft Learn documentation
+// Generated at: 2025-11-24T13:31:40.587135Z
+
+.create-merge table ContainerRegistryRepositoryEvents (
+    ArtifactType: string,
+    // The record size in bytes
+    _BilledSize: real,
+    CallerIpAddress: string,
+    Category: string,
+    CorrelationId: string,
+    Digest: string,
+    DurationMs: string,
+    Identity: string,
+    // Specifies whether ingesting the data is billable. When _IsBillable is `false` ingestion isn't billed to your Azure account
+    _IsBillable: string,
+    LoginServer: string,
+    MediaType: string,
+    OperationName: string,
+    Region: string,
+    Repository: string,
+    // A unique identifier for the resource that the record is associated with
+    _ResourceId: string,
+    ResultDescription: string,
+    ResultType: string,
+    Size: int,
+    // The type of agent the event was collected by. For example, `OpsManager` for Windows agent, either direct connect or Operations Manager, `Linux` for all Linux agents, or `Azure` for Azure Diagnostics
+    SourceSystem: string,
+    // A unique identifier for the subscription that the record is associated with
+    _SubscriptionId: string,
+    Tag: string,
+    // The Log Analytics workspace ID
+    TenantId: string,
+    TimeGenerated: datetime,
+    // The name of the table
+    Type: string,
+    UserAgent: string,
+    UserTenantId: string
+)

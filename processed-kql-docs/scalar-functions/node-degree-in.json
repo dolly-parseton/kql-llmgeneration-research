@@ -1,0 +1,38 @@
+{
+  "name": "node_degree_in",
+  "category": "scalar_function",
+  "description": "Calculates the in-degree, or number of incoming edges, to a node in a directed graph.",
+  "syntax": {
+    "pattern": "node_degree_in([node])",
+    "input_type": "varies",
+    "output_type": "int"
+  },
+  "parameters": [
+    {
+      "name": "node",
+      "type": "string",
+      "required": false,
+      "description": "The reference to a graph node variable in a graph pattern. Don't pass any parameters when used inside all(), any(), and map() graph functions, with inner_nodes()."
+    }
+  ],
+  "related_entities": [
+    "graph-match",
+    "graph-shortest-paths",
+    "all()",
+    "any()",
+    "map()",
+    "inner_nodes()",
+    "node-degree-out"
+  ],
+  "common_patterns": [
+    "Used with graph-match and graph-shortest-paths operators",
+    "Calculates in-degree of nodes in directed graphs",
+    "Used inside graph functions like all(), any(), and map() with inner_nodes()"
+  ],
+  "examples": [
+    {
+      "code": "let employees = datatable(name:string, age:long)\n[\n\"Alice\", 32,\n\"Bob\", 31,\n\"Eve\", 27,\n\"Joe\", 29,\n\"Chris\", 45,\n\"Alex\", 35,\n\"Ben\", 23,\n\"Richard\", 39,\n];\nlet reports = datatable(employee:string, manager:string)\n[\n\"Bob\", \"Alice\",\n\"Chris\", \"Alice\",\n\"Eve\", \"Bob\",\n\"Ben\", \"Chris\",\n\"Joe\", \"Alice\",\n\"Richard\", \"Bob\"\n];\nreports\n| make-graph employee --> manager with employees on name\n| graph-match (manager)<-[reports*1..3]-(employee)\n    where node_degree_in(manager) == 3 and any(inner_nodes(reports), node_degree_in() > 1)\n    project manager.name, employee.name, \n            reports_and_inner_nodes_degree_in = map(inner_nodes(reports), strcat(name, \" has \", node_degree_in(), \" reports\")),\n            degree_in_m=node_degree_in(manager), \n            degree_out_e=node_degree_out(employee) "
+    }
+  ],
+  "source_file": "node-degree-in.md"
+}

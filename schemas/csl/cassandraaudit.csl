@@ -1,0 +1,54 @@
+// Schema for CassandraAudit
+//
+// Description:
+//   Detailed audit records for CQL operations and login attempts.
+//
+// Table Attributes:
+//   resource_types: microsoft.documentdb/cassandraclusters
+//   categories: Audit
+//   solutions: LogManagement
+//   basic_log: false
+//   ingestion_time_transformation: true
+//   sample_queries: -
+//
+// Generated from Microsoft Learn documentation
+// Generated at: 2025-11-24T13:31:40.579350Z
+
+.create-merge table CassandraAudit (
+    // Internal identifier shared by all statements in a batch operation.
+    BatchId: string,
+    // The record size in bytes
+    _BilledSize: real,
+    // Client IP address.
+    ClientIP: string,
+    // Client port.
+    ClientPort: string,
+    // Cluster name.
+    ClusterName: string,
+    // Host address of the coordinator node.
+    CoordinatorIP: string,
+    // External user identity.
+    ExternalUserId: string,
+    // Specifies whether ingesting the data is billable. When _IsBillable is `false` ingestion isn't billed to your Azure account
+    _IsBillable: string,
+    // The CQL statement or a textual description of the operation.
+    Operation: string,
+    // The CQL statement or a textual description of the operation, without bound values appended to prepared statements.
+    OperationNaked: string,
+    // A unique identifier for the resource that the record is associated with
+    _ResourceId: string,
+    // The type of agent the event was collected by. For example, `OpsManager` for Windows agent, either direct connect or Operations Manager, `Linux` for all Linux agents, or `Azure` for Azure Diagnostics
+    SourceSystem: string,
+    // Value is either ATTEMPT or FAILED.
+    Status: string,
+    // A unique identifier for the subscription that the record is associated with
+    _SubscriptionId: string,
+    // The Log Analytics workspace ID
+    TenantId: string,
+    // Date and time the record was created.
+    TimeGenerated: datetime,
+    // The name of the table
+    Type: string,
+    // Username of the authenticated user.
+    User: string
+)

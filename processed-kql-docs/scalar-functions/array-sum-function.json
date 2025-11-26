@@ -1,0 +1,29 @@
+{
+  "name": "array_sum()",
+  "category": "scalar_function",
+  "description": "Calculates the sum of elements in a dynamic array.",
+  "syntax": {
+    "pattern": "array_sum(*array*)",
+    "input_type": "dynamic",
+    "output_type": "real"
+  },
+  "parameters": [
+    {
+      "name": "array",
+      "type": "dynamic",
+      "required": true,
+      "description": "The array to sum."
+    }
+  ],
+  "related_entities": [],
+  "common_patterns": [
+    "Returns a double type value with the sum of the elements of the array",
+    "If the array contains elements of non-numeric types, the result is null"
+  ],
+  "examples": [
+    {
+      "code": "print arr=dynamic([1,2,3,4]) \n| extend arr_sum=array_sum(arr)"
+    }
+  ],
+  "source_file": "array-sum-function.md"
+}

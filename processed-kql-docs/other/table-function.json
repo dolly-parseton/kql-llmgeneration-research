@@ -1,0 +1,53 @@
+{
+  "name": "table()",
+  "category": "other",
+  "description": "The table() function references a table by providing its name as an expression of type string.",
+  "syntax": {
+    "pattern": "table( TableName [, DataScope ] )",
+    "input_type": "varies",
+    "output_type": "table"
+  },
+  "parameters": [
+    {
+      "name": "TableName",
+      "type": "string",
+      "required": true,
+      "description": "The name of the table being referenced. The value of this expression must be constant at the point of call to the function, meaning it cannot vary by the data context."
+    },
+    {
+      "name": "DataScope",
+      "type": "string",
+      "required": false,
+      "description": "Used to restrict the table reference to data according to how this data falls under the table's effective cache policy. If used, the actual argument must be one of the Valid data scope values.",
+      "constraints": {
+        "allowed_values": [
+          "hotcache",
+          "all",
+          "default"
+        ]
+      }
+    }
+  ],
+  "related_entities": [],
+  "common_patterns": [
+    "Use table() to access table of the current database",
+    "Use table() inside let statements",
+    "Use table() inside Functions",
+    "Use table() with non-constant parameter"
+  ],
+  "examples": [
+    {
+      "code": "table('StormEvents') | count"
+    },
+    {
+      "code": "let foo = (tableName:string)\n{\n    table(tableName) | count\n};\nfoo('StormEvents')"
+    },
+    {
+      "code": ".create function foo(tableName:string)\n{\n    table(tableName) | count\n};"
+    },
+    {
+      "code": "let T1 = print x=1;\nlet T2 = print x=2;\nlet _choose = (_selector:string)\n{\n    union\n    (T1 | where _selector == 'T1'),\n    (T2 | where _selector == 'T2')\n};\n_choose('T2')"
+    }
+  ],
+  "source_file": "table-function.md"
+}

@@ -1,0 +1,77 @@
+{
+  "name": "rolling_percentile",
+  "category": "plugin",
+  "description": "Returns an estimate for the specified percentile of the ValueColumn population in a rolling (sliding) BinsPerWindow size window per BinSize. The plugin is invoked with the evaluate operator.",
+  "syntax": {
+    "pattern": "*T* | evaluate rolling_percentile(*ValueColumn*, *Percentile*, *IndexColumn*, *BinSize*, *BinsPerWindow* [, *dim1*, *dim2*, ...])",
+    "input_type": "table",
+    "output_type": "table"
+  },
+  "parameters": [
+    {
+      "name": "T",
+      "type": "string",
+      "required": true,
+      "description": "The input tabular expression."
+    },
+    {
+      "name": "ValueColumn",
+      "type": "string",
+      "required": true,
+      "description": "The name of the column used to calculate the percentiles."
+    },
+    {
+      "name": "Percentile",
+      "type": "int, long, or real",
+      "required": true,
+      "description": "Scalar with the percentile to calculate."
+    },
+    {
+      "name": "IndexColumn",
+      "type": "string",
+      "required": true,
+      "description": "The name of the column over which to run the rolling window."
+    },
+    {
+      "name": "BinSize",
+      "type": "int, long, real, datetime, or timespan",
+      "required": true,
+      "description": "Scalar with size of the bins to apply over the IndexColumn."
+    },
+    {
+      "name": "BinsPerWindow",
+      "type": "int",
+      "required": true,
+      "description": "The number of bins included in each window."
+    },
+    {
+      "name": "dim1",
+      "type": "string",
+      "required": false,
+      "description": "A list of the dimensions columns to slice by."
+    },
+    {
+      "name": "dim2",
+      "type": "string",
+      "required": false,
+      "description": "A list of the dimensions columns to slice by."
+    }
+  ],
+  "related_entities": [
+    "evaluate"
+  ],
+  "common_patterns": [
+    "Used with evaluate operator",
+    "Calculates rolling percentiles over time windows",
+    "Supports dimension slicing"
+  ],
+  "examples": [
+    {
+      "code": "let T = \n    range idx from 0 to 24 * 10 - 1 step 1\n    | project Timestamp = datetime(2018-01-01) + 1h * idx, val=idx + 1\n    | extend EvenOrOdd = iff(val % 2 == 0, \"Even\", \"Odd\");\nT  \n| evaluate rolling_percentile(val, 50, Timestamp, 1d, 3)"
+    },
+    {
+      "code": "let T = \n    range idx from 0 to 24 * 10 - 1 step 1\n    | project Timestamp = datetime(2018-01-01) + 1h * idx, val=idx + 1\n    | extend EvenOrOdd = iff(val % 2 == 0, \"Even\", \"Odd\");\nT  \n| evaluate rolling_percentile(val, 50, Timestamp, 1d, 3, EvenOrOdd)"
+    }
+  ],
+  "source_file": "rolling-percentile-plugin.md"
+}

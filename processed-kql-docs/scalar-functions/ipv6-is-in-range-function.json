@@ -1,0 +1,34 @@
+{
+  "name": "ipv6_is_in_range()",
+  "category": "scalar_function",
+  "description": "Checks if an IPv6 string address is in the IPv6-prefix notation range.",
+  "syntax": {
+    "pattern": "ipv6_is_in_range(`*Ipv6Address*`,`*Ipv6Range*`)",
+    "input_type": "string",
+    "output_type": "bool"
+  },
+  "parameters": [
+    {
+      "name": "Ipv6Address",
+      "type": "string",
+      "required": true,
+      "description": "An expression representing an IPv6 address."
+    },
+    {
+      "name": "Ipv6Range",
+      "type": "string",
+      "required": true,
+      "description": "An expression representing an IPv6 range using IP-prefix notation."
+    }
+  ],
+  "related_entities": [
+    "ipv4_is_in_range"
+  ],
+  "common_patterns": [],
+  "examples": [
+    {
+      "code": "datatable(ip_address:string, ip_range:string)\n[\n 'a5e:f127:8a9d:146d:e102:b5d3:c755:abcd',    'a5e:f127:8a9d:146d:e102:b5d3:c755:0000/112',\n 'a5e:f127:8a9d:146d:e102:b5d3:c755:abcd',    'a5e:f127:8a9d:146d:e102:b5d3:c755:abcd',\n 'a5e:f127:8a9d:146d:e102:b5d3:c755:abcd',    '0:0:0:0:0:ffff:c0a8:ac/60',\n]\n| extend result = ipv6_is_in_range(ip_address, ip_range)"
+    }
+  ],
+  "source_file": "ipv6-is-in-range-function.md"
+}

@@ -1,0 +1,44 @@
+{
+  "name": "anomalychart",
+  "category": "visualization",
+  "description": "The anomaly chart visualization is similar to a timechart, but highlights anomalies using the series_decompose_anomalies function.",
+  "syntax": {
+    "pattern": "{T} | render anomalychart [with (propertyName = propertyValue [, ...])]",
+    "input_type": "table",
+    "output_type": "table"
+  },
+  "parameters": [
+    {
+      "name": "T",
+      "type": "string",
+      "required": true,
+      "description": "Input table name."
+    },
+    {
+      "name": "propertyName",
+      "type": "string",
+      "required": false,
+      "description": "A comma-separated list of key-value property pairs. See supported properties."
+    },
+    {
+      "name": "propertyValue",
+      "type": "string",
+      "required": false,
+      "description": "A comma-separated list of key-value property pairs. See supported properties."
+    }
+  ],
+  "related_entities": [
+    "series_decompose_anomalies",
+    "render"
+  ],
+  "common_patterns": [
+    "Used in the context of the render operator",
+    "Highlights anomalies using series_decompose_anomalies function"
+  ],
+  "examples": [
+    {
+      "code": "let min_t = datetime(2017-01-05);\nlet max_t = datetime(2017-02-03 22:00);\nlet dt = 2h;\ndemo_make_series2\n| make-series num=avg(num) on TimeStamp from min_t to max_t step dt by sid \n| where sid == 'TS1'   //  select a single time series for a cleaner visualization\n| extend (anomalies, score, baseline) = series_decompose_anomalies(num, 1.5, -1, 'linefit')\n| render anomalychart with(anomalycolumns=anomalies, title='Web app. traffic of a month, anomalies') //use \"| render anomalychart with anomalycolumns=anomalies\" to render the anomalies as bold points on the series charts."
+    }
+  ],
+  "source_file": "visualization-anomalychart.md"
+}

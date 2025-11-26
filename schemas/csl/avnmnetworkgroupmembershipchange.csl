@@ -1,0 +1,52 @@
+// Schema for AVNMNetworkGroupMembershipChange
+//
+// Description:
+//   Includes changes to network group membership of network resources like a virtual network.
+//
+// Table Attributes:
+//   resource_types: microsoft.network/networkmanagers
+//   categories: Azure Resources, Network, Audit
+//   solutions: LogManagement
+//   basic_log: true
+//   ingestion_time_transformation: true
+//   sample_queries: true
+//
+// Generated from Microsoft Learn documentation
+// Generated at: 2025-11-24T13:31:40.567882Z
+
+.create-merge table AVNMNetworkGroupMembershipChange (
+    // The record size in bytes
+    _BilledSize: real,
+    // The correlation ID associated with the network group membership change operation of network resources.
+    CorrelationId: string,
+    // A descriptive message that can include explanations and resolution steps in the case of failures or warnings.
+    DetailedMessage: string,
+    // Details about the Virtual Network's membership of Network Group(s), including the networkgroupId, membership type, and membership details and IDs.
+    GroupMemberships: dynamic,
+    // Specifies whether ingesting the data is billable. When _IsBillable is `false` ingestion isn't billed to your Azure account
+    _IsBillable: string,
+    // Region of the Virtual Network.
+    Location: string,
+    // Indicates the log level and can include: Info, Warning, Error.
+    LogLevel: string,
+    // A brief success or failure message.
+    Message: string,
+    // Virtual Network IDs for which network group membership changed
+    NetworkResourceIds: dynamic,
+    // Name of the operation that triggered the Virtual Network's addition or removal from a Network Group.
+    OperationName: string,
+    // A unique identifier for the resource that the record is associated with
+    _ResourceId: string,
+    // Indicates the operation status and can include: Success, Failure.
+    ResultType: string,
+    // The type of agent the event was collected by. For example, `OpsManager` for Windows agent, either direct connect or Operations Manager, `Linux` for all Linux agents, or `Azure` for Azure Diagnostics
+    SourceSystem: string,
+    // A unique identifier for the subscription that the record is associated with
+    _SubscriptionId: string,
+    // The Log Analytics workspace ID
+    TenantId: string,
+    // The date and time the event was generated.
+    TimeGenerated: datetime,
+    // The name of the table
+    Type: string
+)

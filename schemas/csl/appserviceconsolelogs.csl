@@ -1,0 +1,46 @@
+// Schema for AppServiceConsoleLogs
+//
+// Description:
+//   Console logs generated from application or container.
+//
+// Table Attributes:
+//   resource_types: microsoft.web/sites
+//   categories: Azure Resources, Applications
+//   solutions: LogManagement
+//   basic_log: false
+//   ingestion_time_transformation: true
+//   sample_queries: true
+//
+// Generated from Microsoft Learn documentation
+// Generated at: 2025-11-24T13:31:40.557473Z
+
+.create-merge table AppServiceConsoleLogs (
+    // The record size in bytes
+    _BilledSize: real,
+    // Log category name
+    Category: string,
+    // Application container id
+    ContainerId: string,
+    // Host where the application is running
+    Host: string,
+    // Specifies whether ingesting the data is billable. When _IsBillable is `false` ingestion isn't billed to your Azure account
+    _IsBillable: string,
+    // Verbosity level of log
+    Level: string,
+    // The name of the operation represented by this event.
+    OperationName: string,
+    // A unique identifier for the resource that the record is associated with
+    _ResourceId: string,
+    // Log message description
+    ResultDescription: string,
+    // The type of agent the event was collected by. For example, `OpsManager` for Windows agent, either direct connect or Operations Manager, `Linux` for all Linux agents, or `Azure` for Azure Diagnostics
+    SourceSystem: string,
+    // A unique identifier for the subscription that the record is associated with
+    _SubscriptionId: string,
+    // The Log Analytics workspace ID
+    TenantId: string,
+    // Time when event is generated
+    TimeGenerated: datetime,
+    // The name of the table
+    Type: string
+)

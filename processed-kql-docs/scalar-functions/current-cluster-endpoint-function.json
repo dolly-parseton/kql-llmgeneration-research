@@ -1,0 +1,19 @@
+{
+  "name": "current_cluster_endpoint()",
+  "category": "scalar_function",
+  "description": "Returns the network endpoint (DNS name) of the current cluster or Eventhouse being queried as a string type value.",
+  "syntax": {
+    "pattern": "current_cluster_endpoint()",
+    "input_type": "varies",
+    "output_type": "string"
+  },
+  "parameters": [],
+  "related_entities": [],
+  "common_patterns": [],
+  "examples": [
+    {
+      "code": "print strcat(\"This query executed on: \", current_cluster_endpoint())"
+    }
+  ],
+  "source_file": "current-cluster-endpoint-function.md"
+}

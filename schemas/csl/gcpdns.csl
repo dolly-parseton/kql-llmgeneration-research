@@ -1,0 +1,180 @@
+// Schema for GCPDNS
+//
+// Description:
+//   The Google Cloud Platform DNS data connector provides the capability to ingest Cloud DNS Query logs and Cloud DNS Audit logs into Microsoft Sentinel using the Google Cloud DNS API.
+//
+// Table Attributes:
+//   resource_types: -
+//   categories: Security
+//   solutions: SecurityInsights
+//   basic_log: true
+//   ingestion_time_transformation: true
+//   sample_queries: -
+//
+// Generated from Microsoft Learn documentation
+// Generated at: 2025-11-24T13:31:40.617531Z
+
+.create-merge table GCPDNS (
+    // Indicates if the DNS response is authoritative.
+    AuthAnswer: bool,
+    // Email address of the user or service account performing the action.
+    AuthenticationInfoPrincipalEmail: string,
+    // The subject identifier for the principal (user or service account).
+    AuthenticationInfoPrincipalSubject: string,
+    // Details about the authorization decision for the request.
+    AuthorizationInfo: string,
+    // The record size in bytes
+    _BilledSize: real,
+    // Target IP address of the request.
+    DestinationIP: string,
+    // Name of the resource being accessed or modified.
+    GCPResourceName: string,
+    // Type of the resource (e.g., compute instance, DNS record).
+    GCPResourceType: string,
+    // A unique identifier assigned to each log entry.
+    InsertId: string,
+    // Specifies whether ingesting the data is billable. When _IsBillable is `false` ingestion isn't billed to your Azure account
+    _IsBillable: string,
+    // The name of the log where this entry is stored.
+    LogName: string,
+    // The API method or operation invoked in the request.
+    MethodName: string,
+    // The format or type of the payload in the log entry.
+    PayloadType: string,
+    // Protocol used (e.g., TCP, UDP).
+    Protocol: string,
+    // The domain name queried.
+    QueryName: string,
+    // DNS query type (RFC 1035 section 4.1.2).
+    QueryType: string,
+    // DNS answer in presentation format.
+    Rdata: string,
+    // Indicates whether logging was enabled in the request for the managed zone.
+    ReqManZoneCloudLogConfigEnableLogging: bool,
+    // List of networks configured for private visibility of the managed zone.
+    ReqManZonePrivVisibConfigNetworks: string,
+    // User agent String provided by the caller.
+    ReqmetaCallerSuppliedUserAgent: string,
+    // Timestamp when the request was initiated.
+    ReqmetaRequestAttributesTime: datetime,
+    // The type of API request being logged.
+    RequestAPIType: string,
+    // Details of resource additions in the request.
+    RequestChangeAdditions: string,
+    // Details of resource deletions in the request.
+    RequestChangeDeletions: string,
+    // Details of the managed DNS zone in the request.
+    RequestManagedZone: string,
+    // Description of the managed DNS zone in the request.
+    RequestManagedZoneDescription: string,
+    // The DNS name of the managed zone in the request.
+    RequestManagedZoneDnsName: string,
+    // The name of the managed DNS zone in the request.
+    RequestManagedZoneName: string,
+    // The visibility (public or private) of the managed zone in the request.
+    RequestManagedZoneVisibility: string,
+    // IP address of the caller initiating the request.
+    RequestMetadataCallerIp: string,
+    // Name of the resource affected by the request.
+    RequestName: string,
+    // Google Cloud project associated with the request.
+    RequestProject: string,
+    // Type of the request (e.g., Create, Delete, Update).
+    RequestType: string,
+    // Indicates whether logging was enabled in the response for the managed zone.
+    ResManZoneCloudLogConfigEnableLogging: bool,
+    // Location of the resource.
+    ResourceLabelsLocation: string,
+    // Represents the policy name associated with the DNS resource.
+    ResourceLabelsPolicyName: string,
+    // Google Cloud project ID associated with the resource.
+    ResourceLabelsProjectId: string,
+    // Specifies the source type of the resource being modified
+    ResourceLabelsSourceType: string,
+    // The target resource name within Google Cloud DNS, such as the managed zone or DNS policy being modified.
+    ResourceLabelsTargetName: string,
+    // The type of DNS resource being acted upon
+    ResourceLabelsTargetType: string,
+    // The name of the managed DNS zone related to the operation.
+    ResourceLabelsZoneName: string,
+    // Lists networks associated with a private managed zone under private visibility configuration.
+    RespManZonePrivVisibConfigNetworks: string,
+    // Represents additions made to DNS records (e.g., new A, AAAA, CNAME, or TXT records).
+    ResponseChangeAdditions: string,
+    // Details of deletions in the response.
+    ResponseChangeDeletions: string,
+    // Identifier for the change request in the response.
+    ResponseChangeId: string,
+    // Timestamp indicating when the change operation started.
+    ResponseChangeStartTime: datetime,
+    // Status of the change operation in the response.
+    ResponseChangeStatus: string,
+    // Response code for the operation.
+    ResponseCode: string,
+    // Timestamp when the managed zone was created.
+    ResponseManagedZoneCreationTime: datetime,
+    // Description of the managed zone returned in the response.
+    ResponseManagedZoneDescription: string,
+    // DNS name of the managed zone returned in the response.
+    ResponseManagedZoneDnsName: string,
+    // Fingerprint for detecting changes in the managed zone.
+    ResponseManagedZoneFingerprint: string,
+    // Unique identifier for the managed zone.
+    ResponseManagedZoneId: string,
+    // Name of the managed zone returned in the response.
+    ResponseManagedZoneName: string,
+    // List of name servers associated with the managed zone.
+    ResponseManagedZoneNameServers: string,
+    // The total number of resource record sets (RRsets) within a managed zone.
+    ResponseManagedZoneRrsetCount: string,
+    // Visibility setting (public/private) of the managed zone.
+    ResponseManagedZoneVisibility: string,
+    // A unique identifier for the DNS operation performed.
+    ResponseOperationId: string,
+    // The timestamp when the DNS operation started.
+    ResponseOperationStartTime: datetime,
+    // The status of the DNS operation
+    ResponseOperationStatus: string,
+    // The type of DNS operation executed (e.g., create, update, delete).
+    ResponseOperationType: string,
+    // The user or service account that performed the DNS operation.
+    ResponseOperationUser: string,
+    // The new value after an operation modifies a DNS managed zone.
+    ResponseOpZoneContextNewValue: string,
+    // The previous value before an operation modified the DNS managed zone.
+    ResponseOpZoneContextOldValue: string,
+    // Type of response returned from the API.
+    ResponseType: string,
+    // Measures the latency of the request to Google Cloud DNS.
+    ServerLatency: string,
+    // Name of the Google Cloud service processing the request.
+    ServiceName: string,
+    // Log severity level (e.g., INFO, WARNING, ERROR).
+    Severity: string,
+    // IP address from which the query originated.
+    SourceIP: string,
+    // The originating network of the DNS request.
+    SourceNetwork: string,
+    // The type of agent the event was collected by. For example, `OpsManager` for Windows agent, either direct connect or Operations Manager, `Linux` for all Linux agents, or `Azure` for Azure Diagnostics
+    SourceSystem: string,
+    // HTTP status code returned for the request.
+    StatusCode: string,
+    // The Log Analytics workspace ID
+    TenantId: string,
+    // The timestamp when the log entry was created.
+    TimeGenerated: datetime,
+    // Timestamp when the log entry was recorded.
+    Timestamp: datetime,
+    // The name of the table
+    Type: string,
+    // Compute Engine VM instance ID.
+    VmInstanceId: string,
+    // The VM instance ID (if applicable) associated with the request.
+    VmInstanceIdString: string,
+    // Compute Engine VM instance name.
+    VmInstanceName: string,
+    // Google Cloud project ID of the network from which the query was sent.
+    VmProjectId: string,
+    // Name of the VM zone from which the query originated.
+    VmZoneName: string
+)

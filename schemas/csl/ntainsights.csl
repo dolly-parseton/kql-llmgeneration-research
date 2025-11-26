@@ -1,0 +1,68 @@
+// Schema for NTAInsights
+//
+// Description:
+//   Traffic Analytics insights are provided for flow data which shows anomalies in data pattern.
+//
+// Table Attributes:
+//   resource_types: -
+//   categories: Network
+//   solutions: LogManagement
+//   basic_log: false
+//   ingestion_time_transformation: true
+//   sample_queries: -
+//
+// Generated from Microsoft Learn documentation
+// Generated at: 2025-11-24T13:31:40.662339Z
+
+.create-merge table NTAInsights (
+    // A ternary series containing (+1, -1, 0) marking up/down/no anomaly respectively.
+    AdFlag: real,
+    // Anomaly score.
+    AdScore: real,
+    // Type of data aggregation - 1 for short aggregation and 2 for long aggregation.
+    AggregationType: string,
+    // The record size in bytes
+    _BilledSize: real,
+    // Data points for aggregated data.
+    DataPoints: string,
+    // The considered traffic is Allowed/Denied/All.
+    FlowStatus: string,
+    // Resource ID for the resource for which data is aggregated
+    InsightsResourceId: string,
+    // End time of the data insights processing interval.
+    IntervalEnd: datetime,
+    // Start time of the data insights processing interval.
+    IntervalStart: datetime,
+    // Specifies whether ingesting the data is billable. When _IsBillable is `false` ingestion isn't billed to your Azure account
+    _IsBillable: string,
+    // The number of hours after whichthe data repeats itself.
+    Periodicity: real,
+    // Pivot type for insights aggregation.
+    PivotType: string,
+    // The time when periodicty is calculated.
+    ProcessingTime: datetime,
+    // Region of Vnet flow logs.
+    Region: string,
+    // Schema version.
+    SchemaVersion: string,
+    // An incremental value to represent the last aggregated series.
+    SeriesNumber: real,
+    // The type of agent the event was collected by. For example, `OpsManager` for Windows agent, either direct connect or Operations Manager, `Linux` for all Linux agents, or `Azure` for Azure Diagnostics
+    SourceSystem: string,
+    // Subtype for the insights logs.
+    SubType: string,
+    // The Log Analytics workspace ID
+    TenantId: string,
+    // The time when the data gets ingested into the Log Analytics Workspace.
+    TimeGenerated: datetime,
+    // Time when the anomaly has occured in data pattern.
+    TrafficTime: datetime,
+    // The actual traffic volume in the time period.
+    TrafficVolumeActual: real,
+    // The predicted value of the series, according to the decomposition per the anomaly calculation algorithm.
+    TrafficVolumeBaseline: real,
+    // The aggregated values represent Flows/Bytes/Packets.
+    TrafficVolumeUnit: string,
+    // The name of the table
+    Type: string
+)

@@ -1,0 +1,57 @@
+{
+  "name": "geo_point_buffer()",
+  "category": "scalar_function",
+  "description": "Calculates polygon that contains all points within the given radius of the point on Earth.",
+  "syntax": {
+    "pattern": "geo_point_buffer(`longitude`, latitude, radius, tolerance)",
+    "input_type": "varies",
+    "output_type": "dynamic"
+  },
+  "parameters": [
+    {
+      "name": "longitude",
+      "type": "real",
+      "required": true,
+      "description": "Geospatial coordinate longitude value in degrees. Valid value is a real number and in the range [-180, +180]."
+    },
+    {
+      "name": "latitude",
+      "type": "real",
+      "required": true,
+      "description": "Geospatial coordinate latitude value in degrees. Valid value is a real number and in the range [-90, +90]."
+    },
+    {
+      "name": "radius",
+      "type": "real",
+      "required": true,
+      "description": "Buffer radius in meters. Valid value must be positive."
+    },
+    {
+      "name": "tolerance",
+      "type": "real",
+      "required": false,
+      "description": "Defines the tolerance in meters that determines how much a polygon can deviate from the ideal radius. If unspecified, the default value `10` is used. Tolerance should be no lower than 0.0001% of the radius. Specifying tolerance bigger than radius lowers the tolerance to biggest possible value below the radius."
+    }
+  ],
+  "related_entities": [],
+  "common_patterns": [
+    "Calculates polygon around input point with specified radius",
+    "Handles invalid coordinates or radius by returning null result",
+    "Uses WGS-84 coordinate reference system"
+  ],
+  "examples": [
+    {
+      "code": "print buffer = geo_point_buffer(-115.1745008278, 36.1497251277, 20000)"
+    },
+    {
+      "code": "datatable(longitude:real, latitude:real, radius:real)\n[\n    real(-80.3212217992616), 25.268683367546604, 5000,\n    real(-80.81717403605833), 24.82658441221962, 3000\n]\n| project buffer = geo_point_buffer(longitude, latitude, radius)\n| summarize polygons = make_list(buffer)\n| project result = geo_union_polygons_array(polygons)"
+    },
+    {
+      "code": "print result = isnull(geo_point_buffer(200, 1,0.1))"
+    },
+    {
+      "code": "print result = isnull(geo_point_buffer(10, 10, -1))"
+    }
+  ],
+  "source_file": "geo-point-buffer-function.md"
+}

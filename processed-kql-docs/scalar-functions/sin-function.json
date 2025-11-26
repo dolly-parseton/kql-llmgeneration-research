@@ -1,0 +1,26 @@
+{
+  "name": "sin()",
+  "category": "scalar_function",
+  "description": "Returns the sine function value of the specified angle. The angle is specified in radians.",
+  "syntax": {
+    "pattern": "sin( number )",
+    "input_type": "real",
+    "output_type": "real"
+  },
+  "parameters": [
+    {
+      "name": "number",
+      "type": "real",
+      "required": true,
+      "description": "The value in radians for which to calculate the sine."
+    }
+  ],
+  "related_entities": [],
+  "common_patterns": [],
+  "examples": [
+    {
+      "code": "print sin(1)"
+    }
+  ],
+  "source_file": "sin-function.md"
+}

@@ -1,0 +1,28 @@
+{
+  "name": "atan()",
+  "category": "scalar_function",
+  "description": "Returns the angle whose tangent is the specified number. This is the inverse operation of tan().",
+  "syntax": {
+    "pattern": "atan(`x`)",
+    "input_type": "real",
+    "output_type": "real"
+  },
+  "parameters": [
+    {
+      "name": "x",
+      "type": "real",
+      "required": true,
+      "description": "The number used to calculate the arc tangent."
+    }
+  ],
+  "related_entities": [
+    "tan()"
+  ],
+  "common_patterns": [],
+  "examples": [
+    {
+      "code": "atan(0.5)"
+    }
+  ],
+  "source_file": "atan-function.md"
+}

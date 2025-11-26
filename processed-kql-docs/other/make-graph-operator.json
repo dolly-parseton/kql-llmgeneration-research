@@ -1,0 +1,93 @@
+{
+  "name": "make-graph operator",
+  "category": "other",
+  "description": "The `make-graph` operator builds a graph structure from tabular inputs of edges and nodes.",
+  "syntax": {
+    "pattern": "*Edges* `|` `make-graph` *SourceNodeId* `-->` *TargetNodeId* [ `with` *Nodes1* `on` *NodeId1* [`,` *Nodes2* `on` *NodeId2* ]] | *Edges* `|` `make-graph` *SourceNodeId* `-->` *TargetNodeId* [ `with_node_id=` *NodeIdPropertyName* ] | *Edges* `|` `make-graph` *SourceNodeId* `-->` *TargetNodeId* [ `with` *Nodes1* `on` *NodeId1* [`,` *Nodes2* `on` *NodeId2* ]] `partitioned-by` *PartitionColumn* `(` *GraphOperator* `)`",
+    "input_type": "table",
+    "output_type": "graph"
+  },
+  "parameters": [
+    {
+      "name": "Edges",
+      "type": "string",
+      "required": true,
+      "description": "The tabular source containing the edges of the graph, each row represents an edge in the graph."
+    },
+    {
+      "name": "SourceNodeId",
+      "type": "string",
+      "required": true,
+      "description": "The column in *Edges* with the source node IDs of the edges."
+    },
+    {
+      "name": "TargetNodeId",
+      "type": "string",
+      "required": true,
+      "description": "The column in *Edges* with the target node IDs of the edges."
+    },
+    {
+      "name": "Nodes1",
+      "type": "string",
+      "required": false,
+      "description": "The tabular expressions containing the properties of the nodes in the graph."
+    },
+    {
+      "name": "Nodes2",
+      "type": "string",
+      "required": false,
+      "description": "The tabular expressions containing the properties of the nodes in the graph."
+    },
+    {
+      "name": "NodeId1",
+      "type": "string",
+      "required": false,
+      "description": "The corresponding columns with the node IDs in *Nodes1*, *Nodes2* respectively."
+    },
+    {
+      "name": "NodeId2",
+      "type": "string",
+      "required": false,
+      "description": "The corresponding columns with the node IDs in *Nodes1*, *Nodes2* respectively."
+    },
+    {
+      "name": "NodeIdPropertyName",
+      "type": "string",
+      "required": false,
+      "description": "The name of the property for node ID on the nodes of the graph."
+    },
+    {
+      "name": "PartitionColumn",
+      "type": "string",
+      "required": false,
+      "description": "The column to partition the graph by. Creates separate graphs for each unique value in this column."
+    },
+    {
+      "name": "GraphOperator",
+      "type": "string",
+      "required": false,
+      "description": "The graph operator to apply to each partitioned graph."
+    }
+  ],
+  "related_entities": [
+    "graph-match operator",
+    "Graph operators"
+  ],
+  "common_patterns": [
+    "Edges and nodes graph",
+    "Default node identifier",
+    "Partitioned graph"
+  ],
+  "examples": [
+    {
+      "code": "let nodes = datatable(name:string, type:string, age:int) \n[ \n  \"Alice\", \"Person\", 23,  \n  \"Bob\", \"Person\", 31,  \n  \"Eve\", \"Person\", 17,  \n  \"Mallory\", \"Person\", 29,  \n  \"Trent\", \"System\", 99 \n]; \nlet edges = datatable(Source:string, Destination:string, edge_type:string) \n[ \n  \"Alice\", \"Bob\", \"communicatesWith\",  \n  \"Alice\", \"Trent\", \"trusts\",  \n  \"Bob\", \"Trent\", \"hasPermission\",  \n  \"Eve\", \"Alice\", \"attacks\",  \n  \"Mallory\", \"Alice\", \"attacks\",  \n  \"Mallory\", \"Bob\", \"attacks\"  \n]; \nedges \n| make-graph Source --> Destination with nodes on name \n| graph-match (mallory)-[attacks]->(compromised)-[hasPermission]->(trent) \n  where mallory.name == \"Mallory\" and trent.name == \"Trent\" and attacks.edge_type == \"attacks\" and hasPermission.edge_type == \"hasPermission\" \n  project Attacker = mallory.name, Compromised = compromised.name, System = trent.name"
+    },
+    {
+      "code": "let edges = datatable(source:string, destination:string, edge_type:string) \n[ \n  \"Alice\", \"Bob\", \"communicatesWith\",  \n  \"Alice\", \"Trent\", \"trusts\",  \n  \"Bob\", \"Trent\", \"hasPermission\",  \n  \"Eve\", \"Alice\", \"attacks\",  \n  \"Mallory\", \"Alice\", \"attacks\",  \n  \"Mallory\", \"Bob\", \"attacks\"  \n]; \nedges \n| make-graph source --> destination with_node_id=name\n| graph-match (mallory)-[attacks]->(compromised)-[hasPermission]->(trent) \n  where mallory.name == \"Mallory\" and trent.name == \"Trent\" and attacks.edge_type == \"attacks\" and hasPermission.edge_type == \"hasPermission\" \n  project Attacker = mallory.name, Compromised = compromised.name, System = trent.name"
+    },
+    {
+      "code": "// Nodes table representing users across multiple tenants (organizations)\nlet nodes = datatable(userId:string, tenantId:string, name:string, department:string, role:string, location:dynamic) \n[\n    // Tenant: CompanyA - San Francisco Bay Area\n    \"u001\", \"CompanyA\", \"Alice Johnson\", \"Engineering\", \"Senior Developer\", dynamic({\"type\": \"Point\", \"coordinates\": [-122.4194, 37.7749]}),\n    \"u002\", \"CompanyA\", \"Bob Smith\", \"Engineering\", \"Team Lead\", dynamic({\"type\": \"Point\", \"coordinates\": [-122.4094, 37.7849]}),\n    \"u003\", \"CompanyA\", \"Charlie Black\", \"Marketing\", \"Manager\", dynamic({\"type\": \"Point\", \"coordinates\": [-122.4294, 37.7649]}),\n    \"u004\", \"CompanyA\", \"Diana Finch\", \"HR\", \"Director\", dynamic({\"type\": \"Point\", \"coordinates\": [-122.3994, 37.7949]}),\n    \"u005\", \"CompanyA\", \"Eve Wilson\", \"Engineering\", \"Junior Developer\", dynamic({\"type\": \"Point\", \"coordinates\": [-122.4394, 37.7549]}),\n    // Tenant: CompanyB - New York Area  \n    \"u006\", \"CompanyB\", \"Frank Miller\", \"Sales\", \"Account Manager\", dynamic({\"type\": \"Point\", \"coordinates\": [-74.0060, 40.7128]}),\n    \"u007\", \"CompanyB\", \"Grace Lee\", \"Engineering\", \"Senior Developer\", dynamic({\"type\": \"Point\", \"coordinates\": [-74.0160, 40.7228]}),\n    \"u008\", \"CompanyB\", \"Henry Davis\", \"Marketing\", \"Specialist\", dynamic({\"type\": \"Point\", \"coordinates\": [-73.9960, 40.7028]}),\n    \"u009\", \"CompanyB\", \"Ivy Chen\", \"Engineering\", \"Team Lead\", dynamic({\"type\": \"Point\", \"coordinates\": [-74.0260, 40.7328]}),\n    \"u010\", \"CompanyB\", \"Jack Thompson\", \"Operations\", \"Manager\", dynamic({\"type\": \"Point\", \"coordinates\": [-73.9860, 40.6928]}),\n    // Tenant: CompanyC - Austin Area\n    \"u011\", \"CompanyC\", \"Kate Anderson\", \"Finance\", \"Analyst\", dynamic({\"type\": \"Point\", \"coordinates\": [-97.7431, 30.2672]}),\n    \"u012\", \"CompanyC\", \"Liam Murphy\", \"Engineering\", \"Architect\", dynamic({\"type\": \"Point\", \"coordinates\": [-97.7331, 30.2772]}),\n    \"u013\", \"CompanyC\", \"Maya Patel\", \"Product\", \"Manager\", dynamic({\"type\": \"Point\", \"coordinates\": [-97.7531, 30.2572]}),\n    \"u014\", \"CompanyC\", \"Noah Garcia\", \"Engineering\", \"Developer\", dynamic({\"type\": \"Point\", \"coordinates\": [-97.7631, 30.2472]}),\n    \"u015\", \"CompanyC\", \"Olivia Rodriguez\", \"Marketing\", \"Director\", dynamic({\"type\": \"Point\", \"coordinates\": [-97.7231, 30.2872]})\n];\n// Edges table representing relationships/interactions between users\nlet edges = datatable(sourceUserId:string, targetUserId:string, tenantId:string, relationshipType:string, strength:int)\n[\n    // CompanyA relationships\n    \"u001\", \"u002\", \"CompanyA\", \"reportsTo\", 9,\n    \"u005\", \"u002\", \"CompanyA\", \"reportsTo\", 8,\n    \"u002\", \"u003\", \"CompanyA\", \"collaborates\", 6,\n    \"u001\", \"u005\", \"CompanyA\", \"mentors\", 7,\n    \"u003\", \"u004\", \"CompanyA\", \"collaborates\", 5,\n    \"u001\", \"u003\", \"CompanyA\", \"communicates\", 4,\n    // CompanyB relationships\n    \"u007\", \"u009\", \"CompanyB\", \"reportsTo\", 9,\n    \"u006\", \"u010\", \"CompanyB\", \"reportsTo\", 8,\n    \"u008\", \"u006\", \"CompanyB\", \"collaborates\", 6,\n    \"u009\", \"u010\", \"CompanyB\", \"communicates\", 5,\n    \"u007\", \"u008\", \"CompanyB\", \"mentors\", 7,\n    \"u006\", \"u007\", \"CompanyB\", \"collaborates\", 6,\n    // CompanyC relationships  \n    \"u014\", \"u012\", \"CompanyC\", \"reportsTo\", 9,\n    \"u012\", \"u013\", \"CompanyC\", \"collaborates\", 7,\n    \"u011\", \"u013\", \"CompanyC\", \"collaborates\", 6,\n    \"u013\", \"u015\", \"CompanyC\", \"reportsTo\", 8,\n    \"u012\", \"u015\", \"CompanyC\", \"communicates\", 5,\n    \"u011\", \"u014\", \"CompanyC\", \"mentors\", 6\n];\nedges\n| make-graph sourceUserId --> targetUserId with nodes on userId partitioned-by tenantId (\n    graph-match cycles=none (n1)-[e*2..4]->(n2)\n        where n1.userId != n2.userId and all(e, relationshipType == \"collaborates\") and\n            geo_distance_2points(todouble(n1.location.coordinates[0]), todouble(n1.location.coordinates[1]),\n                             todouble(n2.location.coordinates[0]), todouble(n2.location.coordinates[1])) < 10000\n        project Start = strcat(n1.name, \" (\", n1.tenantId, \")\"), Tenants = map(e, tenantId), End = strcat(n2.name, \" (\", n2.tenantId, \")\")\n)"
+    }
+  ],
+  "source_file": "make-graph-operator.md"
+}

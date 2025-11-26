@@ -1,0 +1,60 @@
+{
+  "name": "graph-shortest-paths",
+  "category": "tabular_operator",
+  "description": "The `graph-shortest-paths` operator finds the shortest paths between a set of source nodes and a set of target nodes in a graph and returns a table with the results.",
+  "syntax": {
+    "pattern": "*G* | graph-shortest-paths [output = *OutputOption*] *Pattern* where *Predicate* project [*ColumnName* =] *Expression* [, ...]",
+    "input_type": "table",
+    "output_type": "table"
+  },
+  "parameters": [
+    {
+      "name": "G",
+      "type": "string",
+      "required": true,
+      "description": "The graph source, typically the output from a `make-graph` operation."
+    },
+    {
+      "name": "Pattern",
+      "type": "string",
+      "required": true,
+      "description": "A [path pattern](#path-pattern-notation) that describes the path to find. Patterns must include at least one variable length edge and can't contain multiple sequences."
+    },
+    {
+      "name": "Predicate",
+      "type": "expression",
+      "required": false,
+      "description": "A boolean expression that consists of properties of named variables in the pattern and constants."
+    },
+    {
+      "name": "Expression",
+      "type": "expression",
+      "required": true,
+      "description": "A scalar expression that defines the output row for each found path, using constants and references to properties of named variables in the pattern."
+    },
+    {
+      "name": "OutputOption",
+      "type": "string",
+      "required": false,
+      "description": "Specifies the search output as `any` (default) or `all`. Output is specified as `any` for a single shortest path per source/target pair and `all` for all shortest paths of equal minimum length."
+    }
+  ],
+  "related_entities": [
+    "make-graph operator",
+    "graph-function"
+  ],
+  "common_patterns": [
+    "Used with make-graph operator to find shortest paths in a graph",
+    "Supports variable length edges with min..max notation",
+    "Returns tabular results with path information"
+  ],
+  "examples": [
+    {
+      "code": "let connections = datatable(from_station:string, to_station:string, line:string) \n[ \n  \"Central\", \"North\", \"red\",\n  \"North\", \"Central\", \"red\", \n  \"Central\", \"South\",  \"red\", \n  \"South\", \"Central\",  \"red\", \n  \"South\", \"South-West\", \"red\", \n  \"South-West\", \"South\", \"red\", \n  \"South-West\", \"West\", \"red\", \n  \"West\", \"South-West\", \"red\", \n  \"Central\", \"East\", \"blue\", \n  \"East\", \"Central\", \"blue\", \n  \"Central\", \"West\", \"blue\",\n  \"West\", \"Central\", \"blue\",\n]; \nconnections \n| make-graph from_station --> to_station with_node_id=station\n| graph-shortest-paths (start)-[connections*1..5]->(destination)\n  where start.station == \"South-West\" and destination.station == \"North\"\n  project from = start.station, path = map(connections, to_station), line = map(connections, line), to = destination.station"
+    },
+    {
+      "code": "let connections = datatable(from_station:string, to_station:string, line:string) \n[ \n  \"Central\", \"North\", \"red\",\n  \"North\", \"Central\", \"red\", \n  \"Central\", \"South\",  \"red\", \n  \"South\", \"Central\",  \"red\", \n  \"South\", \"South-West\", \"red\", \n  \"South-West\", \"South\", \"red\", \n  \"South-West\", \"West\", \"red\", \n  \"West\", \"South-West\", \"red\", \n  \"Central\", \"East\", \"blue\", \n  \"East\", \"Central\", \"blue\", \n  \"Central\", \"West\", \"blue\",\n  \"West\", \"Central\", \"blue\",\n]; \nconnections \n| make-graph from_station --> to_station with_node_id=station\n| graph-shortest-paths output=all (start)-[connections*1..5]->(destination)\n  where start.station == \"South-West\" and destination.station == \"North\"\n  project from = start.station, path = map(connections, to_station), line = map(connections, line), to = destination.station"
+    }
+  ],
+  "source_file": "graph-shortest-paths-operator.md"
+}

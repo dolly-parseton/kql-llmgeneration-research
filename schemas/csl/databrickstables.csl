@@ -1,0 +1,41 @@
+// Schema for DatabricksTables
+//
+// Description:
+//   Attribute | Value
+//
+// Table Attributes:
+//   resource_types: microsoft.databricks/workspaces
+//   categories: Azure Resources
+//   solutions: LogManagement
+//   basic_log: false
+//   ingestion_time_transformation: false
+//   sample_queries: -
+//
+// Generated from Microsoft Learn documentation
+// Generated at: 2025-11-24T13:31:40.597713Z
+
+.create-merge table DatabricksTables (
+    ActionName: string,
+    // The record size in bytes
+    _BilledSize: real,
+    Category: string,
+    Identity: string,
+    // Specifies whether ingesting the data is billable. When _IsBillable is `false` ingestion isn't billed to your Azure account
+    _IsBillable: string,
+    LogId: string,
+    OperationName: string,
+    OperationVersion: string,
+    RequestId: string,
+    RequestParams: string,
+    ResourceId: string,
+    Response: string,
+    ServiceName: string,
+    SessionId: string,
+    SourceIPAddress: string,
+    // The type of agent the event was collected by. For example, `OpsManager` for Windows agent, either direct connect or Operations Manager, `Linux` for all Linux agents, or `Azure` for Azure Diagnostics
+    SourceSystem: string,
+    TimeGenerated: datetime,
+    // The name of the table
+    Type: string,
+    UserAgent: string
+)

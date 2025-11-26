@@ -1,0 +1,57 @@
+// Schema for Event
+//
+// Description:
+//   Events from Windows Event Log on Windows computers using the Log Analytics agent.
+//
+// Table Attributes:
+//   resource_types: microsoft.operationalinsights/workspaces,
+//
+// Generated from Microsoft Learn documentation
+// Generated at: 2025-11-24T13:31:40.614313Z
+
+.create-merge table Event (
+    // Azure deployment ID of the cloud service the log belongs to. Only populated when events are collected using Azure Diagnostics agent and collected from Azure storage.
+    AzureDeploymentID: string,
+    // The record size in bytes
+    _BilledSize: real,
+    // Name of the computer that the event was collected from.
+    Computer: string,
+    // Category of the event.
+    EventCategory: int,
+    // All event data in raw format.
+    EventData: string,
+    // Number of the event.
+    EventID: int,
+    // Severity of the event in numeric form.
+    EventLevel: int,
+    // Severity of the event in text form.
+    EventLevelName: string,
+    // Name of the event log that the event was collected from.
+    EventLog: string,
+    // Specifies whether ingesting the data is billable. When _IsBillable is `false` ingestion isn't billed to your Azure account
+    _IsBillable: string,
+    // Name of the management group for System Center Operations Manager agents. For other agents this value is AOI-<workspace ID>
+    ManagementGroupName: string,
+    // Event message for the different Languages. The language is defined by the LCID attribute.
+    Message: string,
+    // Event parameter values in XML format.
+    ParameterXml: string,
+    // Event description with parameter values.
+    RenderedDescription: string,
+    // A unique identifier for the resource that the record is associated with
+    _ResourceId: string,
+    // Role of the cloud service the log belongs to. Only populated when events are collected using Azure Diagnostics agent and collected from Azure storage.
+    Role: string,
+    // Source of the event.
+    Source: string,
+    // The type of agent the event was collected by. For example, `OpsManager` for Windows agent, either direct connect or Operations Manager, `Linux` for all Linux agents, or `Azure` for Azure Diagnostics
+    SourceSystem: string,
+    // A unique identifier for the subscription that the record is associated with
+    _SubscriptionId: string,
+    // Date and time the record was created.
+    TimeGenerated: datetime,
+    // The name of the table
+    Type: string,
+    // User name of the account that logged the event.
+    UserName: string
+)

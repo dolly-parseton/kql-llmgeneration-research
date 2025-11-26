@@ -1,0 +1,30 @@
+{
+  "name": "unixtime_microseconds_todatetime()",
+  "category": "scalar_function",
+  "description": "Converts unix-epoch microseconds to UTC datetime.",
+  "syntax": {
+    "pattern": "unixtime_microseconds_todatetime(`*microseconds*`)",
+    "input_type": "real",
+    "output_type": "datetime"
+  },
+  "parameters": [
+    {
+      "name": "microseconds",
+      "type": "real",
+      "required": true,
+      "description": "The epoch timestamp in microseconds. A `datetime` value that occurs before the epoch time (1970-01-01 00:00:00) has a negative timestamp value."
+    }
+  ],
+  "related_entities": [
+    "unixtime_seconds_todatetime()",
+    "unixtime_milliseconds_todatetime()",
+    "unixtime_nanoseconds_todatetime()"
+  ],
+  "common_patterns": [],
+  "examples": [
+    {
+      "code": "print date_time = unixtime_microseconds_todatetime(1546300800000000)"
+    }
+  ],
+  "source_file": "unixtime-microseconds-todatetime-function.md"
+}

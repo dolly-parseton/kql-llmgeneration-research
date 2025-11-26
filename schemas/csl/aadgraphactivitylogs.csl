@@ -1,0 +1,92 @@
+// Schema for AADGraphActivityLogs
+//
+// Description:
+//   AAD Graph Activity Logs provide details of legacy API requests made to Azure Active Directory Graph for resources in the tenant.
+//
+// Table Attributes:
+//   resource_types: microsoft.azureadgraph/tenants
+//   categories: Audit, Security
+//   solutions: LogManagement
+//   basic_log: true
+//   ingestion_time_transformation: false
+//   sample_queries: true
+//
+// Generated from Microsoft Learn documentation
+// Generated at: 2025-11-24T13:31:40.519969Z
+
+.create-merge table AADGraphActivityLogs (
+    // The identifier of the tenant where the request was made.
+    AADTenantId: string,
+    // The type of actor making the request (e.g., User, Application).
+    ActorType: string,
+    // The API version of the operation.
+    ApiVersion: string,
+    // The identifier of the application making the request.
+    AppId: string,
+    // The record size in bytes
+    _BilledSize: real,
+    // The IP address of the caller making the request.
+    CallerIpAddress: string,
+    // The log category, e.g., AzureADGraphActivityLogs.
+    Category: string,
+    // The authentication method used by the client.
+    ClientAuthMethod: string,
+    // The identifier of the device used in the request.
+    DeviceId: string,
+    // The duration of the request in milliseconds.
+    DurationMs: int,
+    // The identity provider used during authentication.
+    IdentityProvider: string,
+    // Specifies whether ingesting the data is billable. When _IsBillable is `false` ingestion isn't billed to your Azure account
+    _IsBillable: string,
+    // The severity level of the event (e.g., Informational).
+    Level: string,
+    // The name of the region that served the request.
+    Location: string,
+    // The name of the operation performed on the resource.
+    OperationName: string,
+    // The identifier representing the request.
+    RequestId: string,
+    // The HTTP method used (e.g., GET, POST).
+    RequestMethod: string,
+    // The URI of the request sent to the AAD Graph API.
+    RequestUri: string,
+    // A unique identifier for the resource that the record is associated with
+    _ResourceId: string,
+    // The size of the response returned to the caller, in bytes.
+    ResponseSizeBytes: int,
+    // The HTTP status code returned in the response.
+    ResponseStatusCode: int,
+    // The HTTP response status or outcome of the operation.
+    ResultSignature: string,
+    // The roles assigned in the token claims.
+    Roles: string,
+    // The scopes included in the token claims.
+    Scopes: string,
+    // The identifier of the service principal making the request.
+    ServicePrincipalId: string,
+    // The session identifier from the request context.
+    SessionId: string,
+    // The identifier representing the sign-in activity.
+    SignInActivityId: string,
+    // The type of agent the event was collected by. For example, `OpsManager` for Windows agent, either direct connect or Operations Manager, `Linux` for all Linux agents, or `Azure` for Azure Diagnostics
+    SourceSystem: string,
+    // A unique identifier for the subscription that the record is associated with
+    _SubscriptionId: string,
+    // The Log Analytics workspace ID
+    TenantId: string,
+    // The date and time the request was received.
+    TimeGenerated: datetime,
+    // The timestamp when the request was made.
+    TimeRequested: datetime,
+    // The timestamp when the token was issued.
+    TokenIssuedAt: datetime,
+    // The name of the table
+    Type: string,
+    // The user agent string provided by the client.
+    UserAgent: string,
+    // The identifier of the user making the request.
+    UserId: string,
+    // The WIDs from the token claims.
+    Wids: string
+)

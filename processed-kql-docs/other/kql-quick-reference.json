@@ -1,0 +1,19 @@
+{
+  "name": "KQL quick reference",
+  "category": "other",
+  "description": "Learn how to use KQL functions like `where`, `summarize`, and `render` with syntax examples to streamline your data queries.",
+  "syntax": {
+    "pattern": "",
+    "input_type": "",
+    "output_type": ""
+  },
+  "parameters": [],
+  "related_entities": [
+    "where",
+    "summarize",
+    "render"
+  ],
+  "common_patterns": [],
+  "examples": [],
+  "source_file": "kql-quick-reference.md"
+}

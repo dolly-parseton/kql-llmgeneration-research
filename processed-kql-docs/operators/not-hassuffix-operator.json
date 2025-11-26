@@ -1,0 +1,45 @@
+{
+  "name": "!hassuffix operator",
+  "category": "tabular_operator",
+  "description": "Filters a record set for data that doesn't have a case-insensitive ending string. !hassuffix returns true if there's no term inside string column ending with the specified string expression.",
+  "syntax": {
+    "pattern": "*T* | where *column* !hassuffix (*expression*)",
+    "input_type": "table",
+    "output_type": "table"
+  },
+  "parameters": [
+    {
+      "name": "T",
+      "type": "string",
+      "required": true,
+      "description": "The tabular input whose records are to be filtered."
+    },
+    {
+      "name": "column",
+      "type": "string",
+      "required": true,
+      "description": "The column by which to filter."
+    },
+    {
+      "name": "expression",
+      "type": "scalar",
+      "required": true,
+      "description": "The scalar or literal expression for which to search."
+    }
+  ],
+  "related_entities": [
+    "hassuffix",
+    "!hassuffix_cs",
+    "!endswith"
+  ],
+  "common_patterns": [
+    "Used to filter records where a string column does not end with a specified suffix (case-insensitive)",
+    "Performance is comparable to !endswith but with different semantics"
+  ],
+  "examples": [
+    {
+      "code": "StormEvents\n| summarize event_count=count() by State\n| where State !hassuffix \"A\"\n| where event_count > 2000\n| project State, event_count"
+    }
+  ],
+  "source_file": "not-hassuffix-operator.md"
+}

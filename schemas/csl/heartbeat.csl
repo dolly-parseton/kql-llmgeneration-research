@@ -1,0 +1,75 @@
+// Schema for Heartbeat
+//
+// Description:
+//   Records logged by Log Analytics agents once per minute to report on agent health.
+//
+// Table Attributes:
+//   resource_types: microsoft.compute/virtualmachines,
+//
+// Generated from Microsoft Learn documentation
+// Generated at: 2025-11-24T13:31:40.628477Z
+
+.create-merge table Heartbeat (
+    // The record size in bytes
+    _BilledSize: real,
+    // Value is Direct Agent SCOM Agent or SCOM Management Server.
+    Category: string,
+    // Computer name
+    Computer: string,
+    // Environment that hosts the computer: Azure or Non-Azure
+    ComputerEnvironment: string,
+    // IP address of the computer. Note that public IP is used
+    ComputerIP: string,
+    // The list of private IP addresses of the computer.
+    ComputerPrivateIPs: dynamic,
+    // Specifies whether ingesting the data is billable. When _IsBillable is `false` ingestion isn't billed to your Azure account
+    _IsBillable: string,
+    // If Log Analytics gateway is installed value is true otherwise value is false.
+    IsGatewayInstalled: bool,
+    // Name of Operations Manager management group.
+    ManagementGroupName: string,
+    // Operating system major version.
+    OSMajorVersion: string,
+    // Operating system minor version.
+    OSMinorVersion: string,
+    // Name of OS.
+    OSName: string,
+    // Type of OS. Possible values are Windows or Linux.
+    OSType: string,
+    // Geographic location where computer is deployed.
+    RemoteIPCountry: string,
+    // Latitude of computer's geographic location.
+    RemoteIPLatitude: real,
+    // Longitude of computer's geographic location.
+    RemoteIPLongitude: real,
+    // Resource group name of the Azure resource running the agent.
+    Resource: string,
+    // Resource name of the Azure resource running the agent.
+    ResourceGroup: string,
+    // Resource ID of the Azure resource running the agent. Retained for for backward compatibility. _ResourceId should be used.
+    ResourceId: string,
+    // A unique identifier for the resource that the record is associated with
+    _ResourceId: string,
+    // Resource provider of the Azure resource running the agent
+    ResourceProvider: string,
+    // Type of the Azure resource running the agent. Examples include virtualmachines or managedclusters.
+    ResourceType: string,
+    // Specfies how agent is connected to workspace. Possible values are Direct or SCManagementServer.
+    SCAgentChannel: string,
+    // List of solutions deployed on the agent at the moment when Heartbeat was issued.
+    Solutions: string,
+    // The type of agent the event was collected by. For example, `OpsManager` for Windows agent, either direct connect or Operations Manager, `Linux` for all Linux agents, or `Azure` for Azure Diagnostics
+    SourceSystem: string,
+    // Subscription ID of the Azure resource running the agent
+    SubscriptionId: string,
+    // A unique identifier for the subscription that the record is associated with
+    _SubscriptionId: string,
+    // Date and time the record was created.
+    TimeGenerated: datetime,
+    // The name of the table
+    Type: string,
+    // Version of the agent.
+    Version: string,
+    // Unique identifier of the virtual machine.
+    VMUUID: string
+)

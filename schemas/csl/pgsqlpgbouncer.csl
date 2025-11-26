@@ -1,0 +1,40 @@
+// Schema for PGSQLPgBouncer
+//
+// Description:
+//   PgBouncer logs of an Azure Database for PostgreSQL Flexible Server.
+//
+// Table Attributes:
+//   resource_types: microsoft.dbforpostgresql/flexibleservers
+//   categories: Audit, Azure Resources
+//   solutions: LogManagement
+//   basic_log: false
+//   ingestion_time_transformation: false
+//   sample_queries: true
+//
+// Generated from Microsoft Learn documentation
+// Generated at: 2025-11-24T13:31:40.670606Z
+
+.create-merge table PGSQLPgBouncer (
+    // The record size in bytes
+    _BilledSize: real,
+    // Specifies whether ingesting the data is billable. When _IsBillable is `false` ingestion isn't billed to your Azure account
+    _IsBillable: string,
+    // Location of PG server.
+    Location: string,
+    // Log level, Error or Informational.
+    LogLevel: string,
+    // Message from PG Bouncer log.
+    Message: string,
+    // A unique identifier for the resource that the record is associated with
+    _ResourceId: string,
+    // The type of agent the event was collected by. For example, `OpsManager` for Windows agent, either direct connect or Operations Manager, `Linux` for all Linux agents, or `Azure` for Azure Diagnostics
+    SourceSystem: string,
+    // A unique identifier for the subscription that the record is associated with
+    _SubscriptionId: string,
+    // The Log Analytics workspace ID
+    TenantId: string,
+    // The timestamp (UTC) of when the log was generated.
+    TimeGenerated: datetime,
+    // The name of the table
+    Type: string
+)

@@ -1,0 +1,46 @@
+{
+  "name": "Restrict statement",
+  "category": "other",
+  "description": "The restrict statement limits the set of table/view entities which are visible to query statements that follow it. It is primarily used for middle-tier applications that accept queries from users and want to apply a row-level security mechanism over those queries.",
+  "syntax": {
+    "pattern": "restrict access to (EntitySpecifiers)",
+    "input_type": "varies",
+    "output_type": "varies"
+  },
+  "parameters": [
+    {
+      "name": "EntitySpecifiers",
+      "type": "string",
+      "required": true,
+      "description": "One or more comma-separated entity specifiers. The possible values are: - An identifier defined by a let statement as a tabular view - A table or function reference, similar to one used by a union statement - A pattern defined by a pattern declaration"
+    }
+  ],
+  "related_entities": [
+    "let statement",
+    "table",
+    "function"
+  ],
+  "common_patterns": [
+    "Used in middle-tier applications for row-level security",
+    "Can be used to restrict access to entities in another database or cluster",
+    "Prefixes user queries with logical models"
+  ],
+  "examples": [
+    {
+      "code": "// Limit access to 'Test' let statement only\nlet Test = () { print x=1 };\nrestrict access to (Test);"
+    },
+    {
+      "code": "// Assuming the database that the query uses has table Table1 and Func1 defined in the metadata, \n// and other database 'DB2' has Table2 defined in the metadata\n\nrestrict access to (database().Table1, database().Func1, database('DB2').Table2);"
+    },
+    {
+      "code": "let Test1 = () { print x=1 };\nlet Test2 = () { print y=1 };\nrestrict access to (*);\n// Now access is restricted to Test1, Test2 and no tables/functions are accessible.\n\n// Assuming the database that the query uses has table Table1 and Func1 defined in the metadata.\n// Assuming that database 'DB2' has table Table2 and Func2 defined in the metadata\nrestrict access to (database().*);\n// Now access is restricted to all tables/functions of the current database ('DB2' is not accessible).\n\n// Assuming the database that the query uses has table Table1 and Func1 defined in the metadata.\n// Assuming that database 'DB2' has table Table2 and Func2 defined in the metadata\nrestrict access to (database('DB2').*);\n// Now access is restricted to all tables/functions of the database 'DB2'"
+    },
+    {
+      "code": "// Assume the database has a single table, UserData,\n// with a column called UserID and other columns that hold\n// per-user private information.\n//\n// The middle-tier application generates the following statements.\n// Note that \"username@domain.com\" is something the middle-tier application\n// derives per-user as it authenticates the user.\nlet RestrictedData = view () { Data | where UserID == \"username@domain.com\" };\nrestrict access to (RestrictedData);\n// The rest of the query is something that the user types.\n// This part can only reference RestrictedData; attempting to reference Data\n// will fail.\nRestrictedData | summarize MonthlySalary=sum(Salary) by Year, Month"
+    },
+    {
+      "code": "// Restricting access to Table1 in the current database (database() called without parameters)\nrestrict access to (database().Table1);\nTable1 | count\n\n// Restricting access to Table1 in the current database and Table2 in database 'DB2'\nrestrict access to (database().Table1, database('DB2').Table2);\nunion \n    (Table1),\n    (database('DB2').Table2))\n| count\n\n// Restricting access to Test statement only\nlet Test = () { range x from 1 to 10 step 1 };\nrestrict access to (Test);\nTest\n \n// Assume that there is a table called Table1, Table2 in the database\nlet View1 = view () { Table1 | project Column1 };\nlet View2 = view () { Table2 | project Column1, Column2 };\nrestrict access to (View1, View2);\n \n// When those statements appear before the command - the next works\nlet View1 = view () { Table1 | project Column1 };\nlet View2 = view () { Table2 | project Column1, Column2 };\nrestrict access to (View1, View2);\nView1 |  count\n \n// When those statements appear before the command - the next access is not allowed\nlet View1 = view () { Table1 | project Column1 };\nlet View2 = view () { Table2 | project Column1, Column2 };\nrestrict access to (View1, View2);\nTable1 |  count"
+    }
+  ],
+  "source_file": "restrict-statement.md"
+}

@@ -1,0 +1,53 @@
+{
+  "name": "case()",
+  "category": "scalar_function",
+  "description": "Evaluates a list of predicates and returns the first result expression whose predicate is satisfied. If none of the predicates return true, the result of the else expression is returned.",
+  "syntax": {
+    "pattern": "case( predicate_1, then_1, [ predicate_2, then_2, ... ] else )",
+    "input_type": "varies",
+    "output_type": "varies"
+  },
+  "parameters": [
+    {
+      "name": "predicate_1",
+      "type": "bool",
+      "required": true,
+      "description": "An expression that evaluates to a boolean value."
+    },
+    {
+      "name": "then_1",
+      "type": "string",
+      "required": true,
+      "description": "An expression that gets evaluated and its value is returned from the function if predicate is the first predicate that evaluates to true."
+    },
+    {
+      "name": "predicate_2",
+      "type": "bool",
+      "required": false,
+      "description": "An expression that evaluates to a boolean value."
+    },
+    {
+      "name": "then_2",
+      "type": "string",
+      "required": false,
+      "description": "An expression that gets evaluated and its value is returned from the function if predicate is the first predicate that evaluates to true."
+    },
+    {
+      "name": "else",
+      "type": "string",
+      "required": true,
+      "description": "An expression that gets evaluated and its value is returned from the function if neither of the predicate_i evaluate to true."
+    }
+  ],
+  "related_entities": [],
+  "common_patterns": [
+    "Evaluates a list of predicates and returns the first result expression whose predicate is satisfied",
+    "If none of the predicates return true, the result of the else expression is returned"
+  ],
+  "examples": [
+    {
+      "code": "range Size from 1 to 15 step 2\n| extend bucket = case(Size <= 3, \"Small\", \n                       Size <= 10, \"Medium\", \n                       \"Large\")"
+    }
+  ],
+  "source_file": "case-function.md"
+}

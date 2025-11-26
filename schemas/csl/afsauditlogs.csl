@@ -1,0 +1,46 @@
+// Schema for AFSAuditLogs
+//
+// Description:
+//   This table contains audit logs retrieved from your Azure Managed Lustre filesystem resource. These logs capture all priviledged operations performed on each Azure Managed Lustre resource. They can be used to monitor events and configure alerts on your resource.
+//
+// Table Attributes:
+//   resource_types: microsoft.storagecache/amlfilesytems
+//   categories: Audit, Azure Resources
+//   solutions: LogManagement
+//   basic_log: true
+//   ingestion_time_transformation: true
+//   sample_queries: true
+//
+// Generated from Microsoft Learn documentation
+// Generated at: 2025-11-24T13:31:40.539432Z
+
+.create-merge table AFSAuditLogs (
+    // Internal identifier used for tracking.
+    ActivityId: string,
+    // The record size in bytes
+    _BilledSize: real,
+    // JSON structure that describes the identity of the user or application that performed the operation.
+    Identity: dynamic,
+    // Specifies whether ingesting the data is billable. When _IsBillable is `false` ingestion isn't billed to your Azure account
+    _IsBillable: string,
+    // The region of the resource associated with the event.
+    Location: string,
+    // The operation name for which the log entry was created.
+    OperationName: string,
+    // A unique identifier for the resource that the record is associated with
+    _ResourceId: string,
+    // Details about the result of the operation, if available.
+    ResultDescription: string,
+    // HTTP status of API request.
+    ResultSignature: int,
+    // The type of agent the event was collected by. For example, `OpsManager` for Windows agent, either direct connect or Operations Manager, `Linux` for all Linux agents, or `Azure` for Azure Diagnostics
+    SourceSystem: string,
+    // A unique identifier for the subscription that the record is associated with
+    _SubscriptionId: string,
+    // The Log Analytics workspace ID
+    TenantId: string,
+    // Timestamp (UTC) when the log was created.
+    TimeGenerated: datetime,
+    // The name of the table
+    Type: string
+)

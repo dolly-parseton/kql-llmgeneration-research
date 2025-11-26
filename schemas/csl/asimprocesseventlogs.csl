@@ -1,0 +1,300 @@
+// Schema for ASimProcessEventLogs
+//
+// Description:
+//   The Microsoft Sentinel process events normalized table stores events using the Process Event ASIM normalized schema associated with creation or termination of a process. Such events are reported by operating systems and security systems, such as EDR (End Point Detection and Response) systems.
+//
+// Table Attributes:
+//   resource_types: microsoft.securityinsights/processeventnormalized
+//   categories: Security
+//   solutions: SecurityInsights
+//   basic_log: true
+//   ingestion_time_transformation: true
+//   sample_queries: -
+//
+// Generated from Microsoft Learn documentation
+// Generated at: 2025-11-24T13:31:40.563072Z
+
+.create-merge table ASimProcessEventLogs (
+    // The command line used to run the acting process.
+    ActingProcessCommandLine: string,
+    // The date and time when the acting process was started.
+    ActingProcessCreationTime: datetime,
+    // The company that created the acting process image file.
+    ActingProcessFileCompany: string,
+    // The description embedded in the version information of the acting process image file.
+    ActingProcessFileDescription: string,
+    // The product internal file name from the version information of the acting process image file.
+    ActingProcessFileInternalName: string,
+    // The product file name from the version information of the acting process image file.
+    ActingProcessFilename: string,
+    // The product original file name from the version information of the acting process image file.
+    ActingProcessFileOriginalName: string,
+    // The product name from the version information in the acting process image file.
+    ActingProcessFileProduct: string,
+    // The size of the file in bytes that ran the acting process.
+    ActingProcessFileSize: long,
+    // The product version from the version information of the acting process image file.
+    ActingProcessFileVersion: string,
+    // A GUID of the acting process.
+    ActingProcessGuid: string,
+    // The process ID of the acting process.
+    ActingProcessId: string,
+    // The Import Hash of all the library DLLs that are used by the acting process.
+    ActingProcessIMPHASH: string,
+    // The memory address in which the responsible acting process is stored.
+    ActingProcessInjectedAddress: string,
+    // Integrity Level for acting process.
+    ActingProcessIntegrityLevel: string,
+    // An indication of whether the acting process is in hidden mode.
+    ActingProcessIsHidden: bool,
+    // The MD5 hash of the acting process image file.
+    ActingProcessMD5: string,
+    // The name of the acting process.
+    ActingProcessName: string,
+    // The SHA-1 hash of the acting process image file.
+    ActingProcessSHA1: string,
+    // The SHA-256 hash of the acting process image file.
+    ActingProcessSHA256: string,
+    // The SHA-512 hash of the acting process image file.
+    ActingProcessSHA512: string,
+    // A token indicating the presence or absence of User Access Control (UAC) privilege elevation applied to the acting process.
+    ActingProcessTokenElevation: string,
+    // The user type as reported by the reporting device.
+    ActorOriginalUserType: string,
+    // The scope, such as Azure AD tenant, in which ActorUserId and ActorUsername are defined.
+    ActorScope: string,
+    // The scope ID, such as Azure AD tenant ID, in which ActorUserId and ActorUsername are defined.
+    ActorScopeId: string,
+    // The unique ID of the sign-in session of the Actor.
+    ActorSessionId: string,
+    // A machine-readable, alphanumeric, unique representation of the actor.
+    ActorUserId: string,
+    // The type of the ID stored in the ActorUserId field.
+    ActorUserIdType: string,
+    // The Actor's username, including domain information when available.
+    ActorUsername: string,
+    // The type of the Actor's username specified in ActionUsername field
+    ActorUsernameType: string,
+    // The type of the Actor.
+    ActorUserType: string,
+    // Additional information, represented using key and value pairs provided by the source which do not map to ASim.
+    AdditionalFields: dynamic,
+    // The record size in bytes
+    _BilledSize: real,
+    // For reporting security systems, the action taken by the system.
+    DvcAction: string,
+    // A descriptive text associated with the device.
+    DvcDescription: string,
+    // The domain of the device reporting the event.
+    DvcDomain: string,
+    // The type of DvcDomain. Possible values include 'Windows' and 'FQDN'.
+    DvcDomainType: string,
+    // The hostname of the device on which the event occurred or which reported the event.
+    DvcFQDN: string,
+    // The hostname of the device reporting the event.
+    DvcHostname: string,
+    // The unique ID of the device on which the event occurred or which reported the event.
+    DvcId: string,
+    // The type of DvcId.
+    DvcIdType: string,
+    // The network interface on which data was captured.
+    DvcInterface: string,
+    // The IP Address of the device reporting the event.
+    DvcIpAddr: string,
+    // The MAC address of the device on which the event occurred or which reported the event.
+    DvcMacAddr: string,
+    // The original DvcAction as provided by the reporting device.
+    DvcOriginalAction: string,
+    // The operating system running on the device on which the event occurred or which reported the event.
+    DvcOs: string,
+    // The version of the operating system on the device on which the event occurred or which reported the event.
+    DvcOsVersion: string,
+    // The cloud platform scope the device belongs to. DvcScope map to a subscription ID on Azure and to an account ID on AWS.
+    DvcScope: string,
+    // The cloud platform scope ID the device belongs to. DvcScopeId map to a subscription ID on Azure and to an account ID on AWS.
+    DvcScopeId: string,
+    // The network on which the event occurred or which reported the event.
+    DvcZone: string,
+    // The number of events described by the record.
+    EventCount: int,
+    // The time in which the event ended. If the source supports aggregation and the record represents multiple events, the time that the last event was generated. If not provided by the source record, this field aliases the TimeGenerated field.
+    EventEndTime: datetime,
+    // A general message or description.
+    EventMessage: string,
+    // The original result details provided by the source.
+    EventOriginalResultDetails: string,
+    // The original severity as provided by the reporting device.
+    EventOriginalSeverity: string,
+    // The original event subtype or ID, if provided by the source.
+    EventOriginalSubType: string,
+    // The original event type or ID, if provided by the source.
+    EventOriginalType: string,
+    // A unique ID of the original record, if provided by the source.
+    EventOriginalUid: string,
+    // The owner of the event, which is usually the department or subsidiary in which it was generated.
+    EventOwner: string,
+    // The product generating the event.
+    EventProduct: string,
+    // The version of the product generating the event.
+    EventProductVersion: string,
+    // A URL provided in the event for a resource that provides more information about the event.
+    EventReportUrl: string,
+    // The outcome of the event, represented by one of the following values: Success, Partial, Failure, NA (Not Applicable). The value may not be provided directly by the sources, in which case it is derived from other event fields, for example, the EventResultDetails field.
+    EventResult: string,
+    // Reason or details for the result reported in the EventResult field.
+    EventResultDetails: string,
+    // The version of the schema.
+    EventSchemaVersion: string,
+    // The severity of the event. Valid values are: Informational, Low, Medium, or High.
+    EventSeverity: string,
+    // The time in which the event started. If the source supports aggregation and the record represents multiple events, the time that the first event was generated. If not provided by the source record, this field aliases the TimeGenerated field.
+    EventStartTime: datetime,
+    // Describes a subdivision of the operation reported in the EventType field.
+    EventSubType: string,
+    // Describes the operation reported by the record
+    EventType: string,
+    // The vendor of the product generating the event.
+    EventVendor: string,
+    // Specifies whether ingesting the data is billable. When _IsBillable is `false` ingestion isn't billed to your Azure account
+    _IsBillable: string,
+    // The date and time when the parent process was started.
+    ParentProcessCreationTime: datetime,
+    // The company that created the parent process image file.
+    ParentProcessFileCompany: string,
+    // The description from the version information of the parent process image file.
+    ParentProcessFileDescription: string,
+    // The product name from the version information in the parent process image file.
+    ParentProcessFileProduct: string,
+    // The product version from the version information of the parent process image file.
+    ParentProcessFileVersion: string,
+    // A GUID of the parent process.
+    ParentProcessGuid: string,
+    // The process ID of the parent process.
+    ParentProcessId: string,
+    // The Import Hash of all the library DLLs that are used by the parent process.
+    ParentProcessIMPHASH: string,
+    // The memory address in which the responsible parent process is stored.
+    ParentProcessInjectedAddress: string,
+    // Integrity Level for parent process.
+    ParentProcessIntegrityLevel: string,
+    // An indication of whether the parent process is in hidden mode.
+    ParentProcessIsHidden: bool,
+    // The MD5 hash of the parent process image file.
+    ParentProcessMD5: string,
+    // The name of the parent process.
+    ParentProcessName: string,
+    // The SHA-1 hash of the parent process image file.
+    ParentProcessSHA1: string,
+    // The SHA-256 hash of the parent process image file.
+    ParentProcessSHA256: string,
+    // The SHA-512 hash of the parent process image file.
+    ParentProcessSHA512: string,
+    // A token indicating the presence or absence of User Access Control (UAC) privilege elevation applied to the parent process.
+    ParentProcessTokenElevation: string,
+    // A unique identifier for the resource that the record is associated with
+    _ResourceId: string,
+    // The name or ID of the rule by associated with the inspection results.
+    RuleName: string,
+    // The number of the rule associated with the inspection results.
+    RuleNumber: int,
+    // The type of agent the event was collected by. For example, `OpsManager` for Windows agent, either direct connect or Operations Manager, `Linux` for all Linux agents, or `Azure` for Azure Diagnostics
+    SourceSystem: string,
+    // A unique identifier for the subscription that the record is associated with
+    _SubscriptionId: string,
+    // The user type as reported by the reporting device.
+    TargetOriginalUserType: string,
+    // The command line used to run the target process.
+    TargetProcessCommandLine: string,
+    // The date and time when the target process was started.
+    TargetProcessCreationTime: datetime,
+    // The current directory in which the target process is executed.
+    TargetProcessCurrentDirectory: string,
+    // The company that created the target process image file.
+    TargetProcessFileCompany: string,
+    // The description from the version information of the target process image file.
+    TargetProcessFileDescription: string,
+    // The product internal file name from the version information of the target process image file.
+    TargetProcessFileInternalName: string,
+    // The product file name from the version information of the target process image file.
+    TargetProcessFilename: string,
+    // The product original file name from the version information of the target process image file.
+    TargetProcessFileOriginalName: string,
+    // The product name from the version information in the target process image file.
+    TargetProcessFileProduct: string,
+    // Size of the file in bytes that ran the process responsible for the event.
+    TargetProcessFileSize: long,
+    // The product version from the version information of the target process image file.
+    TargetProcessFileVersion: string,
+    // A GUID of the target process.
+    TargetProcessGuid: string,
+    // The process ID of the target process.
+    TargetProcessId: string,
+    // The Import Hash of all the library DLLs that are used by the target process.
+    TargetProcessIMPHASH: string,
+    // The memory address in which the responsible target process is stored.
+    TargetProcessInjectedAddress: string,
+    // Integrity Level for target process.
+    TargetProcessIntegrityLevel: string,
+    // An indication of whether the target process is in hidden mode.
+    TargetProcessIsHidden: bool,
+    // The MD5 hash of the target process image file.
+    TargetProcessMD5: string,
+    // The name of the target process.
+    TargetProcessName: string,
+    // The SHA-1 hash of the target process image file.
+    TargetProcessSHA1: string,
+    // The SHA-256 hash of the target process image file.
+    TargetProcessSHA256: string,
+    // The SHA-512 hash of the target process image file.
+    TargetProcessSHA512: string,
+    // The exit code returned by the target process when terminated.
+    TargetProcessStatusCode: string,
+    // A token indicating the presence or absence of User Access Control (UAC) privilege elevation applied to the target process.
+    TargetProcessTokenElevation: string,
+    // The scope, such as Azure AD tenant, in which TargetUserId and TargetUsername are defined.
+    TargetScope: string,
+    // The scope ID, such as Azure AD tenant ID, in which TargetUserId and TargetUsername are defined.
+    TargetScopeId: string,
+    // A machine-readable, alphanumeric, unique representation of the actor.
+    TargetUserId: string,
+    // The type of the ID stored in the TargetUserId field.
+    TargetUserIdType: string,
+    // The Target actor's username, including domain information when available.
+    TargetUsername: string,
+    // The type of the Target actor's username specified in TargetUsername field
+    TargetUsernameType: string,
+    // The unique guid of the sign-in session of the Target actor.
+    TargetUserSessionGuid: string,
+    // The unique ID of the sign-in session of the Target actor.
+    TargetUserSessionId: string,
+    // The type of the Target actor.
+    TargetUserType: string,
+    // The Log Analytics workspace ID
+    TenantId: string,
+    // The category of the threat or malware identified in activity.
+    ThreatCategory: string,
+    // The confidence level of the threat identified, normalized to a value between 0 and a 100.
+    ThreatConfidence: int,
+    // The field for which a threat was identified.
+    ThreatField: string,
+    // The first time the IP address or domain were identified as a threat.
+    ThreatFirstReportedTime: datetime,
+    // The ID of the threat or malware identified in the activity.
+    ThreatId: string,
+    // True ID the threat identified is considered an active threat.
+    ThreatIsActive: bool,
+    // The last time the IP address or domain were identified as a threat.
+    ThreatLastReportedTime: datetime,
+    // The name of the threat or malware identified in the activity.
+    ThreatName: string,
+    // The original confidence level of the threat identified, as reported by the reporting device.
+    ThreatOriginalConfidence: string,
+    // The risk level as reported by the reporting device.
+    ThreatOriginalRiskLevel: string,
+    // The risk level associated with the identified threat. The level should be a number between 0 and 100.
+    ThreatRiskLevel: int,
+    // The timestamp (UTC) reflecting the time in which the event was generated.
+    TimeGenerated: datetime,
+    // The name of the table
+    Type: string
+)

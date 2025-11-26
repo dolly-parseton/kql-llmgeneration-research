@@ -1,0 +1,43 @@
+{
+  "name": "!endswith operator",
+  "category": "tabular_operator",
+  "description": "Filters a record set for data that excludes a case-insensitive ending string.",
+  "syntax": {
+    "pattern": "{T} | where {col} !endswith ({expression})",
+    "input_type": "table",
+    "output_type": "table"
+  },
+  "parameters": [
+    {
+      "name": "T",
+      "type": "string",
+      "required": true,
+      "description": "The tabular input whose records are to be filtered."
+    },
+    {
+      "name": "col",
+      "type": "string",
+      "required": true,
+      "description": "The column to filter."
+    },
+    {
+      "name": "expression",
+      "type": "string",
+      "required": true,
+      "description": "The expression used to filter."
+    }
+  ],
+  "related_entities": [
+    "endswith_cs"
+  ],
+  "common_patterns": [
+    "case-insensitive string filtering",
+    "excludes records ending with specific string"
+  ],
+  "examples": [
+    {
+      "code": "StormEvents\n| summarize Events=count() by State\n| where State !endswith \"is\"\n| where Events > 2000\n| project State, Events"
+    }
+  ],
+  "source_file": "not-endswith-operator.md"
+}

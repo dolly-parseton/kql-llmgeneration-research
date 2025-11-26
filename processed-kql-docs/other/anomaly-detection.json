@@ -1,0 +1,40 @@
+{
+  "name": "Anomaly detection and forecasting",
+  "category": "other",
+  "description": "Learn how to analyze time series data for anomaly detection and forecasting using KQL. Explore decomposition models for trend, seasonal, and residual analysis.",
+  "syntax": {
+    "pattern": "",
+    "input_type": "",
+    "output_type": ""
+  },
+  "parameters": [],
+  "related_entities": [
+    "series_decompose()",
+    "series_decompose_anomalies()",
+    "series_outliers()",
+    "series_decompose_forecast()",
+    "series_periods_detect()",
+    "series_fit_line()"
+  ],
+  "common_patterns": [
+    "Use series_decompose() to create a decomposition model that splits each time series into seasonal, trend, and residual components",
+    "Detect anomalies by finding outliers in the residual component using series_decompose_anomalies()",
+    "Forecast by extrapolating the seasonal and trend components using series_decompose_forecast()",
+    "Use Tukey's fence test to calculate anomaly scores for residual component points"
+  ],
+  "examples": [
+    {
+      "code": "let min_t = datetime(2017-01-05);\nlet max_t = datetime(2017-02-03 22:00);\nlet dt = 2h;\ndemo_make_series2\n| make-series num=avg(num) on TimeStamp from min_t to max_t step dt by sid \n| where sid == 'TS1'   // Select a single time series for cleaner visualization\n| extend (baseline, seasonal, trend, residual) = series_decompose(num, -1, 'linefit')  // Decompose each time series into seasonal, trend, residual, and baseline (seasonal + trend)\n| render timechart with(title='Web app traffic for one month, decomposition', ysplit=panels)"
+    },
+    {
+      "code": "let min_t = datetime(2017-01-05);\nlet max_t = datetime(2017-02-03 22:00);\nlet dt = 2h;\ndemo_make_series2\n| make-series num=avg(num) on TimeStamp from min_t to max_t step dt by sid \n| where sid == 'TS1'   //  select a single time series for a cleaner visualization\n| extend (anomalies, score, baseline) = series_decompose_anomalies(num, 1.5, -1, 'linefit')\n| render anomalychart with(anomalycolumns=anomalies, title='Web app. traffic of a month, anomalies') //use \"| render anomalychart with anomalycolumns=anomalies\" to render the anomalies as bold points on the series charts."
+    },
+    {
+      "code": "let min_t = datetime(2017-01-05);\nlet max_t = datetime(2017-02-03 22:00);\nlet dt = 2h;\nlet horizon=7d;\ndemo_make_series2\n| make-series num=avg(num) on TimeStamp from min_t to max_t+horizon step dt by sid \n| where sid == 'TS1'   //  select a single time series for a cleaner visualization\n| extend forecast = series_decompose_forecast(num, toint(horizon/dt))\n| render timechart with(title='Web app. traffic of a month, forecasting the next week by Time Series Decomposition')"
+    },
+    {
+      "code": "let min_t = datetime(2017-01-05);\nlet max_t = datetime(2017-02-03 22:00);\nlet dt = 2h;\nlet horizon=7d;\ndemo_make_series2\n| make-series num=avg(num) on TimeStamp from min_t to max_t+horizon step dt by sid\n| extend offset=case(sid=='TS3', 4000000, sid=='TS2', 2000000, 0)   //  add artificial offset for easy visualization of multiple time series\n| extend num=series_add(num, offset)\n| extend forecast = series_decompose_forecast(num, toint(horizon/dt))\n| render timechart with(title='Web app. traffic of a month, forecasting the next week for 3 time series')"
+    }
+  ],
+  "source_file": "anomaly-detection.md"
+}

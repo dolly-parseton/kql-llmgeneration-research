@@ -1,0 +1,32 @@
+{
+  "name": "zip()",
+  "category": "scalar_function",
+  "description": "The zip function accepts any number of dynamic arrays, and returns an array whose elements are each an array holding the elements of the input arrays of the same index.",
+  "syntax": {
+    "pattern": "zip(`arrays`)",
+    "input_type": "dynamic",
+    "output_type": "dynamic"
+  },
+  "parameters": [
+    {
+      "name": "arrays",
+      "type": "dynamic",
+      "required": true,
+      "description": "The dynamic array values to zip. The function accepts between 2-16 arrays."
+    }
+  ],
+  "related_entities": [],
+  "common_patterns": [],
+  "examples": [
+    {
+      "code": "print zip(dynamic([1,3,5]), dynamic([2,4,6]))"
+    },
+    {
+      "code": "print zip(dynamic([\"A\", 1, 1.5]), dynamic([{}, \"B\"]))"
+    },
+    {
+      "code": "datatable(a:int, b:string) [1,\"one\",2,\"two\",3,\"three\"]\n| summarize a = make_list(a), b = make_list(b)\n| project zip(a, b)"
+    }
+  ],
+  "source_file": "zip-function.md"
+}

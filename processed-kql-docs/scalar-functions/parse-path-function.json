@@ -1,0 +1,31 @@
+{
+  "name": "parse_path()",
+  "category": "scalar_function",
+  "description": "Parses a file path string and returns a dynamic object that contains the following parts of the path: Scheme, RootPath, DirectoryPath, DirectoryName, Filename, Extension, and AlternateDataStreamName.",
+  "syntax": {
+    "pattern": "parse_path(`path`)",
+    "input_type": "string",
+    "output_type": "dynamic"
+  },
+  "parameters": [
+    {
+      "name": "path",
+      "type": "string",
+      "required": true,
+      "description": "The file path."
+    }
+  ],
+  "related_entities": [],
+  "common_patterns": [
+    "Supports paths with schemas like 'file://...'",
+    "Supports shared paths like '\\\\shareddrive\\users...'",
+    "Supports long paths like '\\\\?\\C:...'",
+    "Supports alternate data streams like 'file1.exe:file2.exe'"
+  ],
+  "examples": [
+    {
+      "code": "datatable(p:string) \n[\n    @\"C:\\temp\\file.txt\",\n    @\"temp\\file.txt\",\n    \"file://C:/temp/file.txt:some.exe\",\n    @\"\\\\shared\\users\\temp\\file.txt.gz\",\n    \"/usr/lib/temp/file.txt\"\n]\n| extend path_parts = parse_path(p)"
+    }
+  ],
+  "source_file": "parse-path-function.md"
+}

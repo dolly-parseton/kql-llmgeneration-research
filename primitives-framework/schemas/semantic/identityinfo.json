@@ -1,0 +1,512 @@
+{
+  "$comment": "Semantic schema for IdentityInfo - UEBA user identity enrichment table",
+  "table": "IdentityInfo",
+  "csl_schema": "csl/identityinfo.csl",
+  "description": "Azure Sentinel UEBA user identity enrichment table containing user profile information, group memberships, risk scores, and behavioral insights. Primary use: joining with event tables to add user context.",
+
+  "table_role": {
+    "primary_purpose": "enrichment",
+    "usage_pattern": "join_target",
+    "description": "This table is primarily used as a join target to enrich event data with user identity context. It contains one record per user identity with the latest known state."
+  },
+
+  "temporal": {
+    "primary_timestamp": "TimeGenerated",
+    "normalization_required": false,
+    "description": "When the identity record was last updated (UTC). Use arg_max(TimeGenerated, *) by AccountUPN to get the latest state for each user."
+  },
+
+  "dimensions": [
+    {
+      "column": "AccountUPN",
+      "type": "string",
+      "pattern": "email",
+      "cardinality": "high",
+      "role": "primary_identity",
+      "description": "User principal name - primary join key for correlating with sign-in logs and other event tables"
+    },
+    {
+      "column": "AccountObjectId",
+      "type": "string",
+      "pattern": "guid",
+      "cardinality": "high",
+      "role": "primary_identity",
+      "description": "Azure AD object ID - stable identifier even if UPN changes"
+    },
+    {
+      "column": "AccountName",
+      "type": "string",
+      "pattern": "string",
+      "cardinality": "high",
+      "role": "primary_identity",
+      "description": "SAM account name or username portion of identity"
+    },
+    {
+      "column": "AccountDisplayName",
+      "type": "string",
+      "pattern": "string",
+      "cardinality": "high",
+      "role": "secondary_identity",
+      "description": "User display name (full name)"
+    },
+    {
+      "column": "AccountDomain",
+      "type": "string",
+      "pattern": "string",
+      "cardinality": "medium",
+      "role": "secondary_identity",
+      "description": "Domain name of the user account"
+    },
+    {
+      "column": "AccountSID",
+      "type": "string",
+      "pattern": "string",
+      "cardinality": "high",
+      "role": "secondary_identity",
+      "description": "On-premises security identifier (SID) of the account"
+    },
+    {
+      "column": "MailAddress",
+      "type": "string",
+      "pattern": "email",
+      "cardinality": "high",
+      "role": "secondary_identity",
+      "description": "Primary email address of the user"
+    },
+    {
+      "column": "Department",
+      "type": "string",
+      "pattern": "string",
+      "cardinality": "medium",
+      "role": "category",
+      "description": "User's department as defined in AAD"
+    },
+    {
+      "column": "JobTitle",
+      "type": "string",
+      "pattern": "string",
+      "cardinality": "medium",
+      "role": "category",
+      "description": "User's job title as defined in AAD"
+    },
+    {
+      "column": "Manager",
+      "type": "string",
+      "pattern": "string",
+      "cardinality": "high",
+      "role": "category",
+      "description": "User's manager alias"
+    },
+    {
+      "column": "City",
+      "type": "string",
+      "pattern": "string",
+      "cardinality": "medium",
+      "role": "source",
+      "description": "City of the user as defined in AAD"
+    },
+    {
+      "column": "Country",
+      "type": "string",
+      "pattern": "string",
+      "cardinality": "low",
+      "role": "source",
+      "description": "Country of the user as defined in AAD"
+    },
+    {
+      "column": "State",
+      "type": "string",
+      "pattern": "string",
+      "cardinality": "medium",
+      "role": "source",
+      "description": "State/region of the user as defined in AAD"
+    },
+    {
+      "column": "CompanyName",
+      "type": "string",
+      "pattern": "string",
+      "cardinality": "low",
+      "role": "category",
+      "description": "Company name where the user works"
+    },
+    {
+      "column": "RiskLevel",
+      "type": "string",
+      "pattern": "string",
+      "cardinality": "low",
+      "role": "category",
+      "description": "AAD risk level: Low, Medium, High"
+    },
+    {
+      "column": "RiskState",
+      "type": "string",
+      "pattern": "string",
+      "cardinality": "low",
+      "role": "category",
+      "description": "Risk remediation state: atRisk, remediated, dismissed"
+    },
+    {
+      "column": "BlastRadius",
+      "type": "string",
+      "pattern": "string",
+      "cardinality": "low",
+      "role": "category",
+      "description": "UEBA impact score: Low, Medium, High - potential organizational impact if compromised"
+    },
+    {
+      "column": "UserState",
+      "type": "string",
+      "pattern": "string",
+      "cardinality": "low",
+      "role": "category",
+      "description": "Account state in AAD: Active, Disabled, Dormant, Lockout"
+    },
+    {
+      "column": "UserType",
+      "type": "string",
+      "pattern": "string",
+      "cardinality": "low",
+      "role": "category",
+      "description": "User type from Azure AD: Member, Guest"
+    },
+    {
+      "column": "Tags",
+      "type": "string",
+      "pattern": "string",
+      "cardinality": "low",
+      "role": "category",
+      "description": "Investigation tags: Sensitive, VIP, Administrator"
+    }
+  ],
+
+  "semantic_values": {
+    "RiskLevel": {
+      "column": "RiskLevel",
+      "value_type": "categorical",
+      "known_values": {
+        "Low": {
+          "meaning": "Low risk user",
+          "category": "low_risk"
+        },
+        "Medium": {
+          "meaning": "Medium risk user",
+          "category": "medium_risk"
+        },
+        "High": {
+          "meaning": "High risk user",
+          "category": "high_risk"
+        }
+      },
+      "extensible": false
+    },
+    "BlastRadius": {
+      "column": "BlastRadius",
+      "value_type": "categorical",
+      "known_values": {
+        "Low": {
+          "meaning": "Limited organizational impact if compromised",
+          "category": "low_impact"
+        },
+        "Medium": {
+          "meaning": "Moderate organizational impact if compromised",
+          "category": "medium_impact"
+        },
+        "High": {
+          "meaning": "Significant organizational impact if compromised (executive, admin, etc.)",
+          "category": "high_impact"
+        }
+      },
+      "extensible": false
+    },
+    "UserState": {
+      "column": "UserState",
+      "value_type": "categorical",
+      "known_values": {
+        "Active": {
+          "meaning": "Account is active and enabled",
+          "category": "active"
+        },
+        "Disabled": {
+          "meaning": "Account is disabled",
+          "category": "inactive"
+        },
+        "Dormant": {
+          "meaning": "Account has not been used recently",
+          "category": "inactive"
+        },
+        "Lockout": {
+          "meaning": "Account is locked out",
+          "category": "locked"
+        }
+      },
+      "extensible": true,
+      "extensibility_note": "Additional states may be added as UEBA evolves"
+    },
+    "Tags": {
+      "column": "Tags",
+      "value_type": "categorical",
+      "known_values": {
+        "Sensitive": {
+          "meaning": "User has access to sensitive information",
+          "category": "sensitivity"
+        },
+        "VIP": {
+          "meaning": "User is a VIP (executive, key personnel)",
+          "category": "importance"
+        },
+        "Administrator": {
+          "meaning": "User has administrative privileges",
+          "category": "privilege"
+        }
+      },
+      "extensible": true,
+      "extensibility_note": "Custom tags can be applied via UEBA configuration"
+    },
+    "IsAccountEnabled": {
+      "column": "IsAccountEnabled",
+      "value_type": "boolean",
+      "known_values": {
+        "true": {
+          "meaning": "Account is enabled in AAD",
+          "category": "active"
+        },
+        "false": {
+          "meaning": "Account is disabled in AAD",
+          "category": "inactive"
+        }
+      },
+      "extensible": false
+    },
+    "IsMFARegistered": {
+      "column": "IsMFARegistered",
+      "value_type": "boolean",
+      "known_values": {
+        "true": {
+          "meaning": "User has registered for MFA",
+          "category": "secure"
+        },
+        "false": {
+          "meaning": "User has NOT registered for MFA",
+          "category": "insecure"
+        }
+      },
+      "extensible": false
+    }
+  },
+
+  "semantic_concepts": {
+    "high_risk_user": {
+      "description": "User with high risk level from AAD Identity Protection",
+      "filter": "RiskLevel == 'High'"
+    },
+    "any_risk_user": {
+      "description": "User with any risk level detected",
+      "filter": "RiskLevel in ('Low', 'Medium', 'High')"
+    },
+    "high_impact_user": {
+      "description": "User with high blast radius (significant organizational impact if compromised)",
+      "filter": "BlastRadius == 'High'"
+    },
+    "sensitive_user": {
+      "description": "User tagged as having access to sensitive information",
+      "filter": "Tags has 'Sensitive'"
+    },
+    "vip_user": {
+      "description": "User tagged as VIP (executive, key personnel)",
+      "filter": "Tags has 'VIP'"
+    },
+    "admin_user": {
+      "description": "User tagged as Administrator",
+      "filter": "Tags has 'Administrator'"
+    },
+    "disabled_account": {
+      "description": "Account is disabled",
+      "filter": "IsAccountEnabled == false or UserState == 'Disabled'"
+    },
+    "active_account": {
+      "description": "Account is active and enabled",
+      "filter": "IsAccountEnabled == true and UserState == 'Active'"
+    },
+    "dormant_account": {
+      "description": "Account has not been used recently",
+      "filter": "UserState == 'Dormant'"
+    },
+    "mfa_not_registered": {
+      "description": "User has not registered for MFA (security gap)",
+      "filter": "IsMFARegistered == false"
+    },
+    "guest_user": {
+      "description": "External guest user (B2B)",
+      "filter": "UserType == 'Guest'"
+    },
+    "service_account": {
+      "description": "Account identified as a service account",
+      "filter": "IsServiceAccount == true"
+    },
+    "latest_user_state": {
+      "description": "Pattern to get latest state per user",
+      "filter": "// summarize arg_max(TimeGenerated, *) by AccountUPN"
+    }
+  },
+
+  "join_patterns": {
+    "description": "Common patterns for joining IdentityInfo with event tables",
+    "patterns": [
+      {
+        "name": "enrich_by_upn",
+        "description": "Join on User Principal Name",
+        "example_kql": "EventTable | join kind=leftouter (IdentityInfo | summarize arg_max(TimeGenerated, *) by AccountUPN) on $left.UserPrincipalName == $right.AccountUPN"
+      },
+      {
+        "name": "enrich_by_account_name",
+        "description": "Join on account name",
+        "example_kql": "EventTable | join kind=leftouter (IdentityInfo | summarize arg_max(TimeGenerated, *) by AccountName) on $left.Account == $right.AccountName"
+      },
+      {
+        "name": "filter_sensitive_users",
+        "description": "Filter events for sensitive users only",
+        "example_kql": "IdentityInfo | where Tags has 'Sensitive' | project AccountDisplayName"
+      }
+    ]
+  },
+
+  "column_groups": {
+    "identity_core": [
+      "AccountUPN",
+      "AccountObjectId",
+      "AccountName",
+      "AccountDisplayName",
+      "AccountDomain",
+      "AccountSID",
+      "SAMAccountName"
+    ],
+    "identity_extended": [
+      "MailAddress",
+      "AdditionalMailAddresses",
+      "Phone",
+      "GivenName",
+      "Surname"
+    ],
+    "organizational": [
+      "Department",
+      "JobTitle",
+      "Manager",
+      "CompanyName",
+      "EmployeeId"
+    ],
+    "location": [
+      "City",
+      "State",
+      "Country",
+      "StreetAddress"
+    ],
+    "risk_assessment": [
+      "RiskLevel",
+      "RiskLevelDetails",
+      "RiskState",
+      "BlastRadius",
+      "EntityRiskScore",
+      "InvestigationPriority",
+      "InvestigationPriorityPercentile"
+    ],
+    "account_state": [
+      "UserState",
+      "UserStateChangedOn",
+      "IsAccountEnabled",
+      "IsMFARegistered",
+      "IsServiceAccount",
+      "Tags"
+    ],
+    "account_lifecycle": [
+      "AccountCreationTime",
+      "DeletedDateTime",
+      "LastSeenDate",
+      "UserStateChangedOn"
+    ],
+    "group_membership": [
+      "GroupMembership",
+      "AssignedRoles",
+      "ServicePrincipals"
+    ],
+    "tenant_info": [
+      "AccountTenantId",
+      "TenantId",
+      "SourceSystem",
+      "ChangeSource"
+    ]
+  },
+
+  "dynamic_columns": {
+    "GroupMembership": {
+      "type": "dynamic",
+      "common_fields": [],
+      "description": "Azure AD groups the user is a member of. Check group membership for access decisions."
+    },
+    "AssignedRoles": {
+      "type": "dynamic",
+      "common_fields": [],
+      "description": "AAD roles assigned to the user. Identify users with privileged roles."
+    },
+    "EntityRiskScore": {
+      "type": "dynamic",
+      "common_fields": [],
+      "description": "UEBA risk score components. Detailed risk breakdown from behavioral analytics."
+    },
+    "RelatedAccounts": {
+      "type": "dynamic",
+      "common_fields": [],
+      "description": "Other accounts correlated with this user. Identity correlation across multiple account types."
+    },
+    "UserAccountControl": {
+      "type": "dynamic",
+      "common_fields": [],
+      "description": "Security attributes from AD domain. AD security flag analysis."
+    },
+    "AdditionalMailAddresses": {
+      "type": "dynamic",
+      "common_fields": [],
+      "description": "Additional email addresses for the user. Complete email identity matching."
+    },
+    "ServicePrincipals": {
+      "type": "dynamic",
+      "common_fields": [],
+      "description": "Azure AD service principals owned by the user. Identify application ownership."
+    }
+  },
+
+  "notes": {
+    "enrichment_table": "This table is designed as an enrichment source. Best practice is to use arg_max(TimeGenerated, *) by AccountUPN to get the latest state before joining.",
+    "ueba_dependency": "This table is populated by Azure Sentinel UEBA (User and Entity Behavior Analytics). Requires UEBA to be enabled.",
+    "hybrid_identity": "Supports hybrid identity scenarios with both on-premises AD and Azure AD attributes.",
+    "join_performance": "When joining large event tables, consider filtering IdentityInfo first or using materialize() for the identity lookup.",
+    "source_provider": "Use SourceProvider to filter between 'Hybrid', 'ActiveDirectory', or 'AzureAD' sources."
+  },
+
+  "metadata": {
+    "version": "1.0.0",
+    "created": "2025-11-24",
+    "last_updated": "2025-11-24",
+    "sources": [
+      "schemas/csl/identityinfo.csl",
+      "microsoft-docs/azure-monitor-docs/articles/azure-monitor/reference/tables/identityinfo.md",
+      "Real-world queries from identified-queries collection",
+      "primitives-framework/docs/03-composition-rules.md"
+    ],
+    "related_tables": [
+      "SigninLogs",
+      "AADNonInteractiveUserSignInLogs",
+      "SecurityEvent",
+      "IdentityDirectoryEvents",
+      "IdentityLogonEvents"
+    ],
+    "coverage": {
+      "total_columns": 51,
+      "documented_dimensions": 20,
+      "semantic_values": 6,
+      "semantic_concepts": 13,
+      "column_groups": 9,
+      "dynamic_columns": 7,
+      "join_patterns": 3
+    }
+  }
+}

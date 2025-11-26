@@ -1,0 +1,48 @@
+// Schema for SecurityIoTRawEvent
+//
+// Description:
+//   Table is part of Microsoft Defender for IoT. It contains IoT raw security event properties. These logs can be used to monitor your operational, diagnostic and security raw events.
+//
+// Table Attributes:
+//   resource_types: -
+//   categories: Security
+//   solutions: AzureSecurityOfThings
+//   basic_log: false
+//   ingestion_time_transformation: true
+//   sample_queries: -
+//
+// Generated from Microsoft Learn documentation
+// Generated at: 2025-11-24T13:31:40.678102Z
+
+.create-merge table SecurityIoTRawEvent (
+    // The version of the agent.
+    AgentVersion: string,
+    // The associated Azure resource ID.
+    AssociatedResourceId: string,
+    // The Azure subscription ID.
+    AzureSubscriptionId: string,
+    // The record size in bytes
+    _BilledSize: real,
+    // The device ID.
+    DeviceId: string,
+    // Additional raw event details.
+    EventDetails: string,
+    // The internal raw event ID.
+    IoTRawEventId: string,
+    // Specifies whether ingesting the data is billable. When _IsBillable is `false` ingestion isn't billed to your Azure account
+    _IsBillable: string,
+    // Property identifying if the raw event contains data.
+    IsEmpty: bool,
+    // The category of the raw event - periodic or triggered.
+    RawEventCategory: string,
+    // The name of the raw event.
+    RawEventName: string,
+    // The type of the raw event - security, operational or diagnostic.
+    RawEventType: string,
+    // The date and time the raw event was generated.
+    TimeGenerated: datetime,
+    // The date and time the raw event was first detected.
+    TimeStamp: datetime,
+    // The name of the table
+    Type: string
+)

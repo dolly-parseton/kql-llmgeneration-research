@@ -1,0 +1,62 @@
+// Schema for SecurityRegulatoryCompliance
+//
+// Description:
+//   Azure Security Center regulatory compliance assessments state.
+//
+// Table Attributes:
+//   resource_types: -
+//   categories: -
+//   solutions: Security, SecurityCenter, SecurityCenterFree
+//   basic_log: false
+//   ingestion_time_transformation: true
+//   sample_queries: -
+//
+// Generated from Microsoft Learn documentation
+// Generated at: 2025-11-24T13:31:40.678681Z
+
+.create-merge table SecurityRegulatoryCompliance (
+    // The ID of the assessed resource
+    AssessedResourceId: string,
+    // The record size in bytes
+    _BilledSize: real,
+    // The name of regulatory compliance control
+    ComplianceControl: string,
+    // The name of compliance standard
+    ComplianceStandard: string,
+    // The number of resources that failed this assessment
+    FailedResources: int,
+    // Specifies whether ingesting the data is billable. When _IsBillable is `false` ingestion isn't billed to your Azure account
+    _IsBillable: string,
+    // Indicates whether the data was exported as part of a snapshot when 'true', or streamed in real-time when 'false'.
+    IsSnapshot: bool,
+    // The number of resources that passed this assessment
+    PassedResources: int,
+    // The complete set of metadata.
+    Properties: dynamic,
+    // The ID of the assessed recommendation
+    RecommendationId: string,
+    // A link for more details on the assessment result
+    RecommendationLink: string,
+    // Recommendation display name
+    RecommendationName: string,
+    // The subscription ID of the assessed resource
+    RegulatoryComplianceSubscriptionId: string,
+    // A unique identifier for the resource that the record is associated with
+    _ResourceId: string,
+    // Resource provider type of the assessed resource
+    ResourceProviderType: string,
+    // The number of resources that passed this assessment
+    SkippedResources: int,
+    // The type of agent the event was collected by. For example, `OpsManager` for Windows agent, either direct connect or Operations Manager, `Linux` for all Linux agents, or `Azure` for Azure Diagnostics
+    SourceSystem: string,
+    // The assessment state
+    State: string,
+    // A unique identifier for the subscription that the record is associated with
+    _SubscriptionId: string,
+    // The Log Analytics workspace ID
+    TenantId: string,
+    // The (UTC) date and time the assessment was generated
+    TimeGenerated: datetime,
+    // The name of the table
+    Type: string
+)

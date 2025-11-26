@@ -1,0 +1,28 @@
+{
+  "name": "regex_quote()",
+  "category": "scalar_function",
+  "description": "Returns a string that escapes all regular expression characters.",
+  "syntax": {
+    "pattern": "regex_quote(`string`)",
+    "input_type": "string",
+    "output_type": "string"
+  },
+  "parameters": [
+    {
+      "name": "string",
+      "type": "string",
+      "required": true,
+      "description": "The string to escape."
+    }
+  ],
+  "related_entities": [
+    "regex"
+  ],
+  "common_patterns": [],
+  "examples": [
+    {
+      "code": "print result = regex_quote('(so$me.Te^xt)')"
+    }
+  ],
+  "source_file": "regex-quote-function.md"
+}

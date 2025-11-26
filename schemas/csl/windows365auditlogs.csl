@@ -1,0 +1,74 @@
+// Schema for Windows365AuditLogs
+//
+// Description:
+//   Windows365 Audit Logs.
+//
+// Table Attributes:
+//   resource_types: microsoft.intune/operations
+//   categories: Audit
+//   solutions: LogManagement
+//   basic_log: true
+//   ingestion_time_transformation: true
+//   sample_queries: -
+//
+// Generated from Microsoft Learn documentation
+// Generated at: 2025-11-24T13:31:40.699592Z
+
+.create-merge table Windows365AuditLogs (
+    // The activity Id of the operation.
+    ActivityId: string,
+    // The caller application id of the operation.
+    ApplicationId: string,
+    // The application name of the operation.
+    ApplicationName: string,
+    // The record size in bytes
+    _BilledSize: real,
+    // The build version of the operation.
+    BuildVersion: string,
+    // The caller extended properties of the operation.
+    CallerExtendedProperties: string,
+    // The component name of the operation.
+    ComponentName: string,
+    // Specifies whether ingesting the data is billable. When _IsBillable is `false` ingestion isn't billed to your Azure account
+    _IsBillable: string,
+    // The name of the operation.
+    OperationName: string,
+    // The audit event properties of the operation, include componentName, operationType, category, activityDateTime, auditEventId, correlationId, shoeboxCategory, and resources.
+    OtherAuditEventProperties: string,
+    // The identity properties of the user, include Type, UserPermission, ApplicationDisplayName, ServicePrincipleName, UserScopeTags, RemoteTenantId, and RemoteUserId.
+    OtherIdentityProperties: string,
+    // The pid of the operation.
+    Pid: string,
+    // The related activity Id of the operation.
+    RelatedActivityId: string,
+    // The resource extended properties of the operation.
+    ResourceExtendedProperties: string,
+    // A unique identifier for the resource that the record is associated with
+    _ResourceId: string,
+    // The result of the operation.
+    Result: string,
+    // The scenario Id of the operation.
+    ScenarioId: string,
+    // The scenario instance Id of the operation.
+    ScenarioInstanceId: string,
+    // The service name of the operation.
+    ServiceName: string,
+    // The session Id of the operation.
+    SessionId: string,
+    // The type of agent the event was collected by. For example, `OpsManager` for Windows agent, either direct connect or Operations Manager, `Linux` for all Linux agents, or `Azure` for Azure Diagnostics
+    SourceSystem: string,
+    // A unique identifier for the subscription that the record is associated with
+    _SubscriptionId: string,
+    // The Log Analytics workspace ID
+    TenantId: string,
+    // The tid of the operation.
+    Tid: string,
+    // Date and time when the report was generated (UTC).
+    TimeGenerated: datetime,
+    // The name of the table
+    Type: string,
+    // The user Id of the user.
+    UserId: string,
+    // The user principal name of the user.
+    UserPrincipalName: string
+)

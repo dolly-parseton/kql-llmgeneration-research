@@ -1,0 +1,67 @@
+// Schema for LogicAppWorkflowRuntime
+//
+// Description:
+//   Logs generated during Logic Apps workflow runtime.
+//
+// Table Attributes:
+//   resource_types: microsoft.web/sites,
+//
+// Generated from Microsoft Learn documentation
+// Generated at: 2025-11-24T13:31:40.633597Z
+
+.create-merge table LogicAppWorkflowRuntime (
+    // The name of the workflow action.
+    ActionName: string,
+    // The unique ID of the workflow action.
+    ActionTrackingId: string,
+    // The record size in bytes
+    _BilledSize: real,
+    // The client keywords sent through the header.
+    ClientKeywords: string,
+    // The unique ID of the client.
+    ClientTrackingId: string,
+    // The HTTP status code of the request.
+    Code: string,
+    // The end time (UTC) of the operation.
+    EndTime: datetime,
+    // The error message of this operation.
+    Error: string,
+    // Specifies whether ingesting the data is billable. When _IsBillable is `false` ingestion isn't billed to your Azure account
+    _IsBillable: string,
+    // The geographical run location of the workflow.
+    Location: string,
+    // The name of this operation.
+    OperationName: string,
+    // The unique ID of the original workflow run, only relevant for resubmission scenarios.
+    OriginRunId: string,
+    // A unique identifier for the resource that the record is associated with
+    _ResourceId: string,
+    // The retry history of the workflow action.
+    RetryHistory: string,
+    // The unique ID of the workflow run.
+    RunId: string,
+    // The type of agent the event was collected by. For example, `OpsManager` for Windows agent, either direct connect or Operations Manager, `Linux` for all Linux agents, or `Azure` for Azure Diagnostics
+    SourceSystem: string,
+    // The start time (UTC) of the operation.
+    StartTime: datetime,
+    // The status of the operation, e.g. Succeeded, Failed, Skipped, Ignored.
+    Status: string,
+    // A unique identifier for the subscription that the record is associated with
+    _SubscriptionId: string,
+    // The custom tags associated with the workflow.
+    Tags: string,
+    // The Log Analytics workspace ID
+    TenantId: string,
+    // The timestamp (UTC) of when the log was generated.
+    TimeGenerated: datetime,
+    // The custom tracked properties.
+    TrackedProperties: string,
+    // The name of the workflow trigger.
+    TriggerName: string,
+    // The name of the table
+    Type: string,
+    // The unique ID of the workflow.
+    WorkflowId: string,
+    // The name of the workflow.
+    WorkflowName: string
+)

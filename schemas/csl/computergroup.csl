@@ -1,0 +1,39 @@
+// Schema for ComputerGroup
+//
+// Description:
+//   Computer groups that can be used to scope log queries to a set of computers. Includes the computers in each group.
+//
+// Table Attributes:
+//   resource_types: microsoft.compute/virtualmachines,
+//
+// Generated from Microsoft Learn documentation
+// Generated at: 2025-11-24T13:31:40.584159Z
+
+.create-merge table ComputerGroup (
+    // The record size in bytes
+    _BilledSize: real,
+    // Name of the member computer.
+    Computer: string,
+    // Name of the group.
+    Group: string,
+    // Full path to the group including the source and source name.
+    GroupFullName: string,
+    // ID of the group.
+    GroupId: string,
+    // Source that group was collected from. Possible values are ActiveDirectory WSUSWSUSClientTargeting.
+    GroupSource: string,
+    // Name of the source that the group was collected from. For Active Directory this is the domain name.
+    GroupSourceName: string,
+    // Specifies whether ingesting the data is billable. When _IsBillable is `false` ingestion isn't billed to your Azure account
+    _IsBillable: string,
+    // A unique identifier for the resource that the record is associated with
+    _ResourceId: string,
+    // The type of agent the event was collected by. For example, `OpsManager` for Windows agent, either direct connect or Operations Manager, `Linux` for all Linux agents, or `Azure` for Azure Diagnostics
+    SourceSystem: string,
+    // A unique identifier for the subscription that the record is associated with
+    _SubscriptionId: string,
+    // Date and time the computer group was created or updated.
+    TimeGenerated: datetime,
+    // The name of the table
+    Type: string
+)

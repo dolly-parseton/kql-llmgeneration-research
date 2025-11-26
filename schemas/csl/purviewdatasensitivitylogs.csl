@@ -1,0 +1,79 @@
+// Schema for PurviewDataSensitivityLogs
+//
+// Description:
+//   Data Sensitivity information for assets scanned using Purview.
+//
+// Table Attributes:
+//   resource_types: microsoft.securityinsights/purview,
+//
+// Generated from Microsoft Learn documentation
+// Generated at: 2025-11-24T13:31:40.673833Z
+
+.create-merge table PurviewDataSensitivityLogs (
+    // The type of data sensitivity event: classification, labeling.
+    ActivityType: string,
+    // Time (UTC) at which the asset was created.
+    AssetCreationTime: datetime,
+    // Time (UTC) at which the asset was last scanned.
+    AssetLastScanTime: datetime,
+    // Time (UTC) at which the asset was last modified.
+    AssetModifiedTime: datetime,
+    // Name of the asset scanned.
+    AssetName: string,
+    // Path of the asset scanned in a source.
+    AssetPath: string,
+    // Type of asset that was scanned: file, column, table, generic.
+    AssetType: string,
+    // The record size in bytes
+    _BilledSize: real,
+    // Names of the classifications found.
+    Classification: dynamic,
+    // List of classification details: ID, name, count, uniquecount, confidence.
+    ClassificationDetails: dynamic,
+    // The trigger for the classification event.
+    ClassificationTrigger: string,
+    // File extension of the asset scanned. Only populated when asset type is a file.
+    FileExtension: string,
+    // File size of the asset scanned in bytes. Only populated when asset type is a file.
+    FileSize: long,
+    // Specifies whether ingesting the data is billable. When _IsBillable is `false` ingestion isn't billed to your Azure account
+    _IsBillable: string,
+    // Name of the Purview account.
+    PurviewAccountName: string,
+    // Region of the Purview account.
+    PurviewRegion: string,
+    // Tenant ID associated with the Purview account.
+    PurviewTenantId: string,
+    // A unique identifier for the resource that the record is associated with
+    _ResourceId: string,
+    // Names for the labels found.
+    SensitivityLabel: dynamic,
+    // List of label details: ID, name, order.
+    SensitivityLabelDetails: dynamic,
+    // The trigger for the sensitivity label event.
+    SensitivityLabelTrigger: string,
+    // Name of the data source collection name in Purview.
+    SourceCollectionName: string,
+    // Name of the data source scanned as registered in Purview.
+    SourceName: string,
+    // Resource Path of the data source. Ex: ARM path for Azure resources and ARN for AWS resources.
+    SourcePath: string,
+    // The location of the data source that was scanned.
+    SourceRegion: string,
+    // The associated Purview scan ID for the source.
+    SourceScanId: string,
+    // Subscription ID associated with the data source. Account ID for AWS resources.
+    SourceSubscriptionId: string,
+    // The type of agent the event was collected by. For example, `OpsManager` for Windows agent, either direct connect or Operations Manager, `Linux` for all Linux agents, or `Azure` for Azure Diagnostics
+    SourceSystem: string,
+    // Type of data source scanned: azuredatalakegen1, azureblob, azuredataexplorer, amazons3 etc.
+    SourceType: string,
+    // A unique identifier for the subscription that the record is associated with
+    _SubscriptionId: string,
+    // The Log Analytics workspace ID
+    TenantId: string,
+    // Time (UTC) when the log was generated.
+    TimeGenerated: datetime,
+    // The name of the table
+    Type: string
+)

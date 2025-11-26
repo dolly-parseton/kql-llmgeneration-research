@@ -1,0 +1,42 @@
+{
+  "name": "assert()",
+  "category": "scalar_function",
+  "description": "Checks for a condition. If the condition is false, outputs error messages and fails the query.",
+  "syntax": {
+    "pattern": "assert(`condition`, `message`)",
+    "input_type": "varies",
+    "output_type": "bool"
+  },
+  "parameters": [
+    {
+      "name": "condition",
+      "type": "bool",
+      "required": true,
+      "description": "The conditional expression to evaluate. The condition must be evaluated to constant during the query analysis phase."
+    },
+    {
+      "name": "message",
+      "type": "string",
+      "required": true,
+      "description": "The message used if assertion is evaluated to `false`."
+    }
+  ],
+  "related_entities": [],
+  "common_patterns": [
+    "The assert function gets evaluated during the query analysis phase, before optimizations such as constant-folding and predicate short-circuiting get applied.",
+    "The parameters given to assert must be evaluated to constants during the query analysis phase.",
+    "assert raises a semantic error if the condition is evaluated to false."
+  ],
+  "examples": [
+    {
+      "code": "let checkLength = (len:long, s:string)\n{\n    assert(len > 0, \"Length must be greater than zero\") and\n    strlen(s) > len\n};\ndatatable(input:string)\n[\n    '123',\n    '4567'\n]\n| where checkLength(len=long(-1), input)"
+    },
+    {
+      "code": "let checkLength = (len:long, s:string)\n{\n    assert(len > 0, \"Length must be greater than zero\") and strlen(s) > len\n};\ndatatable(input:string)\n[\n    '123',\n    '4567'\n]\n| where checkLength(len=3, input)"
+    },
+    {
+      "code": "let b=false;\nprint x=\"Hello\"\n| where b\n| where assert(b, \"Assertion failed\")"
+    }
+  ],
+  "source_file": "assert-function.md"
+}

@@ -1,0 +1,23 @@
+{
+  "name": "cursor_current()",
+  "category": "scalar_function",
+  "description": "Retrieves the current value of the cursor of the database in scope.",
+  "syntax": {
+    "pattern": "cursor_current()",
+    "input_type": "varies",
+    "output_type": "string"
+  },
+  "parameters": [],
+  "related_entities": [
+    "database cursors"
+  ],
+  "common_patterns": [
+    "Retrieves the current value of the cursor of the database in scope"
+  ],
+  "examples": [
+    {
+      "code": "// Retrieve the current cursor value for the database\nprint CurrentCursor = cursor_current() "
+    }
+  ],
+  "source_file": "cursor-current.md"
+}

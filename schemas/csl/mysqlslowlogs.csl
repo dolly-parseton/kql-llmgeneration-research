@@ -1,0 +1,64 @@
+// Schema for MySqlSlowLogs
+//
+// Description:
+//   Slow query Logs for Azure Database for MySQL Flexible Servers.
+//
+// Table Attributes:
+//   resource_types: microsoft.dbformysql/flexibleservers
+//   categories: Audit, Azure Resources
+//   solutions: LogManagement
+//   basic_log: true
+//   ingestion_time_transformation: true
+//   sample_queries: true
+//
+// Generated from Microsoft Learn documentation
+// Generated at: 2025-11-24T13:31:40.657043Z
+
+.create-merge table MySqlSlowLogs (
+    // The record size in bytes
+    _BilledSize: real,
+    // Category of log.
+    Category: string,
+    // Name of database accessed.
+    Db: string,
+    // Class of the log event.
+    EventClass: string,
+    // Host name of client connecting to MySQL.
+    Host: string,
+    // The insert ID.
+    InsertId: int,
+    // Specifies whether ingesting the data is billable. When _IsBillable is `false` ingestion isn't billed to your Azure account
+    _IsBillable: string,
+    // The first automatically generated value successfully inserted for an AUTO_INCREMENT column as a result of the most recently executed INSERT statement.
+    LastInsertId: int,
+    // Total time in milliseconds the query was locked.
+    LockDurationMs: long,
+    // Total time in milliseconds the query took to execute.
+    QueryDurationMs: long,
+    // Replication set role of MySQL flexible server.
+    ReplicationSetRole: string,
+    // A unique identifier for the resource that the record is associated with
+    _ResourceId: string,
+    // Number of rows examined.
+    RowsExamined: int,
+    // Number of rows sent.
+    RowsSent: int,
+    // ID of the MySQL flexible server.
+    ServerId: int,
+    // The type of agent the event was collected by. For example, `OpsManager` for Windows agent, either direct connect or Operations Manager, `Linux` for all Linux agents, or `Azure` for Azure Diagnostics
+    SourceSystem: string,
+    // Full query text.
+    SqlText: string,
+    // Query start time in UTC timestamp.
+    StartTime: datetime,
+    // A unique identifier for the subscription that the record is associated with
+    _SubscriptionId: string,
+    // The Log Analytics workspace ID
+    TenantId: string,
+    // ID of thread that executed the query.
+    ThreadId: int,
+    // The timestamp (UTC) of when the log was generated.
+    TimeGenerated: datetime,
+    // The name of the table
+    Type: string
+)

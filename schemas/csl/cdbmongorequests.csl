@@ -1,0 +1,74 @@
+// Schema for CDBMongoRequests
+//
+// Description:
+//   This table details data plane operations, specifically for Mongo API accounts.
+//
+// Table Attributes:
+//   resource_types: microsoft.documentdb/databaseaccounts
+//   categories: Azure Resources, Audit
+//   solutions: LogManagement
+//   basic_log: true
+//   ingestion_time_transformation: true
+//   sample_queries: -
+//
+// Generated from Microsoft Learn documentation
+// Generated at: 2025-11-24T13:31:40.581389Z
+
+.create-merge table CDBMongoRequests (
+    // The name of the Cosmos DB account against which this Mongo API request was issued.
+    AccountName: string,
+    // The unique identifier (GUID) for this Mongo API request.
+    ActivityId: string,
+    // The IP address of the client VM which issued the request.
+    Address: string,
+    // The authorization token used for this request.
+    AuthorizationTokenType: string,
+    // The record size in bytes
+    _BilledSize: real,
+    // The name of the Cosmos DB container against which this request was issued.
+    CollectionName: string,
+    // The name of the Cosmos DB database against which this request was issued.
+    DatabaseName: string,
+    // The server-side execution time (in ms) for this request.
+    DurationMs: real,
+    // The error code (if applicable) for this request.
+    ErrorCode: string,
+    // Specifies whether ingesting the data is billable. When _IsBillable is `false` ingestion isn't billed to your Azure account
+    _IsBillable: string,
+    // The operation code for the Mongo API request.
+    OpCode: string,
+    // The Mongo API operation that was executed
+    OperationName: string,
+    // Full text query (if opted in) for this Mongo API request.
+    PIICommandText: string,
+    // The estimated time (in ms) spent retrying due to rate limited operations.
+    RateLimitingDelayMs: real,
+    // The region against which this request was issued.
+    RegionName: string,
+    // The RU (Request Unit) consumption for this request.
+    RequestCharge: real,
+    // The payload size (in bytes) of the request.
+    RequestLength: real,
+    // A unique identifier for the resource that the record is associated with
+    _ResourceId: string,
+    // The payload size (in bytes) of the server response.
+    ResponseLength: real,
+    // Boolean flag indicating if this request was retried server side due to throttles.
+    RetriedDueToRateLimiting: bool,
+    // The number of server side retries executed for this request.
+    RetryCount: int,
+    // The type of agent the event was collected by. For example, `OpsManager` for Windows agent, either direct connect or Operations Manager, `Linux` for all Linux agents, or `Azure` for Azure Diagnostics
+    SourceSystem: string,
+    // A unique identifier for the subscription that the record is associated with
+    _SubscriptionId: string,
+    // The Log Analytics workspace ID
+    TenantId: string,
+    // Timestamp (in UTC) of the Mongo API data plane request.
+    TimeGenerated: datetime,
+    // The name of the table
+    Type: string,
+    // The user agent suffix associated with the client issuing the request.
+    UserAgent: string,
+    // The user ID associated with the client issuing the request.
+    UserId: string
+)

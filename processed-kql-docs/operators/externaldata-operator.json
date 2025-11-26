@@ -1,0 +1,69 @@
+{
+  "name": "externaldata",
+  "category": "tabular_operator",
+  "description": "The externaldata operator returns a table whose schema is defined in the query itself, and whose data is read from an external storage artifact, such as a blob in Azure Blob Storage or a file in Azure Data Lake Storage.",
+  "syntax": {
+    "pattern": "externaldata (columnName:columnType [, ...]) [ storageConnectionString [, ...] ] [with ( propertyName = propertyValue [, ...])]",
+    "input_type": "none",
+    "output_type": "table"
+  },
+  "parameters": [
+    {
+      "name": "columnName",
+      "type": "string",
+      "required": true,
+      "description": "A list of column names and their types. This list defines the schema of the table."
+    },
+    {
+      "name": "columnType",
+      "type": "string",
+      "required": true,
+      "description": "A list of column names and their types. This list defines the schema of the table."
+    },
+    {
+      "name": "storageConnectionString",
+      "type": "string",
+      "required": true,
+      "description": "A storage connection string of the storage artifact to query."
+    },
+    {
+      "name": "propertyName",
+      "type": "string",
+      "required": false,
+      "description": "A list of optional supported properties that determines how to interpret the data retrieved from storage."
+    },
+    {
+      "name": "propertyValue",
+      "type": "string",
+      "required": false,
+      "description": "A list of optional supported properties that determines how to interpret the data retrieved from storage."
+    }
+  ],
+  "related_entities": [
+    "external table",
+    "data mappings"
+  ],
+  "common_patterns": [
+    "query external storage artifacts",
+    "use with storage connection strings",
+    "specify data format and mapping"
+  ],
+  "examples": [
+    {
+      "code": "> declare query_parameters(URI:string);\n> externaldata(x:string)[URI]\n> "
+    },
+    {
+      "code": "Users\n| where UserID in ((externaldata (UserID:string) [\n    @\"https://storageaccount.blob.core.windows.net/storagecontainer/users.txt;managed_identity=...\"\n    ]))\n| ..."
+    },
+    {
+      "code": "externaldata(Timestamp:datetime, ProductId:string, ProductDescription:string)\n[\n  h@\"https://mycompanystorage.blob.core.windows.net/archivedproducts/2019/01/01/part-00000-7e967c99-cf2b-4dbb-8c53-ce388389470d.csv.gz?...SAS...\",\n  h@\"https://mycompanystorage.blob.core.windows.net/archivedproducts/2019/01/02/part-00000-ba356fa4-f85f-430a-8b5a-afd64f128ca4.csv.gz?...SAS...\",\n  h@\"https://mycompanystorage.blob.core.windows.net/archivedproducts/2019/01/03/part-00000-acb644dc-2fc6-467c-ab80-d1590b23fc31.csv.gz?...SAS...\"\n]\nwith(format=\"csv\")\n| summarize count() by ProductId"
+    },
+    {
+      "code": "{\n  \"timestamp\": \"2019-01-01 10:00:00.238521\",   \n  \"data\": {    \n    \"tenant\": \"e1ef54a6-c6f2-4389-836e-d289b37bcfe0\",   \n    \"method\": \"RefreshTableMetadata\"   \n  }   \n}   \n{\n  \"timestamp\": \"2019-01-01 10:00:01.845423\",   \n  \"data\": {   \n    \"tenant\": \"9b49d0d7-b3e6-4467-bb35-fa420a25d324\",   \n    \"method\": \"GetFileList\"   \n  }   \n}\n..."
+    },
+    {
+      "code": "externaldata(Timestamp: datetime, TenantId: guid, MethodName: string)\n[ \n   h@'https://mycompanystorage.blob.core.windows.net/events/2020/09/01/part-0000046c049c1-86e2-4e74-8583-506bda10cca8.json?...SAS...'\n]\nwith(format='multijson', ingestionMapping='[{\"Column\":\"Timestamp\",\"Properties\":{\"Path\":\"$.timestamp\"}},{\"Column\":\"TenantId\",\"Properties\":{\"Path\":\"$.data.tenant\"}},{\"Column\":\"MethodName\",\"Properties\":{\"Path\":\"$.data.method\"}}]')"
+    }
+  ],
+  "source_file": "externaldata-operator.md"
+}

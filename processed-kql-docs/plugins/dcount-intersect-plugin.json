@@ -1,0 +1,40 @@
+{
+  "name": "dcount_intersect plugin",
+  "category": "plugin",
+  "description": "Calculates intersection between N sets based on hll values (N in range of [2..16]), and returns N dcount values. The plugin is invoked with the evaluate operator.",
+  "syntax": {
+    "pattern": "*T* | evaluate dcount_intersect(*hll_1*, *hll_2*, [, *hll_3*, ...])",
+    "input_type": "table",
+    "output_type": "table"
+  },
+  "parameters": [
+    {
+      "name": "T",
+      "type": "string",
+      "required": true,
+      "description": "The input tabular expression."
+    },
+    {
+      "name": "hll_i",
+      "type": "varies",
+      "required": true,
+      "description": "The values of set S_i calculated with the hll() function."
+    }
+  ],
+  "related_entities": [
+    "dcount() (aggregation function)",
+    "hll() (aggregation function)",
+    "evaluate plugin operator"
+  ],
+  "common_patterns": [
+    "Used with evaluate operator",
+    "Calculates set intersections using hyperloglog values",
+    "Returns dcount values for each intersection level"
+  ],
+  "examples": [
+    {
+      "code": "// Generate numbers from 1 to 100\nrange x from 1 to 100 step 1\n| extend isEven = (x % 2 == 0), isMod3 = (x % 3 == 0), isMod5 = (x % 5 == 0)\n// Calculate conditional HLL values (note that '0' is included in each of them as additional value, so we will subtract it later)\n| summarize hll_even = hll(iif(isEven, x, 0), 2),\n            hll_mod3 = hll(iif(isMod3, x, 0), 2),\n            hll_mod5 = hll(iif(isMod5, x, 0), 2) \n// Invoke the plugin that calculates dcount intersections         \n| evaluate dcount_intersect(hll_even, hll_mod3, hll_mod5)\n| project evenNumbers = s0 - 1,             //                             100 / 2 = 50\n          even_and_mod3 = s1 - 1,           // gcd(2,3) = 6, therefor:     100 / 6 = 16\n          even_and_mod3_and_mod5 = s2 - 1   // gcd(2,3,5) is 30, therefore: 100 / 30 = 3 "
+    }
+  ],
+  "source_file": "dcount-intersect-plugin.md"
+}

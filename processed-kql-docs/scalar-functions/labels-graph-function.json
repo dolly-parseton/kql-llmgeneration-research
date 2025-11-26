@@ -1,0 +1,48 @@
+{
+  "name": "labels()",
+  "category": "scalar_function",
+  "description": "Retrieves the labels associated with nodes or edges in a graph query. Use this function to filter graph elements by their labels or to include label information in query results.",
+  "syntax": {
+    "pattern": "labels( element )",
+    "input_type": "string",
+    "output_type": "dynamic"
+  },
+  "parameters": [
+    {
+      "name": "element",
+      "type": "string",
+      "required": true,
+      "description": "A node or edge variable reference from a graph pattern. Omit this parameter when using `labels()` inside [all()](all-graph-function.md), [any()](any-graph-function.md), or [map()](map-graph-function.md) graph functions with [inner_nodes()](inner-nodes-graph-function.md). For more information, see [Graph pattern notation](graph-match-operator.md#graph-pattern-notation)."
+    }
+  ],
+  "related_entities": [
+    "graph-match",
+    "graph-shortest-paths",
+    "make-graph",
+    "all",
+    "any",
+    "map",
+    "inner_nodes"
+  ],
+  "common_patterns": [
+    "Filter nodes by labels using has operator",
+    "Project labels in query results",
+    "Filter by multiple label conditions",
+    "Use labels() with inner_nodes() and collection functions"
+  ],
+  "examples": [
+    {
+      "code": "graph(\"Simple\")\n| graph-match (person)-[works_at]->(company)\n    where labels(person) has \"Person\" \n          and company.name == \"TechCorp\"\n    project employee_name = person.name, \n            employee_age = person.properties.age,\n            employee_labels = labels(person)"
+    },
+    {
+      "code": "graph(\"LDBC_SNB_Interactive\")\n| graph-match (person)-[likes]->(post)-[has_creator]->(creator)\n    where labels(person) has \"PERSON\" \n          and labels(post) has \"POST\"\n          and labels(has_creator) has \"HAS_CREATOR\"\n    project \n        person_name = person.firstName,\n        creator_name = creator.firstName,\n        person_labels = labels(person),\n        post_labels = labels(post),\n        edge_labels = labels(has_creator)\n| take 5"
+    },
+    {
+      "code": "graph(\"LDBC_Financial\")\n| graph-match (account1)-[transfer]->(account2)\n    where labels(account1) has \"ACCOUNT\" \n          and labels(account2) has \"ACCOUNT\"\n          and labels(transfer) has \"TRANSFER\"\n          and transfer.amount > 1000000\n    project \n        from_account = account1.node_id,\n        to_account = account2.node_id,\n        amount = transfer.amount,\n        source_labels = labels(account1),\n        target_labels = labels(account2),\n        edge_labels = labels(transfer)\n| take 5"
+    },
+    {
+      "code": "graph(\"BloodHound_AD\")\n| graph-match (user)-[path*1..3]->(target)\n    where labels(user) has \"User\" \n          and labels(target) has \"Group\"\n          and target.properties.admincount == true\n          and any(path, labels() has_any (\"GenericAll\", \"WriteDacl\", \"WriteOwner\", \"GenericWrite\", \"Owns\"))\n          and all(inner_nodes(path), labels() has_any (\"User\", \"Group\"))\n    project \n        attacker = user.name,\n        target_group = target.name,\n        path_length = array_length(path),\n        permission_chain = map(path, labels()),\n        intermediate_node_labels = map(inner_nodes(path), labels())\n| take 5"
+    }
+  ],
+  "source_file": "labels-graph-function.md"
+}

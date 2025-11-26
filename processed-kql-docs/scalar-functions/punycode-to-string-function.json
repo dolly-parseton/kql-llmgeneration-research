@@ -1,0 +1,28 @@
+{
+  "name": "punycode_to_string",
+  "category": "scalar_function",
+  "description": "Decodes input string from punycode form. The string shouldn't contain the initial xn--, and must contain only ASCII characters.",
+  "syntax": {
+    "pattern": "punycode_to_string('input_string')",
+    "input_type": "string",
+    "output_type": "string"
+  },
+  "parameters": [
+    {
+      "name": "input_string",
+      "type": "string",
+      "required": true,
+      "description": "A string to be decoded from punycode form. The function accepts one string argument."
+    }
+  ],
+  "related_entities": [
+    "punycode_from_string"
+  ],
+  "common_patterns": [],
+  "examples": [
+    {
+      "code": " print decoded = punycode_to_string('acadmie-franaise-npb1a')"
+    }
+  ],
+  "source_file": "punycode-to-string-function.md"
+}

@@ -1,0 +1,31 @@
+{
+  "name": "parse_urlquery()",
+  "category": "scalar_function",
+  "description": "Returns a dynamic object that contains the query parameters.",
+  "syntax": {
+    "pattern": "parse_urlquery(`query`)",
+    "input_type": "string",
+    "output_type": "dynamic"
+  },
+  "parameters": [
+    {
+      "name": "query",
+      "type": "string",
+      "required": true,
+      "description": "The query part of the URL. The format must follow URL query standards (key=value& ...)."
+    }
+  ],
+  "related_entities": [
+    "dynamic"
+  ],
+  "common_patterns": [],
+  "examples": [
+    {
+      "code": "print Result=parse_urlquery(\"k1=v1&k2=v2&k3=v3\")"
+    },
+    {
+      "code": "let getQueryParamValue = (querystring: string, param: string) {\n    let params = parse_urlquery(querystring);\n    tostring(params[\"Query Parameters\"].[param])\n};\nprint UrlQuery = 'view=vs-2019&preserve-view=true'\n| extend view = getQueryParamValue(UrlQuery, 'view')\n| extend preserve = getQueryParamValue(UrlQuery, 'preserve-view')"
+    }
+  ],
+  "source_file": "parse-url-query-function.md"
+}

@@ -1,0 +1,102 @@
+// Schema for ATCExpressRouteCircuitIpfix
+//
+// Description:
+//   This table has Express Route Circuit IPFIX flow records. Flow records are captured and emitted by Azure Traffic Collector (ATC).
+//
+// Table Attributes:
+//   resource_types: microsoft.networkfunction/azuretrafficcollectors
+//   categories: Azure Resources
+//   solutions: LogManagement
+//   basic_log: false
+//   ingestion_time_transformation: true
+//   sample_queries: true
+//
+// Generated from Microsoft Learn documentation
+// Generated at: 2025-11-24T13:31:40.566377Z
+
+.create-merge table ATCExpressRouteCircuitIpfix (
+    // Azure Traffic Collector (ATC) deployment region.
+    ATCRegion: string,
+    // Azure resource ID of Azure Traffic Collector (ATC).
+    ATCResourceId: string,
+    // Border Gateway Protocol (BGP) next hop as defined in the routing table.
+    BgpNextHop: string,
+    // The record size in bytes
+    _BilledSize: real,
+    // Destination IP address.
+    DestinationIp: string,
+    // TCP destination port.
+    DestinationPort: int,
+    // Dot1q Customer VlanId.
+    Dot1qCustomerVlanId: int,
+    // Dot1q VlanId.
+    Dot1qVlanId: int,
+    // Destination Autonomous System Number (ASN).
+    DstAsn: int,
+    // Mask of destination subnet.
+    DstMask: int,
+    // Destination subnet of destination IP.
+    DstSubnet: string,
+    // Azure resource ID of Express Route Circuit's direct port.
+    ExRCircuitDirectPortId: string,
+    // Azure resource ID of Express Route Circuit.
+    ExRCircuitId: string,
+    // Service key of Express Route Circuit.
+    ExRCircuitServiceKey: string,
+    // Timestamp (UTC) when Express Route Circuit emitted this flow record.
+    FlowRecordTime: datetime,
+    // Flow sequence of this flow.
+    Flowsequence: long,
+    // Protocol type as specified in IP header.
+    IcmpType: int,
+    // IP Class of service as specified in IP header.
+    IpClassOfService: int,
+    // Protocol type as specified in IP header.
+    IpProtocolIdentifier: int,
+    // IP version as defined in the IP header.
+    IpVerCode: int,
+    // Specifies whether ingesting the data is billable. When _IsBillable is `false` ingestion isn't billed to your Azure account
+    _IsBillable: string,
+    // Maximum time to live (TTL) as defined in the IP header.
+    MaxTtl: int,
+    // Minimum time to live (TTL) as defined in the IP header.
+    MinTtl: int,
+    // Next hop as per forwarding table.
+    NextHop: string,
+    // Total number of bytes of packets captured in this flow.
+    NumberOfBytes: long,
+    // Total number of packets captured in this flow.
+    NumberOfPackets: long,
+    // The specific Azure Traffic Collector (ATC) operation that emitted this flow record.
+    OperationName: string,
+    // Express Route Circuit peering type.
+    PeeringType: string,
+    // Protocol type as specified in IP header.
+    Protocol: int,
+    // A unique identifier for the resource that the record is associated with
+    _ResourceId: string,
+    // Flow record schema version.
+    SchemaVersion: string,
+    // Source IP address.
+    SourceIp: string,
+    // TCP source port.
+    SourcePort: int,
+    // The type of agent the event was collected by. For example, `OpsManager` for Windows agent, either direct connect or Operations Manager, `Linux` for all Linux agents, or `Azure` for Azure Diagnostics
+    SourceSystem: string,
+    // Source Autonomous System Number (ASN).
+    SrcAsn: int,
+    // Mask of source subnet.
+    SrcMask: int,
+    // Source subnet of source IP.
+    SrcSubnet: string,
+    // A unique identifier for the subscription that the record is associated with
+    _SubscriptionId: string,
+    // TCP flag as defined in the TCP header.
+    TcpFlag: int,
+    // The Log Analytics workspace ID
+    TenantId: string,
+    // Timestamp (UTC) when the Azure Traffic Collector (ATC) emitted this flow record.
+    TimeGenerated: datetime,
+    // The name of the table
+    Type: string
+)

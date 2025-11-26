@@ -1,0 +1,48 @@
+{
+  "name": "!contains_cs operator",
+  "category": "tabular_operator",
+  "description": "Filters a record set for data that doesn't include a case-sensitive string. The !contains_cs operator searches for characters rather than terms of three or more characters.",
+  "syntax": {
+    "pattern": "{T} | where {Column} !contains_cs ({Expression})",
+    "input_type": "table",
+    "output_type": "table"
+  },
+  "parameters": [
+    {
+      "name": "T",
+      "type": "string",
+      "required": true,
+      "description": "The tabular input whose records are to be filtered."
+    },
+    {
+      "name": "Column",
+      "type": "string",
+      "required": true,
+      "description": "The column by which to filter."
+    },
+    {
+      "name": "Expression",
+      "type": "scalar",
+      "required": true,
+      "description": "The scalar or literal expression for which to search."
+    }
+  ],
+  "related_entities": [
+    "contains_cs",
+    "!has_cs"
+  ],
+  "common_patterns": [
+    "Use !contains_cs to filter records that don't contain a specific case-sensitive string in a column",
+    "The operator scans values in the column, which is slower than looking up a term in a term index",
+    "If you're looking for a term, use !has_cs for faster results"
+  ],
+  "examples": [
+    {
+      "code": "StormEvents\n| summarize event_count=count() by State\n| where State !contains_cs \"AS\"\n| count"
+    },
+    {
+      "code": "StormEvents\n| summarize event_count=count() by State\n| where State !contains_cs \"TEX\"\n| where event_count > 3000\n| project State, event_count"
+    }
+  ],
+  "source_file": "not-contains-cs-operator.md"
+}

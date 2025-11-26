@@ -1,0 +1,256 @@
+// Schema for NTATopologyDetails
+//
+// Description:
+//   Traffic Analytics records for Topology data.
+//
+// Table Attributes:
+//   resource_types: -
+//   categories: Network
+//   solutions: LogManagement
+//   basic_log: false
+//   ingestion_time_transformation: true
+//   sample_queries: -
+//
+// Generated from Microsoft Learn documentation
+// Generated at: 2025-11-24T13:31:40.663455Z
+
+.create-merge table NTATopologyDetails (
+    // Access(Allow/Deny) associated with network security group rule.
+    Access: string,
+    // The address prefixes associated with the discovered resource.
+    AddressPrefixes: string,
+    // Whether the forwarded traffic from the VMs in the local virtual network will be allowed/disallowed in remote virtual network.
+    AllowForwardedTraffic: bool,
+    // If gateway links can be used in remote virtual networking to link to this virtual network.
+    AllowGatewayTransit: bool,
+    // Whether the VMs in the local virtual network space would be able to access the VMs in remote virtual network space.
+    AllowVirtualNetworkAccess: bool,
+    // Type of the application gateway resource. This would be either internal or internet facing.
+    AppGatewayType: string,
+    // Pool of application gateway backend IP addresses.
+    ApplicationGatewayBackendPools: string,
+    // The Azure ASN of express route circuit peering.
+    AzureAsn: long,
+    // Resource type of the discovered resource.
+    AzureResourceType: string,
+    // The reference to backend address pool resource.
+    BackendAddressPool: string,
+    // Backend IP address associated with the inbound NAT rules.
+    BackendIpAddress: string,
+    // Backend port associated with the inbound NAT rules. The port used for the internal endpoint. Acceptable values range from 1 to 65535.
+    BackendPort: int,
+    // List of space separated subnets associated with the discovered resource.
+    BackendSubnets: string,
+    // Whether BGP is enabled for this resource or not.
+    BgpEnabled: bool,
+    // The record size in bytes
+    _BilledSize: real,
+    // The current provisioning state of express route circuit.
+    CircuitProvisioningState: string,
+    // Component type of the status message. Possible values are Flowlog/Topology.
+    ComponentType: string,
+    // Gateway connection status.
+    ConnectionStatus: string,
+    // Connection type of the discovered connection.
+    ConnectionType: string,
+    // Description of with network security group rule.
+    Description: string,
+    // Destination address prefix associated with network security group rule.
+    DestinationAddressPrefix: string,
+    // Destination port range associated with network security group rule.
+    DestinationPortRange: string,
+    // Direction associated with network security group rule.
+    Direction: string,
+    // The region where resource is discovered.
+    DiscoveryRegion: string,
+    // The egress bytes transferred in this connection.
+    EgressBytesTransferred: long,
+    // Indicates whether IP forwarding is enabled on the network interface.
+    EnableIpForwarding: bool,
+    // Indicates whether encryption is enabled on the virtual network.
+    EncryptionEnabled: bool,
+    // Indicates whether the encrypted virtual network allows VM that does not support encryption. Possible values include DropUnencrypted/AllowUnencrypted.
+    EncryptionEnforcement: string,
+    // Configures a virtual machine's endpoint for the floating IP capability required to configure a SQL AlwaysOn Availability Group. This setting is required when using the SQL AlwaysOn Availability Groups in SQL server. This setting can't be changed after you create the endpoint.
+    FloatingIpEnabled: bool,
+    // Id of the storage account which is used to store the flow log.
+    FlowLogStorageAccount: string,
+    // Frontend IP address associated with the inbound NAT rule.
+    FrontendIpAddress: string,
+    // Frontend IP address of the load balancer.
+    FrontendIps: string,
+    // Frontend port associated with the inbound NAT rules. The port for the external endpoint. Port numbers for each rule must be unique within the Load Balancer. Acceptable values range from 1 to 65534.
+    FrontendPort: int,
+    // The subnet of the discovered load balancer resource. This will be populated when the load balancer is internal load balancer.
+    FrontendSubnet: string,
+    // List of space separated subnets of the discovered load balancer resource. This will be populated when the load balancer is internal load balancer.
+    FrontendSubnets: string,
+    // Gateway connection type.
+    GatewayConnectionType: string,
+    // Subnet associated with the application aateway resource.
+    GatewaySubnet: string,
+    // Gateway Type assocaited with virtual network gateway, VPN or express route.
+    GatewayType: string,
+    // The ingress bytes transferred in this connection.
+    IngressBytesTransferred: long,
+    // Gateway IP address of the discovered resource.
+    IpAddress: string,
+    // Specifies whether ingesting the data is billable. When _IsBillable is `false` ingestion isn't billed to your Azure account
+    _IsBillable: string,
+    // Flag to enable/disable flow logging.
+    IsFlowEnabled: bool,
+    // Boolean to specify if the discovered resource is a virtual appliance.
+    IsVirtualAppliance: bool,
+    // Pool of load balancer backend IP addresses.
+    LoadBalancerBackendPools: string,
+    // The type of the discovered load balancer resource. Possible values are internal load balancer or internet facing load balancer.
+    LoadBalancerType: string,
+    // The reference to local network gateway resource.
+    LocalNetworkGateway: string,
+    // Local preference value as set with the set local-preference route-map configuration command of the express route circuit route.
+    LocalPreference: string,
+    // MAC address of the discovered NIC.
+    MacAddress: string,
+    // Name of the discovered resource.
+    Name: string,
+    // IP address of a network entity associated with the express route circuit route.
+    Network: string,
+    // The IP address packets should be forwarded to. Next hop values are only allowed in routes where the next hop type is virtual appliance.
+    NextHopIp: string,
+    // The type of azure hop the packet should be sent to.
+    NextHopType: string,
+    // The reference to the network security group resource.
+    Nsg: string,
+    // Autonomous system paths to the destination network of the express route circuit route.
+    Path: string,
+    // The reference to peerings resource.
+    Peer: string,
+    // The peer ASN of express route circuit peering.
+    PeerAsn: long,
+    // The peering type of express route circuit peering.
+    PeeringType: string,
+    // The primary port of express route circuit peering.
+    PrimaryAzurePort: string,
+    // The primary bytes in of the peering.
+    PrimaryBytesIn: long,
+    // The primary bytes out of the peering.
+    PrimaryBytesOut: long,
+    // Primary next hop address of the express route circuit route.
+    PrimaryNextHop: string,
+    // The primary peer address prefix of express route circuit peering.
+    PrimaryPeerAddressPrefix: string,
+    // Specifies the priority for the virtual machine. Minimum api-version: 2019-03-01.
+    Priority: int,
+    // Resource ID of the private endpoint resource.
+    PrivateEndpointResourceId: string,
+    // Front end private IP addresses associated with the application gateway resource.
+    PrivateFrontendIps: string,
+    // Private IP address of the IP configuration.
+    PrivateIpAddresses: string,
+    // Resource ID of the private link service.
+    PrivateLinkResourceId: string,
+    // Protocol associated with network security group rule.
+    Protocol: string,
+    // Front end public IP addresses associated with the application gateway resource.
+    PublicFrontendIps: string,
+    // Public IP address bound to the IP configuration.
+    PublicIpAddresses: string,
+    // Region of the discovered resource.
+    Region: string,
+    // The reference to the route table resource.
+    RouteTable: string,
+    // The routing weight.
+    RoutingWeight: int,
+    // The type of the network security group rule.
+    RuleType: string,
+    // This is topology schema version and not related to flow log schema version.
+    SchemaVersion: string,
+    // The secondary port of express route circuit peering.
+    SecondaryAzurePort: string,
+    // The secondary bytes in of the peering.
+    SecondaryBytesIn: long,
+    // The secondary bytes out of the peering.
+    SecondaryBytesOut: long,
+    // Secondary next hop address of the express route circuit route.
+    SecondaryNextHop: string,
+    // The secondary peer address prefix of express route circuit peering.
+    SecondaryPeerAddressPrefix: string,
+    // 'Contains service provider properties in an express route circuit. Service provider properties semicolon seperated 'ServiceProviderName;ServiceProviderBandwidthInMbps;ServiceProviderPeeringLocation''.
+    ServiceProviderProperties: string,
+    // The service provider provisioning state state of the resource.
+    ServiceProviderProvisioningState: string,
+    // SKU or pricing associated with the discovered resource.
+    Sku: string,
+    // 'The SKU of express route circuit. Express route circuit SKU detail semicolon seperated 'Family;Name;Tier''.
+    SkuDetail: string,
+    // Source address prefix associated with network security group rule.
+    SourceAddressPrefix: string,
+    // Source port range associated with network security group rule.
+    SourcePortRange: string,
+    // The type of agent the event was collected by. For example, `OpsManager` for Windows agent, either direct connect or Operations Manager, `Linux` for all Linux agents, or `Azure` for Azure Diagnostics
+    SourceSystem: string,
+    // The peering state of express route circuit peering.
+    State: string,
+    // Status of the ingestion. Possible values can be Completed/Partial/Failed.
+    Status: string,
+    // Subnet associated with the discovered subnetwork connection.
+    Subnet1: string,
+    // Subnet associated with the discovered subnetwork connection.
+    Subnet2: string,
+    // Space separated string of address prefixes in local network address space.
+    SubnetPrefixes: string,
+    // Subnet region associated with the discovered subnetwork connection.
+    SubnetRegion1: string,
+    // Subnet region associated with the discovered subnetwork connection.
+    SubnetRegion2: string,
+    // The refrence to the subnetwork resource.
+    Subnetwork: string,
+    // Subscription guid of the discovered resource.
+    Subscription: string,
+    // Subscription name of the discovered resource.
+    SubscriptionName: string,
+    // Subtype of the ingestion. Values can be Topology and StatusMessage.
+    SubType: string,
+    // Tags associated with the discovered resource.
+    Tags: string,
+    // The Log Analytics workspace ID
+    TenantId: string,
+    // The time when the data gets ingested into the log analytics workspace.
+    TimeGenerated: datetime,
+    // Time(in UTC) at which the traffic analytics discovered the topology resource.
+    TimeProcessed: datetime,
+    // Topology version.
+    TopologyVersion: string,
+    // The name of the table
+    Type: string,
+    // If remote gateways can be used on this virtual network. If the flag is set to true, and allowGatewayTransit on remote peering is also true, virtual network will use gateways of remote virtual network for transit. Only one peering can have this flag set to true. This flag cannot be set if virtual network already has a gateway.
+    UseRemoteGateways: bool,
+    // Space separated list of IP addresses associated with virtual network gateway.
+    VipAddress: string,
+    // Virtual appliances associated with the discovered subnetwork connection.
+    VirtualAppliances: string,
+    // The reference to a virtual machine.
+    VirtualMachine: string,
+    // The reference to the virtual network resource associated with the virtual network peering.
+    VirtualNetwork1: string,
+    // The reference to the virtual network resource associated with the virtual network peering.
+    VirtualNetwork2: string,
+    // The reference to virtual network gateway resource.
+    VirtualNetworkGateway1: string,
+    // The reference to virtual network gateway resource.
+    VirtualNetworkGateway2: string,
+    // Virtual subnetwork associated with virtual network gateway.
+    VirtualSubnetwork: string,
+    // The VLAN Id of the peering.
+    VlanId: int,
+    // The virtual machine scale set name.
+    VmssName: string,
+    // Indicates whether the virtual machine this nic is attached to supports encryption.
+    VnetEncryptionSupported: bool,
+    // The reference to the address prefix resource which represents address prefix for P2S VpnClient. Will be empty when no point to site is configured.
+    VpnClientAddressPrefixes: string,
+    // Route weight of the express route circuit route.
+    Weight: int,
+    // The virtual machine zones information.
+    Zones: string
+)

@@ -1,0 +1,55 @@
+// Schema for WUDOStatus
+//
+// Description:
+//   Attribute | Value
+//
+// Table Attributes:
+//   resource_types: -
+//   categories: Desktop Analytics
+//   solutions: WaaSUpdateInsights
+//   basic_log: false
+//   ingestion_time_transformation: true
+//   sample_queries: -
+//
+// Generated from Microsoft Learn documentation
+// Generated at: 2025-11-24T13:31:40.701708Z
+
+.create-merge table WUDOStatus (
+    // The record size in bytes
+    _BilledSize: real,
+    BWOptPercent28Days: real,
+    BWOptPercent7Days: real,
+    BytesFromCDN: long,
+    BytesFromGroupPeers: long,
+    BytesFromIntPeers: long,
+    BytesFromPeers: long,
+    City: string,
+    Computer: string,
+    ComputerID: string,
+    ContentDownloadMode: int,
+    ContentType: string,
+    Country: string,
+    DOStatusDescription: string,
+    DownloadMode: string,
+    DownloadModeSrc: string,
+    GroupID: string,
+    // Specifies whether ingesting the data is billable. When _IsBillable is `false` ingestion isn't billed to your Azure account
+    _IsBillable: string,
+    ISP: string,
+    LastScan: datetime,
+    NoPeersCount: long,
+    OSName: string,
+    OSVersion: string,
+    PeerEligibleTransfers: long,
+    PeeringStatus: string,
+    PeersCannotConnectCount: long,
+    PeersSuccessCount: long,
+    PeersUnknownCount: long,
+    // The type of agent the event was collected by. For example, `OpsManager` for Windows agent, either direct connect or Operations Manager, `Linux` for all Linux agents, or `Azure` for Azure Diagnostics
+    SourceSystem: string,
+    TimeGenerated: datetime,
+    TotalTimeForDownload: string,
+    TotalTransfers: long,
+    // The name of the table
+    Type: string
+)

@@ -1,0 +1,26 @@
+{
+  "name": "variancep",
+  "category": "aggregation_function",
+  "description": "Calculates the variance of expr across the group, considering the group as a population.",
+  "syntax": {
+    "pattern": "variancep(`expr`)",
+    "input_type": "varies",
+    "output_type": "real"
+  },
+  "parameters": [
+    {
+      "name": "expr",
+      "type": "string",
+      "required": true,
+      "description": "The expression to use for the variance calculation."
+    }
+  ],
+  "related_entities": [],
+  "common_patterns": [],
+  "examples": [
+    {
+      "code": "range x from 1 to 5 step 1\n| summarize make_list(x), variancep(x) "
+    }
+  ],
+  "source_file": "variancep-aggregation-function.md"
+}

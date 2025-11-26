@@ -1,0 +1,26 @@
+{
+  "name": "series_sin()",
+  "category": "scalar_function",
+  "description": "Calculates the element-wise sine of the numeric series input.",
+  "syntax": {
+    "pattern": "series_sin(`*series*`)",
+    "input_type": "dynamic",
+    "output_type": "dynamic"
+  },
+  "parameters": [
+    {
+      "name": "series",
+      "type": "dynamic",
+      "required": true,
+      "description": "An array of numeric values over which the sine function is applied."
+    }
+  ],
+  "related_entities": [],
+  "common_patterns": [],
+  "examples": [
+    {
+      "code": "print arr = dynamic([-1, 0, 1])\n| extend arr_sin = series_sin(arr)"
+    }
+  ],
+  "source_file": "series-sin-function.md"
+}

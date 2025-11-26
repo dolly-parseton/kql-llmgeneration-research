@@ -1,0 +1,62 @@
+{
+  "name": "geo_distance_2points()",
+  "category": "scalar_function",
+  "description": "Calculates the shortest distance in meters between two geospatial coordinates on Earth.",
+  "syntax": {
+    "pattern": "geo_distance_2points(`p1_longitude`,`p1_latitude`,`p2_longitude`,`p2_latitude`,[ `use_spheroid` ])",
+    "input_type": "varies",
+    "output_type": "real"
+  },
+  "parameters": [
+    {
+      "name": "p1_longitude",
+      "type": "real",
+      "required": true,
+      "description": "The longitude value in degrees of the first geospatial coordinate. A valid value is in the range [-180, +180]."
+    },
+    {
+      "name": "p1_latitude",
+      "type": "real",
+      "required": true,
+      "description": "The latitude value in degrees of the first geospatial coordinate. A valid value is in the range [-90, +90]."
+    },
+    {
+      "name": "p2_longitude",
+      "type": "real",
+      "required": true,
+      "description": "The longitude value in degrees of the second geospatial coordinate. A valid value is in the range [-180, +180]."
+    },
+    {
+      "name": "p2_latitude",
+      "type": "real",
+      "required": true,
+      "description": "The latitude value in degrees of the second geospatial coordinate. A valid value is in the range [-90, +90]."
+    },
+    {
+      "name": "use_spheroid",
+      "type": "bool",
+      "required": false,
+      "description": "If `false` will use a sphere as [geodetic datum](https://en.wikipedia.org/wiki/Geodetic_datum) for measuring distance. If `true` will measure distance using spheroid. If unspecified, the default value `false` is used."
+    }
+  ],
+  "related_entities": [],
+  "common_patterns": [
+    "Most applications should measure distance using sphere ('use_spheroid' = false) which is more performant.",
+    "If extra precision is needed, 'use_spheroid' option can be set to 'true', for extra precision, which might be more relevant for bigger distances, which might get impacted due to earth curvature."
+  ],
+  "examples": [
+    {
+      "code": "print distance_in_meters = geo_distance_2points(-122.407628, 47.578557, -118.275287, 34.019056)"
+    },
+    {
+      "code": "range i from 1 to 1000000 step 1\n| project lng = rand() * real(-122), lat = rand() * 90\n| where lng between(real(-122) .. 0) and lat between(47 .. 90)\n| where geo_distance_point_to_line(lng,lat,dynamic({\"type\":\"LineString\",\"coordinates\":[[-122,47],[0,51]]})) < 500\n| render scatterchart with (kind=map)"
+    },
+    {
+      "code": "StormEvents\n| extend distance_1_to_11m = geo_distance_2points(BeginLon, BeginLat, EndLon, EndLat)\n| where distance_1_to_11m between (1 .. 11)\n| project distance_1_to_11m"
+    },
+    {
+      "code": "print distance = geo_distance_2points(300,1,1,1)"
+    }
+  ],
+  "source_file": "geo-distance-2points-function.md"
+}

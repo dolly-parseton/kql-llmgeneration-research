@@ -1,0 +1,48 @@
+// Schema for ACSCallAutomationStreamingUsage
+//
+// Description:
+//   Communication Services Call Automation Media Streaming features usage information. Every entry corresponds to a streaming session between a Start and Stop operation for MediaStreaming or Transcription and records information about the session such as session start time, duration, sessionId, etc. In unmixed streaming cases, participantId of the stream being billed is also included.
+//
+// Table Attributes:
+//   resource_types: microsoft.communication/communicationservices
+//   categories: Azure Resources
+//   solutions: LogManagement
+//   basic_log: true
+//   ingestion_time_transformation: false
+//   sample_queries: true
+//
+// Generated from Microsoft Learn documentation
+// Generated at: 2025-11-24T13:31:40.525681Z
+
+.create-merge table ACSCallAutomationStreamingUsage (
+    // The record size in bytes
+    _BilledSize: real,
+    // Id of the call connection/leg, if available.
+    CallConnectionId: string,
+    // The ID for correlated events. Can be used to identify correlated events between multiple tables.
+    CorrelationId: string,
+    // Specifies whether ingesting the data is billable. When _IsBillable is `false` ingestion isn't billed to your Azure account
+    _IsBillable: string,
+    // The participantId of the current participant record for unmixed streaming cases. Will be null for mixed sessions.
+    ParticipantId: string,
+    // A unique identifier for the resource that the record is associated with
+    _ResourceId: string,
+    // The type of agent the event was collected by. For example, `OpsManager` for Windows agent, either direct connect or Operations Manager, `Linux` for all Linux agents, or `Azure` for Azure Diagnostics
+    SourceSystem: string,
+    // The duration of the streaming session in milliseconds
+    StreamingDurationInMs: real,
+    // The modality of streaming being recorded, eg. AudioStreamingMixed, AudioStreamingUnmixed, Transcription.
+    StreamingModality: string,
+    // The ID associated with the streaming session belonging to the current record.
+    StreamingSessionId: string,
+    // The start time of the streaming session.
+    StreamingStartTime: datetime,
+    // A unique identifier for the subscription that the record is associated with
+    _SubscriptionId: string,
+    // The Log Analytics workspace ID
+    TenantId: string,
+    // The timestamp (UTC) of when the log was generated.
+    TimeGenerated: datetime,
+    // The name of the table
+    Type: string
+)

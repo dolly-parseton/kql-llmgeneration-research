@@ -1,0 +1,43 @@
+{
+  "name": "!= (not equals) operator",
+  "category": "scalar_function",
+  "description": "Filters a record set for data that doesn't match a case-sensitive string.",
+  "syntax": {
+    "pattern": "{T} | where {column} != ({expression})",
+    "input_type": "table",
+    "output_type": "table"
+  },
+  "parameters": [
+    {
+      "name": "T",
+      "type": "string",
+      "required": true,
+      "description": "The tabular input whose records are to be filtered."
+    },
+    {
+      "name": "column",
+      "type": "string",
+      "required": true,
+      "description": "The column by which to filter."
+    },
+    {
+      "name": "expression",
+      "type": "scalar",
+      "required": true,
+      "description": "The scalar or literal expression for which to search."
+    }
+  ],
+  "related_entities": [
+    "=="
+  ],
+  "common_patterns": [
+    "Used for case-sensitive string filtering",
+    "Returns rows where predicate is true"
+  ],
+  "examples": [
+    {
+      "code": "StormEvents\n| summarize event_count=count() by State\n| where (State != \"FLORIDA\") and (event_count > 4000)\n| project State, event_count"
+    }
+  ],
+  "source_file": "not-equals-cs-operator.md"
+}

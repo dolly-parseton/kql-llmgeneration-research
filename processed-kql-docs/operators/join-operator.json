@@ -1,0 +1,76 @@
+{
+  "name": "join",
+  "category": "tabular_operator",
+  "description": "Merge the rows of two tables to form a new table by matching values of the specified columns from each table.",
+  "syntax": {
+    "pattern": "*LeftTable* | join [ kind = *JoinFlavor* ] [ *Hints* ] (*RightTable*) on *Conditions*",
+    "input_type": "table",
+    "output_type": "table"
+  },
+  "parameters": [
+    {
+      "name": "LeftTable",
+      "type": "string",
+      "required": true,
+      "description": "The left table or tabular expression, sometimes called the outer table, whose rows are to be merged. Denoted as $left."
+    },
+    {
+      "name": "JoinFlavor",
+      "type": "string",
+      "required": false,
+      "description": "The type of join to perform: innerunique, inner, leftouter, rightouter, fullouter, leftanti, rightanti, leftsemi, rightsemi. The default is innerunique.",
+      "constraints": {
+        "allowed_values": [
+          "innerunique",
+          "inner",
+          "leftouter",
+          "rightouter",
+          "fullouter",
+          "leftanti",
+          "rightanti",
+          "leftsemi",
+          "rightsemi"
+        ]
+      }
+    },
+    {
+      "name": "Hints",
+      "type": "string",
+      "required": false,
+      "description": "Zero or more space-separated join hints in the form of Name = Value that control the behavior of the row-match operation and execution plan. For more information, see Hints."
+    },
+    {
+      "name": "RightTable",
+      "type": "string",
+      "required": true,
+      "description": "The right table or tabular expression, sometimes called the inner table, whose rows are to be merged. Denoted as $right."
+    },
+    {
+      "name": "Conditions",
+      "type": "string",
+      "required": true,
+      "description": "Determines how rows from LeftTable are matched with rows from RightTable. If the columns you want to match have the same name in both tables, use the syntax ON ColumnName. Otherwise, use the syntax ON $left.LeftColumn == $right.RightColumn. To specify multiple conditions, you can either use the \"and\" keyword or separate them with commas. If you use commas, the conditions are evaluated using the \"and\" logical operator."
+    }
+  ],
+  "related_entities": [
+    "join-innerunique",
+    "join-inner",
+    "join-leftouter",
+    "join-rightouter",
+    "join-fullouter",
+    "join-leftsemi",
+    "join-leftanti",
+    "join-rightsemi",
+    "join-rightanti",
+    "tutorials/join-data-from-multiple-tables.md",
+    "join-cross-cluster.md",
+    "broadcast-join.md",
+    "shuffle-query.md"
+  ],
+  "common_patterns": [
+    "For best performance, if one table is always smaller than the other, use it as the left side of the join operator",
+    "Cross-join effect can be achieved using a placeholder key approach"
+  ],
+  "examples": [],
+  "source_file": "join-operator.md"
+}

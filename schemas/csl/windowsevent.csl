@@ -1,0 +1,70 @@
+// Schema for WindowsEvent
+//
+// Description:
+//   Windows events which are collected and sent by the agent.
+//
+// Table Attributes:
+//   resource_types: microsoft.securityinsights/securityinsights
+//   categories: Security
+//   solutions: CustomizedWindowsEventsFiltering, InternalWindowsEvent, SecurityInsights, WEFInternalUat, WEF_10x, WEF_10xDSRE, WinLog, WindowsEventForwarding
+//   basic_log: false
+//   ingestion_time_transformation: true
+//   sample_queries: true
+//
+// Generated from Microsoft Learn documentation
+// Generated at: 2025-11-24T13:31:40.699966Z
+
+.create-merge table WindowsEvent (
+    // The record size in bytes
+    _BilledSize: real,
+    // The channel to which the event was logged.
+    Channel: string,
+    // The name of the computer on which the event occurred.
+    Computer: string,
+    // The activity identifiers that consumers can use to group related events together.
+    Correlation: string,
+    // Contains the event data parsed to dynamic type. If the parsing fails then this field will contain null and the RawEventData field will be populated.
+    EventData: dynamic,
+    // The identifier that the provider used to identify the event.
+    EventID: int,
+    // Contains the severity level of the event.
+    EventLevel: int,
+    // The rendered message string of the level specified in the event.
+    EventLevelName: string,
+    // VM ID obtained from the Azure Instance Metadata Service (IMDS).
+    EventOriginId: string,
+    // The record number assigned to the event when it was logged.
+    EventRecordId: string,
+    // Specifies whether ingesting the data is billable. When _IsBillable is `false` ingestion isn't billed to your Azure account
+    _IsBillable: string,
+    // A bitmask of the keywords defined in the event.
+    Keywords: string,
+    // Additional information based on the resource type.
+    ManagementGroupName: string,
+    // The opcode element is defined by the SystemPropertiesType complex type.
+    Opcode: string,
+    // System Properties Type - Identifies the provider that logged the event.
+    Provider: string,
+    // The raw event XML when parsing fails. It's null when parsing successful.
+    RawEventData: string,
+    // A unique identifier for the resource that the record is associated with
+    _ResourceId: string,
+    // A unique identifier for the subscription that the record is associated with
+    _SubscriptionId: string,
+    // Identifies the process that generated the event.
+    SystemProcessId: int,
+    // Identifies the thread that generated the event.
+    SystemThreadId: int,
+    // The ID of the user who is responsible for the event.
+    SystemUserId: string,
+    // The task defined in the event.
+    Task: int,
+    // The Log Analytics workspace ID
+    TenantId: string,
+    // The time stamp when the event was generated on the computer.
+    TimeGenerated: datetime,
+    // The name of the table
+    Type: string,
+    // Contains the version number of the event's definition.
+    Version: int
+)

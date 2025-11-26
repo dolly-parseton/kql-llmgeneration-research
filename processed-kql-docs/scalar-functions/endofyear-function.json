@@ -1,0 +1,40 @@
+{
+  "name": "endofyear()",
+  "category": "scalar_function",
+  "description": "Returns a datetime representing the end of the year for the given date value.",
+  "syntax": {
+    "pattern": "endofyear(`date` [, `offset`])",
+    "input_type": "datetime",
+    "output_type": "datetime"
+  },
+  "parameters": [
+    {
+      "name": "date",
+      "type": "datetime",
+      "required": true,
+      "description": "The date used to find the end of the year."
+    },
+    {
+      "name": "offset",
+      "type": "int",
+      "required": false,
+      "description": "The number of offset years from date. Default is 0.",
+      "constraints": {
+        "default": 0
+      }
+    }
+  ],
+  "related_entities": [
+    "startofyear function",
+    "endofday function",
+    "endofweek function",
+    "endofmonth function"
+  ],
+  "common_patterns": [],
+  "examples": [
+    {
+      "code": "  range offset from -1 to 1 step 1\n | project yearEnd = endofyear(datetime(2017-01-01 10:10:17), offset) "
+    }
+  ],
+  "source_file": "endofyear-function.md"
+}

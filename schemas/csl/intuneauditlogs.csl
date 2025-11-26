@@ -1,0 +1,34 @@
+// Schema for IntuneAuditLogs
+//
+// Description:
+//   Attribute | Value
+//
+// Table Attributes:
+//   resource_types: -
+//   categories: IT & Management Tools
+//   solutions: LogManagement
+//   basic_log: false
+//   ingestion_time_transformation: true
+//   sample_queries: -
+//
+// Generated from Microsoft Learn documentation
+// Generated at: 2025-11-24T13:31:40.630156Z
+
+.create-merge table IntuneAuditLogs (
+    // The record size in bytes
+    _BilledSize: real,
+    Category: string,
+    CorrelationId: string,
+    Identity: string,
+    // Specifies whether ingesting the data is billable. When _IsBillable is `false` ingestion isn't billed to your Azure account
+    _IsBillable: string,
+    OperationName: string,
+    Properties: string,
+    ResultDescription: string,
+    ResultType: string,
+    // The type of agent the event was collected by. For example, `OpsManager` for Windows agent, either direct connect or Operations Manager, `Linux` for all Linux agents, or `Azure` for Azure Diagnostics
+    SourceSystem: string,
+    TimeGenerated: datetime,
+    // The name of the table
+    Type: string
+)

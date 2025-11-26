@@ -1,0 +1,62 @@
+{
+  "name": "fork operator",
+  "category": "tabular_operator",
+  "description": "Runs multiple consumer operators in parallel.",
+  "syntax": {
+    "pattern": "*T* | fork [*name*=](*subquery*) [*name*=](*subquery*) ...",
+    "input_type": "table",
+    "output_type": "table"
+  },
+  "parameters": [
+    {
+      "name": "subquery",
+      "type": "string",
+      "required": true,
+      "description": "A downstream pipeline of supported query operators."
+    },
+    {
+      "name": "name",
+      "type": "string",
+      "required": false,
+      "description": "A temporary name for the subquery result table."
+    }
+  ],
+  "related_entities": [
+    "as operator",
+    "count operator",
+    "extend operator",
+    "parse operator",
+    "where operator",
+    "take operator",
+    "project operator",
+    "project-away operator",
+    "project-keep operator",
+    "project-rename operator",
+    "project-reorder operator",
+    "summarize operator",
+    "top operator",
+    "top-nested operator",
+    "sort operator",
+    "mv-expand operator",
+    "reduce operator",
+    "materialize function",
+    "union operator",
+    "join operator"
+  ],
+  "common_patterns": [
+    "Use materialize as a replacement for join or union on fork legs",
+    "Use batch with materialize of tabular expression statements instead of the fork operator"
+  ],
+  "examples": [
+    {
+      "code": "StormEvents\n| where State == \"FLORIDA\"\n| fork\n    ( where DeathsDirect + DeathsIndirect > 1)\n    ( where InjuriesDirect + InjuriesIndirect > 1)"
+    },
+    {
+      "code": "StormEvents\n| where State == \"FLORIDA\"\n| fork\n    (where DeathsDirect + DeathsIndirect > 1 | as StormsWithDeaths)\n    (where InjuriesDirect + InjuriesIndirect > 1 | as StormsWithInjuries)"
+    },
+    {
+      "code": "StormEvents\n| where State == \"FLORIDA\"\n| fork\n    StormsWithDeaths = (where DeathsDirect + DeathsIndirect > 1)\n    StormsWithInjuries = (where InjuriesDirect + InjuriesIndirect > 1)"
+    }
+  ],
+  "source_file": "fork-operator.md"
+}

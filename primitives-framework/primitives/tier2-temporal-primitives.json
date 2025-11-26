@@ -1,0 +1,277 @@
+{
+  "$comment": "Tier 2 Temporal Primitives - Additional temporal/datetime functions",
+  "primitives": [
+
+    {
+      "primitive_id": "extend.temporal.now",
+      "operator": "extend",
+      "description": "Get current datetime using now() function",
+      "type_variant": "temporal",
+      "semantic_variant": "now",
+      "complexity": "simple",
+      "input_requirements": {
+        "required_columns": [],
+        "optional_columns": [],
+        "required_values": [],
+        "optional_values": []
+      },
+      "output_schema": {
+        "new_columns": [
+          {
+            "slot": "result_col",
+            "type": "datetime",
+            "description": "Current datetime"
+          }
+        ]
+      },
+      "kql_template": "| extend {result_col} = now()",
+      "scalar_functions": ["now"],
+      "examples": [
+        {
+          "description": "Calculate age of events from current time",
+          "bound_to_schema": {
+            "table": "SecurityEvent",
+            "columns": {
+              "TimeGenerated": "datetime"
+            }
+          },
+          "bindings": {
+            "result_col": "CurrentTime"
+          },
+          "kql": "SecurityEvent\n| where TimeGenerated >= ago(1h)\n| extend CurrentTime = now()\n| extend EventAge = CurrentTime - TimeGenerated"
+        },
+        {
+          "description": "Mark records with processing timestamp",
+          "bound_to_schema": {
+            "table": "SigninLogs",
+            "columns": {
+              "TimeGenerated": "datetime"
+            }
+          },
+          "bindings": {
+            "result_col": "ProcessedAt"
+          },
+          "kql": "SigninLogs\n| where TimeGenerated >= ago(24h)\n| extend ProcessedAt = now()"
+        }
+      ],
+      "tags": ["temporal", "datetime", "current-time", "extend"],
+      "usage_frequency": "moderate",
+      "notes": "Appears in 925 analytics rules (6.5%). Returns query execution time. Useful for calculating relative ages or adding timestamps."
+    },
+
+    {
+      "primitive_id": "extend.temporal.startofday",
+      "operator": "extend",
+      "description": "Get start of day (midnight) for a datetime value",
+      "type_variant": "temporal",
+      "semantic_variant": "startofday",
+      "complexity": "simple",
+      "input_requirements": {
+        "required_columns": [
+          {
+            "slot": "datetime_col",
+            "types": ["datetime"],
+            "description": "Datetime column to get start of day for"
+          }
+        ],
+        "optional_columns": [],
+        "required_values": [],
+        "optional_values": [
+          {
+            "slot": "offset",
+            "type": "timespan",
+            "examples": ["1d", "-1d"],
+            "description": "Optional offset to adjust the start of day"
+          }
+        ]
+      },
+      "output_schema": {
+        "new_columns": [
+          {
+            "slot": "result_col",
+            "type": "datetime",
+            "description": "Datetime truncated to start of day (00:00:00)"
+          }
+        ]
+      },
+      "kql_template": "| extend {result_col} = startofday({datetime_col})",
+      "scalar_functions": ["startofday"],
+      "examples": [
+        {
+          "description": "Group events by day boundary",
+          "bound_to_schema": {
+            "table": "SecurityEvent",
+            "columns": {
+              "TimeGenerated": "datetime"
+            }
+          },
+          "bindings": {
+            "datetime_col": "TimeGenerated",
+            "result_col": "EventDay"
+          },
+          "kql": "SecurityEvent\n| where TimeGenerated >= ago(7d)\n| extend EventDay = startofday(TimeGenerated)\n| summarize count() by EventDay"
+        },
+        {
+          "description": "Compare events to start of current day",
+          "bound_to_schema": {
+            "table": "SigninLogs",
+            "columns": {
+              "TimeGenerated": "datetime"
+            }
+          },
+          "bindings": {
+            "datetime_col": "now()",
+            "result_col": "TodayStart"
+          },
+          "kql": "SigninLogs\n| extend TodayStart = startofday(now())\n| where TimeGenerated >= TodayStart"
+        }
+      ],
+      "tags": ["temporal", "datetime", "truncate", "day-boundary", "extend"],
+      "usage_frequency": "low",
+      "notes": "Appears in 204 analytics rules (1.4%). Useful for day-level aggregations. Returns datetime at 00:00:00."
+    },
+
+    {
+      "primitive_id": "extend.temporal.startofweek",
+      "operator": "extend",
+      "description": "Get start of week (Sunday midnight by default) for a datetime value",
+      "type_variant": "temporal",
+      "semantic_variant": "startofweek",
+      "complexity": "simple",
+      "input_requirements": {
+        "required_columns": [
+          {
+            "slot": "datetime_col",
+            "types": ["datetime"],
+            "description": "Datetime column to get start of week for"
+          }
+        ],
+        "optional_columns": [],
+        "required_values": [],
+        "optional_values": [
+          {
+            "slot": "offset",
+            "type": "timespan",
+            "examples": ["1d", "-1d"],
+            "description": "Optional offset to adjust the start of week"
+          }
+        ]
+      },
+      "output_schema": {
+        "new_columns": [
+          {
+            "slot": "result_col",
+            "type": "datetime",
+            "description": "Datetime truncated to start of week (Sunday 00:00:00)"
+          }
+        ]
+      },
+      "kql_template": "| extend {result_col} = startofweek({datetime_col})",
+      "scalar_functions": ["startofweek"],
+      "examples": [
+        {
+          "description": "Group events by week boundary",
+          "bound_to_schema": {
+            "table": "SecurityEvent",
+            "columns": {
+              "TimeGenerated": "datetime"
+            }
+          },
+          "bindings": {
+            "datetime_col": "TimeGenerated",
+            "result_col": "EventWeek"
+          },
+          "kql": "SecurityEvent\n| where TimeGenerated >= ago(30d)\n| extend EventWeek = startofweek(TimeGenerated)\n| summarize count() by EventWeek"
+        }
+      ],
+      "tags": ["temporal", "datetime", "truncate", "week-boundary", "extend"],
+      "usage_frequency": "very_low",
+      "notes": "Appears in 12 analytics rules (0.08%). Returns Sunday midnight by default. Less common than startofday."
+    },
+
+    {
+      "primitive_id": "extend.temporal.endofday",
+      "operator": "extend",
+      "description": "Get end of day (23:59:59.9999999) for a datetime value",
+      "type_variant": "temporal",
+      "semantic_variant": "endofday",
+      "complexity": "simple",
+      "input_requirements": {
+        "required_columns": [
+          {
+            "slot": "datetime_col",
+            "types": ["datetime"],
+            "description": "Datetime column to get end of day for"
+          }
+        ],
+        "optional_columns": [],
+        "required_values": [],
+        "optional_values": [
+          {
+            "slot": "offset",
+            "type": "timespan",
+            "examples": ["1d", "-1d"],
+            "description": "Optional offset to adjust the end of day"
+          }
+        ]
+      },
+      "output_schema": {
+        "new_columns": [
+          {
+            "slot": "result_col",
+            "type": "datetime",
+            "description": "Datetime set to end of day (23:59:59.9999999)"
+          }
+        ]
+      },
+      "kql_template": "| extend {result_col} = endofday({datetime_col})",
+      "scalar_functions": ["endofday"],
+      "examples": [
+        {
+          "description": "Calculate events remaining in current day",
+          "bound_to_schema": {
+            "table": "SecurityEvent",
+            "columns": {
+              "TimeGenerated": "datetime"
+            }
+          },
+          "bindings": {
+            "datetime_col": "now()",
+            "result_col": "TodayEnd"
+          },
+          "kql": "SecurityEvent\n| extend TodayEnd = endofday(now())\n| extend TimeRemaining = TodayEnd - now()"
+        }
+      ],
+      "tags": ["temporal", "datetime", "truncate", "day-boundary", "extend"],
+      "usage_frequency": "very_low",
+      "notes": "Appears in 13 analytics rules (0.09%). Returns datetime at 23:59:59.9999999."
+    }
+
+  ],
+  "metadata": {
+    "version": "1.0.0",
+    "tier": "tier2",
+    "category": "temporal_functions",
+    "description": "Tier 2 temporal primitives - additional datetime manipulation functions",
+    "total_primitives": 4,
+    "based_on_analysis": "Temporal function usage from 14,291 analytics rules",
+    "function_usage": {
+      "now()": "925 files (6.5%) - Current datetime",
+      "startofday()": "204 files (1.4%) - Day boundaries",
+      "startofweek()": "12 files (0.08%) - Week boundaries",
+      "endofday()": "13 files (0.09%) - End of day"
+    },
+    "note": "bin() and ago() already covered in Tier 1 primitives",
+    "common_use_cases": {
+      "now()": "Calculate event age, add processing timestamps, compare to current time",
+      "startofday()": "Group by day, daily aggregations, day-level comparisons",
+      "startofweek()": "Weekly aggregations, week-over-week analysis",
+      "endofday()": "Calculate time remaining in day, day-end boundaries"
+    },
+    "related_tier1_primitives": [
+      "where.temporal.relative_past (uses ago())",
+      "summarize with bin() for time bucketing"
+    ],
+    "cumulative_coverage": "Combined with other Tier 2 primitives, approaching 85-90% reconstruction coverage"
+  }
+}

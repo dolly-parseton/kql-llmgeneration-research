@@ -1,0 +1,42 @@
+// Schema for GCPMonitoring
+//
+// Description:
+//   The Google Cloud Platform Cloud Monitoring data connector ingests Monitoring logs from Google Cloud into Microsoft Sentinel using the Google Cloud Monitoring API. Refer to [Cloud Monitoring API](https://cloud.google.com/monitoring/api/v3) documentation for more details.
+//
+// Table Attributes:
+//   resource_types: -
+//   categories: Security
+//   solutions: SecurityInsights
+//   basic_log: true
+//   ingestion_time_transformation: true
+//   sample_queries: -
+//
+// Generated from Microsoft Learn documentation
+// Generated at: 2025-11-24T13:31:40.618880Z
+
+.create-merge table GCPMonitoring (
+    // The record size in bytes
+    _BilledSize: real,
+    // The monitored resource associated with the metric (e.g., VM instance, GKE cluster), includes resource type and labels
+    GCPResource: dynamic,
+    // Specifies whether ingesting the data is billable. When _IsBillable is `false` ingestion isn't billed to your Azure account
+    _IsBillable: string,
+    // The type of metric: GAUGE (instant value), DELTA (change over time), or CUMULATIVE (accumulated value)
+    MetricKind: string,
+    // Key-value pairs that identify the characteristics of the metric (e.g., instance ID, region, etc.)
+    MetricLabels: dynamic,
+    // The full path of the metric type being monitored (e.g., 'compute.googleapis.com/instance/cpu/utilization')
+    MetricType: string,
+    // A list of time series data points that contain values and timestamps for the metric
+    Points: dynamic,
+    // The type of agent the event was collected by. For example, `OpsManager` for Windows agent, either direct connect or Operations Manager, `Linux` for all Linux agents, or `Azure` for Azure Diagnostics
+    SourceSystem: string,
+    // The Log Analytics workspace ID
+    TenantId: string,
+    // The timestamp when the metric or log entry was generated at the source, representing the actual occurrence time of the data point.
+    TimeGenerated: datetime,
+    // The name of the table
+    Type: string,
+    // The type of value recorded: INT64, DOUBLE, BOOL, STRING, or DISTRIBUTION
+    ValueType: string
+)

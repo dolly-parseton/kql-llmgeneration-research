@@ -1,0 +1,51 @@
+{
+  "name": "ipv4_is_in_any_range()",
+  "category": "scalar_function",
+  "description": "Checks whether IPv4 string address is in any of the specified IPv4 address ranges.",
+  "syntax": {
+    "pattern": "ipv4_is_in_any_range( Ipv4Address , Ipv4Range [, Ipv4Range ...] )",
+    "input_type": "string",
+    "output_type": "bool"
+  },
+  "parameters": [
+    {
+      "name": "Ipv4Address",
+      "type": "string",
+      "required": true,
+      "description": "An expression representing an IPv4 address."
+    },
+    {
+      "name": "Ipv4Range",
+      "type": "string",
+      "required": true,
+      "description": "An IPv4 range or list of IPv4 ranges written with IP-prefix notation."
+    },
+    {
+      "name": "Ipv4Ranges",
+      "type": "dynamic",
+      "required": true,
+      "description": "A dynamic array containing IPv4 ranges written with IP-prefix notation."
+    }
+  ],
+  "related_entities": [
+    "ipv4_is_in_range",
+    "ipv4_is_private",
+    "ipv4_is_loopback"
+  ],
+  "common_patterns": [
+    "Check if an IPv4 address belongs to any of multiple IP ranges",
+    "Use either multiple string parameters or a single dynamic array parameter"
+  ],
+  "examples": [
+    {
+      "code": "print Result=ipv4_is_in_any_range('192.168.1.6', '192.168.1.1/24', '10.0.0.1/8', '127.1.0.1/16')"
+    },
+    {
+      "code": "print Result=ipv4_is_in_any_range(\"127.0.0.1\", dynamic([\"127.0.0.1\", \"192.168.1.1\"]))"
+    },
+    {
+      "code": "let LocalNetworks=dynamic([\n    \"192.168.1.1/16\",\n    \"127.0.0.1/8\",\n    \"10.0.0.1/8\"\n]);\nlet IPs=datatable(IP:string) [\n    \"10.1.2.3\",\n    \"192.168.1.5\",\n    \"123.1.11.21\",\n    \"1.1.1.1\"\n];\nIPs\n| extend IsLocal=ipv4_is_in_any_range(IP, LocalNetworks)"
+    }
+  ],
+  "source_file": "ipv4-is-in-any-range-function.md"
+}

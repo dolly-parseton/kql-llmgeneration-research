@@ -1,0 +1,321 @@
+{
+  "$comment": "Example composition rule definitions demonstrating how primitives combine",
+  "compositions": [
+
+    {
+      "composition_id": "filter_aggregate_order",
+      "description": "Filter → Aggregate → Sort - most common pattern",
+      "pattern_type": "sequential",
+      "primitives_used": [
+        "where.temporal.relative_past",
+        "where.numeric.not_equals",
+        "summarize.count",
+        "sort.descending"
+      ],
+      "example_query": {
+        "instruction": "Find users with most failed sign-ins in last hour",
+        "table": "SigninLogs",
+        "kql": "SigninLogs\n| where TimeGenerated >= ago(1h)\n| where ResultType != '0'\n| summarize FailedAttempts = count() by UserPrincipalName\n| sort by FailedAttempts desc",
+        "primitive_breakdown": [
+          {
+            "order": 1,
+            "primitive_id": "where.temporal.relative_past",
+            "bindings": {"time_col": "TimeGenerated", "duration": "1h"}
+          },
+          {
+            "order": 2,
+            "primitive_id": "where.numeric.not_equals",
+            "bindings": {"col": "ResultType", "value": "0"}
+          },
+          {
+            "order": 3,
+            "primitive_id": "summarize.count",
+            "bindings": {"result_col": "FailedAttempts", "group_col": "UserPrincipalName"}
+          },
+          {
+            "order": 4,
+            "primitive_id": "sort.descending",
+            "bindings": {"sort_col": "FailedAttempts"}
+          }
+        ]
+      },
+      "tags": ["core-pattern", "filter", "aggregate", "sort"],
+      "frequency": "very_common"
+    },
+
+    {
+      "composition_id": "filter_extend_filter",
+      "description": "Filter → Extend → Filter - derive then filter on derived",
+      "pattern_type": "sequential",
+      "primitives_used": [
+        "where.temporal.relative_past",
+        "extend.temporal.duration",
+        "where.numeric.threshold_above"
+      ],
+      "example_query": {
+        "instruction": "Find long-running sessions from last 24 hours (over 1 hour duration)",
+        "table": "UserSessions",
+        "kql": "UserSessions\n| where StartTime >= ago(24h)\n| extend Duration = EndTime - StartTime\n| where Duration > 1h",
+        "primitive_breakdown": [
+          {
+            "order": 1,
+            "primitive_id": "where.temporal.relative_past",
+            "bindings": {"time_col": "StartTime", "duration": "24h"}
+          },
+          {
+            "order": 2,
+            "primitive_id": "extend.temporal.duration",
+            "bindings": {"end_time_col": "EndTime", "start_time_col": "StartTime", "result_col": "Duration"}
+          },
+          {
+            "order": 3,
+            "primitive_id": "where.numeric.threshold_above",
+            "bindings": {"measure_col": "Duration", "threshold": "1h"}
+          }
+        ]
+      },
+      "tags": ["core-pattern", "filter", "derive", "computed-filter"],
+      "frequency": "common"
+    },
+
+    {
+      "composition_id": "multiple_string_filters",
+      "description": "Combine has + regex + isnotempty for complex text filtering",
+      "pattern_type": "multi_operation",
+      "primitives_used": [
+        "where.temporal.relative_past",
+        "where.string.has",
+        "where.string.regex_match",
+        "where.string.is_not_empty"
+      ],
+      "example_query": {
+        "instruction": "Find error logs with error codes, from processes with names",
+        "table": "Syslog",
+        "kql": "Syslog\n| where TimeGenerated >= ago(1h)\n| where SyslogMessage has \"error\"\n| where SyslogMessage =~ @'\\\\d{3}-\\\\d{3}'\n| where isnotempty(ProcessName)",
+        "primitive_breakdown": [
+          {
+            "order": 1,
+            "primitive_id": "where.temporal.relative_past",
+            "bindings": {"time_col": "TimeGenerated", "duration": "1h"}
+          },
+          {
+            "order": 2,
+            "primitive_id": "where.string.has",
+            "bindings": {"col": "SyslogMessage", "term": "error"}
+          },
+          {
+            "order": 3,
+            "primitive_id": "where.string.regex_match",
+            "bindings": {"col": "SyslogMessage", "pattern": "@'\\\\\\\\d{3}-\\\\\\\\d{3}'"}
+          },
+          {
+            "order": 4,
+            "primitive_id": "where.string.is_not_empty",
+            "bindings": {"col": "ProcessName"}
+          }
+        ]
+      },
+      "tags": ["string-pattern", "multiple-filters", "text-search"],
+      "frequency": "common"
+    },
+
+    {
+      "composition_id": "filter_join_inner",
+      "description": "Filter both tables then inner join",
+      "pattern_type": "join",
+      "primitives_used": [
+        "where.temporal.relative_past",
+        "join.inner.single_key"
+      ],
+      "example_query": {
+        "instruction": "Enrich recent security events with identity information",
+        "tables": ["SecurityEvent", "IdentityInfo"],
+        "kql": "SecurityEvent\n| where TimeGenerated >= ago(1h)\n| join kind=inner (\n    IdentityInfo\n  ) on $left.Account == $right.AccountName",
+        "primitive_breakdown": [
+          {
+            "order": 1,
+            "primitive_id": "where.temporal.relative_past",
+            "bindings": {"time_col": "TimeGenerated", "duration": "1h"},
+            "side": "left"
+          },
+          {
+            "order": 2,
+            "primitive_id": "join.inner.single_key",
+            "bindings": {
+              "right_table": "IdentityInfo",
+              "left_key": "Account",
+              "right_key": "AccountName"
+            }
+          }
+        ]
+      },
+      "tags": ["join-pattern", "enrichment", "inner-join"],
+      "frequency": "very_common"
+    },
+
+    {
+      "composition_id": "distinct_before_join",
+      "description": "Deduplicate before join to reduce cardinality",
+      "pattern_type": "join",
+      "primitives_used": [
+        "where.temporal.relative_past",
+        "distinct.by_columns",
+        "join.leftanti.single_key"
+      ],
+      "example_query": {
+        "instruction": "Find unique computers without recent heartbeat",
+        "tables": ["SecurityEvent", "Heartbeat"],
+        "kql": "SecurityEvent\n| where TimeGenerated >= ago(24h)\n| distinct Computer\n| join kind=leftanti (\n    Heartbeat\n    | where TimeGenerated >= ago(1h)\n  ) on Computer",
+        "primitive_breakdown": [
+          {
+            "order": 1,
+            "primitive_id": "where.temporal.relative_past",
+            "bindings": {"time_col": "TimeGenerated", "duration": "24h"},
+            "side": "left"
+          },
+          {
+            "order": 2,
+            "primitive_id": "distinct.by_columns",
+            "bindings": {"col_list": ["Computer"]},
+            "side": "left"
+          },
+          {
+            "order": 3,
+            "primitive_id": "join.leftanti.single_key",
+            "bindings": {
+              "right_table": "Heartbeat",
+              "left_key": "Computer",
+              "right_key": "Computer"
+            }
+          }
+        ]
+      },
+      "tags": ["distinct-pattern", "join", "exclusion"],
+      "frequency": "common"
+    },
+
+    {
+      "composition_id": "split_array_filter",
+      "description": "Split string → extract array elements → filter",
+      "pattern_type": "sequential",
+      "primitives_used": [
+        "where.temporal.relative_past",
+        "extend.string.split",
+        "extend.string.tostring",
+        "where.string.has"
+      ],
+      "example_query": {
+        "instruction": "Parse Azure resource IDs to find production resource groups",
+        "table": "AzureActivity",
+        "kql": "AzureActivity\n| where TimeGenerated >= ago(24h)\n| extend Parts = split(ResourceId, \"/\")\n| extend ResourceGroup = tostring(Parts[4])\n| where ResourceGroup has \"prod\"",
+        "primitive_breakdown": [
+          {
+            "order": 1,
+            "primitive_id": "where.temporal.relative_past",
+            "bindings": {"time_col": "TimeGenerated", "duration": "24h"}
+          },
+          {
+            "order": 2,
+            "primitive_id": "extend.string.split",
+            "bindings": {"source_col": "ResourceId", "delimiter": "/", "result_col": "Parts"}
+          },
+          {
+            "order": 3,
+            "primitive_id": "extend.string.tostring",
+            "bindings": {"source_col": "Parts[4]", "result_col": "ResourceGroup"}
+          },
+          {
+            "order": 4,
+            "primitive_id": "where.string.has",
+            "bindings": {"col": "ResourceGroup", "term": "prod"}
+          }
+        ]
+      },
+      "tags": ["string-pattern", "parse", "azure-resource-id"],
+      "frequency": "common"
+    },
+
+    {
+      "composition_id": "parse_json_extend",
+      "description": "Parse JSON → extend properties → filter",
+      "pattern_type": "sequential",
+      "primitives_used": [
+        "where.temporal.relative_past",
+        "extend.string.parse_json",
+        "extend.string.tostring",
+        "where.string.is_not_empty"
+      ],
+      "example_query": {
+        "instruction": "Extract device OS from JSON and filter for non-empty values",
+        "table": "SigninLogs",
+        "kql": "SigninLogs\n| where TimeGenerated >= ago(1h)\n| extend Device = parse_json(DeviceDetail)\n| extend OS = tostring(Device.operatingSystem)\n| where isnotempty(OS)",
+        "primitive_breakdown": [
+          {
+            "order": 1,
+            "primitive_id": "where.temporal.relative_past",
+            "bindings": {"time_col": "TimeGenerated", "duration": "1h"}
+          },
+          {
+            "order": 2,
+            "primitive_id": "extend.string.parse_json",
+            "bindings": {"json_col": "DeviceDetail", "result_col": "Device"}
+          },
+          {
+            "order": 3,
+            "primitive_id": "extend.string.tostring",
+            "bindings": {"source_col": "Device.operatingSystem", "result_col": "OS"}
+          },
+          {
+            "order": 4,
+            "primitive_id": "where.string.is_not_empty",
+            "bindings": {"col": "OS"}
+          }
+        ]
+      },
+      "tags": ["string-pattern", "json", "parse", "dynamic-columns"],
+      "frequency": "common"
+    },
+
+    {
+      "composition_id": "temporal_binning",
+      "description": "Time-series aggregation with bin()",
+      "pattern_type": "temporal_binning",
+      "primitives_used": [
+        "where.temporal.relative_past",
+        "summarize.count"
+      ],
+      "example_query": {
+        "instruction": "Count API requests per hour over last 7 days",
+        "table": "ApiLogs",
+        "kql": "ApiLogs\n| where Timestamp >= ago(7d)\n| summarize RequestCount = count() by bin(Timestamp, 1h)",
+        "primitive_breakdown": [
+          {
+            "order": 1,
+            "primitive_id": "where.temporal.relative_past",
+            "bindings": {"time_col": "Timestamp", "duration": "7d"}
+          },
+          {
+            "order": 2,
+            "primitive_id": "summarize.count",
+            "bindings": {"result_col": "RequestCount"},
+            "note": "Uses bin(Timestamp, 1h) in by clause for time-series"
+          }
+        ]
+      },
+      "tags": ["temporal-pattern", "time-series", "binning"],
+      "frequency": "common"
+    }
+
+  ],
+  "metadata": {
+    "description": "Example composition patterns showing how primitives combine into complete queries",
+    "total_examples": 8,
+    "patterns_covered": [
+      "core_patterns (filter-aggregate-order, filter-extend-filter)",
+      "string_patterns (multiple_string_filters, split_array_filter, parse_json_extend)",
+      "join_patterns (filter_join_inner, distinct_before_join)",
+      "temporal_patterns (temporal_binning)"
+    ],
+    "note": "Each example includes instruction, KQL query, and primitive breakdown for training data generation"
+  }
+}

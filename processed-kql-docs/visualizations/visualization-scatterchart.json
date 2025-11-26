@@ -1,0 +1,46 @@
+{
+  "name": "Scatter chart",
+  "category": "visualization",
+  "description": "A scatter chart visualization where the first column is the x-axis and should be a numeric column, with other numeric columns as y-axes. Scatter plots are used to observe relationships between variables.",
+  "syntax": {
+    "pattern": "*T* | render scatterchart [with ( *propertyName* = *propertyValue* [, ...] )]",
+    "input_type": "table",
+    "output_type": "table"
+  },
+  "parameters": [
+    {
+      "name": "T",
+      "type": "string",
+      "required": true,
+      "description": "Input table name."
+    },
+    {
+      "name": "propertyName",
+      "type": "string",
+      "required": false,
+      "description": "A comma-separated list of key-value property pairs. See supported properties."
+    },
+    {
+      "name": "propertyValue",
+      "type": "string",
+      "required": false,
+      "description": "A comma-separated list of key-value property pairs. See supported properties."
+    }
+  ],
+  "related_entities": [
+    "render operator",
+    "Geospatial visualizations"
+  ],
+  "common_patterns": [
+    "Used in the context of the render operator",
+    "First column is x-axis (numeric)",
+    "Other numeric columns are y-axes",
+    "Can be used with geospatial visualizations"
+  ],
+  "examples": [
+    {
+      "code": "StormEvents\n| summarize sum(DamageProperty)by State\n| lookup PopulationData on State\n| project-away State\n| render scatterchart with (xtitle=\"State population\", title=\"Property damage by state\", legend=hidden)"
+    }
+  ],
+  "source_file": "visualization-scatterchart.md"
+}

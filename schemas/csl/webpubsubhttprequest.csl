@@ -1,0 +1,56 @@
+// Schema for WebPubSubHttpRequest
+//
+// Description:
+//   Http request logs provide detailed information for the http requests received by Azure Web PubSub. For example, status code and url of the request and is helpful to troubleshoot request-related issues.
+//
+// Table Attributes:
+//   resource_types: microsoft.signalrservice/webpubsub
+//   categories: Azure Resources
+//   solutions: LogManagement
+//   basic_log: false
+//   ingestion_time_transformation: true
+//   sample_queries: -
+//
+// Generated from Microsoft Learn documentation
+// Generated at: 2025-11-24T13:31:40.699223Z
+
+.create-merge table WebPubSubHttpRequest (
+    // The record size in bytes
+    _BilledSize: real,
+    // The IP of the client or server connects to Web PubSub service.
+    CallerIpAddress: string,
+    // The duration in millisecond unit between the request is received and processed.
+    DurationMs: string,
+    // The additional information passed by the client and the server with an HTTP request or response.
+    Headers: string,
+    // The HTTP method.
+    HttpMethod: string,
+    // Specifies whether ingesting the data is billable. When _IsBillable is `false` ingestion isn't billed to your Azure account
+    _IsBillable: string,
+    // The level of the log. Can be 'Informational', 'Warning', 'Error' or 'Critical'.
+    Level: string,
+    // The location of Azure Web PubSub service.
+    Location: string,
+    // The message of the log event. It provides details about the event.
+    Message: string,
+    // The operation of the log event. It can be used to filter the log based on a specific operation name.
+    OperationName: string,
+    // A unique identifier for the resource that the record is associated with
+    _ResourceId: string,
+    // The type of agent the event was collected by. For example, `OpsManager` for Windows agent, either direct connect or Operations Manager, `Linux` for all Linux agents, or `Azure` for Azure Diagnostics
+    SourceSystem: string,
+    // The Http response code.
+    StatusCode: string,
+    // A unique identifier for the subscription that the record is associated with
+    _SubscriptionId: string,
+    // The Log Analytics workspace ID
+    TenantId: string,
+    // The timestamp (UTC) of the log.
+    TimeGenerated: datetime,
+    // The unique identifier of the invocations. It's used for tracing invocations.
+    TraceId: string,
+    // The name of the table
+    Type: string,
+    // The uniform resource locator of the request.
+    Url: string
+)

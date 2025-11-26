@@ -1,0 +1,242 @@
+// Schema for GCPCDN
+//
+// Description:
+//   The Google Cloud Platform CDN data connector provides the capability to ingest Cloud CDN Audit logs and Cloud CDN Traffic logs into Microsoft Sentinel using the Compute Engine API.
+//
+// Table Attributes:
+//   resource_types: -
+//   categories: Security
+//   solutions: SecurityInsights
+//   basic_log: true
+//   ingestion_time_transformation: true
+//   sample_queries: -
+//
+// Generated from Microsoft Learn documentation
+// Generated at: 2025-11-24T13:31:40.616020Z
+
+.create-merge table GCPCDN (
+    // The email of the authenticated identity making the request
+    AuthenticationInfoPrincipalEmail: string,
+    // Authorization details such as permission name, granted status, and resource type
+    AuthorizationInfo: string,
+    // The list of Authorization policies that match the request
+    AuthzPolicyInfoPolicies: string,
+    // Stores information about the Authorization Policy result
+    AuthzPolicyInfoResult: string,
+    // Holds the project number where the backend target-backend service or backend bucket-has been created
+    BackendTargetProjectNumber: string,
+    // The record size in bytes
+    _BilledSize: real,
+    // Indicates caching decisions taken
+    CacheDecision: string,
+    // Unique identifier for the cache entry associated with this response
+    CacheID: string,
+    // The configured action that was evaluated in the edge security policy
+    EnforcedEdgeSecurityPolicyConfiguredAction: string,
+    // The name of the edge security policy that was applied to the request
+    EnforcedEdgeSecurityPolicyName: string,
+    // The outcome of applying the policy
+    EnforcedEdgeSecurityPolicyOutcome: string,
+    // The priority value of the rule within the edge security policy that matched the request
+    EnforcedEdgeSecurityPolicyPriority: string,
+    // Backend-specific error details when a request fails or is served with an error response
+    ErrorBackendStatusDetails: string,
+    // Holds the backend service that provided the custom error response
+    ErrorService: string,
+    // Number of bytes written to the cache from this response
+    HttpRequestCacheFillBytes: string,
+    // Boolean flag indicating whether the response was served from cache
+    HttpRequestCacheHit: bool,
+    // Boolean flag indicating whether the request attempted a cache lookup before contacting the backend
+    HttpRequestCacheLookup: bool,
+    // The latency or total time taken to process the request
+    HttpRequestLatency: string,
+    // The IP address of the client that made the request
+    HttpRequestRemoteIP: string,
+    // HTTP method used for the request
+    HttpRequestRequestMethod: string,
+    // Size of the incoming HTTP request in bytes
+    HttpRequestRequestSize: string,
+    // Full URL that was requested
+    HttpRequestRequestUrl: string,
+    // Size of the HTTP response payload sent to the client, in bytes
+    HttpRequestResponseSize: string,
+    // IP address of the server (or Google Front End) that processed the request
+    HttpRequestServerIP: string,
+    // HTTP status code returned by the server
+    HttpRequestStatus: string,
+    // User agent string from the HTTP request header
+    HttpRequestUserAgent: string,
+    // A unique identifier for the log entry assigned by the logging system
+    InsertID: string,
+    // Specifies whether ingesting the data is billable. When _IsBillable is `false` ingestion isn't billed to your Azure account
+    _IsBillable: string,
+    // The protobuf type URL describing the type of jsonPayload content in the log
+    JsonPayloadType: string,
+    // The root trigger ID identifying the origin request that caused this log entry
+    LabelsAPIRootTriggerID: string,
+    // Holds a string that describes which load balancing scheme was used to route the request
+    LoadBalancingScheme: string,
+    // The full resource name of the log to which this entry belongs
+    LogName: string,
+    // The name of the API method invoked
+    MethodName: string,
+    // The number of items returned in a list response
+    NumResponseItems: string,
+    // Boolean flag indicating this log entry is the first record in a long-running operation
+    OperationFirst: bool,
+    // Unique identifier for the operation
+    OperationID: string,
+    // Boolean flag indicating this log entry is the final record in a long-running operation
+    OperationLast: bool,
+    // The service that initiated and owns the operation
+    OperationProducer: string,
+    // Holds the override response code applied to the response sent to the client
+    OverrideResponseCode: string,
+    // Type URL of the request or response payload
+    PayloadType: string,
+    // The time the log entry was received by the logging system
+    ReceiveTimestamp: datetime,
+    // The IP address of the client as seen by the load balancer
+    RemoteIP: string,
+    // Configuration for backend groups
+    RequestBackends: string,
+    // Whether the host is included in the cache key
+    RequestCDNPolicyCacheKeyPolicyIncludeHost: bool,
+    // Whether protocol is included in the cache key
+    RequestCDNPolicyCacheKeyPolicyIncludeProtocol: bool,
+    // Whether the query string is included in the cache key
+    RequestCDNPolicyCacheKeyPolicyIncludeQueryString: bool,
+    // Cache mode setting
+    RequestCDNPolicyCacheMode: string,
+    // Time-to-live set on responses for clients
+    RequestCDNPolicyClientTtl: string,
+    // Default TTL applied when no caching headers are set
+    RequestCDNPolicyDefaultTtl: string,
+    // Maximum allowed TTL for cached responses
+    RequestCDNPolicyMaxTtl: string,
+    // Boolean indicating if negative caching is enabled
+    RequestCDNPolicyNegativeCaching: bool,
+    // Duration responses are served while stale
+    RequestCDNPolicyServeWhileStale: string,
+    // Cache TTL for signed URLs in seconds
+    RequestCDNPolicySignedUrlCacheMaxAgeSec: string,
+    // Specifies whether and how compression is applied
+    RequestCompressionMode: string,
+    // Time in seconds for draining connections during backend removal
+    RequestConnectionDrainingTimeoutSec: string,
+    // A custom description associated with the backend service configuration
+    RequestDescription: string,
+    // Boolean indicating if Cloud CDN is enabled for the backend service
+    RequestEnableCDN: bool,
+    // Fingerprint of the request configuration, used for optimistic locking
+    RequestFingerprint: string,
+    // The reference to instance group used by the backend service
+    RequestGroup: string,
+    // List of health check resources attached to the backend service
+    RequestHealthChecks: string,
+    // Specifies IP address family for the backend
+    RequestIPAddressSelectionPolicy: string,
+    // The name of the key used in the request
+    RequestKeyName: string,
+    // Load balancing scheme used
+    RequestLoadBalancingScheme: string,
+    // Locality-based load balancing strategy
+    RequestLocalityLbPolicy: string,
+    // Boolean to enable request logging
+    RequestLogConfigEnable: bool,
+    // Sampling rate for log entries when logging is enabled
+    RequestLogConfigSampleRate: string,
+    // IP address of the request initiator
+    RequestMetadataCallerIP: string,
+    // User agent string of the request initiator
+    RequestMetadataCallerSuppliedUserAgent: string,
+    // Attributes of the destination, often empty in public APIs
+    RequestMetadataDestinationAttributes: string,
+    // Authentication metadata for the request
+    RequestMetadataRequestAttributesAuth: string,
+    // Encoded reason for the request
+    RequestMetadataRequestAttributesReason: string,
+    // Time when the request was initiated
+    RequestMetadataRequestAttributesTime: datetime,
+    // The name assigned to the resource in the request
+    RequestName: string,
+    // The named port of the backend service
+    RequestPortName: string,
+    // The protocol used
+    RequestProtocol: string,
+    // The name or full path of the security policy attached to the backend service
+    RequestSecurityPolicy: string,
+    // Affinity setting used to keep sessions on the same backend
+    RequestSessionAffinity: string,
+    // Timeout value (in seconds) for the backend service
+    RequestTimeoutSec: string,
+    // Type of the request payload object
+    RequestType: string,
+    // Holds the ResourceLabelsBackendBucketID value recorded in the CDN or load balancer log
+    ResourceLabelsBackendBucketID: string,
+    // The unique identifier for the GCE backend service
+    ResourceLabelsBackendServiceID: string,
+    // The name of the backend service
+    ResourceLabelsBackendServiceName: string,
+    // The name of the forwarding rule object
+    ResourceLabelsForwardingRuleName: string,
+    // The geographical or regional location of the resource
+    ResourceLabelsLocation: string,
+    // The identifier of the Google Cloud project associated with this resource
+    ResourceLabelsProjectID: string,
+    // The name of the target proxy object referenced by the forwarding rule
+    ResourceLabelsTargetProxyName: string,
+    // The name of the URL map object configured to select a backend service
+    ResourceLabelsUrlMapName: string,
+    // The zone in which the load balancer is running
+    ResourceLabelsZone: string,
+    // Region or location associated with the resource
+    ResourceLocationCurrentLocations: string,
+    // Unique identifier for the response or operation
+    ResponseID: string,
+    // Time when the response operation was created
+    ResponseInsertTime: datetime,
+    // Name assigned to the long-running operation
+    ResponseName: string,
+    // Type of the operation performed
+    ResponseOperationType: string,
+    // Progress of the operation in percentage
+    ResponseProgress: string,
+    // URI of the operation
+    ResponseSelfLink: string,
+    // URI of the operation with ID appended
+    ResponseSelfLinkWithID: string,
+    // Time when the operation started
+    ResponseStartTime: datetime,
+    // Status of the operation
+    ResponseStatus: string,
+    // ID of the target resource affected by the operation
+    ResponseTargetID: string,
+    // URI of the affected resource
+    ResponseTargetLink: string,
+    // Type of the response object returned
+    ResponseType: string,
+    // User who initiated the operation.
+    ResponseUser: string,
+    // The Google service processing the request
+    ServiceName: string,
+    // Indicates the importance or severity level of the log entry
+    Severity: string,
+    // The type of agent the event was collected by. For example, `OpsManager` for Windows agent, either direct connect or Operations Manager, `Linux` for all Linux agents, or `Azure` for Azure Diagnostics
+    SourceSystem: string,
+    // Identifier of the span within a trace
+    SpanID: string,
+    // Holds a string that explains why the load balancer returned the HTTP status that it did
+    StatusDetails: string,
+    // The Log Analytics workspace ID
+    TenantId: string,
+    // The timestamp when the log entry was fetched into Microsoft Sentinel
+    TimeGenerated: datetime,
+    // The time when the first layer GFE receives the request
+    Timestamp: datetime,
+    // Identifier of the trace
+    Trace: string,
+    // The name of the table
+    Type: string
+)

@@ -1,0 +1,35 @@
+{
+  "name": "count_distinct",
+  "category": "aggregation_function",
+  "description": "Counts unique values specified by the scalar expression per summary group, or the total number of unique values if the summary group is omitted.",
+  "syntax": {
+    "pattern": "count_distinct(`expr`)",
+    "input_type": "table",
+    "output_type": "long"
+  },
+  "parameters": [
+    {
+      "name": "expr",
+      "type": "scalar",
+      "required": true,
+      "description": "The expression whose unique values are to be counted."
+    }
+  ],
+  "related_entities": [
+    "dcount",
+    "count_distinctif",
+    "count",
+    "countof",
+    "countif"
+  ],
+  "common_patterns": [
+    "Used within summarize operator to count unique values per group",
+    "Returns long integer indicating number of unique values per summary group"
+  ],
+  "examples": [
+    {
+      "code": "StormEvents\n| summarize UniqueEvents=count_distinct(EventType) by State\n| top 5 by UniqueEvents"
+    }
+  ],
+  "source_file": "count-distinct-aggregation-function.md"
+}

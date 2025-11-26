@@ -1,0 +1,123 @@
+// Schema for ConfigurationChange
+//
+// Description:
+//   View changes to in-guest configuration data such as Files Software Registry Keys Windows Services and Linux Daemons
+//
+// Table Attributes:
+//   resource_types: microsoft.compute/virtualmachines,
+//
+// Generated from Microsoft Learn documentation
+// Generated at: 2025-11-24T13:31:40.584624Z
+
+.create-merge table ConfigurationChange (
+    // The Access-Control List specifies which users or system processes are granted access to objects
+    Acls: string,
+    Attributes: string,
+    // The record size in bytes
+    _BilledSize: real,
+    // The type of change that occurred: Added Removed Modified
+    ChangeCategory: string,
+    Computer: string,
+    // Type of configuration item that changed: Files Software WindowsServices Registry Daemons
+    ConfigChangeType: string,
+    // Current value
+    Current: string,
+    // Date that the item was created
+    DateCreated: datetime,
+    // Date that the item was last modified
+    DateModified: datetime,
+    // Fields that were changed as part of the change record
+    FieldsChanged: string,
+    // Checksum of the file content
+    FileContentChecksum: string,
+    // File system path for the changed file
+    FileSystemPath: string,
+    // Registry hive for the changed registry key
+    Hive: string,
+    // Specifies whether ingesting the data is billable. When _IsBillable is `false` ingestion isn't billed to your Azure account
+    _IsBillable: string,
+    // Age of the last snapshot
+    LastSnapshotAge: long,
+    Location: string,
+    // Name of a resource's assigned management group
+    ManagementGroupName: string,
+    Name: string,
+    // Previous value
+    Previous: string,
+    // Previous Acl value
+    PreviousAcls: string,
+    // Previous attributes value
+    PreviousAttributes: string,
+    // Previous date created time
+    PreviousDateCreated: datetime,
+    // Previous date modified time
+    PreviousDateModified: datetime,
+    // Previous file content checksum value
+    PreviousFileContentChecksum: string,
+    // Previous file size
+    PreviousSize: long,
+    // Previous registry value data
+    PreviousValueData: string,
+    // Previous registry value type
+    PreviousValueType: string,
+    // Software publisher name
+    Publisher: string,
+    // Registry key name
+    RegistryKey: string,
+    // A unique identifier for the resource that the record is associated with
+    _ResourceId: string,
+    // Current size of the changed file
+    Size: long,
+    // Description of the software
+    SoftwareDescription: string,
+    // Name of the software
+    SoftwareName: string,
+    // Type of the software: Application Package Update
+    SoftwareType: string,
+    SourceComputerId: string,
+    // The type of agent the event was collected by. For example, `OpsManager` for Windows agent, either direct connect or Operations Manager, `Linux` for all Linux agents, or `Azure` for Azure Diagnostics
+    SourceSystem: string,
+    // A unique identifier for the subscription that the record is associated with
+    _SubscriptionId: string,
+    // User account that is associated with the service executable explicitly to provide a security context for the service
+    SvcAccount: string,
+    // Service property that was changed
+    SvcChangeType: string,
+    // Parent process for the daemon
+    SvcController: string,
+    // Human-frinedly name for the service
+    SvcDisplayName: string,
+    // Name of the service
+    SvcName: string,
+    // The file path to the executable for the service
+    SvcPath: string,
+    // Previous user account that was associated with the sevice executable
+    SvcPreviousAccount: string,
+    // Previous parent process for the daemon
+    SvcPreviousController: string,
+    // Previous file path to the executable for the service
+    SvcPreviousPath: string,
+    // Previous modes used by the daemon for system operation
+    SvcPreviousRunlevels: string,
+    // Previous startup behavior of the service
+    SvcPreviousStartupType: string,
+    // Previous state of the service
+    SvcPreviousState: string,
+    // Modes used by the daemon for system operation
+    SvcRunlevels: string,
+    // Startup behavior of the service
+    SvcStartupType: string,
+    // Current state of the service
+    SvcState: string,
+    // Date and time the record was created.
+    TimeGenerated: datetime,
+    // The name of the table
+    Type: string,
+    // Data contained in the value and registry key being tracked
+    ValueData: string,
+    // Name of the value for the registry key being tracked
+    ValueName: string,
+    // Type of the value for the registry key being tracked
+    ValueType: string,
+    VMUUID: string
+)

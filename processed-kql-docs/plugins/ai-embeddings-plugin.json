@@ -1,0 +1,65 @@
+{
+  "name": "ai_embeddings",
+  "category": "plugin",
+  "description": "The ai_embeddings plugin allows embedding of text using language models, enabling various AI-related scenarios such as Retrieval Augmented Generation (RAG) applications and semantic search. The plugin uses the Azure OpenAI Service embedding models.",
+  "syntax": {
+    "pattern": "evaluate ai_embeddings (text, connectionString [, options [, IncludeErrorMessages]])",
+    "input_type": "varies",
+    "output_type": "table"
+  },
+  "parameters": [
+    {
+      "name": "text",
+      "type": "string",
+      "required": true,
+      "description": "The text to embed. The value can be a column reference or a constant scalar."
+    },
+    {
+      "name": "connectionString",
+      "type": "string",
+      "required": true,
+      "description": "The connection string for the language model in the format <ModelDeploymentUri>;<AuthenticationMethod>; replace <ModelDeploymentUri> and <AuthenticationMethod> with the AI model deployment URI and the authentication method respectively."
+    },
+    {
+      "name": "options",
+      "type": "dynamic",
+      "required": false,
+      "description": "The options that control calls to the embedding model endpoint. See Options."
+    },
+    {
+      "name": "IncludeErrorMessages",
+      "type": "bool",
+      "required": false,
+      "description": "Indicates whether to output errors in a new column in the output table. Default value: false.",
+      "constraints": {
+        "default": "false"
+      }
+    }
+  ],
+  "related_entities": [
+    "series_cosine_similarity()"
+  ],
+  "common_patterns": [
+    "Control request size by adjusting RecordsPerRequest and CharsPerRequest",
+    "Set GlobalTimeout to a value lower than query timeout",
+    "Handle rate limits with RetriesOnThrottling"
+  ],
+  "examples": [
+    {
+      "code": "[\n  {\n    \"CalloutType\": \"azure_openai\",\n    \"CalloutUriRegex\": \"https://[A-Za-z0-9-]{3,63}\\\\.(?:openai\\\\.azure\\\\.com|cognitiveservices\\\\.azure\\\\.com|cognitive\\\\.microsoft\\\\.com|services\\\\.ai\\\\.azure\\\\.com)(?:/.*)?\",\n    \"CanCall\": true\n  }\n]"
+    },
+    {
+      "code": "[\n  {\n    \"ObjectId\": \"system\",\n    \"AllowedUsages\": \"AzureAI\"\n  }\n]"
+    },
+    {
+      "code": "let expression = 'Embed this text using AI';\nlet connectionString = 'https://myaccount.openai.azure.com/openai/deployments/text-embedding-3-small/embeddings?api-version=2024-06-01;managed_identity=system';\nevaluate ai_embeddings(expression, connectionString)"
+    },
+    {
+      "code": "let connectionString = 'https://myaccount.openai.azure.com/openai/deployments/text-embedding-3-small/embeddings?api-version=2024-06-01;impersonate';\nevaluate ai_embeddings(expression, connectionString)"
+    },
+    {
+      "code": "let connectionString = 'https://myaccount.openai.azure.com/openai/deployments/text-embedding-3-small/embeddings?api-version=2024-06-01;impersonate';\nevaluate ai_embeddings(expression, connectionString)"
+    }
+  ],
+  "source_file": "ai-embeddings-plugin.md"
+}

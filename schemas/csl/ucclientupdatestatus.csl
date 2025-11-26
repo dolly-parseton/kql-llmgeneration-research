@@ -1,0 +1,106 @@
+// Schema for UCClientUpdateStatus
+//
+// Description:
+//   Update Compliance - Update Event that combines the latest client-based data with the latest service-based data to create a complete picture for one device (client) and one update.
+//
+// Table Attributes:
+//   resource_types: -
+//   categories: -
+//   solutions: LogManagement, WaaSUpdateInsights
+//   basic_log: false
+//   ingestion_time_transformation: true
+//   sample_queries: -
+//
+// Generated from Microsoft Learn documentation
+// Generated at: 2025-11-24T13:31:40.693412Z
+
+.create-merge table UCClientUpdateStatus (
+    // A GUID corresponding to the AAD Tenant to which the device belongs.
+    AzureADDeviceId: string,
+    // A GUID corresponding to this device's AAD Device ID.
+    AzureADTenantId: string,
+    // The record size in bytes
+    _BilledSize: real,
+    // The update catalog ID.
+    CatalogId: string,
+    // Higher-level bucketization of ClientSubstate.
+    ClientState: string,
+    // Last-known state of this update relative to the device, from the client (the device's WDD).
+    ClientSubstate: string,
+    // Ranking of Client Substates for sequential ordering in funnel-type views. The rankings between ServiceSubstate and ClientSubstate can be used together.
+    ClientSubstateRank: int,
+    // DateTime of last Client Substate transition.
+    ClientSubstateTime: datetime,
+    // The identifier of the Deployment that is targeting this update to this device, else empty.
+    DeploymentId: string,
+    // Device's given name.
+    DeviceName: string,
+    // Json to fill with arbitrary K/V pairs. Used to populate contextual data that would otherwise be sparsely populated if elevated to a field always present in the schema.
+    EventData: string,
+    // Furthest clientSubstate.
+    FurthestClientSubstate: string,
+    // Ranking of furthest clientSubstate.
+    FurthestClientSubstateRank: int,
+    // Microsoft internal Global Device Identifier
+    GlobalDeviceId: string,
+    // Specifies whether ingesting the data is billable. When _IsBillable is `false` ingestion isn't billed to your Azure account
+    _IsBillable: string,
+    // Status of whether a device is taking a windows security update without requiring a restart or not
+    IsHotpatchUpdate: bool,
+    // True: No issues preventing this device from updating to this update have been found. False: There is something that may prevent this device from updating.
+    IsUpdateHealthy: bool,
+    // DateTime when device last reported entering OfferReceived, else empty.
+    OfferReceivedTime: datetime,
+    // DateTime when device first reported entering RebootRequired (or RebootPending), else empty.
+    RestartRequiredTime: datetime,
+    // A GUID corresponding to the SCCM Client ID on the device.
+    SCCMClientId: string,
+    // The type of agent the event was collected by. For example, `OpsManager` for Windows agent, either direct connect or Operations Manager, `Linux` for all Linux agents, or `Azure` for Azure Diagnostics
+    SourceSystem: string,
+    // The full build of the content this DeviceUpdateEvent is tracking. For Windows 10 updates, this would correspond to the full build (10.0.14393.385).
+    TargetBuild: string,
+    // Integer of the Major portion of Build.
+    TargetBuildNumber: int,
+    // KB Article.
+    TargetKBNumber: string,
+    // Integer or the Minor (or Revision) portion of Build.
+    TargetRevisionNumber: int,
+    // The target OS Version - eg, 1909.
+    TargetVersion: string,
+    // The Log Analytics workspace ID
+    TenantId: string,
+    // The time the snapshot generated this specific record.
+    TimeGenerated: datetime,
+    // The name of the table
+    Type: string,
+    // The type of content this DeviceUpdateEvent is tracking.
+    UpdateCategory: string,
+    // Whether this content is an Upgrade (FU), Security (QU), NonSecurity (QU).
+    UpdateClassification: string,
+    // Whether or not this device is maintaining a sufficiently cumulative and continuous connection to Windows Update so the update can progress optimally.
+    UpdateConnectivityLevel: string,
+    // The long-form display name for the given update. Varies on content type (FU/QU).
+    UpdateDisplayName: string,
+    // Grouping design to describe the current update installation's 'health', L1 (highest-level).
+    UpdateHealthGroupL1: string,
+    // Second grouping, subset of L1, more detailed.
+    UpdateHealthGroupL2: string,
+    // Third grouping, subset of L3, more detailed.
+    UpdateHealthGroupL3: string,
+    // Integer for ranking the L1 UpdateHealthGroup.
+    UpdateHealthGroupRankL1: int,
+    // Integer for ranking the L2 UpdateHealthGroup.
+    UpdateHealthGroupRankL2: int,
+    // Integer for ranking the L3 UpdateHealthGroup.
+    UpdateHealthGroupRankL3: int,
+    // Update ID of the targeted update.
+    UpdateId: string,
+    // DateTime when event transitioned to UpdateInstalled, else empty.
+    UpdateInstalledTime: datetime,
+    // Manufacturer of update. Microsoft for WU FU/QU, for D&F name of driver manufacturer e.g. NVIDIA.
+    UpdateManufacturer: string,
+    // The release date of the update.
+    UpdateReleaseTime: datetime,
+    // The source of the update - UUP, MUv6, Media.
+    UpdateSource: string
+)

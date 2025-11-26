@@ -1,0 +1,79 @@
+{
+  "name": "series_decompose()",
+  "category": "scalar_function",
+  "description": "Applies a decomposition transformation on a series. Takes an expression containing a series (dynamic numerical array) as input and decomposes it to seasonal, trend, and residual components.",
+  "syntax": {
+    "pattern": "series_decompose( Series , [ Seasonality , Trend , Test_points , Seasonality_threshold ] )",
+    "input_type": "dynamic",
+    "output_type": "dynamic"
+  },
+  "parameters": [
+    {
+      "name": "Series",
+      "type": "dynamic",
+      "required": true,
+      "description": "An array of numeric values, typically the resulting output of make-series or make_list operators."
+    },
+    {
+      "name": "Seasonality",
+      "type": "int",
+      "required": false,
+      "description": "Controls the seasonal analysis. The possible values are: -1: Autodetect seasonality using series_periods_detect. This is the default value. Period: A positive integer specifying the expected period in number of bins. For example, if the series is in 1 - h bins, a weekly period is 168 bins. 0: No seasonality, so skip extracting this component.",
+      "constraints": {
+        "allowed_values": [
+          -1,
+          0
+        ]
+      }
+    },
+    {
+      "name": "Trend",
+      "type": "string",
+      "required": false,
+      "description": "Controls the trend analysis. The possible values are: avg: Define trend component as average(x). This is the default. linefit: Extract trend component using linear regression. none: No trend, so skip extracting this component.",
+      "constraints": {
+        "allowed_values": [
+          "avg",
+          "linefit",
+          "none"
+        ]
+      }
+    },
+    {
+      "name": "Test_points",
+      "type": "int",
+      "required": false,
+      "description": "A positive integer specifying the number of points at the end of the series to exclude from the learning, or regression, process. This parameter should be set for forecasting purposes. The default value is 0."
+    },
+    {
+      "name": "Seasonality_threshold",
+      "type": "real",
+      "required": false,
+      "description": "The threshold for seasonality score when Seasonality is set to autodetect. The default score threshold is 0.6. For more information, see series_periods_detect."
+    }
+  ],
+  "related_entities": [
+    "series_periods_detect",
+    "make-series",
+    "make-list",
+    "anomalychart"
+  ],
+  "common_patterns": [
+    "Used for time series decomposition with seasonal and trend components",
+    "Can be used for forecasting and anomaly detection",
+    "Seasonality can be auto-detected or manually specified",
+    "Trend can be calculated using average or linear regression"
+  ],
+  "examples": [
+    {
+      "code": "let ts=range t from 1 to 24*7*5 step 1 \n| extend Timestamp = datetime(2018-03-01 05:00) + 1h * t \n| extend y = 2*rand() + iff((t/24)%7>=5, 10.0, 15.0) - (((t%24)/10)*((t%24)/10)) // generate a series with weekly seasonality\n| extend y=iff(t==150 or t==200 or t==780, y-8.0, y) // add some dip outliers\n| extend y=iff(t==300 or t==400 or t==600, y+8.0, y) // add some spike outliers\n| summarize Timestamp=make_list(Timestamp, 10000),y=make_list(y, 10000);\nts \n| extend series_decompose(y)\n| render timechart  "
+    },
+    {
+      "code": "let ts=range t from 1 to 24*7*5 step 1 \n| extend Timestamp = datetime(2018-03-01 05:00) + 1h * t \n| extend y = 2*rand() + iff((t/24)%7>=5, 5.0, 15.0) - (((t%24)/10)*((t%24)/10)) + t/72.0 // generate a series with weekly seasonality and ongoing trend\n| extend y=iff(t==150 or t==200 or t==780, y-8.0, y) // add some dip outliers\n| extend y=iff(t==300 or t==400 or t==600, y+8.0, y) // add some spike outliers\n| summarize Timestamp=make_list(Timestamp, 10000),y=make_list(y, 10000);\nts \n| extend series_decompose(y)\n| render timechart  "
+    },
+    {
+      "code": "let ts=range t from 1 to 24*7*5 step 1 \n| extend Timestamp = datetime(2018-03-01 05:00) + 1h * t \n| extend y = 2*rand() + iff((t/24)%7>=5, 5.0, 15.0) - (((t%24)/10)*((t%24)/10)) + t/72.0 // generate a series with weekly seasonality and ongoing trend\n| extend y=iff(t==150 or t==200 or t==780, y-8.0, y) // add some dip outliers\n| extend y=iff(t==300 or t==400 or t==600, y+8.0, y) // add some spike outliers\n| summarize Timestamp=make_list(Timestamp, 10000),y=make_list(y, 10000);\nts \n| extend series_decompose(y, -1, 'linefit')\n| render timechart  "
+    }
+  ],
+  "source_file": "series-decompose-function.md"
+}

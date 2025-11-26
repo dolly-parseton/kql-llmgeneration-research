@@ -1,0 +1,1122 @@
+{
+  "$comment": "Tier 1 Core Primitives - Based on analytics rules usage analysis",
+  "$comment2": "These primitives cover ~40-50% of real-world KQL queries",
+  "primitives": [
+
+    {
+      "primitive_id": "where.temporal.relative_past",
+      "operator": "where",
+      "description": "Filter rows within time window from now using ago()",
+      "input_requirements": {
+        "required_columns": [
+          {
+            "slot": "time_col",
+            "types": ["datetime"],
+            "description": "Datetime column to filter on"
+          }
+        ],
+        "required_values": [
+          {
+            "slot": "duration",
+            "type": "timespan",
+            "examples": ["1h", "24h", "7d", "30d", "90d"],
+            "description": "Time window duration"
+          }
+        ]
+      },
+      "kql_template": "| where {time_col} >= ago({duration})",
+      "scalar_functions": ["ago"],
+      "examples": [
+        {
+          "description": "Filter security events from last 24 hours",
+          "bound_to_schema": {
+            "table": "SecurityEvent",
+            "columns": {"time_col": "TimeGenerated"}
+          },
+          "slot_bindings": {
+            "time_col": "TimeGenerated",
+            "duration": "24h"
+          },
+          "kql": "SecurityEvent\n| where TimeGenerated >= ago(24h)"
+        },
+        {
+          "description": "Filter sign-in logs from last 7 days",
+          "bound_to_schema": {
+            "table": "SigninLogs",
+            "columns": {"time_col": "TimeGenerated"}
+          },
+          "slot_bindings": {
+            "time_col": "TimeGenerated",
+            "duration": "7d"
+          },
+          "kql": "SigninLogs\n| where TimeGenerated >= ago(7d)"
+        }
+      ],
+      "tags": ["filter", "temporal", "relative-time", "critical"],
+      "complexity": "simple",
+      "notes": "Most commonly used primitive - appears in 17.4% of analytics rules"
+    },
+
+    {
+      "primitive_id": "where.numeric.threshold_above",
+      "operator": "where",
+      "description": "Filter rows where numeric column exceeds threshold",
+      "input_requirements": {
+        "required_columns": [
+          {
+            "slot": "measure_col",
+            "types": ["int", "long", "real"],
+            "description": "Numeric column to compare"
+          }
+        ],
+        "required_values": [
+          {
+            "slot": "threshold",
+            "type": "numeric",
+            "examples": [0, 1, 5, 10, 100, 1000],
+            "description": "Threshold value"
+          }
+        ]
+      },
+      "kql_template": "| where {measure_col} > {threshold}",
+      "scalar_functions": [],
+      "examples": [
+        {
+          "description": "Filter events with high risk score",
+          "bound_to_schema": {
+            "table": "SecurityEvent",
+            "columns": {"measure_col": "Level"}
+          },
+          "slot_bindings": {
+            "measure_col": "Level",
+            "threshold": 10
+          },
+          "kql": "SecurityEvent\n| where Level > 10"
+        }
+      ],
+      "tags": ["filter", "numeric", "comparison"],
+      "complexity": "simple"
+    },
+
+    {
+      "primitive_id": "where.numeric.threshold_below",
+      "operator": "where",
+      "description": "Filter rows where numeric column is below threshold",
+      "input_requirements": {
+        "required_columns": [
+          {
+            "slot": "measure_col",
+            "types": ["int", "long", "real"]
+          }
+        ],
+        "required_values": [
+          {
+            "slot": "threshold",
+            "type": "numeric",
+            "examples": [0, 1, 5, 10, 100]
+          }
+        ]
+      },
+      "kql_template": "| where {measure_col} < {threshold}",
+      "scalar_functions": [],
+      "examples": [
+        {
+          "description": "Filter low-severity events",
+          "bound_to_schema": {
+            "table": "SecurityEvent",
+            "columns": {"measure_col": "Level"}
+          },
+          "slot_bindings": {
+            "measure_col": "Level",
+            "threshold": 5
+          },
+          "kql": "SecurityEvent\n| where Level < 5"
+        }
+      ],
+      "tags": ["filter", "numeric", "comparison"],
+      "complexity": "simple"
+    },
+
+    {
+      "primitive_id": "where.numeric.equals",
+      "operator": "where",
+      "description": "Filter rows where numeric column equals specific value",
+      "input_requirements": {
+        "required_columns": [
+          {
+            "slot": "col",
+            "types": ["int", "long", "real"]
+          }
+        ],
+        "required_values": [
+          {
+            "slot": "value",
+            "type": "numeric"
+          }
+        ]
+      },
+      "kql_template": "| where {col} == {value}",
+      "scalar_functions": [],
+      "examples": [
+        {
+          "description": "Filter successful sign-ins (ResultType 0)",
+          "bound_to_schema": {
+            "table": "SigninLogs",
+            "columns": {"col": "ResultType"}
+          },
+          "slot_bindings": {
+            "col": "ResultType",
+            "value": 0
+          },
+          "kql": "SigninLogs\n| where ResultType == 0"
+        }
+      ],
+      "tags": ["filter", "numeric", "equality"],
+      "complexity": "simple"
+    },
+
+    {
+      "primitive_id": "where.numeric.not_equals",
+      "operator": "where",
+      "description": "Filter rows where numeric column does not equal value",
+      "input_requirements": {
+        "required_columns": [
+          {
+            "slot": "col",
+            "types": ["int", "long", "real"]
+          }
+        ],
+        "required_values": [
+          {
+            "slot": "value",
+            "type": "numeric"
+          }
+        ]
+      },
+      "kql_template": "| where {col} != {value}",
+      "scalar_functions": [],
+      "examples": [
+        {
+          "description": "Filter failed sign-ins (not ResultType 0)",
+          "bound_to_schema": {
+            "table": "SigninLogs",
+            "columns": {"col": "ResultType"}
+          },
+          "slot_bindings": {
+            "col": "ResultType",
+            "value": 0
+          },
+          "kql": "SigninLogs\n| where ResultType != 0"
+        }
+      ],
+      "tags": ["filter", "numeric", "inequality"],
+      "complexity": "simple"
+    },
+
+    {
+      "primitive_id": "where.string.equals",
+      "operator": "where",
+      "description": "Filter rows where string column equals specific value",
+      "input_requirements": {
+        "required_columns": [
+          {
+            "slot": "col",
+            "types": ["string"]
+          }
+        ],
+        "required_values": [
+          {
+            "slot": "value",
+            "type": "string"
+          }
+        ]
+      },
+      "kql_template": "| where {col} == \"{value}\"",
+      "scalar_functions": [],
+      "examples": [
+        {
+          "description": "Filter events from specific computer",
+          "bound_to_schema": {
+            "table": "SecurityEvent",
+            "columns": {"col": "Computer"}
+          },
+          "slot_bindings": {
+            "col": "Computer",
+            "value": "DC01.contoso.com"
+          },
+          "kql": "SecurityEvent\n| where Computer == \"DC01.contoso.com\""
+        }
+      ],
+      "tags": ["filter", "string", "equality"],
+      "complexity": "simple"
+    },
+
+    {
+      "primitive_id": "where.string.contains",
+      "operator": "where",
+      "description": "Filter rows where string column contains substring (case-insensitive)",
+      "input_requirements": {
+        "required_columns": [
+          {
+            "slot": "col",
+            "types": ["string"]
+          }
+        ],
+        "required_values": [
+          {
+            "slot": "substring",
+            "type": "string"
+          }
+        ]
+      },
+      "kql_template": "| where {col} contains \"{substring}\"",
+      "scalar_functions": [],
+      "examples": [
+        {
+          "description": "Filter events with 'error' in message",
+          "bound_to_schema": {
+            "table": "Syslog",
+            "columns": {"col": "SyslogMessage"}
+          },
+          "slot_bindings": {
+            "col": "SyslogMessage",
+            "substring": "error"
+          },
+          "kql": "Syslog\n| where SyslogMessage contains \"error\""
+        }
+      ],
+      "tags": ["filter", "string", "substring"],
+      "complexity": "simple"
+    },
+
+    {
+      "primitive_id": "where.string.startswith",
+      "operator": "where",
+      "description": "Filter rows where string column starts with prefix",
+      "input_requirements": {
+        "required_columns": [
+          {
+            "slot": "col",
+            "types": ["string"]
+          }
+        ],
+        "required_values": [
+          {
+            "slot": "prefix",
+            "type": "string"
+          }
+        ]
+      },
+      "kql_template": "| where {col} startswith \"{prefix}\"",
+      "scalar_functions": [],
+      "examples": [
+        {
+          "description": "Filter users from specific domain",
+          "bound_to_schema": {
+            "table": "SigninLogs",
+            "columns": {"col": "UserPrincipalName"}
+          },
+          "slot_bindings": {
+            "col": "UserPrincipalName",
+            "prefix": "admin"
+          },
+          "kql": "SigninLogs\n| where UserPrincipalName startswith \"admin\""
+        }
+      ],
+      "tags": ["filter", "string", "prefix"],
+      "complexity": "simple"
+    },
+
+    {
+      "primitive_id": "where.categorical.in_list",
+      "operator": "where",
+      "description": "Filter rows where column value matches any in a list",
+      "input_requirements": {
+        "required_columns": [
+          {
+            "slot": "col",
+            "types": ["string", "int", "long"]
+          }
+        ],
+        "required_values": [
+          {
+            "slot": "values",
+            "type": "array",
+            "examples": [["value1", "value2"], [1, 2, 3]]
+          }
+        ]
+      },
+      "kql_template": "| where {col} in ({values})",
+      "scalar_functions": [],
+      "examples": [
+        {
+          "description": "Filter events from specific event IDs",
+          "bound_to_schema": {
+            "table": "SecurityEvent",
+            "columns": {"col": "EventID"}
+          },
+          "slot_bindings": {
+            "col": "EventID",
+            "values": [4624, 4625, 4634]
+          },
+          "kql": "SecurityEvent\n| where EventID in (4624, 4625, 4634)"
+        }
+      ],
+      "tags": ["filter", "categorical", "membership"],
+      "complexity": "simple"
+    },
+
+    {
+      "primitive_id": "where.categorical.not_in_list",
+      "operator": "where",
+      "description": "Filter rows where column value does not match any in a list",
+      "input_requirements": {
+        "required_columns": [
+          {
+            "slot": "col",
+            "types": ["string", "int", "long"]
+          }
+        ],
+        "required_values": [
+          {
+            "slot": "values",
+            "type": "array"
+          }
+        ]
+      },
+      "kql_template": "| where {col} !in ({values})",
+      "scalar_functions": [],
+      "examples": [
+        {
+          "description": "Exclude test and debug event types",
+          "bound_to_schema": {
+            "table": "AppEvents",
+            "columns": {"col": "EventType"}
+          },
+          "slot_bindings": {
+            "col": "EventType",
+            "values": ["Test", "Debug"]
+          },
+          "kql": "AppEvents\n| where EventType !in (\"Test\", \"Debug\")"
+        }
+      ],
+      "tags": ["filter", "categorical", "exclusion"],
+      "complexity": "simple"
+    },
+
+    {
+      "primitive_id": "where.null.is_present",
+      "operator": "where",
+      "description": "Filter rows where column has a value (not null)",
+      "input_requirements": {
+        "required_columns": [
+          {
+            "slot": "col",
+            "types": ["any"]
+          }
+        ]
+      },
+      "kql_template": "| where isnotnull({col})",
+      "scalar_functions": ["isnotnull"],
+      "examples": [
+        {
+          "description": "Filter events with error code populated",
+          "bound_to_schema": {
+            "table": "AppLogs",
+            "columns": {"col": "ErrorCode"}
+          },
+          "slot_bindings": {
+            "col": "ErrorCode"
+          },
+          "kql": "AppLogs\n| where isnotnull(ErrorCode)"
+        }
+      ],
+      "tags": ["filter", "null", "presence"],
+      "complexity": "simple"
+    },
+
+    {
+      "primitive_id": "where.null.is_absent",
+      "operator": "where",
+      "description": "Filter rows where column is null",
+      "input_requirements": {
+        "required_columns": [
+          {
+            "slot": "col",
+            "types": ["any"]
+          }
+        ]
+      },
+      "kql_template": "| where isnull({col})",
+      "scalar_functions": ["isnull"],
+      "examples": [
+        {
+          "description": "Filter events missing error details",
+          "bound_to_schema": {
+            "table": "AppLogs",
+            "columns": {"col": "ErrorDetails"}
+          },
+          "slot_bindings": {
+            "col": "ErrorDetails"
+          },
+          "kql": "AppLogs\n| where isnull(ErrorDetails)"
+        }
+      ],
+      "tags": ["filter", "null", "absence"],
+      "complexity": "simple"
+    },
+
+    {
+      "primitive_id": "extend.arithmetic.add",
+      "operator": "extend",
+      "description": "Create column as sum of two numeric columns",
+      "input_requirements": {
+        "required_columns": [
+          {
+            "slot": "col1",
+            "types": ["int", "long", "real"]
+          },
+          {
+            "slot": "col2",
+            "types": ["int", "long", "real"]
+          }
+        ],
+        "required_values": [
+          {
+            "slot": "result_col",
+            "type": "identifier"
+          }
+        ]
+      },
+      "kql_template": "| extend {result_col} = {col1} + {col2}",
+      "scalar_functions": [],
+      "examples": [
+        {
+          "description": "Calculate total requests",
+          "bound_to_schema": {
+            "table": "ApiMetrics",
+            "columns": {"col1": "SuccessCount", "col2": "FailureCount"}
+          },
+          "slot_bindings": {
+            "col1": "SuccessCount",
+            "col2": "FailureCount",
+            "result_col": "TotalRequests"
+          },
+          "kql": "ApiMetrics\n| extend TotalRequests = SuccessCount + FailureCount"
+        }
+      ],
+      "tags": ["derive", "arithmetic", "addition"],
+      "complexity": "simple"
+    },
+
+    {
+      "primitive_id": "extend.arithmetic.subtract",
+      "operator": "extend",
+      "description": "Create column as difference of two numeric columns",
+      "input_requirements": {
+        "required_columns": [
+          {
+            "slot": "col1",
+            "types": ["int", "long", "real"]
+          },
+          {
+            "slot": "col2",
+            "types": ["int", "long", "real"]
+          }
+        ],
+        "required_values": [
+          {
+            "slot": "result_col",
+            "type": "identifier"
+          }
+        ]
+      },
+      "kql_template": "| extend {result_col} = {col1} - {col2}",
+      "scalar_functions": [],
+      "examples": [
+        {
+          "description": "Calculate net change",
+          "bound_to_schema": {
+            "table": "Inventory",
+            "columns": {"col1": "ReceivedItems", "col2": "ShippedItems"}
+          },
+          "slot_bindings": {
+            "col1": "ReceivedItems",
+            "col2": "ShippedItems",
+            "result_col": "NetChange"
+          },
+          "kql": "Inventory\n| extend NetChange = ReceivedItems - ShippedItems"
+        }
+      ],
+      "tags": ["derive", "arithmetic", "subtraction"],
+      "complexity": "simple"
+    },
+
+    {
+      "primitive_id": "extend.arithmetic.ratio",
+      "operator": "extend",
+      "description": "Create column as ratio of two numeric columns",
+      "input_requirements": {
+        "required_columns": [
+          {
+            "slot": "numerator_col",
+            "types": ["int", "long", "real"]
+          },
+          {
+            "slot": "denominator_col",
+            "types": ["int", "long", "real"]
+          }
+        ],
+        "required_values": [
+          {
+            "slot": "result_col",
+            "type": "identifier"
+          }
+        ]
+      },
+      "kql_template": "| extend {result_col} = todouble({numerator_col}) / todouble({denominator_col})",
+      "scalar_functions": ["todouble"],
+      "examples": [
+        {
+          "description": "Calculate success rate",
+          "bound_to_schema": {
+            "table": "ApiMetrics",
+            "columns": {"numerator_col": "SuccessCount", "denominator_col": "TotalRequests"}
+          },
+          "slot_bindings": {
+            "numerator_col": "SuccessCount",
+            "denominator_col": "TotalRequests",
+            "result_col": "SuccessRate"
+          },
+          "kql": "ApiMetrics\n| extend SuccessRate = todouble(SuccessCount) / todouble(TotalRequests)"
+        }
+      ],
+      "tags": ["derive", "arithmetic", "ratio"],
+      "complexity": "simple"
+    },
+
+    {
+      "primitive_id": "extend.temporal.duration",
+      "operator": "extend",
+      "description": "Create column as duration between two timestamps",
+      "input_requirements": {
+        "required_columns": [
+          {
+            "slot": "end_time_col",
+            "types": ["datetime"]
+          },
+          {
+            "slot": "start_time_col",
+            "types": ["datetime"]
+          }
+        ],
+        "required_values": [
+          {
+            "slot": "result_col",
+            "type": "identifier"
+          }
+        ]
+      },
+      "kql_template": "| extend {result_col} = {end_time_col} - {start_time_col}",
+      "scalar_functions": [],
+      "examples": [
+        {
+          "description": "Calculate session duration",
+          "bound_to_schema": {
+            "table": "UserSessions",
+            "columns": {"end_time_col": "EndTime", "start_time_col": "StartTime"}
+          },
+          "slot_bindings": {
+            "end_time_col": "EndTime",
+            "start_time_col": "StartTime",
+            "result_col": "Duration"
+          },
+          "kql": "UserSessions\n| extend Duration = EndTime - StartTime"
+        }
+      ],
+      "tags": ["derive", "temporal", "duration"],
+      "complexity": "simple"
+    },
+
+    {
+      "primitive_id": "extend.string.concatenate",
+      "operator": "extend",
+      "description": "Combine string columns with separator",
+      "input_requirements": {
+        "required_columns": [
+          {
+            "slot": "col1",
+            "types": ["string"]
+          },
+          {
+            "slot": "col2",
+            "types": ["string"]
+          }
+        ],
+        "required_values": [
+          {
+            "slot": "separator",
+            "type": "string",
+            "examples": [" ", "_", "-", "/", ""]
+          },
+          {
+            "slot": "result_col",
+            "type": "identifier"
+          }
+        ]
+      },
+      "kql_template": "| extend {result_col} = strcat({col1}, \"{separator}\", {col2})",
+      "scalar_functions": ["strcat"],
+      "examples": [
+        {
+          "description": "Create full name from first and last",
+          "bound_to_schema": {
+            "table": "Users",
+            "columns": {"col1": "FirstName", "col2": "LastName"}
+          },
+          "slot_bindings": {
+            "col1": "FirstName",
+            "col2": "LastName",
+            "separator": " ",
+            "result_col": "FullName"
+          },
+          "kql": "Users\n| extend FullName = strcat(FirstName, \" \", LastName)"
+        }
+      ],
+      "tags": ["derive", "string", "concatenate"],
+      "complexity": "simple"
+    },
+
+    {
+      "primitive_id": "extend.conditional.binary",
+      "operator": "extend",
+      "description": "Create column with if-else conditional logic",
+      "input_requirements": {
+        "required_values": [
+          {
+            "slot": "condition",
+            "type": "kql_fragment",
+            "description": "Boolean condition expression"
+          },
+          {
+            "slot": "true_value",
+            "type": "string",
+            "description": "Value if condition is true"
+          },
+          {
+            "slot": "false_value",
+            "type": "string",
+            "description": "Value if condition is false"
+          },
+          {
+            "slot": "result_col",
+            "type": "identifier"
+          }
+        ]
+      },
+      "kql_template": "| extend {result_col} = iff({condition}, \"{true_value}\", \"{false_value}\")",
+      "scalar_functions": ["iff"],
+      "examples": [
+        {
+          "description": "Label sign-in success/failure",
+          "bound_to_schema": {
+            "table": "SigninLogs",
+            "columns": {}
+          },
+          "slot_bindings": {
+            "condition": "ResultType == 0",
+            "true_value": "Success",
+            "false_value": "Failure",
+            "result_col": "Status"
+          },
+          "kql": "SigninLogs\n| extend Status = iff(ResultType == 0, \"Success\", \"Failure\")"
+        }
+      ],
+      "tags": ["derive", "conditional", "if-else"],
+      "complexity": "simple"
+    },
+
+    {
+      "primitive_id": "summarize.count",
+      "operator": "summarize",
+      "description": "Count rows",
+      "input_requirements": {},
+      "kql_fragment": "count()",
+      "aggregation_functions": ["count"],
+      "examples": [
+        {
+          "description": "Count events by computer",
+          "bound_to_schema": {
+            "table": "SecurityEvent",
+            "columns": {}
+          },
+          "slot_bindings": {
+            "result_col": "EventCount",
+            "group_col": "Computer"
+          },
+          "kql": "SecurityEvent\n| summarize EventCount = count() by Computer"
+        }
+      ],
+      "tags": ["aggregate", "count", "critical"],
+      "complexity": "simple",
+      "notes": "Used in 15.6% of analytics rules - composition primitive"
+    },
+
+    {
+      "primitive_id": "summarize.max",
+      "operator": "summarize",
+      "description": "Find maximum value of measure",
+      "input_requirements": {
+        "required_columns": [
+          {
+            "slot": "measure_col",
+            "types": ["int", "long", "real", "datetime"]
+          }
+        ]
+      },
+      "kql_fragment": "max({measure_col})",
+      "aggregation_functions": ["max"],
+      "examples": [
+        {
+          "description": "Find latest timestamp per user",
+          "bound_to_schema": {
+            "table": "SigninLogs",
+            "columns": {"measure_col": "TimeGenerated"}
+          },
+          "slot_bindings": {
+            "measure_col": "TimeGenerated",
+            "result_col": "LatestSignin",
+            "group_col": "UserPrincipalName"
+          },
+          "kql": "SigninLogs\n| summarize LatestSignin = max(TimeGenerated) by UserPrincipalName"
+        }
+      ],
+      "tags": ["aggregate", "max", "critical"],
+      "complexity": "simple",
+      "notes": "Used in 15.6% of analytics rules - tied with count()"
+    },
+
+    {
+      "primitive_id": "summarize.min",
+      "operator": "summarize",
+      "description": "Find minimum value of measure",
+      "input_requirements": {
+        "required_columns": [
+          {
+            "slot": "measure_col",
+            "types": ["int", "long", "real", "datetime"]
+          }
+        ]
+      },
+      "kql_fragment": "min({measure_col})",
+      "aggregation_functions": ["min"],
+      "examples": [
+        {
+          "description": "Find earliest timestamp per session",
+          "bound_to_schema": {
+            "table": "UserActivity",
+            "columns": {"measure_col": "EventTime"}
+          },
+          "slot_bindings": {
+            "measure_col": "EventTime",
+            "result_col": "SessionStart",
+            "group_col": "SessionId"
+          },
+          "kql": "UserActivity\n| summarize SessionStart = min(EventTime) by SessionId"
+        }
+      ],
+      "tags": ["aggregate", "min"],
+      "complexity": "simple",
+      "notes": "Used in 6.2% of analytics rules"
+    },
+
+    {
+      "primitive_id": "summarize.dcount",
+      "operator": "summarize",
+      "description": "Count distinct values",
+      "input_requirements": {
+        "required_columns": [
+          {
+            "slot": "measure_col",
+            "types": ["any"]
+          }
+        ]
+      },
+      "kql_fragment": "dcount({measure_col})",
+      "aggregation_functions": ["dcount"],
+      "examples": [
+        {
+          "description": "Count unique users per computer",
+          "bound_to_schema": {
+            "table": "SecurityEvent",
+            "columns": {"measure_col": "Account"}
+          },
+          "slot_bindings": {
+            "measure_col": "Account",
+            "result_col": "UniqueUsers",
+            "group_col": "Computer"
+          },
+          "kql": "SecurityEvent\n| summarize UniqueUsers = dcount(Account) by Computer"
+        }
+      ],
+      "tags": ["aggregate", "distinct-count"],
+      "complexity": "simple",
+      "notes": "Used in 4.0% of analytics rules"
+    },
+
+    {
+      "primitive_id": "summarize.make_set",
+      "operator": "summarize",
+      "description": "Collect unique values into array",
+      "input_requirements": {
+        "required_columns": [
+          {
+            "slot": "measure_col",
+            "types": ["any"]
+          }
+        ]
+      },
+      "kql_fragment": "make_set({measure_col})",
+      "aggregation_functions": ["make_set"],
+      "examples": [
+        {
+          "description": "Collect unique IP addresses per user",
+          "bound_to_schema": {
+            "table": "SigninLogs",
+            "columns": {"measure_col": "IPAddress"}
+          },
+          "slot_bindings": {
+            "measure_col": "IPAddress",
+            "result_col": "UniqueIPs",
+            "group_col": "UserPrincipalName"
+          },
+          "kql": "SigninLogs\n| summarize UniqueIPs = make_set(IPAddress) by UserPrincipalName"
+        }
+      ],
+      "tags": ["aggregate", "collect", "array"],
+      "complexity": "simple",
+      "notes": "Used in 5.8% of analytics rules"
+    },
+
+    {
+      "primitive_id": "summarize.arg_max",
+      "operator": "summarize",
+      "description": "Get row with maximum value of measure column",
+      "input_requirements": {
+        "required_columns": [
+          {
+            "slot": "measure_col",
+            "types": ["int", "long", "real", "datetime"],
+            "description": "Column to find maximum of"
+          }
+        ],
+        "required_values": [
+          {
+            "slot": "return_columns",
+            "type": "string",
+            "examples": ["*", "Column1, Column2"],
+            "description": "Columns to return (* for all)"
+          }
+        ]
+      },
+      "kql_fragment": "arg_max({measure_col}, {return_columns})",
+      "aggregation_functions": ["arg_max"],
+      "examples": [
+        {
+          "description": "Get most recent event details per user",
+          "bound_to_schema": {
+            "table": "SecurityEvent",
+            "columns": {"measure_col": "TimeGenerated"}
+          },
+          "slot_bindings": {
+            "measure_col": "TimeGenerated",
+            "return_columns": "*",
+            "group_col": "Account"
+          },
+          "kql": "SecurityEvent\n| summarize arg_max(TimeGenerated, *) by Account"
+        }
+      ],
+      "tags": ["aggregate", "arg-function"],
+      "complexity": "moderate",
+      "notes": "Used in 4.5% of analytics rules"
+    },
+
+    {
+      "primitive_id": "summarize.sum",
+      "operator": "summarize",
+      "description": "Sum numeric values",
+      "input_requirements": {
+        "required_columns": [
+          {
+            "slot": "measure_col",
+            "types": ["int", "long", "real"]
+          }
+        ]
+      },
+      "kql_fragment": "sum({measure_col})",
+      "aggregation_functions": ["sum"],
+      "examples": [
+        {
+          "description": "Sum bytes transferred per user",
+          "bound_to_schema": {
+            "table": "NetworkTraffic",
+            "columns": {"measure_col": "BytesSent"}
+          },
+          "slot_bindings": {
+            "measure_col": "BytesSent",
+            "result_col": "TotalBytes",
+            "group_col": "UserName"
+          },
+          "kql": "NetworkTraffic\n| summarize TotalBytes = sum(BytesSent) by UserName"
+        }
+      ],
+      "tags": ["aggregate", "sum"],
+      "complexity": "simple",
+      "notes": "Used in 2.8% of analytics rules"
+    },
+
+    {
+      "primitive_id": "summarize.avg",
+      "operator": "summarize",
+      "description": "Average numeric values",
+      "input_requirements": {
+        "required_columns": [
+          {
+            "slot": "measure_col",
+            "types": ["int", "long", "real"]
+          }
+        ]
+      },
+      "kql_fragment": "avg({measure_col})",
+      "aggregation_functions": ["avg"],
+      "examples": [
+        {
+          "description": "Average response time per endpoint",
+          "bound_to_schema": {
+            "table": "RequestLogs",
+            "columns": {"measure_col": "ResponseTime"}
+          },
+          "slot_bindings": {
+            "measure_col": "ResponseTime",
+            "result_col": "AvgResponseTime",
+            "group_col": "Endpoint"
+          },
+          "kql": "RequestLogs\n| summarize AvgResponseTime = avg(ResponseTime) by Endpoint"
+        }
+      ],
+      "tags": ["aggregate", "average"],
+      "complexity": "simple",
+      "notes": "Used in 1.0% of analytics rules"
+    },
+
+    {
+      "primitive_id": "project.select.explicit",
+      "operator": "project",
+      "description": "Keep only specified columns in specified order",
+      "input_requirements": {
+        "required_columns": [
+          {
+            "slot": "col_list",
+            "types": ["any"],
+            "cardinality": "multiple"
+          }
+        ]
+      },
+      "kql_template": "| project {col_list}",
+      "scalar_functions": [],
+      "examples": [
+        {
+          "description": "Select core event fields",
+          "bound_to_schema": {
+            "table": "SecurityEvent",
+            "columns": {"col_list": ["TimeGenerated", "Computer", "EventID", "Account"]}
+          },
+          "slot_bindings": {
+            "col_list": ["TimeGenerated", "Computer", "EventID", "Account"]
+          },
+          "kql": "SecurityEvent\n| project TimeGenerated, Computer, EventID, Account"
+        }
+      ],
+      "tags": ["select", "columns"],
+      "complexity": "simple"
+    },
+
+    {
+      "primitive_id": "project.select.rename",
+      "operator": "project",
+      "description": "Select columns with new names",
+      "input_requirements": {
+        "required_values": [
+          {
+            "slot": "rename_mappings",
+            "type": "object",
+            "description": "Map of new_name: old_column"
+          }
+        ]
+      },
+      "kql_template": "| project {rename_mappings}",
+      "scalar_functions": [],
+      "examples": [
+        {
+          "description": "Rename columns for clarity",
+          "bound_to_schema": {
+            "table": "SigninLogs",
+            "columns": {}
+          },
+          "slot_bindings": {
+            "rename_mappings": {
+              "Time": "TimeGenerated",
+              "User": "UserPrincipalName",
+              "IP": "IPAddress"
+            }
+          },
+          "kql": "SigninLogs\n| project Time=TimeGenerated, User=UserPrincipalName, IP=IPAddress"
+        }
+      ],
+      "tags": ["select", "rename"],
+      "complexity": "simple"
+    },
+
+    {
+      "primitive_id": "project.exclude",
+      "operator": "project-away",
+      "description": "Keep all columns except specified ones",
+      "input_requirements": {
+        "required_columns": [
+          {
+            "slot": "col_list",
+            "types": ["any"],
+            "cardinality": "multiple"
+          }
+        ]
+      },
+      "kql_template": "| project-away {col_list}",
+      "scalar_functions": [],
+      "examples": [
+        {
+          "description": "Remove internal columns",
+          "bound_to_schema": {
+            "table": "SecurityEvent",
+            "columns": {"col_list": ["TenantId", "SourceSystem", "Type"]}
+          },
+          "slot_bindings": {
+            "col_list": ["TenantId", "SourceSystem", "Type"]
+          },
+          "kql": "SecurityEvent\n| project-away TenantId, SourceSystem, Type"
+        }
+      ],
+      "tags": ["select", "exclude"],
+      "complexity": "simple"
+    }
+
+  ],
+  "metadata": {
+    "version": "1.0.0",
+    "tier": 1,
+    "description": "Core primitives covering ~40-50% of real analytics rules",
+    "total_primitives": 27,
+    "based_on_analysis": "14,291 analytics rules",
+    "priority_operators": ["where", "extend", "summarize", "project"],
+    "coverage_target": "40-50% of analytics rules reconstructable"
+  }
+}

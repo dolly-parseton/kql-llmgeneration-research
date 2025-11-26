@@ -1,0 +1,138 @@
+// Schema for HDInsightStormTopologyMetrics
+//
+// Description:
+//   Topology Level Metrics from Storm clusters.
+//
+// Table Attributes:
+//   resource_types: microsoft.hdinsight/clusters
+//   categories: Azure Resources
+//   solutions: LogManagement
+//   basic_log: false
+//   ingestion_time_transformation: true
+//   sample_queries: -
+//
+// Generated from Microsoft Learn documentation
+// Generated at: 2025-11-24T13:31:40.627909Z
+
+.create-merge table HDInsightStormTopologyMetrics (
+    // The number of Tuple 'trees' successfully processed. A value of 0 is expected if no acking is done.
+    Acked: real,
+    // Percent of CPU cores assigned to the topology.
+    AssignedCPUPercent: real,
+    // MB of off heap memory assigned to the topology.
+    AssignedMemOffHeapMB: real,
+    // MB of on heap memory assigned to the topology.
+    AssignedMemOnHeapMB: real,
+    // MB of total memory assigned to the topology.
+    AssignedTotalMemMB: real,
+    // The record size in bytes
+    _BilledSize: real,
+    // The ID of the bolt.
+    BoltId: string,
+    // If this is around 1.0, the corresponding Bolt is running as fast as it can, so you may want to increase the Bolt's parallelism. This is (number executed * average execute latency) / measurement time.
+    Capacity: real,
+    // The name of the cluster.
+    ClusterName: string,
+    // The type of the cluster.
+    ClusterType: string,
+    // The average time (millisecond) a Tuple 'tree' takes to be completely processed by the Topology. A value of 0 is expected if no acking is done.
+    CompleteLatencyMs: real,
+    // The ID for correlated events. Can be used to identify correlated events between multiple tables.
+    CorrelationId: string,
+    // Boolean representing whether debug tracing is activated.
+    Debug: bool,
+    // The number of Tuples emitted.
+    Emitted: real,
+    // The encoded ID of the bolt.
+    EncodedBoltId: string,
+    // The enocded ID of the topology.
+    EncodedId: string,
+    // The encoded ID of the Spout.
+    EncodedSpoutId: string,
+    // Host where the error occurred.
+    ErrorHost: string,
+    // Port associated with the error.
+    ErrorPort: string,
+    // Link to the log of the worker where an error occurred.
+    ErrorWorkerLogLink: string,
+    // The number of incoming Tuples processed.
+    Executed: real,
+    // The average time (millisecond) a Tuple spends in the execute method. The execute method may complete without sending an Ack for the tuple.
+    ExecuteLatencyMs: real,
+    // The number of threads being used to execute a task.
+    Executors: int,
+    // The total amount of executors currently used and already used to execute a task.
+    ExecutorsTotal: int,
+    // The number of Tuple 'trees' that were explicitly failed or timed out before acking was completed. A value of 0 is expected if no acking is done.
+    Failed: real,
+    // Hostname of the host the record came from.
+    HostName: string,
+    // The name of the component the record is from (could be spout, bolt, or name of topology).
+    Id: string,
+    // Type of record shape (there are bolt, spout, topology, and topology_stats record shapes).
+    InstanceName: string,
+    // Specifies whether ingesting the data is billable. When _IsBillable is `false` ingestion isn't billed to your Azure account
+    _IsBillable: string,
+    // Last error to occur in the component.
+    LastError: string,
+    // The number of seconds until a message times out.
+    MsgTimeout: real,
+    // The operation associated with log record.
+    OperationName: string,
+    // Name of the user that owns the topology.
+    Owner: string,
+    // The average time (millisecond) it takes to Ack a Tuple after it is first received. Bolts that join, aggregate or batch may not Ack a tuple until a number of other Tuples have been received(.
+    ProcessLatencyMs: real,
+    // The amount of replicas kept by the topology.
+    ReplicationCount: int,
+    // The percent of CPU requested by the topology.
+    RequestedCpuPercent: real,
+    // MB of off heap memory requested by the topology.
+    RequestMemOffHeapMB: real,
+    // MB of on heap memory requested by the topology.
+    RequestMemOnHeapMB: real,
+    // A unique identifier for the resource that the record is associated with
+    _ResourceId: string,
+    // Percentage of messages sampled to calculate metrics.
+    SamplingPct: real,
+    // Boolean describing the scheduler display setting.
+    SchedulerDisplayResource: bool,
+    // The type of agent the event was collected by. For example, `OpsManager` for Windows agent, either direct connect or Operations Manager, `Linux` for all Linux agents, or `Azure` for Azure Diagnostics
+    SourceSystem: string,
+    // The ID of the spout.
+    SpoutId: string,
+    // The status of the topology.
+    Status: string,
+    // A unique identifier for the subscription that the record is associated with
+    _SubscriptionId: string,
+    // The number of tasks running.
+    Tasks: int,
+    // The total amount of tasks run.
+    TasksTotal: int,
+    // The Log Analytics workspace ID
+    TenantId: string,
+    // The timestamp (UTC) of when the log was generated.
+    TimeGenerated: datetime,
+    // The ID of the topology.
+    TopologyId: string,
+    // Name of the topology.
+    TopologyName: string,
+    // The number of Tuples emitted that sent to one or more bolts.
+    Transferred: real,
+    // The name of the table
+    Type: string,
+    // The length of time an Executor (thread) has been alive.
+    Uptime: string,
+    // The amount of time the topology has been running in seconds.
+    UptimeSeconds: real,
+    // The time window for the metrics in the record in seconds.
+    Window: real,
+    // The time window for the metrics in the record in hours, minutes, seconds format.
+    WindowHint: string,
+    // String description of the time window for the metrics in the record.
+    WindowPretty: string,
+    // JSON with worker specific metrics.
+    Workers: string,
+    // The total amount of workers.
+    WorkersTotal: int
+)

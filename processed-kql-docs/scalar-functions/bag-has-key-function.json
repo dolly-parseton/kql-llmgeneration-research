@@ -1,0 +1,37 @@
+{
+  "name": "bag_has_key()",
+  "category": "scalar_function",
+  "description": "Checks whether a dynamic property bag object contains a given key.",
+  "syntax": {
+    "pattern": "bag_has_key(`*bag*`,`*key*`)",
+    "input_type": "dynamic",
+    "output_type": "bool"
+  },
+  "parameters": [
+    {
+      "name": "bag",
+      "type": "dynamic",
+      "required": true,
+      "description": "The property bag to search."
+    },
+    {
+      "name": "key",
+      "type": "string",
+      "required": true,
+      "description": "The key for which to search. Search for a nested key using the JSONPath notation. Array indexing isn't supported."
+    }
+  ],
+  "related_entities": [
+    "jsonpath"
+  ],
+  "common_patterns": [],
+  "examples": [
+    {
+      "code": "datatable(input: dynamic)\n[\n    dynamic({'key1' : 123, 'key2': 'abc'}),\n    dynamic({'key1' : 123, 'key3': 'abc'}),\n]\n| extend result = bag_has_key(input, 'key2')"
+    },
+    {
+      "code": "datatable(input: dynamic)\n[\n    dynamic({'key1': 123, 'key2': {'prop1' : 'abc', 'prop2': 'xyz'}, 'key3': [100, 200]}),\n]\n| extend result = bag_has_key(input, '$.key2.prop1')"
+    }
+  ],
+  "source_file": "bag-has-key-function.md"
+}

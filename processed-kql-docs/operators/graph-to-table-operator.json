@@ -1,0 +1,53 @@
+{
+  "name": "graph-to-table operator",
+  "category": "tabular_operator",
+  "description": "The `graph-to-table` operator exports nodes or edges from a graph to tables.",
+  "syntax": {
+    "pattern": "*G* | graph-to-table nodes [with_node_id=*ColumnName* ] | *G* | graph-to-table edges [with_source_id=*ColumnName* ] [with_target_id=*ColumnName* ] [as *TableName* ] | *G* | graph-to-table nodes as *NodesTableName* [with_node_id=*ColumnName* ], edges as *EdgesTableName* [with_source_id=*ColumnName* ] [with_target_id=*ColumnName* ]",
+    "input_type": "table",
+    "output_type": "table"
+  },
+  "parameters": [
+    {
+      "name": "G",
+      "type": "string",
+      "required": true,
+      "description": "The input graph source."
+    },
+    {
+      "name": "NodesTableName",
+      "type": "string",
+      "required": false,
+      "description": "The name of the exported nodes table."
+    },
+    {
+      "name": "EdgesTableName",
+      "type": "string",
+      "required": false,
+      "description": "The name of the exported edges table."
+    },
+    {
+      "name": "ColumnName",
+      "type": "string",
+      "required": false,
+      "description": "Export the node hash ID, source node hash ID, or target node hash ID with the given column name."
+    }
+  ],
+  "related_entities": [
+    "Graph operators",
+    "make-graph operator"
+  ],
+  "common_patterns": [],
+  "examples": [
+    {
+      "code": "let nodes = datatable(name:string, type:string, age:long) \n[ \n\t\"Alice\", \"Person\", 23,  \n\t\"Bob\", \"Person\", 31,  \n\t\"Eve\", \"Person\", 17,  \n\t\"Mallory\", \"Person\", 29,  \n\t\"Trent\", \"System\", 99 \n]; \nlet edges = datatable(source:string, destination:string, edge_type:string) \n[ \n\t\"Alice\", \"Bob\", \"communicatesWith\",  \n\t\"Alice\", \"Trent\", \"trusts\",  \n\t\"Bob\", \"Trent\", \"hasPermission\",  \n\t\"Eve\", \"Alice\", \"attacks\",  \n\t\"Mallory\", \"Alice\", \"attacks\",  \n\t\"Mallory\", \"Bob\", \"attacks\"  \n]; \nedges \n| make-graph source --> destination with nodes on name\n| graph-to-table edges with_source_id=SourceId with_target_id=TargetId"
+    },
+    {
+      "code": "let nodes = datatable(name:string, type:string, age:long) \n[ \n\t\"Alice\", \"Person\", 23,  \n\t\"Bob\", \"Person\", 31,  \n\t\"Eve\", \"Person\", 17,\n\t\"Trent\", \"System\", 99\n]; \nlet edges = datatable(source:string, destination:string, edge_type:string) \n[ \n\t\"Alice\", \"Bob\", \"communicatesWith\",  \n\t\"Alice\", \"Trent\", \"trusts\",  \n\t\"Bob\", \"Trent\", \"hasPermission\",  \n\t\"Eve\", \"Alice\", \"attacks\",  \n\t\"Mallory\", \"Alice\", \"attacks\",  \n\t\"Mallory\", \"Bob\", \"attacks\"\n]; \nedges \n| make-graph source --> destination with nodes on name\n| graph-to-table nodes with_node_id=NodeId"
+    },
+    {
+      "code": "let nodes = datatable(name:string, type:string, age:long) \n[ \n\t\"Alice\", \"Person\", 23,  \n\t\"Bob\", \"Person\", 31,  \n\t\"Eve\", \"Person\", 17,\n\t\"Trent\", \"System\", 99\n]; \nlet edges = datatable(source:string, destination:string, edge_type:string) \n[ \n\t\"Alice\", \"Bob\", \"communicatesWith\",  \n\t\"Alice\", \"Trent\", \"trusts\",  \n\t\"Bob\", \"Trent\", \"hasPermission\",  \n\t\"Eve\", \"Alice\", \"attacks\",  \n\t\"Mallory\", \"Alice\", \"attacks\",  \n\t\"Mallory\", \"Bob\", \"attacks\"\n]; \nedges \n| make-graph source --> destination with nodes on name\n| graph-to-table nodes as N with_node_id=NodeId, edges as E with_source_id=SourceId;\nN; \nE"
+    }
+  ],
+  "source_file": "graph-to-table-operator.md"
+}

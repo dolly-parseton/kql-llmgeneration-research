@@ -1,0 +1,90 @@
+// Schema for ACSCallingMetrics
+//
+// Description:
+//   Aggregated Calling metrics in daily bins based on dimensions like SDK Version, OS name, Subcode.
+//
+// Table Attributes:
+//   resource_types: microsoft.communication/communicationservices
+//   categories: Azure Resources
+//   solutions: LogManagement
+//   basic_log: true
+//   ingestion_time_transformation: true
+//   sample_queries: -
+//
+// Generated from Microsoft Learn documentation
+// Generated at: 2025-11-24T13:31:40.527205Z
+
+.create-merge table ACSCallingMetrics (
+    // The record size in bytes
+    _BilledSize: real,
+    // Count of total Call per dimension.
+    CallsDcount: int,
+    // Call type dimension.
+    CallType: string,
+    // The log category of the event. Logs with the same log category and resource type will have the same properties fields.
+    Category: string,
+    // The unique gguid per dimension.
+    CorrelationId: string,
+    // Device brand dimension.
+    DeviceBrand: string,
+    // Device browser dimension.
+    DeviceBrowser: string,
+    // Device browser major dimension.
+    DeviceBrowserVersionMajor: string,
+    // Device browser minor dimension.
+    DeviceBrowserVersionMinor: string,
+    // Device Family dimension.
+    DeviceFamily: string,
+    // Device model dimension.
+    DeviceModel: string,
+    // Device OS name dimension.
+    DeviceOsName: string,
+    // Device OS version major dimension.
+    DeviceOsVersionMajor: string,
+    // Device OS version minor dimension.
+    DeviceOsVersionMinor: string,
+    // Number of failed participants per dimension.
+    FailedLegsDcount: int,
+    // Threshold defined for a leg to succeed.
+    Goal: string,
+    // Specifies whether ingesting the data is billable. When _IsBillable is `false` ingestion isn't billed to your Azure account
+    _IsBillable: string,
+    // Count of total participants per dimension.
+    LegsDcount: int,
+    // Metric name dimension.
+    MetricName: string,
+    // The average value of metric per dimension.
+    MetricValueAvg: real,
+    // The operation associated with log record.
+    OperationName: string,
+    // The API-version associated with the operation or version of the operation (if there is no API version).
+    OperationVersion: string,
+    // Platform dimension.
+    Platform: string,
+    // A unique identifier for the resource that the record is associated with
+    _ResourceId: string,
+    // Result type dimension.
+    ResultType: string,
+    // SDK version dimension.
+    SdkVersion: string,
+    // The type of agent the event was collected by. For example, `OpsManager` for Windows agent, either direct connect or Operations Manager, `Linux` for all Linux agents, or `Azure` for Azure Diagnostics
+    SourceSystem: string,
+    // Subcode dimension.
+    SubCode: string,
+    // A unique identifier for the subscription that the record is associated with
+    _SubscriptionId: string,
+    // Count of succeeded participants per dimension.
+    SuccessLegsDcount: int,
+    // The Log Analytics workspace ID
+    TenantId: string,
+    // The timestamp (UTC) of when the log was generated.
+    TimeGenerated: datetime,
+    // The daily timestamp bin for each dimension.
+    TimestampBin: datetime,
+    // The max timestamp for each dimension.
+    TimestampMax: datetime,
+    // The name of the table
+    Type: string,
+    // Unit of metric
+    Unit: string
+)

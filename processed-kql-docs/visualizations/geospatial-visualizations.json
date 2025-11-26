@@ -1,0 +1,42 @@
+{
+  "name": "Geospatial visualizations",
+  "category": "visualization",
+  "description": "Learn how to visualize geospatial data using the render operator as points, pies, or bubbles on a map.",
+  "syntax": {
+    "pattern": "",
+    "input_type": "",
+    "output_type": ""
+  },
+  "parameters": [],
+  "related_entities": [
+    "render operator",
+    "Geospatial clustering"
+  ],
+  "common_patterns": [
+    "Visualize geospatial data as points, pies, or bubbles on a map",
+    "Use render operator with longitude and latitude columns",
+    "Aggregate events by S2 cells for bubble visualization",
+    "Use GeoJSON dynamic values to define points"
+  ],
+  "examples": [
+    {
+      "code": "StormEvents\n| take 100\n| project BeginLon, BeginLat\n| render scatterchart with (kind = map)"
+    },
+    {
+      "code": "StormEvents\n| take 100\n| project BeginLon, BeginLat, EventType\n| render scatterchart with (kind = map)"
+    },
+    {
+      "code": "StormEvents\n| take 100\n| render scatterchart with (kind = map, xcolumn = BeginLon, ycolumns = BeginLat, series = EventType)"
+    },
+    {
+      "code": "StormEvents\n| project BeginLon, BeginLat\n| summarize by hash=geo_point_to_s2cell(BeginLon, BeginLat, 5)\n| project geo_s2cell_to_central_point(hash)\n| render scatterchart with (kind = map)"
+    },
+    {
+      "code": "StormEvents\n| project BeginLon, BeginLat, EventType\n| where geo_point_in_circle(BeginLon, BeginLat, real(-81.3891), 28.5346, 1000 * 100)\n| summarize count() by EventType, hash = geo_point_to_s2cell(BeginLon, BeginLat)\n| project geo_s2cell_to_central_point(hash), count_\n| extend Events = \"count\"\n| render piechart with (kind = map)"
+    },
+    {
+      "code": "StormEvents\n| project BeginLon, BeginLat, EventType\n| where geo_point_in_circle(BeginLon, BeginLat, real(-81.3891), 28.5346, 1000 * 100)\n| summarize count() by EventType, hash = geo_point_to_s2cell(BeginLon, BeginLat)\n| project geo_s2cell_to_central_point(hash), EventType, count_\n| render piechart with (kind = map)"
+    }
+  ],
+  "source_file": "geospatial-visualizations.md"
+}

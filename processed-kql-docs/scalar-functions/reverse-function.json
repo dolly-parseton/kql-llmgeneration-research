@@ -1,0 +1,29 @@
+{
+  "name": "reverse()",
+  "category": "scalar_function",
+  "description": "Function reverses the order of the input string. If the input value isn't of type `string`, then the function forcibly casts the value to type `string`.",
+  "syntax": {
+    "pattern": "reverse(`*value*`)",
+    "input_type": "string",
+    "output_type": "string"
+  },
+  "parameters": [
+    {
+      "name": "value",
+      "type": "string",
+      "required": true,
+      "description": "input value."
+    }
+  ],
+  "related_entities": [],
+  "common_patterns": [],
+  "examples": [
+    {
+      "code": "print str = \"ABCDEFGHIJKLMNOPQRSTUVWXYZ\"\n| extend rstr = reverse(str)"
+    },
+    {
+      "code": "print ['int'] = 12345, ['double'] = 123.45, \n['datetime'] = datetime(2017-10-15 12:00), ['timespan'] = 3h\n| project rint = reverse(['int']), rdouble = reverse(['double']), \nrdatetime = reverse(['datetime']), rtimespan = reverse(['timespan'])"
+    }
+  ],
+  "source_file": "reverse-function.md"
+}

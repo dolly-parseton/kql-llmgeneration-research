@@ -1,0 +1,35 @@
+{
+  "name": "schema_merge",
+  "category": "plugin",
+  "description": "Merges tabular schema definitions into a unified schema. Schema definitions are expected to be in the format produced by the `getschema` operator.",
+  "syntax": {
+    "pattern": "T | evaluate schema_merge({PreserveOrder})",
+    "input_type": "table",
+    "output_type": "table"
+  },
+  "parameters": [
+    {
+      "name": "PreserveOrder",
+      "type": "bool",
+      "required": false,
+      "description": "When set to `true`, directs the plugin to validate the column order as defined by the first tabular schema that is kept. If the same column is in several schemas, the column ordinal must be like the column ordinal of the first schema that it appeared in. Default value is `true`."
+    }
+  ],
+  "related_entities": [
+    "getschema",
+    "evaluate"
+  ],
+  "common_patterns": [],
+  "examples": [
+    {
+      "code": "let schema1 = datatable(Uri:string, HttpStatus:int)[] | getschema;\nlet schema2 = datatable(Uri:string, HttpStatus:int, Referrer:string)[] | getschema;\nunion schema1, schema2 | evaluate schema_merge()"
+    },
+    {
+      "code": "let schema1 = datatable(Uri:string, HttpStatus:int)[] | getschema;\nlet schema2 = datatable(Uri:string, Referrer:string, HttpStatus:int)[] | getschema;\nunion schema1, schema2 | evaluate schema_merge()"
+    },
+    {
+      "code": "let schema1 = datatable(Uri:string, HttpStatus:int)[] | getschema;\nlet schema2 = datatable(Uri:string, Referrer:string, HttpStatus:int)[] | getschema;\nunion schema1, schema2 | evaluate schema_merge(PreserveOrder = false)"
+    }
+  ],
+  "source_file": "schema-merge-plugin.md"
+}

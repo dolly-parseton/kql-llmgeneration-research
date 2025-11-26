@@ -1,0 +1,102 @@
+// Schema for PGSQLQueryStoreRuntime
+//
+// Description:
+//   Query Store runtime statistics related to query execution information of an Azure Database for PostgreSQL Flexible Server.
+//
+// Table Attributes:
+//   resource_types: microsoft.dbforpostgresql/flexibleservers
+//   categories: Audit, Azure Resources
+//   solutions: LogManagement
+//   basic_log: true
+//   ingestion_time_transformation: true
+//   sample_queries: true
+//
+// Generated from Microsoft Learn documentation
+// Generated at: 2025-11-24T13:31:40.671073Z
+
+.create-merge table PGSQLQueryStoreRuntime (
+    // The record size in bytes
+    _BilledSize: real,
+    // Total time the statement spent reading blocks in milliseconds for all calls in this time bucket. Only available if track_io_timing is enabled, otherwise zero.
+    BlkReadTime: real,
+    // Total time the statement spent writing blocks in milliseconds for all calls in this time bucket. Only available if track_io_timing is enabled, otherwise zero.
+    BlkWriteTime: real,
+    // Number of times the query executed within this time bucket.
+    Calls: long,
+    // ID (OID) of database in which the statement was executed.
+    DatabaseId: int,
+    // The end time corresponding to the time bucket for this entry. Queries are aggregated by time buckets.
+    EndTime: datetime,
+    // Specifies whether ingesting the data is billable. When _IsBillable is `false` ingestion isn't billed to your Azure account
+    _IsBillable: string,
+    // Boolean value indicating if the query is run by Azure managed system user.
+    IsSystemQuery: bool,
+    // Total number of local blocks dirtied by the statement for all calls in this time bucket.
+    LocalBlksDirtied: long,
+    // Total number of local block cache hits by the statement for all calls in this time bucket.
+    LocalBlksHit: long,
+    // Total number of local blocks read by the statement for all calls in this time bucket.
+    LocalBlksRead: long,
+    // Total number of local blocks written by the statement for all calls in this time bucket.
+    LocalBlksWritten: long,
+    // Location of Azure Database for PostgreSQL Flexible server.
+    Location: string,
+    // Logical name of the instance.
+    LogicalServerName: string,
+    // Maximum query execution duration in milliseconds in this time bucket.
+    MaxExecDurationMs: real,
+    // Mean query execution duration in milliseconds in this time bucket.
+    MeanExecDurationMs: real,
+    // Minimum query execution duration in milliseconds in this time bucket.
+    MinExecDurationMs: real,
+    // Indicates the status of capturing parameters of a parameterized query.
+    ParametersCaptureStatus: string,
+    // ID of the plan corresponding to this query if plan store is enabled, otherwise the field is empty.
+    PlanId: long,
+    // Unique query ID of the statement that is an internal hash code, computed from the statement's parse tree.
+    QueryId: string,
+    // Indicates the query type of the statement. Possible values: select, update, insert, delete, utility, nothing, unknown.
+    QueryType: string,
+    // Replica role example. Primary or secondary.
+    ReplicaRole: string,
+    // A unique identifier for the resource that the record is associated with
+    _ResourceId: string,
+    // Total number of rows retrieved or affected by the statement for all calls in this time bucket.
+    Rows: long,
+    // ID of the runtime entry.
+    RuntimeStatsEntryId: long,
+    // Value of search_path set at the time the query was captured.
+    SearchPath: string,
+    // Indicates the status of capturing the search_path.
+    SearchPathCaptureStatus: string,
+    // Total number of shared blocks dirtied by the statement for all calls in this time bucket.
+    SharedBlksDirtied: long,
+    // Total number of shared block cache hits by the statement for all calls in this time bucket.
+    SharedBlksHit: long,
+    // Total number of shared blocks read by the statement for all calls in this time bucket.
+    SharedBlksRead: long,
+    // Total number of shared blocks written by the statement for all calls in this time bucket.
+    SharedBlksWritten: long,
+    // The type of agent the event was collected by. For example, `OpsManager` for Windows agent, either direct connect or Operations Manager, `Linux` for all Linux agents, or `Azure` for Azure Diagnostics
+    SourceSystem: string,
+    // The start time corresponding to the time bucket for this entry. Queries are aggregated by time buckets.
+    StartTime: datetime,
+    // Standard deviation of the query execution duration time in milliseconds in this time bucket.
+    StdDevExecDurationMs: real,
+    // A unique identifier for the subscription that the record is associated with
+    _SubscriptionId: string,
+    // Total number of temporary file blocks read by the statement for all calls in this time bucket.
+    TempBlksRead: long,
+    // Total number of temporary file blocks written by the statement for all calls in this time bucket.
+    TempBlksWritten: long,
+    // The Log Analytics workspace ID
+    TenantId: string,
+    // The timestamp (UTC) of when the log was generated.
+    TimeGenerated: datetime,
+    // Total query execution duration in milliseconds for all calls in this time bucket.
+    TotalExecDurationMs: real,
+    // The name of the table
+    Type: string,
+    // ID (OID) of the user that executed the statement.
+    UserId: int
+)

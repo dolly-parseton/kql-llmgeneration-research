@@ -1,0 +1,64 @@
+{
+  "name": "render operator",
+  "category": "visualization",
+  "description": "Instructs the user agent to render a visualization of the query results. The render operator must be the last operator in the query, and can only be used with queries that produce a single tabular data stream result. The render operator doesn't modify data. It injects an annotation (\"Visualization\") into the result's extended properties.",
+  "syntax": {
+    "pattern": "{T} | render {visualization} [with ( {propertyName} = {propertyValue} [, ...] )]",
+    "input_type": "table",
+    "output_type": "table"
+  },
+  "parameters": [
+    {
+      "name": "T",
+      "type": "string",
+      "required": true,
+      "description": "Input table name."
+    },
+    {
+      "name": "visualization",
+      "type": "string",
+      "required": true,
+      "description": "Indicates the kind of visualization to use. Must be one of the supported values in the following list."
+    },
+    {
+      "name": "propertyName",
+      "type": "string",
+      "required": false,
+      "description": "A comma-separated list of key-value property pairs. See supported properties."
+    },
+    {
+      "name": "propertyValue",
+      "type": "string",
+      "required": false,
+      "description": "A comma-separated list of key-value property pairs. See supported properties."
+    }
+  ],
+  "related_entities": [
+    "anomalychart",
+    "areachart",
+    "barchart",
+    "card",
+    "columnchart",
+    "ladderchart",
+    "linechart",
+    "piechart",
+    "pivotchart",
+    "scatterchart",
+    "stackedareachart",
+    "table",
+    "timechart",
+    "timepivot",
+    "treemap"
+  ],
+  "common_patterns": [
+    "Use where, summarize and top to limit the volume that you display",
+    "Sort the data to define the order of the x-axis",
+    "User agents are free to \"guess\" the value of properties that are not specified by the query"
+  ],
+  "examples": [
+    {
+      "code": "InsightsMetrics\n| where Computer == \"DC00.NA.contosohotels.com\"\n| where Namespace  == \"Processor\" and Name == \"UtilizationPercentage\"\n| summarize avg(Val) by Computer, bin(TimeGenerated, 1h)\n| render timechart"
+    }
+  ],
+  "source_file": "render-operator.md"
+}

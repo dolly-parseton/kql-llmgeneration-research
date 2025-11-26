@@ -1,0 +1,44 @@
+{
+  "name": "has_ipv4()",
+  "category": "scalar_function",
+  "description": "Returns a value indicating whether a specified IPv4 address appears in a text. IP address entrances in a text must be properly delimited with non-alphanumeric characters.",
+  "syntax": {
+    "pattern": "has_ipv4(`source`, `ip_address`)",
+    "input_type": "string",
+    "output_type": "bool"
+  },
+  "parameters": [
+    {
+      "name": "source",
+      "type": "string",
+      "required": true,
+      "description": "The text to search."
+    },
+    {
+      "name": "ip_address",
+      "type": "string",
+      "required": true,
+      "description": "The value containing the IP address for which to search."
+    }
+  ],
+  "related_entities": [
+    "has_any_ipv4()",
+    "has_ipv4_prefix()"
+  ],
+  "common_patterns": [
+    "IP addresses in text must be properly delimited with non-alphanumeric characters",
+    "function returns true if valid IPv4 address is found in source text, otherwise false"
+  ],
+  "examples": [
+    {
+      "code": "print result=has_ipv4('05:04:54 127.0.0.1 GET /favicon.ico 404', '127.0.0.1')"
+    },
+    {
+      "code": "print result=has_ipv4('05:04:54 127.0.0.256 GET /favicon.ico 404', '127.0.0.256')"
+    },
+    {
+      "code": "print result=has_ipv4('05:04:54127.0.0.1 GET /favicon.ico 404', '127.0.0.1')"
+    }
+  ],
+  "source_file": "has-ipv4-function.md"
+}

@@ -1,0 +1,66 @@
+{
+  "name": "geo_point_to_h3cell()",
+  "category": "scalar_function",
+  "description": "Calculates the H3 Cell token string value of a geographic location.",
+  "syntax": {
+    "pattern": "geo_point_to_h3cell(`*longitude*`,` *latitude*`, [ *resolution* ])",
+    "input_type": "varies",
+    "output_type": "string"
+  },
+  "parameters": [
+    {
+      "name": "longitude",
+      "type": "real",
+      "required": true,
+      "description": "Geospatial coordinate, longitude value in degrees. Valid value is a real number and in the range [-180, +180]."
+    },
+    {
+      "name": "latitude",
+      "type": "real",
+      "required": true,
+      "description": "Geospatial coordinate, latitude value in degrees. Valid value is a real number and in the range [-90, +90]."
+    },
+    {
+      "name": "resolution",
+      "type": "int",
+      "required": false,
+      "description": "Defines the requested cell resolution. Supported values are in the range [0, 15]. If unspecified, the default value `6` is used.",
+      "constraints": {
+        "min": 0,
+        "max": 15,
+        "default": 6
+      }
+    }
+  ],
+  "related_entities": [
+    "geo_h3cell_to_central_point()",
+    "geo_point_to_s2cell()",
+    "geo_point_to_geohash()",
+    "geospatial-grid-systems"
+  ],
+  "common_patterns": [
+    "H3 Cell can be a useful geospatial clustering tool",
+    "H3 Cell has 16 levels of hierarchy with area coverage ranging from 4,250,547km² at the highest level 0 to 0.9m² at the lowest level 15",
+    "H3 Cell has a unique hexagon shape and this leads some unique properties: Hexagons have 6 neighbors, Hexagons allow us to approximate radiuses easily and all neighbors are equidistant, Hexagons are visually pleasant",
+    "In some rare cases the shape is pentagon",
+    "H3 Cell has a rectangular area on a plane surface"
+  ],
+  "examples": [
+    {
+      "code": "print h3cell = geo_point_to_h3cell(-74.04450446039874, 40.689250859314974, 6)"
+    },
+    {
+      "code": "datatable(location_id:string, longitude:real, latitude:real)\n[\n    \"A\", -73.956683, 40.807907,\n    \"B\", -73.916869, 40.818314,\n    \"C\", -73.989148, 40.743273,\n]\n| summarize count = count(),                                         // Items per group count\n            locations = make_list(location_id)                       // Items in the group\n            by h3cell = geo_point_to_h3cell(longitude, latitude, 5)  // H3 Cell of the group"
+    },
+    {
+      "code": "print h3cell = geo_point_to_h3cell(300,1,8)"
+    },
+    {
+      "code": "print h3cell = geo_point_to_h3cell(1,1,16)"
+    },
+    {
+      "code": "print h3cell = geo_point_to_h3cell(1,1,int(null))"
+    }
+  ],
+  "source_file": "geo-point-to-h3cell-function.md"
+}

@@ -1,0 +1,60 @@
+// Schema for DevCenterAgentHealthLogs
+//
+// Description:
+//   Agent health logs pertaining to the underlying Azure VM of the dev box.
+//
+// Table Attributes:
+//   resource_types: microsoft.devcenter/devcenters
+//   categories: Azure Resources
+//   solutions: LogManagement
+//   basic_log: true
+//   ingestion_time_transformation: false
+//   sample_queries: true
+//
+// Generated from Microsoft Learn documentation
+// Generated at: 2025-11-24T13:31:40.600287Z
+
+.create-merge table DevCenterAgentHealthLogs (
+    // The activity ID of the event.
+    ActivityId: string,
+    // The version of the WVD Agent running on the Virtual Machine.
+    AgentVersion: string,
+    // The record size in bytes
+    _BilledSize: real,
+    // The cloud pc id of the dev box.
+    CloudPcId: string,
+    // The chosen display name for the dev box.
+    DevBoxName: string,
+    // Specifies whether ingesting the data is billable. When _IsBillable is `false` ingestion isn't billed to your Azure account
+    _IsBillable: string,
+    // The time recorded when there was a change in the health status.
+    LastHeartBeat: datetime,
+    // The NIC resource ID for the dev box.
+    NicResourceId: string,
+    // The name of the operation.
+    OperationName: string,
+    // A unique identifier for the resource that the record is associated with
+    _ResourceId: string,
+    // The set of results on health checks.
+    SessionHostHealthCheckResult: dynamic,
+    // Name of underlying Virtual Machine.
+    SessionHostName: string,
+    // The ARM path of the session host.
+    SessionHostResourceId: string,
+    // The type of agent the event was collected by. For example, `OpsManager` for Windows agent, either direct connect or Operations Manager, `Linux` for all Linux agents, or `Azure` for Azure Diagnostics
+    SourceSystem: string,
+    // The current status of the VM, whether its healthy or not.
+    Status: string,
+    // The subnet resource id for the network of the dev box.
+    SubnetResourceId: string,
+    // A unique identifier for the subscription that the record is associated with
+    _SubscriptionId: string,
+    // The Log Analytics workspace ID
+    TenantId: string,
+    // Date and time when the report was generated (UTC).
+    TimeGenerated: datetime,
+    // The name of the table
+    Type: string,
+    // The last known state from a previous update.
+    UpgradeState: string
+)

@@ -1,0 +1,51 @@
+// Schema for PerfInsightsRun
+//
+// Description:
+//   This table contains information about PerfInsights runs.
+//
+// Table Attributes:
+//   resource_types: microsoft.azuremonitordiagnosticsagents/datacollection,
+//
+// Generated from Microsoft Learn documentation
+// Generated at: 2025-11-24T13:31:40.669827Z
+
+.create-merge table PerfInsightsRun (
+    // The record size in bytes
+    _BilledSize: real,
+    // Command line used to run the performance analysis.
+    CommandLine: string,
+    // The identifier of the Data Set run for which this data was collected.
+    DataSetRunId: string,
+    // End time of the performance analysis in UTC.
+    EndTimeUtc: datetime,
+    // Count of high impact findings.
+    HighImpactFindings: int,
+    // Specifies whether ingesting the data is billable. When _IsBillable is `false` ingestion isn't billed to your Azure account
+    _IsBillable: string,
+    // Count of low impact findings.
+    LowImpactFindings: int,
+    // Count of medium impact findings.
+    MediumImpactFindings: int,
+    // Version of the PerfInsights executable.
+    PerfInsightsExeFileVersion: string,
+    // Resource URI in PerfInsights format.
+    PerfInsightsResourceId: string,
+    // Report Id.
+    ReportId: string,
+    // A unique identifier for the resource that the record is associated with
+    _ResourceId: string,
+    // The scenario being analyzed.
+    Scenario: string,
+    // The type of agent the event was collected by. For example, `OpsManager` for Windows agent, either direct connect or Operations Manager, `Linux` for all Linux agents, or `Azure` for Azure Diagnostics
+    SourceSystem: string,
+    // Start time of the performance analysis in UTC.
+    StartTimeUtc: datetime,
+    // A unique identifier for the subscription that the record is associated with
+    _SubscriptionId: string,
+    // The Log Analytics workspace ID
+    TenantId: string,
+    // Date and time (UTC) when the log was generated. This column can be used to construct a time series or to filter data to a specific time window. Example: 2014-05-25T08:20:03.123456Z.
+    TimeGenerated: datetime,
+    // The name of the table
+    Type: string
+)

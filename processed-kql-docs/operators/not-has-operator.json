@@ -1,0 +1,45 @@
+{
+  "name": "!has operator",
+  "category": "tabular_operator",
+  "description": "Filters a record set for data that doesn't have a matching case-insensitive string. The !has operator searches for indexed terms, where an indexed term is three or more characters.",
+  "syntax": {
+    "pattern": "*T* | where *column* !has (*expression*)",
+    "input_type": "table",
+    "output_type": "table"
+  },
+  "parameters": [
+    {
+      "name": "T",
+      "type": "string",
+      "required": true,
+      "description": "The tabular input whose records are to be filtered."
+    },
+    {
+      "name": "column",
+      "type": "string",
+      "required": true,
+      "description": "The column by which to filter."
+    },
+    {
+      "name": "expression",
+      "type": "scalar",
+      "required": true,
+      "description": "The scalar or literal expression for which to search."
+    }
+  ],
+  "related_entities": [
+    "has operator",
+    "!has_cs operator"
+  ],
+  "common_patterns": [
+    "Used to filter records where a string column does not contain a specific substring (case-insensitive)",
+    "Performs faster lookup when search term is 3+ characters",
+    "Slower performance when search term is less than 3 characters due to column scanning"
+  ],
+  "examples": [
+    {
+      "code": "StormEvents\n| summarize event_count=count() by State\n| where State !has \"NEW\"\n| where event_count > 3000\n| project State, event_count"
+    }
+  ],
+  "source_file": "not-has-operator.md"
+}

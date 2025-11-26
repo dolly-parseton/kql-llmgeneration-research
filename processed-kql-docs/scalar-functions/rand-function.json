@@ -1,0 +1,26 @@
+{
+  "name": "rand()",
+  "category": "scalar_function",
+  "description": "Returns a random number.",
+  "syntax": {
+    "pattern": "rand() - returns a value of type real with a uniform distribution in the range [0.0, 1.0). rand(N) - returns a value of type real chosen with a uniform distribution from the set {0.0, 1.0, ..., N - 1}.",
+    "input_type": "varies",
+    "output_type": "real"
+  },
+  "parameters": [
+    {
+      "name": "N",
+      "type": "int",
+      "required": false,
+      "description": "The upper bound for the random number generation."
+    }
+  ],
+  "related_entities": [],
+  "common_patterns": [],
+  "examples": [
+    {
+      "code": "rand()\nrand(1000)"
+    }
+  ],
+  "source_file": "rand-function.md"
+}

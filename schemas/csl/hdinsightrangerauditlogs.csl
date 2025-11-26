@@ -1,0 +1,86 @@
+// Schema for HDInsightRangerAuditLogs
+//
+// Description:
+//   Audit logs from the Ranger component (only for ESP clusters).
+//
+// Table Attributes:
+//   resource_types: microsoft.hdinsight/clusters
+//   categories: Azure Resources, Audit
+//   solutions: LogManagement
+//   basic_log: false
+//   ingestion_time_transformation: false
+//   sample_queries: -
+//
+// Generated from Microsoft Learn documentation
+// Generated at: 2025-11-24T13:31:40.625019Z
+
+.create-merge table HDInsightRangerAuditLogs (
+    // Name of the access method.
+    AccessName: string,
+    // Type of action made by the event.
+    Action: string,
+    // Additional info about the request including the remote and forwarded IPs
+    AdditionalInfo: string,
+    // The record size in bytes
+    _BilledSize: real,
+    // IP address of where CLI request was made.
+    CliIpAddress: string,
+    // Type of CLI used to create request.
+    CliType: string,
+    // Name of cluster.
+    ClusterName: string,
+    // Resource involved in request event.
+    ClusterResource: string,
+    // The type of resource accessed.
+    ClusterResourceType: string,
+    // Type of the cluster that emitted the record.
+    ClusterType: string,
+    // The ID for correlated events. Can be used to identify correlated events between multiple tables.
+    CorrelationId: string,
+    // Name of the policy enforcer.
+    Enforcer: string,
+    // Number of events associated with the request.
+    EventCount: int,
+    // Duration of the event in milliseconds.
+    EventDurationMs: int,
+    // Name of host where log was emitted.
+    HostName: string,
+    // ID of the event request.
+    Id: string,
+    // Specifies whether ingesting the data is billable. When _IsBillable is `false` ingestion isn't billed to your Azure account
+    _IsBillable: string,
+    // Type of log the record came from.
+    LogType: string,
+    // The operation associated with log record.
+    OperationName: string,
+    // Code representing the policy.
+    Policy: int,
+    // Name the repo.
+    Repo: string,
+    // Integer representing the repo type.
+    RepoType: int,
+    // Source that provides the request data.
+    RequestData: string,
+    // Username associated with the event.
+    RequestUser: string,
+    // A unique identifier for the resource that the record is associated with
+    _ResourceId: string,
+    // Status code of the event result.
+    Result: int,
+    // Sequence number of the event.
+    SequenceNumber: int,
+    // ID associated witht the user session.
+    SessionId: string,
+    // The type of agent the event was collected by. For example, `OpsManager` for Windows agent, either direct connect or Operations Manager, `Linux` for all Linux agents, or `Azure` for Azure Diagnostics
+    SourceSystem: string,
+    // A unique identifier for the subscription that the record is associated with
+    _SubscriptionId: string,
+    // List of tags associated with the event.
+    Tags: string,
+    // The Log Analytics workspace ID
+    TenantId: string,
+    // The timestamp (UTC) of when the log was generated.
+    TimeGenerated: datetime,
+    // The name of the table
+    Type: string
+)

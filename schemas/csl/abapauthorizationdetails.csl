@@ -1,0 +1,62 @@
+// Schema for ABAPAuthorizationDetails
+//
+// Description:
+//   SAP authorizations details per role.
+//
+// Table Attributes:
+//   resource_types: -
+//   categories: Security
+//   solutions: SecurityInsights
+//   basic_log: true
+//   ingestion_time_transformation: true
+//   sample_queries: -
+//
+// Generated from Microsoft Learn documentation
+// Generated at: 2025-11-24T13:31:40.522723Z
+
+.create-merge table ABAPAuthorizationDetails (
+    // Unique agent or integration suite identifier.
+    AgentId: string,
+    // The authorization identifier.
+    Authorization: string,
+    // The authorization group.
+    AuthorizationGroup: string,
+    // The record size in bytes
+    _BilledSize: real,
+    // The child role name, if the role is a composite one.
+    ChildRole: string,
+    // The ClientId is a three-digit number that identifies a specific client within an SAP system. The ClientId is used in various SAP transactions and configuration settings to identify the client and ensure that the correct client is being accessed or configured.
+    ClientId: string,
+    // The authorization field name.
+    Field: string,
+    // The high value of the authorization field.
+    High: string,
+    // Specifies whether ingesting the data is billable. When _IsBillable is `false` ingestion isn't billed to your Azure account
+    _IsBillable: string,
+    // The low value of the authorization field.
+    Low: string,
+    // The authorization object name.
+    Object: string,
+    // The SAP role name.
+    Role: string,
+    // Single or composite role
+    RoleType: string,
+    // The type of agent the event was collected by. For example, `OpsManager` for Windows agent, either direct connect or Operations Manager, `Linux` for all Linux agents, or `Azure` for Azure Diagnostics
+    SourceSystem: string,
+    // The SystemId is a unique identifier for a specific SAP system. It is a three-character alphanumeric code that is used to distinguish between different SAP systems.
+    SystemId: string,
+    // The SAP system's role.
+    SystemRole: string,
+    // Unique system identifier.
+    SystemUniqueId: string,
+    // The Log Analytics workspace ID
+    TenantId: string,
+    // Date and time when the record was generated
+    TimeGenerated: datetime,
+    // The name of the table
+    Type: string,
+    // I and J for insert, U for update, D and E for deletion.
+    TypeOfChange: string,
+    // The date and time when the role was last updated.
+    UpdatedOn: datetime
+)

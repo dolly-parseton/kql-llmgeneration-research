@@ -1,0 +1,58 @@
+// Schema for WVDFeeds
+//
+// Description:
+//   Windows Virtual Desktop Feed Activity
+//
+// Table Attributes:
+//   resource_types: microsoft.desktopvirtualization/workspaces
+//   categories: Azure Virtual Desktop
+//   solutions: LogManagement
+//   basic_log: false
+//   ingestion_time_transformation: true
+//   sample_queries: -
+//
+// Generated from Microsoft Learn documentation
+// Generated at: 2025-11-24T13:31:40.703245Z
+
+.create-merge table WVDFeeds (
+    // The AAD tenant Id of the user.
+    AadTenantId: string,
+    // The record size in bytes
+    _BilledSize: real,
+    // The OS of the client that is requesting the feed (if available).
+    ClientOS: string,
+    // The remote IP address from the client side.
+    ClientSideIPAddress: string,
+    // The type of the client that is requesting the feed (if available).
+    ClientType: string,
+    // The version of the client that is requesting the feed (if available).
+    ClientVersion: string,
+    // The activity Id.
+    CorrelationId: string,
+    // The number of Icons (PNG, ICO) files that failed to be retrieved.
+    IconFail: int,
+    // The total number of Icons (PNG, ICO) files that the client attempted to retrieve.
+    IconTotal: int,
+    // Specifies whether ingesting the data is billable. When _IsBillable is `false` ingestion isn't billed to your Azure account
+    _IsBillable: string,
+    // True if the client used a private link endpoint for the feed request.
+    IsClientPrivateLink: string,
+    // The number of RDP files that failed to be retrieved.
+    RDPFail: int,
+    // The total number of RDP files that the client attempted to retrieve.
+    RDPTotal: int,
+    // A unique identifier for the resource that the record is associated with
+    _ResourceId: string,
+    // The type of agent the event was collected by. For example, `OpsManager` for Windows agent, either direct connect or Operations Manager, `Linux` for all Linux agents, or `Azure` for Azure Diagnostics
+    SourceSystem: string,
+    // A unique identifier for the subscription that the record is associated with
+    _SubscriptionId: string,
+    // The Log Analytics workspace ID
+    TenantId: string,
+    // The timestamp (UTC) of the event.
+    TimeGenerated: datetime,
+    // The name of the table
+    Type: string,
+    // The user that initiated the feed request.
+    UserName: string
+)

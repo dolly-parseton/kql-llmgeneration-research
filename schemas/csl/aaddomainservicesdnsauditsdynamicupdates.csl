@@ -1,0 +1,58 @@
+// Schema for AADDomainServicesDNSAuditsDynamicUpdates
+//
+// Description:
+//   DNS server audit events enable change tracking on the DNS server. This table contains operational audit events for dynamic updates.
+//
+// Table Attributes:
+//   resource_types: microsoft.aad/domainservices
+//   categories: -
+//   solutions: LogManagement
+//   basic_log: true
+//   ingestion_time_transformation: true
+//   sample_queries: -
+//
+// Generated from Microsoft Learn documentation
+// Generated at: 2025-11-24T13:31:40.518189Z
+
+.create-merge table AADDomainServicesDNSAuditsDynamicUpdates (
+    // The record size in bytes
+    _BilledSize: real,
+    // The context of this field is dependent on the Windows Event being emitted, represented in the OperationName. Please see the Windows Server description of this event for the meaning of this field.
+    BufferSize: int,
+    // The context of this field is dependent on the Windows Event being emitted, represented in the OperationName. Please see the Windows Server description of this event for the meaning of this field.
+    EventType: string,
+    // Specifies whether ingesting the data is billable. When _IsBillable is `false` ingestion isn't billed to your Azure account
+    _IsBillable: string,
+    // The context of this field is dependent on the Windows Event being emitted, represented in the OperationName. Please see the Windows Server description of this event for the meaning of this field.
+    Name: string,
+    // Identifies the type of event emitted.
+    operationName: string,
+    // Version string. Reserved.
+    operationVersion: string,
+    // The context of this field is dependent on the Windows Event being emitted, represented in the OperationName. Please see the Windows Server description of this event for the meaning of this field.
+    RData: string,
+    // Identifier for the underlying Windows event
+    RecordId: string,
+    // A unique identifier for the resource that the record is associated with
+    _ResourceId: string,
+    // Summary description of the event.
+    resultDescription: string,
+    // The context of this field is dependent on the Windows Event being emitted, represented in the OperationName. Please see the Windows Server description of this event for the meaning of this field.
+    Source: string,
+    // The type of agent the event was collected by. For example, `OpsManager` for Windows agent, either direct connect or Operations Manager, `Linux` for all Linux agents, or `Azure` for Azure Diagnostics
+    SourceSystem: string,
+    // A unique identifier for the subscription that the record is associated with
+    _SubscriptionId: string,
+    // The Log Analytics workspace ID
+    TenantId: string,
+    // The timestamp (UTC) of when the event was generated.
+    TimeGenerated: datetime,
+    // The context of this field is dependent on the Windows Event being emitted, represented in the OperationName. Please see the Windows Server description of this event for the meaning of this field.
+    Ttl: int,
+    // The name of the table
+    Type: string,
+    // The context of this field is dependent on the Windows Event being emitted, represented in the OperationName. Please see the Windows Server description of this event for the meaning of this field.
+    Zone: string,
+    // The context of this field is dependent on the Windows Event being emitted, represented in the OperationName. Please see the Windows Server description of this event for the meaning of this field.
+    ZoneScope: string
+)

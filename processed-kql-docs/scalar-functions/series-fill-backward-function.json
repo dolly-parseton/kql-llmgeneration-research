@@ -1,0 +1,45 @@
+{
+  "name": "series_fill_backward()",
+  "category": "scalar_function",
+  "description": "Performs a backward fill interpolation of missing values in a series. An expression containing dynamic numerical array is the input. The function replaces all instances of missing_value_placeholder with the nearest value from its right side (other than missing_value_placeholder), and returns the resulting array. The rightmost instances of missing_value_placeholder are preserved.",
+  "syntax": {
+    "pattern": "series_fill_backward(`series`[,`missing_value_placeholder`])",
+    "input_type": "dynamic",
+    "output_type": "dynamic"
+  },
+  "parameters": [
+    {
+      "name": "series",
+      "type": "dynamic",
+      "required": true,
+      "description": "An array of numeric values."
+    },
+    {
+      "name": "missing_value_placeholder",
+      "type": "scalar",
+      "required": false,
+      "description": "Specifies a placeholder for missing values. The default value is `double(`*null*`)`. The value can be of any type that converts to actual element types. `double`(*null*), `long`(*null*), and `int`(*null*) have the same meaning.",
+      "constraints": {
+        "default": "double(null)"
+      }
+    }
+  ],
+  "related_entities": [
+    "series_fill_forward()",
+    "series_fill_const()",
+    "series_fill_linear()",
+    "make-series",
+    "series_outliers()"
+  ],
+  "common_patterns": [
+    "Use series_fill_backward() to perform backward fill interpolation on arrays with missing values",
+    "When using make-series operator, specify null as the default value to use interpolation functions afterwards",
+    "If missing_value_placeholder is double(null), or omitted, then a result can contain null values"
+  ],
+  "examples": [
+    {
+      "code": "let data = datatable(arr: dynamic)\n    [\n    dynamic([111, null, 36, 41, null, null, 16, 61, 33, null, null])   \n];\ndata \n| project\n    arr, \n    fill_backward = series_fill_backward(arr)"
+    }
+  ],
+  "source_file": "series-fill-backward-function.md"
+}

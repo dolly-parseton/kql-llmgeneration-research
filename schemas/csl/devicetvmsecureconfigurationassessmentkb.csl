@@ -1,0 +1,56 @@
+// Schema for DeviceTvmSecureConfigurationAssessmentKB
+//
+// Description:
+//   Knowledge base of various security configurations used by Threat & Vulnerability Management to assess devices and includes mappings to various standards and benchmarks.
+//
+// Table Attributes:
+//   resource_types: -
+//   categories: Security
+//   solutions: SecurityInsights
+//   basic_log: true
+//   ingestion_time_transformation: true
+//   sample_queries: -
+//
+// Generated from Microsoft Learn documentation
+// Generated at: 2025-11-24T13:31:40.607699Z
+
+.create-merge table DeviceTvmSecureConfigurationAssessmentKB (
+    // The record size in bytes
+    _BilledSize: real,
+    // List of industry benchmarks which recommend the same or similar configuration.
+    ConfigurationBenchmarks: dynamic,
+    // Category or grouping to which the configuration belongs.
+    ConfigurationCategory: string,
+    // Description of the configuration.
+    ConfigurationDescription: string,
+    // Unique identifier for a specific configuration.
+    ConfigurationId: string,
+    // Rated impact of the configuration to the overall configuration score (1-10).
+    ConfigurationImpact: real,
+    // Display name of the configuration.
+    ConfigurationName: string,
+    // Subcategory or subgrouping to which the configuration belongs. Commonly, this describes specific capabilities or features.
+    ConfigurationSubcategory: string,
+    // Specifies whether ingesting the data is billable. When _IsBillable is `false` ingestion isn't billed to your Azure account
+    _IsBillable: string,
+    // Related tactics from Mitre knowledge base.
+    RelatedMitreTactics: dynamic,
+    // Related techniques from Mitre knowledge base.
+    RelatedMitreTechniques: dynamic,
+    // Recommended actions to reduce or address any associated risks
+    RemediationOptions: string,
+    // Description of any associated risks.
+    RiskDescription: string,
+    // The type of agent the event was collected by. For example, `OpsManager` for Windows agent, either direct connect or Operations Manager, `Linux` for all Linux agents, or `Azure` for Azure Diagnostics
+    SourceSystem: string,
+    // Labels representing various attributes, used to identify or categorize a security configuration.
+    Tags: dynamic,
+    // The Log Analytics workspace ID
+    TenantId: string,
+    // Date and time when the record was generated.
+    TimeGenerated: datetime,
+    // Date and time when the record was generated
+    Timestamp: datetime,
+    // The name of the table
+    Type: string
+)

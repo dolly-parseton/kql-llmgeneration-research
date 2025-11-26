@@ -1,0 +1,72 @@
+// Schema for PGSQLServerLogs
+//
+// Description:
+//   PostgreSQL Server logs of an Azure Database for PostgreSQL Flexible Server.
+//
+// Table Attributes:
+//   resource_types: microsoft.dbforpostgresql/flexibleservers
+//   categories: Audit, Azure Resources
+//   solutions: LogManagement
+//   basic_log: true
+//   ingestion_time_transformation: true
+//   sample_queries: true
+//
+// Generated from Microsoft Learn documentation
+// Generated at: 2025-11-24T13:31:40.671465Z
+
+.create-merge table PGSQLServerLogs (
+    // Type of current backend. Available for PostgreSQL 14 and later.
+    BackendType: string,
+    // The record size in bytes
+    _BilledSize: real,
+    // Name of the column (if applicable).
+    ColumnName: string,
+    // Name of the constraint (if applicable).
+    ConstraintName: string,
+    // Error context (if applicable).
+    Context: string,
+    // Name of the datatype (if applicable).
+    DatatypeName: string,
+    // Detail log message (if applicable).
+    Detail: string,
+    // Extended detail log message (if applicable).
+    DetailLog: string,
+    // Logging level, example: LOG, ERROR, NOTICE.
+    ErrorLevel: string,
+    // Message hint (if applicable).
+    Hint: string,
+    // Specifies whether ingesting the data is billable. When _IsBillable is `false` ingestion isn't billed to your Azure account
+    _IsBillable: string,
+    // Location of Azure Database for PostgreSQL Flexible server.
+    Location: string,
+    // Logical name of the instance.
+    LogicalServerName: string,
+    // Primary log message.
+    Message: string,
+    // Process ID of the PostgreSQL backend.
+    ProcessId: int,
+    // Internal query that led to the error (if applicable).
+    Query: string,
+    // Replica role example. Primary or secondary.
+    ReplicaRole: string,
+    // A unique identifier for the resource that the record is associated with
+    _ResourceId: string,
+    // Name of the schema (if applicable).
+    SchemaName: string,
+    // The type of agent the event was collected by. For example, `OpsManager` for Windows agent, either direct connect or Operations Manager, `Linux` for all Linux agents, or `Azure` for Azure Diagnostics
+    SourceSystem: string,
+    // PostgreSQL Error code that follows the SQL standard's conventions for SQLSTATE codes.
+    SqlErrorCode: string,
+    // Query string (if applicable).
+    Statement: string,
+    // A unique identifier for the subscription that the record is associated with
+    _SubscriptionId: string,
+    // Name of the table (if applicable).
+    TableName: string,
+    // The Log Analytics workspace ID
+    TenantId: string,
+    // The timestamp (UTC) of when the log was generated.
+    TimeGenerated: datetime,
+    // The name of the table
+    Type: string
+)

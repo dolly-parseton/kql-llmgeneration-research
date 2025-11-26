@@ -1,0 +1,97 @@
+{
+  "name": "find operator",
+  "category": "tabular_operator",
+  "description": "Finds rows that match a predicate across a set of tables.",
+  "syntax": {
+    "pattern": "find [`withsource`= *ColumnName*] [`in` `(`*Tables*`)`] `where` *Predicate* [`project-smart` | `project` *ColumnName*[`:` *ColumnType* `,` ... ] [`,` `pack_all()`]]",
+    "input_type": "table",
+    "output_type": "table"
+  },
+  "parameters": [
+    {
+      "name": "ColumnName",
+      "type": "string",
+      "required": false,
+      "description": "By default, the output includes a column called *source_* whose values indicate which source table contributed to each row. If specified, *ColumnName* is used instead of *source_*. After wildcard matching, if the query references tables from more than one database including the default database, the value of this column has a table name qualified with the database. Similarly *cluster* and *database* qualifications are present in the value if more than one cluster is referenced."
+    },
+    {
+      "name": "Predicate",
+      "type": "bool",
+      "required": true,
+      "description": "This boolean expression is evaluated for each row in each input table. For more information, see predicate-syntax details."
+    },
+    {
+      "name": "Tables",
+      "type": "string",
+      "required": false,
+      "description": "Zero or more comma-separated table references. By default, `find` looks in all the tables in the current database. You can use: 1. The name of a table, such as `Events` 2. A query expression, such as `(Events | where id==42)` 3. A set of tables specified with a wildcard. For example, `E*` would form the union of all the tables in the database whose names begin with `E`."
+    },
+    {
+      "name": "project-smart or project",
+      "type": "string",
+      "required": false,
+      "description": "If not specified, `project-smart` is used by default. For more information, see output-schema details."
+    }
+  ],
+  "related_entities": [
+    "where operator",
+    "union operator"
+  ],
+  "common_patterns": [
+    "find rows matching a predicate across multiple tables",
+    "use withsource to rename the source column",
+    "use project-smart or project to control output schema",
+    "find with specific tables using in clause"
+  ],
+  "examples": [
+    {
+      "code": "find in (Table1, Table2, Table3) where Fruit==\"apple\"\n\nfind in (database('*').*) where Fruit == \"apple\"\n\nfind in (cluster('cluster_name').database('MyDB*').*) where Fruit == \"apple\""
+    },
+    {
+      "code": "find in (Table1, Table2, Table3) where Fruit==\"apple\""
+    },
+    {
+      "code": "find \"Hernandez\""
+    },
+    {
+      "code": "find in (C*) where * has \"Hernandez\""
+    },
+    {
+      "code": "find in (database('*').*) where * has \"Kusto\""
+    },
+    {
+      "code": "find in (database(\"S*\").C*) where * has \"Kusto\""
+    },
+    {
+      "code": "find in (cluster(\"cluster1\").database(\"B*\").K*, cluster(\"cluster2\").database(\"C*\".*))\nwhere * has \"Kusto\""
+    },
+    {
+      "code": "find \"Kusto\""
+    },
+    {
+      "code": "find in (EventsTable1, EventsTable2) \n     where Session_Id == 'acbd207d-51aa-4df7-bfa7-be70eb68f04e' and Level == 'Error' \n     project EventText, Version, EventName, pack_all()"
+    },
+    {
+      "code": "find Version == 'v1.0.0' or EventName == 'Event1' project Session_Id, EventText, Version, EventName"
+    },
+    {
+      "code": "find Session_Id == 'acbd207d-51aa-4df7-bfa7-be70eb68f04e'"
+    },
+    {
+      "code": "find Session_Id == 'acbd207d-51aa-4df7-bfa7-be70eb68f04e' project pack_all()"
+    },
+    {
+      "code": "let PartialEventsTable1 = view() { EventsTable1 | where Level == 'Error' };\nfind in (PartialEventsTable1, EventsTable2) \n     where Session_Id == 'acbd207d-51aa-4df7-bfa7-be70eb68f04e'"
+    },
+    {
+      "code": ".create tables \n  Table1 (Level:string, Timestamp:datetime, ProcessId:string),\n  Table2 (Level:string, Timestamp:datetime, ProcessId:int64)"
+    },
+    {
+      "code": "find in (Table1, Table2) where ProcessId == 1001"
+    },
+    {
+      "code": "find in (Table1, Table2) where ProcessId == 1001 project Level, Timestamp, ProcessId:string "
+    }
+  ],
+  "source_file": "find-operator.md"
+}

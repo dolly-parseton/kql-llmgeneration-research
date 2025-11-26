@@ -1,0 +1,54 @@
+// Schema for ACSCallClosedCaptionsSummary
+//
+// Description:
+//   Call closed captions summary logs provide an overview about a closed captions made through ACS. There is one log for every closed captions done, and logs contain information about the duration of the closed captions, start time, spoken language and end reason, as well as the cancel reason of closed captions.
+//
+// Table Attributes:
+//   resource_types: microsoft.communication/communicationservices
+//   categories: Azure Resources
+//   solutions: LogManagement
+//   basic_log: true
+//   ingestion_time_transformation: true
+//   sample_queries: -
+//
+// Generated from Microsoft Learn documentation
+// Generated at: 2025-11-24T13:31:40.526457Z
+
+.create-merge table ACSCallClosedCaptionsSummary (
+    // The record size in bytes
+    _BilledSize: real,
+    // The reason why the closed captions cancelled.
+    CancelReason: string,
+    // The ID for correlated events. Can be used to identify correlated events between multiple tables.
+    CorrelationId: string,
+    // Duration of the closed captions in seconds.
+    Duration: real,
+    // The reason why the closed captions ended.
+    EndReason: string,
+    // Specifies whether ingesting the data is billable. When _IsBillable is `false` ingestion isn't billed to your Azure account
+    _IsBillable: string,
+    // The severity level of the operation.
+    Level: string,
+    // The operation associated with log record.
+    OperationName: string,
+    // A unique identifier for the resource that the record is associated with
+    _ResourceId: string,
+    // The status of the operation.
+    ResultType: string,
+    // The type of agent the event was collected by. For example, `OpsManager` for Windows agent, either direct connect or Operations Manager, `Linux` for all Linux agents, or `Azure` for Azure Diagnostics
+    SourceSystem: string,
+    // The ID given to the closed captions this log refers to.
+    SpeechRecognitionSessionId: string,
+    // The spoken language of the closed captions.
+    SpokenLanguage: string,
+    // The time that the closed captions started.
+    StartTime: datetime,
+    // A unique identifier for the subscription that the record is associated with
+    _SubscriptionId: string,
+    // The Log Analytics workspace ID
+    TenantId: string,
+    // The timestamp (UTC) of when the log was generated.
+    TimeGenerated: datetime,
+    // The name of the table
+    Type: string
+)

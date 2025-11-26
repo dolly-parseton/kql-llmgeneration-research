@@ -1,0 +1,55 @@
+{
+  "name": "series_fit_poly()",
+  "category": "aggregation_function",
+  "description": "Applies a polynomial regression from an independent variable (x_series) to a dependent variable (y_series). This function takes a table containing multiple series (dynamic numerical arrays) and generates the best fit high-order polynomial for each series using polynomial regression.",
+  "syntax": {
+    "pattern": "T | extend series_fit_poly({y_series} [, {x_series}, {degree} ])",
+    "input_type": "table",
+    "output_type": "table"
+  },
+  "parameters": [
+    {
+      "name": "y_series",
+      "type": "dynamic",
+      "required": true,
+      "description": "An array of numeric values containing the dependent variable."
+    },
+    {
+      "name": "x_series",
+      "type": "dynamic",
+      "required": false,
+      "description": "An array of numeric values containing the independent variable. Required only for unevenly spaced series. If not specified, it's set to a default value of [1, 2, ..., length(y_series)]."
+    },
+    {
+      "name": "degree",
+      "type": "int",
+      "required": false,
+      "description": "The required order of the polynomial to fit. For example, 1 for linear regression, 2 for quadratic regression, and so on. Defaults to 1, which indicates linear regression.",
+      "constraints": {
+        "default": 1
+      }
+    }
+  ],
+  "related_entities": [
+    "series_fit_line()",
+    "make-series operator",
+    "series_fit_poly_fl()"
+  ],
+  "common_patterns": [
+    "For linear regression of an evenly spaced series, use series_fit_line()",
+    "If x_series is supplied and the regression is done for a high degree, consider normalizing to the [0-1] range",
+    "If x_series is of datetime type, it must be converted to double and normalized"
+  ],
+  "examples": [
+    {
+      "code": "range x from 1 to 200 step 1\n| project x = rand()*5 - 2.3\n| extend y = pow(x, 5)-8*pow(x, 3)+10*x+6\n| extend y = y + (rand() - 0.5)*0.5*y\n| summarize x=make_list(x), y=make_list(y)\n| extend series_fit_poly(y, x, 5)\n| project-rename fy=series_fit_poly_y_poly_fit, coeff=series_fit_poly_y_coefficients\n|fork (project x, y, fy) (project-away x, y, fy)\n| render linechart "
+    },
+    {
+      "code": "demo_series1\n| extend series_fit_line(y)\n| extend series_fit_poly(y)\n| project-rename y_line = series_fit_line_y_line_fit, y_poly = series_fit_poly_y_poly_fit\n| fork (project x, y, y_line, y_poly) (project-away id, x, y, y_line, y_poly) \n| render linechart with(xcolumn=x, ycolumns=y, y_line, y_poly)"
+    },
+    {
+      "code": "//\n//  x-axis must be normalized to the range [0-1] if either degree is relatively big (>= 5) or original x range is big.\n//  so if x is a time axis it must be normalized as conversion of timestamp to long generate huge numbers (number of 100 nano-sec ticks from 1/1/1970)\n//\n//  Normalization: x_norm = (x - min(x))/(max(x) - min(x))\n//\nirregular_ts\n| extend series_stats(series_add(TimeStamp, 0))                                                                 //  extract min/max of time axis as doubles\n| extend x = series_divide(series_subtract(TimeStamp, series_stats__min), series_stats__max-series_stats__min)  // normalize time axis to [0-1] range\n| extend series_fit_poly(num, x, 8)\n| project-rename fnum=series_fit_poly_num_poly_fit\n| render timechart with(ycolumns=num, fnum)"
+    }
+  ],
+  "source_file": "series-fit-poly-function.md"
+}

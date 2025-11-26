@@ -1,0 +1,42 @@
+{
+  "name": "project-away operator",
+  "category": "tabular_operator",
+  "description": "Selects what columns from the input table to exclude from the output table.",
+  "syntax": {
+    "pattern": "*T* | project-away *ColumnNameOrPattern* [\",\" ...]",
+    "input_type": "table",
+    "output_type": "table"
+  },
+  "parameters": [
+    {
+      "name": "*T*",
+      "type": "string",
+      "required": true,
+      "description": "The tabular input from which to remove columns."
+    },
+    {
+      "name": "*ColumnNameOrPattern*",
+      "type": "string",
+      "required": true,
+      "description": "One or more column names or column wildcard-patterns to be removed from the output."
+    }
+  ],
+  "related_entities": [
+    "project-keep",
+    "project-rename",
+    "project-reorder"
+  ],
+  "common_patterns": [
+    "Remove specific columns from a table",
+    "Use wildcard patterns to remove columns with similar names"
+  ],
+  "examples": [
+    {
+      "code": "PopulationData\n| project-away Population"
+    },
+    {
+      "code": "ConferenceSessions\n| project-away session*"
+    }
+  ],
+  "source_file": "project-away-operator.md"
+}

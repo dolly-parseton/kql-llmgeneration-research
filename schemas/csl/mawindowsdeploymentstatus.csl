@@ -1,0 +1,50 @@
+// Schema for MAWindowsDeploymentStatus
+//
+// Description:
+//   Attribute | Value
+//
+// Table Attributes:
+//   resource_types: -
+//   categories: Desktop Analytics
+//   solutions: Microsoft365Analytics
+//   basic_log: false
+//   ingestion_time_transformation: false
+//   sample_queries: -
+//
+// Generated from Microsoft Learn documentation
+// Generated at: 2025-11-24T13:31:40.638729Z
+
+.create-merge table MAWindowsDeploymentStatus (
+    // The record size in bytes
+    _BilledSize: real,
+    BuildId: int,
+    DeploymentDuration: int,
+    DeploymentEndTime: datetime,
+    DeploymentOverviewStatus: string,
+    DeploymentStage: string,
+    DeploymentStartTime: datetime,
+    DeploymentStatus: string,
+    DeviceId: string,
+    DeviceName: string,
+    ErrorCode: int,
+    ErrorDescription: string,
+    ExtendedErrorCode: int,
+    // Specifies whether ingesting the data is billable. When _IsBillable is `false` ingestion isn't billed to your Azure account
+    _IsBillable: string,
+    LastEventTime: datetime,
+    Manufacturer: string,
+    Model: string,
+    PauseState: string,
+    RecommendedAction: string,
+    ReleaseType: string,
+    ReleaseVersion: string,
+    SourceBuild: string,
+    StateName: string,
+    TargetBuild: string,
+    TargetReleaseName: string,
+    TimeGenerated: datetime,
+    // The name of the table
+    Type: string,
+    UpdateDeferral: int,
+    UpdateSource: string
+)

@@ -1,0 +1,32 @@
+{
+  "name": "ipv4_netmask_suffix()",
+  "category": "scalar_function",
+  "description": "Returns the value of the IPv4 netmask suffix from an IPv4 string address.",
+  "syntax": {
+    "pattern": "ipv4_netmask_suffix(`ip`)",
+    "input_type": "string",
+    "output_type": "int"
+  },
+  "parameters": [
+    {
+      "name": "ip",
+      "type": "string",
+      "required": true,
+      "description": "An expression representing an IPv4 address. IPv4 strings can be masked using IP-prefix notation."
+    }
+  ],
+  "related_entities": [
+    "ipv4_netmask_suffix",
+    "ipv4_text_match"
+  ],
+  "common_patterns": [
+    "Returns 32 if no suffix is present",
+    "Supports IP-prefix notation with / notation"
+  ],
+  "examples": [
+    {
+      "code": "datatable(ip_string:string)\n[\n '10.1.2.3',\n '192.168.1.1/24',\n '127.0.0.1/16',\n]\n| extend cidr_suffix = ipv4_netmask_suffix(ip_string)"
+    }
+  ],
+  "source_file": "ipv4-netmask-suffix-function.md"
+}

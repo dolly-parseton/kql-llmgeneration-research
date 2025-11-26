@@ -1,0 +1,63 @@
+// Schema for ContainerInventory
+//
+// Description:
+//   Inventory of containers and their attributes that are monitored by the agent
+//
+// Table Attributes:
+//   resource_types: microsoft.containerservice/managedclusters,
+//
+// Generated from Microsoft Learn documentation
+// Generated at: 2025-11-24T13:31:40.586039Z
+
+.create-merge table ContainerInventory (
+    // The record size in bytes
+    _BilledSize: real,
+    // entrypoint and the command executed for all running containers
+    Command: string,
+    // Docker Compose Project name. Comes from container label : com.docker.compose.project
+    ComposeGroup: string,
+    // Computer name/Node name
+    Computer: string,
+    // Host name (which is pod name) as seen by the container.
+    ContainerHostname: string,
+    // Unique ContainerID
+    ContainerID: string,
+    // Last known state of the container
+    ContainerState: string,
+    // Container creation time
+    CreatedTime: datetime,
+    // Container's environment variables
+    EnvironmentVar: string,
+    // Container exit code
+    ExitCode: int,
+    // Container termination time
+    FinishedTime: datetime,
+    // Container Image Name
+    Image: string,
+    // Container Image ID
+    ImageID: string,
+    // Container Image Tag
+    ImageTag: string,
+    // Specifies whether ingesting the data is billable. When _IsBillable is `false` ingestion isn't billed to your Azure account
+    _IsBillable: string,
+    // Container's legacy Hostconfig links
+    Links: string,
+    // Name of the container
+    Name: string,
+    // Container's port bindings
+    Ports: string,
+    // Container's Remote repository
+    Repository: string,
+    // A unique identifier for the resource that the record is associated with
+    _ResourceId: string,
+    // The type of agent the event was collected by. For example, `OpsManager` for Windows agent, either direct connect or Operations Manager, `Linux` for all Linux agents, or `Azure` for Azure Diagnostics
+    SourceSystem: string,
+    // Container start time
+    StartedTime: datetime,
+    // A unique identifier for the subscription that the record is associated with
+    _SubscriptionId: string,
+    // Date and time the record was created.
+    TimeGenerated: datetime,
+    // The name of the table
+    Type: string
+)

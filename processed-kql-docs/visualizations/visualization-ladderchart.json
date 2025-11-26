@@ -1,0 +1,50 @@
+{
+  "name": "Ladder chart",
+  "category": "visualization",
+  "description": "The ladder chart visualization is used to display temporal distribution of events with x-axis and y-axis values. It can only be used in the context of the render operator.",
+  "syntax": {
+    "pattern": "T | render ladderchart [with (propertyName = propertyValue [, ...])]",
+    "input_type": "table",
+    "output_type": "table"
+  },
+  "parameters": [
+    {
+      "name": "T",
+      "type": "string",
+      "required": true,
+      "description": "Input table name"
+    },
+    {
+      "name": "propertyName",
+      "type": "string",
+      "required": false,
+      "description": "A comma-separated list of key-value property pairs. See supported properties."
+    },
+    {
+      "name": "propertyValue",
+      "type": "string",
+      "required": false,
+      "description": "A comma-separated list of key-value property pairs. See supported properties."
+    }
+  ],
+  "related_entities": [
+    "render operator"
+  ],
+  "common_patterns": [
+    "Used in render operator context",
+    "Supports various axis scaling options (linear or log)",
+    "Supports title and legend configuration"
+  ],
+  "examples": [
+    {
+      "code": "StormEvents\n| where EventType  has \"rain\"\n| summarize min(StartTime), max(EndTime) by State\n| render ladderchart"
+    },
+    {
+      "code": "StormEvents\n| where State == \"WASHINGTON\"\n| summarize min(StartTime), max(EndTime) by EventType\n| render ladderchart"
+    },
+    {
+      "code": "StormEvents\n| where State startswith \"W\"\n| summarize min(StartTime), max(EndTime) by State, EventType\n| render ladderchart with (series=State, EventType)"
+    }
+  ],
+  "source_file": "visualization-ladderchart.md"
+}

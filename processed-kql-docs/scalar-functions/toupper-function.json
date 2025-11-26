@@ -1,0 +1,30 @@
+{
+  "name": "toupper()",
+  "category": "scalar_function",
+  "description": "Converts a string to upper case.",
+  "syntax": {
+    "pattern": "toupper(`*value*`)",
+    "input_type": "string",
+    "output_type": "string"
+  },
+  "parameters": [
+    {
+      "name": "value",
+      "type": "string",
+      "required": true,
+      "description": "The value to convert to an uppercase string."
+    }
+  ],
+  "related_entities": [
+    "scalar-functions",
+    "tostring-function",
+    "toupper-function"
+  ],
+  "common_patterns": [],
+  "examples": [
+    {
+      "code": "toupper(\"hello\") == \"HELLO\""
+    }
+  ],
+  "source_file": "toupper-function.md"
+}

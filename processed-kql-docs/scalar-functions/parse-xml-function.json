@@ -1,0 +1,36 @@
+{
+  "name": "parse_xml()",
+  "category": "scalar_function",
+  "description": "Interprets a string as an XML value, converts the value to a JSON, and returns the value as dynamic.",
+  "syntax": {
+    "pattern": "parse_xml(`xml`)",
+    "input_type": "string",
+    "output_type": "dynamic"
+  },
+  "parameters": [
+    {
+      "name": "xml",
+      "type": "string",
+      "required": true,
+      "description": "The XML-formatted string value to parse."
+    }
+  ],
+  "related_entities": [],
+  "common_patterns": [
+    "XML is converted to JSON format",
+    "Element nodes, attributes and text nodes are translated",
+    "Maximal input string length is 1 MB"
+  ],
+  "examples": [
+    {
+      "code": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<duration>\n    <value>118.0</value>\n    <count>5.0</count>\n    <min>100.0</min>\n    <max>150.0</max>\n    <stdDev>0.0</stdDev>\n    <sampledValue>118.0</sampledValue>\n    <sum>118.0</sum>\n</duration>"
+    },
+    {
+      "code": "{\n    \"duration\": {\n        \"value\": 118.0,\n        \"count\": 5.0,\n        \"min\": 100.0,\n        \"max\": 150.0,\n        \"stdDev\": 0.0,\n        \"sampledValue\": 118.0,\n        \"sum\": 118.0\n    }\n}"
+    },
+    {
+      "code": "T\n| extend d=parse_xml(context_custom_metrics) \n| extend duration_value=d.duration.value, duration_min=d[\"duration\"][\"min\"]"
+    }
+  ],
+  "source_file": "parse-xml-function.md"
+}

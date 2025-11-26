@@ -1,0 +1,79 @@
+{
+  "name": "funnel_sequence plugin",
+  "category": "plugin",
+  "description": "Calculates distinct count of users who have taken a sequence of states, and the distribution of previous/next states that have led to/were followed by the sequence.",
+  "syntax": {
+    "pattern": "*T* | evaluate funnel_sequence(*IdColumn*, *TimelineColumn*, *Start*, *End*, *MaxSequenceStepWindow*, *Step*, *StateColumn*, *Sequence*)",
+    "input_type": "table",
+    "output_type": "table"
+  },
+  "parameters": [
+    {
+      "name": "T",
+      "type": "string",
+      "required": true,
+      "description": "The input tabular expression."
+    },
+    {
+      "name": "IdColumn",
+      "type": "string",
+      "required": true,
+      "description": "The column reference representing the ID. This column must be present in *T*."
+    },
+    {
+      "name": "TimelineColumn",
+      "type": "string",
+      "required": true,
+      "description": "The column reference representing the timeline. This column must be present in *T*."
+    },
+    {
+      "name": "Start",
+      "type": "datetime, timespan, or long",
+      "required": true,
+      "description": "The analysis start period."
+    },
+    {
+      "name": "End",
+      "type": "datetime, timespan, or long",
+      "required": true,
+      "description": "The analysis end period."
+    },
+    {
+      "name": "MaxSequenceStepWindow",
+      "type": "datetime, timespan, or long",
+      "required": true,
+      "description": "The value of the max allowed timespan between two sequential steps in the sequence."
+    },
+    {
+      "name": "Step",
+      "type": "datetime, timespan, or long",
+      "required": true,
+      "description": "The analysis step period, or bin."
+    },
+    {
+      "name": "StateColumn",
+      "type": "string",
+      "required": true,
+      "description": "The column reference representing the state. This column must be present in *T*."
+    },
+    {
+      "name": "Sequence",
+      "type": "dynamic",
+      "required": true,
+      "description": "An array with the sequence values that are looked up in `StateColumn`."
+    }
+  ],
+  "related_entities": [
+    "evaluate"
+  ],
+  "common_patterns": [],
+  "examples": [
+    {
+      "code": "// Looking on StormEvents statistics: \n// Q1: What happens before Tornado event?\n// Q2: What happens after Tornado event?\nStormEvents\n| evaluate funnel_sequence(EpisodeId, StartTime, datetime(2007-01-01), datetime(2008-01-01), 1d,365d, EventType, dynamic(['Tornado']))"
+    },
+    {
+      "code": "StormEvents\n| evaluate funnel_sequence(\n               EpisodeId,\n               StartTime,\n               datetime(2007-01-01),\n               datetime(2008-01-01),\n               1d,\n               365d,\n               EventType, \n               dynamic(['Hail', 'Tornado', 'Thunderstorm Wind'])\n           )"
+    }
+  ],
+  "source_file": "funnel-sequence-plugin.md"
+}

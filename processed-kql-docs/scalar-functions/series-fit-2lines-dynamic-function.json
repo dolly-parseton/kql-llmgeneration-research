@@ -1,0 +1,32 @@
+{
+  "name": "series_fit_2lines_dynamic()",
+  "category": "scalar_function",
+  "description": "Applies two segments linear regression on a series, returning a dynamic object. Takes an expression containing dynamic numerical array as input and applies two segments linear regression in order to identify and quantify trend changes in a series.",
+  "syntax": {
+    "pattern": "series_fit_2lines_dynamic(`*series*`)",
+    "input_type": "dynamic",
+    "output_type": "dynamic"
+  },
+  "parameters": [
+    {
+      "name": "series",
+      "type": "dynamic",
+      "required": true,
+      "description": "An array of numeric values."
+    }
+  ],
+  "related_entities": [
+    "series_fit_line()",
+    "series_fit_line_dynamic()",
+    "series_fit_2lines"
+  ],
+  "common_patterns": [
+    "Most convenient way of using this function is applying it to the results of the make-series operator."
+  ],
+  "examples": [
+    {
+      "code": "print\n    id=' ',\n    x=range(bin(now(), 1h) - 11h, bin(now(), 1h), 1h),\n    y=dynamic([1, 2.2, 2.5, 4.7, 5.0, 12, 10.3, 10.3, 9, 8.3, 6.2])\n| extend\n    LineFit=series_fit_line_dynamic(y).line_fit,\n    LineFit2=series_fit_2lines_dynamic(y).line_fit\n| project id, x, y, LineFit, LineFit2\n| render timechart"
+    }
+  ],
+  "source_file": "series-fit-2lines-dynamic-function.md"
+}

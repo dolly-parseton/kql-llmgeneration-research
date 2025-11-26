@@ -1,0 +1,19 @@
+{
+  "name": "new_guid()",
+  "category": "scalar_function",
+  "description": "Returns a random GUID (Globally Unique Identifier).",
+  "syntax": {
+    "pattern": "new_guid()",
+    "input_type": "",
+    "output_type": "guid"
+  },
+  "parameters": [],
+  "related_entities": [],
+  "common_patterns": [],
+  "examples": [
+    {
+      "code": "print guid=new_guid()"
+    }
+  ],
+  "source_file": "new-guid-function.md"
+}

@@ -1,0 +1,34 @@
+{
+  "name": "database()",
+  "category": "other",
+  "description": "Changes the reference of the query to a specific database within the cluster scope (for Azure Data Explorer) or Eventhouse scope (for Microsoft Fabric).",
+  "syntax": {
+    "pattern": "database(`databaseName`)",
+    "input_type": "varies",
+    "output_type": "varies"
+  },
+  "parameters": [
+    {
+      "name": "databaseName",
+      "type": "string",
+      "required": true,
+      "description": "The name of the database to reference. The databaseName can be either the DatabaseName or PrettyName. The argument must be a constant value and can't come from a subquery evaluation."
+    }
+  ],
+  "related_entities": [
+    "cluster()"
+  ],
+  "common_patterns": [],
+  "examples": [
+    {
+      "code": "database('Samples').StormEvents | count"
+    },
+    {
+      "code": "let foo = (dbName:string)\n{\n    database(dbName).StormEvents | count\n};\nfoo('help')"
+    },
+    {
+      "code": ".create function foo(dbName:string)\n{\n    database(dbName).StormEvents | count\n};"
+    }
+  ],
+  "source_file": "database-function.md"
+}

@@ -1,0 +1,26 @@
+{
+  "name": "dynamic_to_json()",
+  "category": "scalar_function",
+  "description": "Converts a scalar value of type `dynamic` to a canonical `string` representation.",
+  "syntax": {
+    "pattern": "dynamic_to_json(`*expr*`)",
+    "input_type": "dynamic",
+    "output_type": "string"
+  },
+  "parameters": [
+    {
+      "name": "expr",
+      "type": "dynamic",
+      "required": true,
+      "description": "The expression to convert to string representation."
+    }
+  ],
+  "related_entities": [],
+  "common_patterns": [],
+  "examples": [
+    {
+      "code": "let bag1 = dynamic_to_json(\n  dynamic({\n    'Y10':dynamic({}),\n    'X8': dynamic({\n      'c3':1,\n      'd8':5,\n      'a4':6\n    }),\n    'D1':114,\n    'A1':12,\n    'B1':2,\n    'C1':3,\n    'A14':[15, 13, 18]\n}));\nlet bag2 = dynamic_to_json(\n  dynamic({\n    'X8': dynamic({\n      'a4':6,\n      'c3':1,\n      'd8':5\n    }),\n    'A14':[15, 13, 18],\n    'C1':3,\n    'B1':2,\n    'Y10': dynamic({}),\n    'A1':12, 'D1':114\n  }));\nprint AreEqual=bag1 == bag2, Result=bag1"
+    }
+  ],
+  "source_file": "dynamic-to-json-function.md"
+}

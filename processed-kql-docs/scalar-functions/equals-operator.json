@@ -1,0 +1,46 @@
+{
+  "name": "=~ (equals) operator",
+  "category": "scalar_function",
+  "description": "Filters a record set for data with a case-insensitive string.",
+  "syntax": {
+    "pattern": "*T* `|` `where` *col* `=~` `(`*expression*`)`",
+    "input_type": "table",
+    "output_type": "table"
+  },
+  "parameters": [
+    {
+      "name": "T",
+      "type": "string",
+      "required": true,
+      "description": "The tabular input whose records are to be filtered."
+    },
+    {
+      "name": "col",
+      "type": "string",
+      "required": true,
+      "description": "The column to filter."
+    },
+    {
+      "name": "expression",
+      "type": "string",
+      "required": true,
+      "description": "The expression used to filter."
+    }
+  ],
+  "related_entities": [
+    "equals-cs-operator",
+    "not-equals-cs-operator",
+    "not-equals-operator",
+    "datatypes-string-operators"
+  ],
+  "common_patterns": [
+    "Use =~ for case-insensitive string comparison",
+    "Consider using == for better performance when case sensitivity is not required"
+  ],
+  "examples": [
+    {
+      "code": "StormEvents\n| where State =~ \"kansas\"\n| project EventId, State"
+    }
+  ],
+  "source_file": "equals-operator.md"
+}

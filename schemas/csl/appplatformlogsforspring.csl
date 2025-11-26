@@ -1,0 +1,68 @@
+// Schema for AppPlatformLogsforSpring
+//
+// Description:
+//   App Platform Logs for Spring.
+//
+// Table Attributes:
+//   resource_types: microsoft.appplatform/spring
+//   categories: Azure Resources
+//   solutions: LogManagement
+//   basic_log: false
+//   ingestion_time_transformation: true
+//   sample_queries: true
+//
+// Generated from Microsoft Learn documentation
+// Generated at: 2025-11-24T13:31:40.556114Z
+
+.create-merge table AppPlatformLogsforSpring (
+    // The application name that emitted the log
+    AppName: string,
+    // The log timestamp (UTC) from user application log
+    AppTimestamp: datetime,
+    // The record size in bytes
+    _BilledSize: real,
+    // Log Category
+    Category: string,
+    // Verbosity level of log
+    CustomLevel: string,
+    // The exceptionClass of the log
+    ExceptionClass: string,
+    // The instance name that emitted the log
+    InstanceName: string,
+    // Specifies whether ingesting the data is billable. When _IsBillable is `false` ingestion isn't billed to your Azure account
+    _IsBillable: string,
+    // The content of the log
+    Log: string,
+    // The logger from user application log
+    Logger: string,
+    // Customized MDC field in the log
+    MDC: string,
+    // The message of the log
+    Message: string,
+    // The name of the operation represented by this event
+    OperationName: string,
+    // A unique identifier for the resource that the record is associated with
+    _ResourceId: string,
+    // The service name that emitted the log
+    ServiceName: string,
+    // The type of agent the event was collected by. For example, `OpsManager` for Windows agent, either direct connect or Operations Manager, `Linux` for all Linux agents, or `Azure` for Azure Diagnostics
+    SourceSystem: string,
+    // SpanId for tracing
+    SpanId: string,
+    // The stackTrace of the log
+    StackTrace: string,
+    // The stream of the log
+    Stream: string,
+    // A unique identifier for the subscription that the record is associated with
+    _SubscriptionId: string,
+    // The Log Analytics workspace ID
+    TenantId: string,
+    // The thread of the log
+    Thread: string,
+    // The timestamp (UTC) when the log is collected by Azure Spring Cloud
+    TimeGenerated: datetime,
+    // TraceId for tracing
+    TraceId: string,
+    // The name of the table
+    Type: string
+)

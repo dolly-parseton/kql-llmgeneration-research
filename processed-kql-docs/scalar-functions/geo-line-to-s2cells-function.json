@@ -1,0 +1,64 @@
+{
+  "name": "geo_line_to_s2cells()",
+  "category": "scalar_function",
+  "description": "Calculates S2 cell tokens that cover a line or multiline on Earth. This function is a useful geospatial join tool.",
+  "syntax": {
+    "pattern": "geo_line_to_s2cells(`lineString` [, `level`, `radius`])",
+    "input_type": "dynamic",
+    "output_type": "array"
+  },
+  "parameters": [
+    {
+      "name": "lineString",
+      "type": "dynamic",
+      "required": true,
+      "description": "Line or multiline in the [GeoJSON format](https://tools.ietf.org/html/rfc7946)."
+    },
+    {
+      "name": "level",
+      "type": "int",
+      "required": false,
+      "description": "Defines the requested cell level. Supported values are in the range [0, 30]. If unspecified, the default value `11` is used.",
+      "constraints": {
+        "min": 0,
+        "max": 30,
+        "default": 11
+      }
+    },
+    {
+      "name": "radius",
+      "type": "real",
+      "required": false,
+      "description": "Buffer radius in meters. If unspecified, the default value `0` is used.",
+      "constraints": {
+        "default": 0
+      }
+    }
+  ],
+  "related_entities": [
+    "geo_line_densify_function",
+    "geospatial_grid_systems",
+    "geo_line_buffer_function",
+    "geo_line_simplify_function",
+    "join_operator"
+  ],
+  "common_patterns": [
+    "Covering the line with S2 cell tokens can be useful in matching coordinates to lines, thus finding points nearby lines.",
+    "The line covering tokens are of the same S2 cell level.",
+    "The maximum count of tokens per line is 65536.",
+    "The geodetic datum used to measure distance on Earth is a sphere. Line edges are geodesics on the sphere.",
+    "If input line edges are straight cartesian lines, consider using geo_line_densify() in order to convert planar edges to geodesics.",
+    "Ideally we would want to cover every line with one or just a few unique cells such that no two lines share the same cell.",
+    "In practice, try covering with just a few cells, no more than a dozen. Covering with more than 10,000 cells might not yield good performance.",
+    "Query run time and memory consumption might differ greatly because of different S2 cell level values."
+  ],
+  "examples": [
+    {
+      "code": "let radius = 500;\nlet tube_stations = datatable(tube_station_name:string, lng:real, lat: real)\n[\n    \"St. James' Park\",        -0.13451078568013486, 51.49919145858172,\n     \"London Bridge station\", -0.08492752160134387, 51.504876316440914,\n     // more points\n];\nlet streets = datatable(street_name:string, line:dynamic)\n[\n    \"Buckingham Palace\", dynamic({\"type\":\"LineString\",\"coordinates\":[[-0.1399656708283601,51.50190802248855],[-0.14088438832752104,51.50012082761452]]}),\n    \"London Bridge\",    dynamic({\"type\":\"LineString\",\"coordinates\":[[-0.087152,51.509596],[-0.088340,51.506110]]}),\n    // more lines\n];\nlet join_level = 14;\nlet lines = materialize(streets | extend id = new_guid());\nlet res = \n    lines\n    | project id, covering = geo_line_to_s2cells(line, join_level, radius)\n    | mv-expand covering to typeof(string)\n    | join kind=inner hint.strategy=broadcast\n    (\n        tube_stations\n        | extend covering = geo_point_to_s2cell(lng, lat, join_level)\n    ) on covering;\nres | lookup lines on id\n| where geo_distance_point_to_line(lng, lat, line) <= radius\n| summarize count = count() by name = street_name"
+    },
+    {
+      "code": "let line = dynamic({\"type\":\"LineString\",\"coordinates\":[[[0,0],[0,0]]]});\nprint isnull(geo_line_to_s2cells(line))"
+    }
+  ],
+  "source_file": "geo-line-to-s2cells-function.md"
+}

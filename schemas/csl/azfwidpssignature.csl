@@ -1,0 +1,54 @@
+// Schema for AZFWIdpsSignature
+//
+// Description:
+//   Contains all data plane packets that were matched with one or more IDPS signatures.
+//
+// Table Attributes:
+//   resource_types: microsoft.network/azurefirewalls
+//   categories: Security
+//   solutions: LogManagement
+//   basic_log: true
+//   ingestion_time_transformation: true
+//   sample_queries: true
+//
+// Generated from Microsoft Learn documentation
+// Generated at: 2025-11-24T13:31:40.572565Z
+
+.create-merge table AZFWIdpsSignature (
+    // Action taken by the firewall following the IDPS signature hit.
+    Action: string,
+    // The record size in bytes
+    _BilledSize: real,
+    // Category of the matched IDPS signature.
+    Category: string,
+    // Description of the matched IDPS signature.
+    Description: string,
+    // Packet's destination IP address.
+    DestinationIp: string,
+    // Packet's destination port.
+    DestinationPort: int,
+    // Specifies whether ingesting the data is billable. When _IsBillable is `false` ingestion isn't billed to your Azure account
+    _IsBillable: string,
+    // Packet's network protocol. For example: UDP, TCP.
+    Protocol: string,
+    // A unique identifier for the resource that the record is associated with
+    _ResourceId: string,
+    // Severity of the matched IDPS signature.
+    Severity: int,
+    // ID of the matched IDPS signature.
+    SignatureId: string,
+    // Packet's source IP address.
+    SourceIp: string,
+    // Packet's source port.
+    SourcePort: int,
+    // The type of agent the event was collected by. For example, `OpsManager` for Windows agent, either direct connect or Operations Manager, `Linux` for all Linux agents, or `Azure` for Azure Diagnostics
+    SourceSystem: string,
+    // A unique identifier for the subscription that the record is associated with
+    _SubscriptionId: string,
+    // The Log Analytics workspace ID
+    TenantId: string,
+    // Timestamp (UTC) when the data plane log was created.
+    TimeGenerated: datetime,
+    // The name of the table
+    Type: string
+)

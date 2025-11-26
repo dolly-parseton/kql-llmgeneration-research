@@ -1,0 +1,43 @@
+{
+  "name": "startofday()",
+  "category": "scalar_function",
+  "description": "Returns the start of the day containing the date, shifted by an offset, if provided.",
+  "syntax": {
+    "pattern": "startofday(`date` [`,` `offset` ])",
+    "input_type": "datetime",
+    "output_type": "datetime"
+  },
+  "parameters": [
+    {
+      "name": "date",
+      "type": "datetime",
+      "required": true,
+      "description": "The date for which to find the start."
+    },
+    {
+      "name": "offset",
+      "type": "int",
+      "required": false,
+      "description": "The number of days to offset from the input date. The default is 0.",
+      "constraints": {
+        "default": 0
+      }
+    }
+  ],
+  "related_entities": [
+    "startofweek function",
+    "startofmonth function",
+    "startofyear function",
+    "endofday function",
+    "endofweek function",
+    "endofmonth function",
+    "endofyear function"
+  ],
+  "common_patterns": [],
+  "examples": [
+    {
+      "code": "range offset from -1 to 1 step 1\n| project dayStart = startofday(datetime(2017-01-01 10:10:17), offset) "
+    }
+  ],
+  "source_file": "startofday-function.md"
+}

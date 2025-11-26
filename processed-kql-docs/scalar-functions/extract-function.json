@@ -1,0 +1,55 @@
+{
+  "name": "extract()",
+  "category": "scalar_function",
+  "description": "Get a match for a regular expression from a source string. Optionally, convert the extracted substring to the indicated type.",
+  "syntax": {
+    "pattern": "extract(`regex`, `captureGroup`, `source` [, `typeLiteral`] )",
+    "input_type": "string",
+    "output_type": "varies"
+  },
+  "parameters": [
+    {
+      "name": "regex",
+      "type": "string",
+      "required": true,
+      "description": "A regular expression."
+    },
+    {
+      "name": "captureGroup",
+      "type": "int",
+      "required": true,
+      "description": "The capture group to extract. 0 stands for the entire match, 1 for the value matched by the first '('parenthesis')' in the regular expression, and 2 or more for subsequent parentheses."
+    },
+    {
+      "name": "source",
+      "type": "string",
+      "required": true,
+      "description": "The string to search."
+    },
+    {
+      "name": "typeLiteral",
+      "type": "string",
+      "required": false,
+      "description": "If provided, the extracted substring is converted to this type. For example, `typeof(long)`."
+    }
+  ],
+  "related_entities": [
+    "extract-all function",
+    "extract-json function",
+    "parse operator",
+    "regular expression"
+  ],
+  "common_patterns": [
+    "Extract specific capture groups from strings using regular expressions",
+    "Optionally convert extracted substrings to different data types"
+  ],
+  "examples": [
+    {
+      "code": "let _data = datatable(Text: string)\n[\n\"User: James, Email: James@example.com, Age: 29\",\n\"User: David, Age: 35\"\n];\n_data |\nextend UserName = extract(\"User: ([^,]+)\", 1, Text),\n       EmailId = extract(@\"Email: (\\S+),\", 1, Text),\n       Age = extract(@\"\\d+\", 0, Text)"
+    },
+    {
+      "code": "let Dates = datatable(DateString: string)\n[\n    \"15-12-2024\",\n    \"21-07-2023\",\n    \"10-03-2022\"\n];\nDates\n| extend Month = extract(@\"-(\\d{2})-\", 1, DateString, typeof(int))\n| project DateString, Month"
+    }
+  ],
+  "source_file": "extract-function.md"
+}

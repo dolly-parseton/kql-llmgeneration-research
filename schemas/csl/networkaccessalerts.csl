@@ -1,0 +1,66 @@
+// Schema for NetworkAccessAlerts
+//
+// Description:
+//   This table is part of Identity and Network Access, which contains Network Access Alerts. These Alerts can be leveraged for knowing the state of your network access.
+//
+// Table Attributes:
+//   resource_types: -
+//   categories: Security, Network, IT & Management Tools
+//   solutions: LogManagement
+//   basic_log: true
+//   ingestion_time_transformation: true
+//   sample_queries: -
+//
+// Generated from Microsoft Learn documentation
+// Generated at: 2025-11-24T13:31:40.659427Z
+
+.create-merge table NetworkAccessAlerts (
+    // The type name of the alert. Alerts of the same type should have the same name. This field is a keyed string representing the type of alert and not of an alert instance. All alert instances from the same detection logic/analytic should have the same value for alert type.
+    AlertType: string,
+    // The record size in bytes
+    _BilledSize: real,
+    // The name of a component inside the product which generated the alert. This is an optional field, which might be populated only for product in which external end user are aware of specific components within a product. For products that offer different types of SKU/Bundles, this field can hold the SKU or bundle name.
+    ComponentName: string,
+    // The date and time (UTC) that the event was generated.
+    CreationDateTime: datetime,
+    // The number of bytes sent from the source to the destination for the connection or session.
+    Description: string,
+    // Optional field to hold the alert threat detection technology.
+    DetectionTechnology: string,
+    // The display name of the alert, this value is displayed to users either as-is or with additional parameters.
+    DisplayName: string,
+    // A bag of fields which will be presented to the user. Providers can send here any custom fields that should be part of the alert.
+    ExtendedProperties: dynamic,
+    // The impact start time of the alert (the time of the first event or activity included in the alert). The field is serialized a string according to ISO8601, including UTC timezone information.
+    FirstActivityDateTime: datetime,
+    // A unique identifier for each Network Access Alert.
+    Id: string,
+    // Specifies whether ingesting the data is billable. When _IsBillable is `false` ingestion isn't billed to your Azure account
+    _IsBillable: string,
+    // IsPreview will be defined as true where the alert is in public preview state and not eligible for GA yet. By default the value is false.
+    IsPreview: bool,
+    // The impact end time of the alert (the time of the last event or activity included in the alert). The field is serialized a string according to ISO8601, including UTC timezone information.
+    LastActivityDateTime: datetime,
+    // The Policy Id associated with the network access traffic that generated the Alert.
+    PolicyId: string,
+    // The name of the product which published this alert, i.e. Azure Security Center, Azure ATP, Microsoft Defender ATP, O365 ATP, MCAS, etc.
+    ProductName: string,
+    // A list of entities related to the alert. This list can hold a mixture of entities of diverse types. The entities type can be any of the types defined in the Entities section. Entities which are not in the list below can also be sent, however it is not guaranteed that they will be processed (the alert will not fail Production with new types of entities).
+    RelatedResources: dynamic,
+    // The severity of the alert as it is reported by the provider. Possible Values: Informational, Low, Medium, High.
+    Severity: string,
+    // The type of agent the event was collected by. For example, `OpsManager` for Windows agent, either direct connect or Operations Manager, `Linux` for all Linux agents, or `Azure` for Azure Diagnostics
+    SourceSystem: string,
+    // Optional field that specify the kill chain related sub-techniques behind the alert. Each sub-technique should be added in this list using its ID and it should have at least one matching intent in the Intent field.
+    SubTechniques: string,
+    // Optional field that specify the kill chain related techniques behind the alert. Each technique should be added in this list using its ID and it should have at least one matching intent in the Intent field. The Production of this field (the expected format of the technique ID and the matching against the Intent values) follow MITRE att@ck enterprise matrix model (Opens in new window or tab), and further guidance on the different techniques that make up each intent can be found in MITRE's documentation.
+    Techniques: string,
+    // The Log Analytics workspace ID
+    TenantId: string,
+    // The date and time (UTC) that the event was generated.
+    TimeGenerated: datetime,
+    // The name of the table
+    Type: string,
+    // The name of the vendor that raised the alert, this value is displayed to users as is. For most internal security products alerts it should be set as 'Microsoft'.
+    VendorName: string
+)

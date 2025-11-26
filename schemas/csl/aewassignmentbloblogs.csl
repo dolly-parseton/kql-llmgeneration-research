@@ -1,0 +1,64 @@
+// Schema for AEWAssignmentBlobLogs
+//
+// Description:
+//   Assignment blob upload events for the Experiment Workspace.
+//
+// Table Attributes:
+//   resource_types: microsoft.experimentation/experimentworkspaces
+//   categories: Azure Resources, Audit
+//   solutions: LogManagement
+//   basic_log: false
+//   ingestion_time_transformation: true
+//   sample_queries: -
+//
+// Generated from Microsoft Learn documentation
+// Generated at: 2025-11-24T13:31:40.538253Z
+
+.create-merge table AEWAssignmentBlobLogs (
+    // Data version (gets incremented with every experiment operation) of Assignment Blob.
+    AssignmentBlobDataVersion: int,
+    // The last operation id that got published for an assignment blob data version which is generally one below the current version.
+    AssignmentBlobLastOperationId: string,
+    // List of new operation ids (changes) that are getting published or added with this assignment blob.
+    AssignmentBlobNewOperationIds: dynamic,
+    // Schema version of assignment blob data associated with this operation.
+    AssignmentBlobSchemaVersion: string,
+    // The record size in bytes
+    _BilledSize: real,
+    // The ID for correlated events. Can be used to identify correlated events between multiple tables.
+    CorrelationId: string,
+    // The duration of the operation (to upload blob file) in milliseconds.
+    DurationMs: int,
+    // The Guid of your experimentation workspace.
+    ExperimentWorkspaceId: string,
+    // The HTTP status code of the corresponding REST API call operation.
+    HttpStatusCode: int,
+    // The resource id of the user assigned managed identity that performed this operation.
+    Identity: string,
+    // Specifies whether ingesting the data is billable. When _IsBillable is `false` ingestion isn't billed to your Azure account
+    _IsBillable: string,
+    // The severity level of the operation. Will be one of Information, Warning, Error, or Critical.
+    Level: string,
+    // The location of the resource.
+    Location: string,
+    // The operation associated with log record.
+    OperationName: string,
+    // A unique identifier for the resource that the record is associated with
+    _ResourceId: string,
+    // The static text description of this operation.
+    ResultDescription: string,
+    // The status of the event. Typical values include Succeeded, Failed.
+    ResultType: string,
+    // The type of agent the event was collected by. For example, `OpsManager` for Windows agent, either direct connect or Operations Manager, `Linux` for all Linux agents, or `Azure` for Azure Diagnostics
+    SourceSystem: string,
+    // A unique identifier for the subscription that the record is associated with
+    _SubscriptionId: string,
+    // The Log Analytics workspace ID
+    TenantId: string,
+    // The timestamp (UTC) of when the log was generated.
+    TimeGenerated: datetime,
+    // The name of the table
+    Type: string,
+    // The request Url.
+    URI: string
+)

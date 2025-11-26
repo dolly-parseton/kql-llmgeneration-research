@@ -1,0 +1,78 @@
+// Schema for AWSNetworkFirewallAlert
+//
+// Description:
+//   The AWS Platform Firewall Alert logs , ingested from Sentinel's connector, enabling real-time analysis and correlation with other security data sources.
+//
+// Table Attributes:
+//   resource_types: -
+//   categories: Security
+//   solutions: SecurityInsights
+//   basic_log: true
+//   ingestion_time_transformation: true
+//   sample_queries: -
+//
+// Generated from Microsoft Learn documentation
+// Generated at: 2025-11-24T13:31:40.569883Z
+
+.create-merge table AWSNetworkFirewallAlert (
+    // The action taken when an alert was triggered (e.g., allowed, dropped, rejected).
+    AlertAction: string,
+    // The application layer protocol detected.
+    AppProto: string,
+    // The AWS Availability Zone where the firewall instance is located.
+    AvailabilityZone: string,
+    // The record size in bytes
+    _BilledSize: real,
+    // The category of the detected threat or network activity.
+    Category: string,
+    // The destination IP address of the packet.
+    DestIp: string,
+    // The destination port to which the packet was sent.
+    DestPort: string,
+    // The direction of the traffic (e.g., inbound, outbound).
+    Direction: string,
+    // The epoch timestamp of when the event occurred.
+    EventTimestamp: datetime,
+    // The type of event recorded (e.g., alert, flow, drop, pass).
+    EventType: string,
+    // The name of the AWS Network Firewall instance generating the log.
+    FirewallName: string,
+    // A unique identifier for the network flow related to this event.
+    FlowId: string,
+    // Specifies whether ingesting the data is billable. When _IsBillable is `false` ingestion isn't billed to your Azure account
+    _IsBillable: string,
+    // The source of the packet (e.g., internal, external, firewall rule).
+    PktSrc: string,
+    // The protocol used (e.g., TCP, UDP, ICMP).
+    Proto: string,
+    // The revision number of the matched Suricata rule.
+    Rev: string,
+    // The severity level of the event, typically based on Suricata rule classifications.
+    Severity: string,
+    // The name or description of the Suricata rule that triggered the alert.
+    Signature: string,
+    // The unique identifier of the Suricata rule that matched the event.
+    SignatureId: string,
+    // The Server Name Indication (SNI) from TLS traffic.
+    Sni: string,
+    // The type of agent the event was collected by. For example, `OpsManager` for Windows agent, either direct connect or Operations Manager, `Linux` for all Linux agents, or `Azure` for Azure Diagnostics
+    SourceSystem: string,
+    // The source port from which the packet originated.
+    SrcIp: string,
+    // The source port from which the packet originated.
+    SrcPort: string,
+    // The Log Analytics workspace ID
+    TenantId: string,
+    // The timestamp when the log entry was created in AWS Network Firewall.
+    TimeGenerated: datetime,
+    // The exact timestamp when the event was captured.
+    Timestamp: datetime,
+    // The transaction ID associated with the specific network flow.
+    TxId: string,
+    // The name of the table
+    Type: string,
+    // The final decision made by the firewall (e.g., pass, drop, alert).
+    VerdictAction: string,
+    // The version of the log schema or Suricata rule format used.
+    Version: string
+)

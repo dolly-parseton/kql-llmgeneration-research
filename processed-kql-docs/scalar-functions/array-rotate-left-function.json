@@ -1,0 +1,42 @@
+{
+  "name": "array_rotate_left()",
+  "category": "scalar_function",
+  "description": "Rotates values inside a dynamic array to the left.",
+  "syntax": {
+    "pattern": "array_rotate_left(`array`, `rotate_count`)",
+    "input_type": "dynamic",
+    "output_type": "dynamic"
+  },
+  "parameters": [
+    {
+      "name": "array",
+      "type": "dynamic",
+      "required": true,
+      "description": "The array to rotate."
+    },
+    {
+      "name": "rotate_count",
+      "type": "int",
+      "required": true,
+      "description": "The number of positions that array elements will be rotated to the left. If the value is negative, the elements will be rotated to the right."
+    }
+  ],
+  "related_entities": [
+    "array_rotate_right()",
+    "array_shift_left()",
+    "array_shift_right()"
+  ],
+  "common_patterns": [
+    "Rotates array elements to the left by specified positions",
+    "Negative rotate_count values rotate elements to the right"
+  ],
+  "examples": [
+    {
+      "code": "print arr=dynamic([1,2,3,4,5])\n| extend arr_rotated=array_rotate_left(arr, 2)"
+    },
+    {
+      "code": "print arr=dynamic([1,2,3,4,5])\n| extend arr_rotated=array_rotate_left(arr, -2)"
+    }
+  ],
+  "source_file": "array-rotate-left-function.md"
+}

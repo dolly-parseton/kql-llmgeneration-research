@@ -1,0 +1,40 @@
+{
+  "name": "geo_geohash_neighbors",
+  "category": "scalar_function",
+  "description": "Calculates Geohash neighbors.",
+  "syntax": {
+    "pattern": "geo_geohash_neighbors(`geohash`)",
+    "input_type": "string",
+    "output_type": "array"
+  },
+  "parameters": [
+    {
+      "name": "geohash",
+      "type": "string",
+      "required": true,
+      "description": "A geohash value as it was calculated by geo_point_to_geohash(). The geohash string must be between 1 and 18 characters."
+    }
+  ],
+  "related_entities": [
+    "geo_point_to_geohash"
+  ],
+  "common_patterns": [],
+  "examples": [
+    {
+      "code": "print neighbors = geo_geohash_neighbors('sunny')"
+    },
+    {
+      "code": "let geohash = 'sunny';\nprint cells = array_concat(pack_array(geohash), geo_geohash_neighbors(geohash))"
+    },
+    {
+      "code": "let geohash = 'sunny';\nprint cells = array_concat(pack_array(geohash), geo_geohash_neighbors(geohash))\n| mv-expand cells to typeof(string)\n| project polygons = geo_geohash_to_polygon(cells)\n| summarize arr = make_list(polygons)\n| project geojson = bag_pack(\"type\", \"Feature\",\"geometry\", bag_pack(\"type\", \"GeometryCollection\", \"geometries\", arr), \"properties\", bag_pack(\"name\", \"polygons\"))"
+    },
+    {
+      "code": "let h3cell = 'sunny';\nprint cells = array_concat(pack_array(h3cell), geo_geohash_neighbors(h3cell))\n| mv-expand cells to typeof(string)\n| project polygons = geo_geohash_to_polygon(cells)\n| summarize arr = make_list(polygons)\n| project polygon = geo_union_polygons_array(arr)"
+    },
+    {
+      "code": "print invalid = isnull(geo_geohash_neighbors('a'))"
+    }
+  ],
+  "source_file": "geo-geohash-neighbors-function.md"
+}

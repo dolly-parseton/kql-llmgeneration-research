@@ -1,0 +1,54 @@
+{
+  "name": "geo_intersection_2polygons()",
+  "category": "scalar_function",
+  "description": "Calculates the intersection of two polygons or multipolygons.",
+  "syntax": {
+    "pattern": "geo_intersection_2polygons(`polygon1`, `polygon2`)",
+    "input_type": "varies",
+    "output_type": "dynamic"
+  },
+  "parameters": [
+    {
+      "name": "polygon1",
+      "type": "dynamic",
+      "required": true,
+      "description": "Polygon or multipolygon in the GeoJSON format."
+    },
+    {
+      "name": "polygon2",
+      "type": "dynamic",
+      "required": true,
+      "description": "Polygon or multipolygon in the GeoJSON format."
+    }
+  ],
+  "related_entities": [
+    "geo_polygon_densify_function"
+  ],
+  "common_patterns": [
+    "Input polygons are in GeoJSON format",
+    "Result is returned in GeoJSON format",
+    "Invalid polygons return null result",
+    "Polygon edges are geodesics on the sphere"
+  ],
+  "examples": [
+    {
+      "code": "let polygon1 = dynamic({\"type\":\"Polygon\",\"coordinates\":[[[-73.9630937576294,40.77498840732385],[-73.963565826416,40.774383111780914],[-73.96205306053162,40.773745311181585],[-73.96160781383514,40.7743912365898],[-73.9630937576294,40.77498840732385]]]});\nlet polygon2 = dynamic({\"type\":\"Polygon\",\"coordinates\":[[[-73.96213352680206,40.775045280447145],[-73.9631313085556,40.774578106920345],[-73.96207988262177,40.77416780398293],[-73.96213352680206,40.775045280447145]]]});\nprint intersection = geo_intersection_2polygons(polygon1, polygon2)"
+    },
+    {
+      "code": "let polygon1 = dynamic({\"type\":\"Polygon\",\"coordinates\":[[[2,45],[0,45],[1,44],[2,45]]]});\nlet polygon2 = dynamic({\"type\":\"Polygon\",\"coordinates\":[[[3,44],[2,45],[2,43],[3,44]]]});\nprint intersection = geo_intersection_2polygons(polygon1, polygon2)"
+    },
+    {
+      "code": "let polygon1 = dynamic({\"type\":\"Polygon\",\"coordinates\":[[[2,45],[0,45],[1,44],[2,45]]]});\nlet polygon2 = dynamic({\"type\":\"MultiPolygon\",\"coordinates\":[[[[3,44],[2,45],[2,43],[3,44]]],[[[1.192,45.265],[1.005,44.943],[1.356,44.937],[1.192,45.265]]]]});\nprint intersection = geo_intersection_2polygons(polygon1, polygon2)"
+    },
+    {
+      "code": "let polygon1 = dynamic({\"type\":\"Polygon\",\"coordinates\":[[[2,45],[0,45],[1,44],[2,45]]]});\nlet polygon2 = dynamic({\"type\":\"Polygon\",\"coordinates\":[[[3,44],[3,45],[2,43],[3,44]]]});\nprint intersection = geo_intersection_2polygons(polygon1, polygon2)"
+    },
+    {
+      "code": "let area_of_interest = dynamic({\"type\":\"Polygon\",\"coordinates\":[[[-73.96213352680206,40.775045280447145],[-73.9631313085556,40.774578106920345],[-73.96207988262177,40.77416780398293],[-73.96213352680206,40.775045280447145]]]});\nUS_Counties\n| project name = features.properties.NAME, county = features.geometry\n| project name, intersection = geo_intersection_2polygons(county, area_of_interest)\n| where array_length(intersection.geometries) != 0"
+    },
+    {
+      "code": "let central_park_polygon = dynamic({\"type\":\"Polygon\",\"coordinates\":[[[-73.9495,40.7969],[-73.95807266235352,40.80068603561921],[-73.98201942443848,40.76825672305777],[-73.97317886352539,40.76455136505513],[-73.9495,40.7969]]]});\nlet invalid_polygon = dynamic({\"type\":\"Polygon\"});\nprint isnull(geo_intersection_2polygons(invalid_polygon, central_park_polygon))"
+    }
+  ],
+  "source_file": "geo-intersection-2polygons-function.md"
+}

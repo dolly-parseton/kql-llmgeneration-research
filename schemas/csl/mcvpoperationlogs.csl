@@ -1,0 +1,48 @@
+// Schema for MCVPOperationLogs
+//
+// Description:
+//   The MCVP Azure monitor logs. This table will include logs for vehicle provision, connection and activities sending command and receiving telemetry messages.
+//
+// Table Attributes:
+//   resource_types: microsoft.connectedvehicle/platformaccounts
+//   categories: Azure Resources
+//   solutions: LogManagement
+//   basic_log: false
+//   ingestion_time_transformation: true
+//   sample_queries: -
+//
+// Generated from Microsoft Learn documentation
+// Generated at: 2025-11-24T13:31:40.639431Z
+
+.create-merge table MCVPOperationLogs (
+    // The record size in bytes
+    _BilledSize: real,
+    // Device friendly name.
+    DeviceName: string,
+    // Specifies whether ingesting the data is billable. When _IsBillable is `false` ingestion isn't billed to your Azure account
+    _IsBillable: string,
+    // The general log message.
+    Message: string,
+    // The operation name where the log was created.
+    OperationName: string,
+    // A unique identifier for the resource that the record is associated with
+    _ResourceId: string,
+    // The log severity.
+    SeverityText: string,
+    // The type of agent the event was collected by. For example, `OpsManager` for Windows agent, either direct connect or Operations Manager, `Linux` for all Linux agents, or `Azure` for Azure Diagnostics
+    SourceSystem: string,
+    // An identifier of the request as known by the caller.
+    SpanId: string,
+    // A unique identifier for the subscription that the record is associated with
+    _SubscriptionId: string,
+    // The Log Analytics workspace ID
+    TenantId: string,
+    // Timestamp (in UTC) when the log was created.
+    TimeGenerated: datetime,
+    // An identifier for distributed tracing through a system (W3C TraceContext).
+    TraceId: string,
+    // The name of the table
+    Type: string,
+    // Unique vehicle identifier.
+    VehicleId: string
+)

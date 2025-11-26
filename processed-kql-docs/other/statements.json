@@ -1,0 +1,28 @@
+{
+  "name": "Query statements",
+  "category": "other",
+  "description": "This article lists the types of query statements. A query consists of one or more query statements, delimited by a semicolon, with at least one being a tabular expression statement that generates tabular results.",
+  "syntax": {
+    "pattern": "",
+    "input_type": "",
+    "output_type": ""
+  },
+  "parameters": [],
+  "related_entities": [
+    "let statement",
+    "set statement",
+    "tabular expression statement",
+    "alias statement",
+    "pattern statement",
+    "query parameters statement",
+    "restrict statement"
+  ],
+  "common_patterns": [
+    "A query consists of one or more query statements delimited by semicolons",
+    "At least one query statement must be a tabular expression statement",
+    "User query statements include let and set statements",
+    "Application query statements include alias, pattern, query parameters, and restrict statements"
+  ],
+  "examples": [],
+  "source_file": "statements.md"
+}

@@ -1,0 +1,116 @@
+// Schema for IntuneDevices
+//
+// Description:
+//   Intune devices specialist report.
+//
+// Table Attributes:
+//   resource_types: -
+//   categories: IT & Management Tools
+//   solutions: LogManagement
+//   basic_log: true
+//   ingestion_time_transformation: true
+//   sample_queries: -
+//
+// Generated from Microsoft Learn documentation
+// Generated at: 2025-11-24T13:31:40.630585Z
+
+.create-merge table IntuneDevices (
+    // The AAD Tenant ID
+    AADTenantId: string,
+    // The Android patch level of the device
+    AndroidPatchLevel: string,
+    // The unique ID for the exported report
+    BatchId: string,
+    // The record size in bytes
+    _BilledSize: real,
+    // The category name of the device
+    CategoryName: string,
+    // The compliant state of the device
+    CompliantState: string,
+    // The date and time of the device entry was created
+    CreatedDate: string,
+    // The ID of the device
+    DeviceId: string,
+    // The name of the device
+    DeviceName: string,
+    // The registration state of the device
+    DeviceRegistrationState: string,
+    // The state of the device
+    DeviceState: string,
+    // The Emergency Alert System Identification of the device
+    EasID: string,
+    // String describing whether the device is encrypted
+    EncryptionStatusString: string,
+    // Boolean describing whether the graph device is managed
+    GraphDeviceIsManaged: bool,
+    // The international mobile equipment identifier of the device
+    IMEI: string,
+    // The device grace period end time
+    InGracePeriodUntil: string,
+    // The Intune Account ID
+    IntuneAccountId: string,
+    // Specifies whether ingesting the data is billable. When _IsBillable is `false` ingestion isn't billed to your Azure account
+    _IsBillable: string,
+    // String describing whether the device is jail broken
+    JailBroken: string,
+    // The device join type
+    JoinType: string,
+    // The date and time of last contact
+    LastContact: string,
+    // The authority that the device is managed by
+    ManagedBy: string,
+    // The managed device name
+    ManagedDeviceName: string,
+    // The manufacturer of the device
+    Manufacturer: string,
+    // The mobile equipment identifier of the device
+    MEID: string,
+    // The model of the device
+    Model: string,
+    // The name of the operation
+    OperationName: string,
+    // The operating system of the device
+    OS: string,
+    // The version of the operating system
+    OSVersion: string,
+    // The ownership of the device
+    Ownership: string,
+    // The phone number
+    PhoneNumber: string,
+    // The ID of the primary user
+    PrimaryUser: string,
+    // The AAD Device ID
+    ReferenceId: string,
+    // The result of the operation
+    Result: string,
+    // The serial number of the device
+    SerialNumber: string,
+    // The stock-keeping unit family of the device
+    SkuFamily: string,
+    // The type of agent the event was collected by. For example, `OpsManager` for Windows agent, either direct connect or Operations Manager, `Linux` for all Linux agents, or `Azure` for Azure Diagnostics
+    SourceSystem: string,
+    // Statistics about the export, including the number of records exported per export
+    Stats: dynamic,
+    // The free storage size of the device
+    StorageFree: long,
+    // The total storage size of the device
+    StorageTotal: long,
+    // The subscriber carrier network
+    SubscriberCarrierNetwork: string,
+    // String describing whether the device is supervised
+    SupervisedStatusString: string,
+    // The Log Analytics workspace ID
+    TenantId: string,
+    // Date and time when the report was generated (UTC)
+    TimeGenerated: datetime,
+    // The name of the table
+    Type: string,
+    // The user principal name
+    UPN: string,
+    // The user email address
+    UserEmail: string,
+    // The user name
+    UserName: string,
+    // The WiFi MAC address of the device
+    WifiMacAddress: string
+)

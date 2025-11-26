@@ -1,0 +1,53 @@
+{
+  "name": "geo_line_interpolate_point()",
+  "category": "scalar_function",
+  "description": "Calculates a point at fraction value on a line on Earth.",
+  "syntax": {
+    "pattern": "geo_line_interpolate_point(`lineString`, `fraction`)",
+    "input_type": "dynamic",
+    "output_type": "dynamic"
+  },
+  "parameters": [
+    {
+      "name": "lineString",
+      "type": "dynamic",
+      "required": true,
+      "description": "A LineString in the GeoJSON format."
+    },
+    {
+      "name": "fraction",
+      "type": "real",
+      "required": true,
+      "description": "fraction value should be between 0 (start of the line) and 1 (end of the line).",
+      "constraints": {
+        "min": 0,
+        "max": 1
+      }
+    }
+  ],
+  "related_entities": [
+    "geo_line_densify()",
+    "geo_line_locate_point()"
+  ],
+  "common_patterns": [
+    "The function returns a point coordinate in GeoJSON format",
+    "Input line should not contain more than a single line string",
+    "Coordinates must be valid where longitude is in range [-180, +180] and latitude is in range [-90, +90]",
+    "Edge length must be less than 180 degrees"
+  ],
+  "examples": [
+    {
+      "code": "let line = dynamic({\"type\":\"LineString\",\"coordinates\":[[-73.95796, 40.80042], [-73.97317, 40.764486]]});\nprint point = geo_line_interpolate_point(line, 0.25);"
+    },
+    {
+      "code": "let line = dynamic({\"type\":\"LineString\",\"coordinates\":[[-73.95807266235352,40.800426144169315],[-73.94966125488281,40.79691751000055],[-73.97317886352539,40.764486356930334],[-73.98210525512695,40.76786669510221],[-73.96004676818848,40.7980870753293]]});\nprint point = geo_line_interpolate_point(line, 0.9)\n| project lng = point.coordinates[0]"
+    },
+    {
+      "code": "let line = dynamic({\"type\":\"LineString\",\"coordinates\":[[-73.95807266235352,40.800426144169315],[-73.94966125488281,40.79691751000055],[-73.97317886352539,40.764486356930334],[-73.98210525512695,40.76786669510221],[-73.96004676818848,40.7980870753293]]});\nprint point = geo_line_interpolate_point(line, 0.9)\n| render scatterchart with (kind = map)"
+    },
+    {
+      "code": "print is_bad_line = isnull(geo_line_interpolate_point(dynamic({\"type\":\"LineString\",\"coordinates\":[[1, 1]]}), 0.5))"
+    }
+  ],
+  "source_file": "geo-line-interpolate-point-function.md"
+}

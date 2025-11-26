@@ -1,0 +1,28 @@
+{
+  "name": "loggamma()",
+  "category": "scalar_function",
+  "description": "Computes log of the absolute value of the gamma function.",
+  "syntax": {
+    "pattern": "loggamma(`number`)",
+    "input_type": "real",
+    "output_type": "real"
+  },
+  "parameters": [
+    {
+      "name": "number",
+      "type": "real",
+      "required": true,
+      "description": "The number for which to calculate the gamma."
+    }
+  ],
+  "related_entities": [
+    "gamma()"
+  ],
+  "common_patterns": [],
+  "examples": [
+    {
+      "code": "print result=loggamma(5)"
+    }
+  ],
+  "source_file": "loggamma-function.md"
+}

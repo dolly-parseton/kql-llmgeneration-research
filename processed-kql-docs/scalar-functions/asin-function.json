@@ -1,0 +1,32 @@
+{
+  "name": "asin()",
+  "category": "scalar_function",
+  "description": "Calculates the angle whose sine is the specified number, or the arc sine. This is the inverse operation of sin().",
+  "syntax": {
+    "pattern": "asin(`x`)",
+    "input_type": "real",
+    "output_type": "real"
+  },
+  "parameters": [
+    {
+      "name": "x",
+      "type": "real",
+      "required": true,
+      "description": "A real number in range [-1, 1] used to calculate the arc sine.",
+      "constraints": {
+        "min": -1,
+        "max": 1
+      }
+    }
+  ],
+  "related_entities": [
+    "sin()"
+  ],
+  "common_patterns": [],
+  "examples": [
+    {
+      "code": "asin(0.5)"
+    }
+  ],
+  "source_file": "asin-function.md"
+}

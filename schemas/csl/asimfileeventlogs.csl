@@ -1,0 +1,274 @@
+// Schema for ASimFileEventLogs
+//
+// Description:
+//   The Advanced Security Information Model (ASIM) File Event normalization schema describes file activity such as creating, modifying, or deleting files or documents.
+//
+// Table Attributes:
+//   resource_types: microsoft.securityinsights/asimtables
+//   categories: Security
+//   solutions: SecurityInsights
+//   basic_log: true
+//   ingestion_time_transformation: true
+//   sample_queries: -
+//
+// Generated from Microsoft Learn documentation
+// Generated at: 2025-11-24T13:31:40.562060Z
+
+.create-merge table ASimFileEventLogs (
+    // The command line used to run the acting process.
+    ActingProcessCommandLine: string,
+    // A generated unique identifier (GUID) of the acting process.
+    ActingProcessGuid: string,
+    // The process ID (PID) of the acting process.
+    ActingProcessId: string,
+    // The name of the acting process.
+    ActingProcessName: string,
+    // The original actor user type as provided by the reporting device.
+    ActorOriginalUserType: string,
+    // The scope, such as Azure AD tenant, in which ActorUserId and ActorUsername are defined.
+    ActorScope: string,
+    // The scope ID, such as Azure AD Directory ID, in which ActorUserId and ActorUsername are defined.
+    ActorScopeId: string,
+    // The unique ID of the login session of the Actor.
+    ActorSessionId: string,
+    // The Azure Active Directory ID of the actor.
+    ActorUserAadId: string,
+    // A machine-readable, alphanumeric, unique representation of the actor.
+    ActorUserId: string,
+    // The type of the ID stored in the ActorUserId field.
+    ActorUserIdType: string,
+    // The Actor username, including domain information when available.
+    ActorUsername: string,
+    // Specifies the type of the user name stored in the ActorUsername field.
+    ActorUsernameType: string,
+    // The Windows user ID (SIDs) of the actor.
+    ActorUserSid: string,
+    // The type of actor.
+    ActorUserType: string,
+    // Additional information, represented using key/value pairs provided by the source which do not map to ASim.
+    AdditionalFields: dynamic,
+    // The record size in bytes
+    _BilledSize: real,
+    // The action taken on the web session.
+    DvcAction: string,
+    // A descriptive text associated with the device.
+    DvcDescription: string,
+    // The domain of the device reporting the event.
+    DvcDomain: string,
+    // The type of DvcDomain. Valid values include 'Windows' and 'FQDN'.
+    DvcDomainType: string,
+    // The hostname of the device on which the event occurred or which reported the event.
+    DvcFQDN: string,
+    // The hostname of the device reporting the event.
+    DvcHostname: string,
+    // The unique ID of the device on which the event occurred or which reported the event.
+    DvcId: string,
+    // The type of DvcId.
+    DvcIdType: string,
+    // The original DvcAction as provided by the reporting device.
+    DvcInterface: string,
+    // The IP address of the device reporting the event.
+    DvcIpAddr: string,
+    // The MAC address of the device on which the event occurred or which reported the event.
+    DvcMacAddr: string,
+    // The original DvcAction as provided by the reporting device.
+    DvcOriginalAction: string,
+    // The operating system running on the device on which the event occurred or which reported the event.
+    DvcOs: string,
+    // The version of the operating system on the device on which the event occurred or which reported the event.
+    DvcOsVersion: string,
+    // The cloud platform scope the device belongs to. DvcScope map to a subscription name on Azure and to an account ID on AWS.
+    DvcScope: string,
+    // The cloud platform scope ID the device belongs to. DvcScopeId map to a subscription ID on Azure and to an account ID on AWS.
+    DvcScopeId: string,
+    // The network on which the event occurred or which reported the event, depending on the schema.
+    DvcZone: string,
+    // This value is used when the source supports aggregation, and a single record may represent multiple events.
+    EventCount: int,
+    // The time in which the event ended. If the source supports aggregation and the record represents multiple events, the time that the last event was generated. If not provided by the source record, this field aliases the TimeGenerated field.
+    EventEndTime: datetime,
+    // A general message or description.
+    EventMessage: string,
+    // The original result details provided by the source. This value is used to derive EventResultDetails, which should have only one of the values documented for each schema.
+    EventOriginalResultDetails: string,
+    // The original severity as provided by the reporting device. This value is used to derive EventSeverity.
+    EventOriginalSeverity: string,
+    // The original event subtype or ID, if provided by the source. For example, this field will be used to store the original Windows logon type. This value is used to derive EventSubType, which should have only one of the values documented for each schema.
+    EventOriginalSubType: string,
+    // The original event type or ID, if provided by the source.
+    EventOriginalType: string,
+    // A unique ID of the original record, if provided by the source.
+    EventOriginalUid: string,
+    // The owner of the event, which is usually the department or subsidiary in which it was generated.
+    EventOwner: string,
+    // The product generating the event.
+    EventProduct: string,
+    // The version of the product generating the event.
+    EventProductVersion: string,
+    // A URL provided in the event for a resource that provides more information about the event.
+    EventReportUrl: string,
+    // The outcome of the event, represented by one of the following values: Success, Partial, Failure, NA (Not Applicable). The value may not be provided directly by the sources, in which case it is derived from other event fields, for example, the EventResultDetails field.
+    EventResult: string,
+    // The HTTP status code.
+    EventResultDetails: string,
+    // The schema the event is normalized to. Each schema documents its schema name.
+    EventSchema: string,
+    // The version of the schema.
+    EventSchemaVersion: string,
+    // The severity of the event. Valid values are: Informational, Low, Medium, or High.
+    EventSeverity: string,
+    // The time in which the event started. If the source supports aggregation and the record represents multiple events, the time that the first event was generated. If not provided by the source record, this field aliases the TimeGenerated field.
+    EventStartTime: datetime,
+    // Additional description of the event type, if applicable.
+    EventSubType: string,
+    // The operation reported by the record.
+    EventType: string,
+    // The vendor of the product generating the event.
+    EventVendor: string,
+    // The type of hash stored in the Hash alias field.
+    HashType: string,
+    // When the operation is initiated using HTTP or HTTPS, the HTTP user agent header.
+    HttpUserAgent: string,
+    // Specifies whether ingesting the data is billable. When _IsBillable is `false` ingestion isn't billed to your Azure account
+    _IsBillable: string,
+    // When the operation is initiated by a remote system, the application layer protocol used by the connection or session.
+    NetworkApplicationProtocol: string,
+    // A unique identifier for the resource that the record is associated with
+    _ResourceId: string,
+    // The name or ID of the rule by associated with the inspection results.
+    RuleName: string,
+    // The number of the rule associated with the inspection results.
+    RuleNumber: int,
+    // The type of agent the event was collected by. For example, `OpsManager` for Windows agent, either direct connect or Operations Manager, `Linux` for all Linux agents, or `Azure` for Azure Diagnostics
+    SourceSystem: string,
+    // A descriptive text associated with the device.
+    SrcDescription: string,
+    // The type of the source device.
+    SrcDeviceType: string,
+    // The domain of the source device.
+    SrcDomain: string,
+    // The type of SrcDomain.
+    SrcDomainType: string,
+    // The ID of the source device.
+    SrcDvcId: string,
+    // The type of SrcDvcId.
+    SrcDvcIdType: string,
+    // The cloud platform scope the device belongs to.
+    SrcDvcScope: string,
+    // The cloud platform scope ID the device belongs to.
+    SrcDvcScopeId: string,
+    // The time at which the source file was created.
+    SrcFileCreationTime: datetime,
+    // The source file folder or location.
+    SrcFileDirectory: string,
+    // The source file extension.
+    SrcFileExtension: string,
+    // The MD5 hash of the source file.
+    SrcFileMD5: string,
+    // The Mime or Media type of the source file.
+    SrcFileMimeType: string,
+    // The name of the source file, without a path or a location, but with an extension if relevant.
+    SrcFileName: string,
+    // The full, normalized path of the source file, including the folder or location, the file name, and the extension.
+    SrcFilePath: string,
+    // The type of SrcFilePath.
+    SrcFilePathType: string,
+    // The SHA-1 hash of the source file.
+    SrcFileSHA1: string,
+    // The SHA-256 hash of the source file.
+    SrcFileSHA256: string,
+    // The SHA-512 hash of the source file.
+    SrcFileSHA512: string,
+    // The size of the source file in bytes.
+    SrcFileSize: long,
+    // The source device hostname, including domain information when available.
+    SrcFQDN: string,
+    // The city associated with the source IP address.
+    SrcGeoCity: string,
+    // The country associated with the source IP address.
+    SrcGeoCountry: string,
+    // The latitude of the geographical coordinate associated with the source IP address.
+    SrcGeoLatitude: real,
+    // The longitude of the geographical coordinate associated with the source IP address.
+    SrcGeoLongitude: real,
+    // The region within a country associated with the source IP address.
+    SrcGeoRegion: string,
+    // The source device hostname, excluding domain information. If no device name is available, store the relevant IP address in this field.
+    SrcHostname: string,
+    // When the operation is initiated by a remote system, the IP address of this system.
+    SrcIpAddr: string,
+    // The MAC address of the source device.
+    SrcMacAddr: string,
+    // The risk level associated with the source. As reported by the reporting device or enriched.
+    SrcOriginalRiskLevel: string,
+    // When the operation is initiated by a remote system, the port number from which the connection was initiated.
+    SrcPortNumber: int,
+    // The risk level associated with the source.
+    SrcRiskLevel: int,
+    // A unique identifier for the subscription that the record is associated with
+    _SubscriptionId: string,
+    // The ID of the destination application, as reported by the reporting device.
+    TargetAppId: string,
+    // The name of the destination application.
+    TargetAppName: string,
+    // The type of the destination application.
+    TargetAppType: string,
+    // The time at which the target file was created.
+    TargetFileCreationTime: datetime,
+    // The target file folder or location.
+    TargetFileDirectory: string,
+    // The target file extension.
+    TargetFileExtension: string,
+    // The MD5 hash of the target file.
+    TargetFileMD5: string,
+    // The Mime or Media type of the target file.
+    TargetFileMimeType: string,
+    // The name of the target file, without a path or a location, but with an extension if relevant.
+    TargetFileName: string,
+    // The full, normalized path of the target file, including the folder or location, the file name, and the extension.
+    TargetFilePath: string,
+    // The type of TargetFilePath.
+    TargetFilePathType: string,
+    // The SHA-1 hash of the target file.
+    TargetFileSHA1: string,
+    // The SHA-256 hash of the target file.
+    TargetFileSHA256: string,
+    // The SHA-512 hash of the source file.
+    TargetFileSHA512: string,
+    // The size of the target file in bytes.
+    TargetFileSize: long,
+    // The target application type as reported by the reporting device.
+    TargetOriginalAppType: string,
+    // When the operation is initiated using HTTP or HTTPS, the URL used.
+    TargetUrl: string,
+    // The Log Analytics workspace ID
+    TenantId: string,
+    // The category of the threat or malware identified in the file activity.
+    ThreatCategory: string,
+    // The confidence level of the threat identified, normalized to a value between 0 and a 100.
+    ThreatConfidence: int,
+    // The field for which a threat was identified. The value is either SrcFilePath or DstFilePath.
+    ThreatField: string,
+    // A file path for which a threat was identified. The field ThreatField contains the name of the field ThreatFilePath represents.
+    ThreatFilePath: string,
+    // The first time the IP address or domain were identified as a threat.
+    ThreatFirstReportedTime: datetime,
+    // The ID of the threat or malware identified in the file activity.
+    ThreatId: string,
+    // True ID the threat identified is considered an active threat.
+    ThreatIsActive: bool,
+    // The last time the IP address or domain were identified as a threat.
+    ThreatLastReportedTime: datetime,
+    // The name of the threat or malware identified in the file activity.
+    ThreatName: string,
+    // The original confidence level of the threat identified, as reported by the reporting device.
+    ThreatOriginalConfidence: string,
+    // The risk level as reported by the reporting device.
+    ThreatOriginalRiskLevel: string,
+    // The risk level associated with the identified threat. The level should be a number between 0 and 100.
+    ThreatRiskLevel: int,
+    // The timestamp reflecting the time in which the event was generated.
+    TimeGenerated: datetime,
+    // The name of the table
+    Type: string
+)

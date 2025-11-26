@@ -1,0 +1,68 @@
+// Schema for SynapseIntegrationPipelineRuns
+//
+// Description:
+//   Logs for Synapse integration pipeline runs.
+//
+// Table Attributes:
+//   resource_types: microsoft.synapse/workspaces
+//   categories: Azure Resources
+//   solutions: LogManagement
+//   basic_log: false
+//   ingestion_time_transformation: true
+//   sample_queries: -
+//
+// Generated from Microsoft Learn documentation
+// Generated at: 2025-11-24T13:31:40.687485Z
+
+.create-merge table SynapseIntegrationPipelineRuns (
+    // The annotation details of the log record.
+    Annotations: dynamic,
+    // The record size in bytes
+    _BilledSize: real,
+    // The category of the log.
+    Category: string,
+    // The correlationId for the log record.
+    CorrelationId: string,
+    // The end time (UTC) for the pipelien run.
+    End: datetime,
+    // Specifies whether ingesting the data is billable. When _IsBillable is `false` ingestion isn't billed to your Azure account
+    _IsBillable: string,
+    // The log type info level of the record.
+    Level: string,
+    // The location of the resource in the cloud where this log is originated.
+    Location: string,
+    // The operation associated with log record.
+    OperationName: string,
+    // The parameter details of the pipeline run.
+    Parameters: dynamic,
+    // The name of the pipeline flow.
+    PipelineName: string,
+    // The tenantId details of the pipeline run.
+    PipelineTenantId: string,
+    // The predecessors information of the pipeline log.
+    Predecessors: dynamic,
+    // A unique identifier for the resource that the record is associated with
+    _ResourceId: string,
+    // The run id of the pipeline job.
+    RunId: string,
+    // The type of agent the event was collected by. For example, `OpsManager` for Windows agent, either direct connect or Operations Manager, `Linux` for all Linux agents, or `Azure` for Azure Diagnostics
+    SourceSystem: string,
+    // The start time (UTC) of the pipeline run.
+    Start: datetime,
+    // The Status of the SQL requests.
+    Status: string,
+    // A unique identifier for the subscription that the record is associated with
+    _SubscriptionId: string,
+    // The system parameter details of the pipeline run.
+    SystemParameters: dynamic,
+    // The associated tags of the log record.
+    Tags: dynamic,
+    // The Log Analytics workspace ID
+    TenantId: string,
+    // The timestamp (UTC) of when the log was generated.
+    TimeGenerated: datetime,
+    // The type of the pipeline run.
+    Type: string,
+    // The user properties of the log record.
+    UserProperties: dynamic
+)

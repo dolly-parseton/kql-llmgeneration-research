@@ -1,0 +1,57 @@
+{
+  "name": "in~ operator",
+  "category": "tabular_operator",
+  "description": "Filters a record set for data with a case-insensitive string.",
+  "syntax": {
+    "pattern": "{T} | where {col} in~ ({expression}, ...)",
+    "input_type": "table",
+    "output_type": "table"
+  },
+  "parameters": [
+    {
+      "name": "T",
+      "type": "string",
+      "required": true,
+      "description": "The tabular input to filter."
+    },
+    {
+      "name": "col",
+      "type": "string",
+      "required": true,
+      "description": "The column by which to filter."
+    },
+    {
+      "name": "expression",
+      "type": "varies",
+      "required": true,
+      "description": "An expression that specifies the values for which to search. Each expression can be a scalar value or a tabular expression that produces a set of values. If a tabular expression has multiple columns, the first column is used. The search will consider up to 1,000,000 distinct values."
+    }
+  ],
+  "related_entities": [
+    "in operator",
+    "let statement"
+  ],
+  "common_patterns": [
+    "Use with comma-separated list of scalar values",
+    "Use with dynamic array",
+    "Use with tabular expression"
+  ],
+  "examples": [
+    {
+      "code": "StormEvents \n| where State in~ (\"FLORIDA\", \"georgia\", \"NEW YORK\") \n| count"
+    },
+    {
+      "code": "StormEvents \n| where State in~ (dynamic([\"FLORIDA\", \"georgia\", \"NEW YORK\"])) \n| count"
+    },
+    {
+      "code": "let states = dynamic([\"FLORIDA\", \"georgia\", \"NEW YORK\"]);\nStormEvents \n| where State has_any (states)\n| summarize count() by State"
+    },
+    {
+      "code": "StormEvents \n| where State in~ (PopulationData | where Population > 5000000 | project State)\n| summarize count() by State"
+    },
+    {
+      "code": "let large_states = PopulationData | where Population > 5000000 | project State;\nStormEvents \n| where State in~ (large_states)\n| summarize count() by State"
+    }
+  ],
+  "source_file": "in-operator.md"
+}

@@ -1,0 +1,358 @@
+{
+  "$comment": "Semantic schema for AuditLogs - Azure Active Directory audit events",
+  "table": "AuditLogs",
+  "csl_schema": "csl/auditlogs.csl",
+  "description": "Audit log for Azure Active Directory. Includes system activity information about user and group management, managed applications, and directory activities.",
+
+  "temporal": {
+    "primary_timestamp": "TimeGenerated",
+    "normalization_required": false,
+    "description": "When the record was created (UTC)"
+  },
+
+  "dimensions": [
+    {
+      "column": "Identity",
+      "type": "string",
+      "pattern": "string",
+      "cardinality": "high",
+      "role": "primary_identity",
+      "description": "Identity from the token that was presented when the request was made (user account, system account, or service principal)"
+    },
+    {
+      "column": "AADTenantId",
+      "type": "string",
+      "pattern": "guid",
+      "cardinality": "low",
+      "role": "category",
+      "description": "ID of the Azure AD tenant"
+    },
+    {
+      "column": "OperationName",
+      "type": "string",
+      "pattern": "string",
+      "cardinality": "medium",
+      "role": "category",
+      "description": "Name of the operation performed"
+    },
+    {
+      "column": "ActivityDisplayName",
+      "type": "string",
+      "pattern": "string",
+      "cardinality": "medium",
+      "role": "category",
+      "description": "Activity name or operation name (e.g., Create User, Add member to group)"
+    },
+    {
+      "column": "Category",
+      "type": "string",
+      "pattern": "string",
+      "cardinality": "low",
+      "role": "category",
+      "description": "Category of the audit activity (currently 'Audit' is the only supported value)"
+    },
+    {
+      "column": "LoggedByService",
+      "type": "string",
+      "pattern": "string",
+      "cardinality": "low",
+      "role": "category",
+      "description": "Service that initiated the activity (e.g., Core Directory, B2C, PIM, Microsoft Identity Manager)"
+    },
+    {
+      "column": "AADOperationType",
+      "type": "string",
+      "pattern": "string",
+      "cardinality": "low",
+      "role": "category",
+      "description": "Type of the operation: Add, Update, Delete, or Other"
+    },
+    {
+      "column": "CorrelationId",
+      "type": "string",
+      "pattern": "guid",
+      "cardinality": "high",
+      "role": "category",
+      "description": "Optional GUID to correlate client-side operations with server-side operations"
+    },
+    {
+      "column": "Id",
+      "type": "string",
+      "pattern": "guid",
+      "cardinality": "high",
+      "role": "primary_identity",
+      "description": "GUID that uniquely identifies the activity"
+    }
+  ],
+
+  "semantic_values": {
+    "Result": {
+      "column": "Result",
+      "value_type": "categorical",
+      "known_values": {
+        "success": {"meaning": "Operation completed successfully", "category": "success"},
+        "failure": {"meaning": "Operation failed", "category": "failure"},
+        "timeout": {"meaning": "Operation timed out", "category": "failure"},
+        "unknownFutureValue": {"meaning": "Unknown future value (for forward compatibility)", "category": "unknown"}
+      },
+      "success_condition": "Result =~ 'success'",
+      "failure_condition": "Result =~ 'failure' or Result =~ 'timeout'",
+      "extensible": true,
+      "extensibility_note": "Microsoft may add additional result values in future versions"
+    },
+    "ResultType": {
+      "column": "ResultType",
+      "value_type": "categorical",
+      "known_values": {
+        "Success": {"meaning": "Operation succeeded", "category": "success"},
+        "Failure": {"meaning": "Operation failed", "category": "failure"}
+      },
+      "success_condition": "ResultType =~ 'Success'",
+      "failure_condition": "ResultType =~ 'Failure'",
+      "extensible": false
+    },
+    "AADOperationType": {
+      "column": "AADOperationType",
+      "value_type": "categorical",
+      "known_values": {
+        "Add": {"meaning": "Resource was created", "category": "create"},
+        "Update": {"meaning": "Resource was modified", "category": "modify"},
+        "Delete": {"meaning": "Resource was removed", "category": "delete"},
+        "Other": {"meaning": "Other operation type", "category": "other"}
+      },
+      "extensible": false
+    },
+    "Level": {
+      "column": "Level",
+      "value_type": "categorical",
+      "known_values": {
+        "Informational": {"meaning": "Informational message", "category": "info"}
+      },
+      "extensible": true,
+      "extensibility_note": "Currently always 'Informational' but may expand in future"
+    },
+    "LoggedByService": {
+      "column": "LoggedByService",
+      "value_type": "categorical",
+      "known_values": {
+        "Core Directory": {"meaning": "Core Azure AD directory service", "category": "core"},
+        "Self-service Password Management": {"meaning": "Password reset/change service", "category": "identity"},
+        "B2C": {"meaning": "Azure AD B2C tenant operations", "category": "b2c"},
+        "Invited Users": {"meaning": "Guest user invitation service", "category": "guest"},
+        "Microsoft Identity Manager": {"meaning": "MIM sync operations", "category": "identity"},
+        "Privileged Identity Management": {"meaning": "PIM role activation/management", "category": "pim"},
+        "PIM": {"meaning": "PIM role activation/management (alternate)", "category": "pim"},
+        "Account Provisioning": {"meaning": "Automated account provisioning", "category": "provisioning"},
+        "Application Management": {"meaning": "App registration/management", "category": "apps"},
+        "Authentication Methods": {"meaning": "MFA/auth method registration", "category": "auth"},
+        "Entitlement Management": {"meaning": "Access packages and reviews", "category": "governance"}
+      },
+      "extensible": true,
+      "extensibility_note": "Microsoft adds new services over time"
+    },
+    "Category": {
+      "column": "Category",
+      "value_type": "categorical",
+      "known_values": {
+        "UserManagement": {"meaning": "User lifecycle operations", "category": "user"},
+        "GroupManagement": {"meaning": "Group lifecycle operations", "category": "group"},
+        "ApplicationManagement": {"meaning": "Application operations", "category": "app"},
+        "DirectoryManagement": {"meaning": "Directory-level operations", "category": "directory"},
+        "RoleManagement": {"meaning": "Role assignment operations", "category": "role"},
+        "Policy": {"meaning": "Policy configuration changes", "category": "policy"},
+        "DeviceManagement": {"meaning": "Device operations", "category": "device"},
+        "KeyManagement": {"meaning": "Key/certificate operations", "category": "key"},
+        "ResourceManagement": {"meaning": "Resource operations", "category": "resource"},
+        "Authentication": {"meaning": "Authentication events", "category": "auth"},
+        "Authorization": {"meaning": "Authorization events", "category": "authz"},
+        "Other": {"meaning": "Uncategorized operations", "category": "other"}
+      },
+      "extensible": true,
+      "extensibility_note": "Categories may expand with new Azure AD features"
+    }
+  },
+
+  "semantic_concepts": {
+    "operation_failure": {
+      "description": "Any failed audit operation",
+      "filter": "Result =~ 'failure' or ResultType =~ 'Failure'"
+    },
+    "operation_success": {
+      "description": "Any successful audit operation",
+      "filter": "Result =~ 'success' or ResultType =~ 'Success'"
+    },
+    "user_management": {
+      "description": "User creation, modification, or deletion",
+      "filter": "OperationName has 'user' or ActivityDisplayName has 'user'"
+    },
+    "group_management": {
+      "description": "Group creation, modification, or membership changes",
+      "filter": "OperationName has 'group' or ActivityDisplayName has 'group'"
+    },
+    "group_membership_change": {
+      "description": "Adding or removing members from groups",
+      "filter": "OperationName == 'Add member to group' or OperationName == 'Remove member from group'"
+    },
+    "application_management": {
+      "description": "Application registration or configuration changes",
+      "filter": "Category =~ 'ApplicationManagement' or OperationName has 'application'"
+    },
+    "application_consent": {
+      "description": "User or admin consent to applications",
+      "filter": "OperationName has 'Consent to application'"
+    },
+    "application_ownership_change": {
+      "description": "Changes to application or service principal owners",
+      "filter": "OperationName =~ 'Add owner to application' or OperationName =~ 'Add owner to service principal'"
+    },
+    "password_change": {
+      "description": "Password reset or change operations",
+      "filter": "OperationName has 'password'"
+    },
+    "security_info_registration": {
+      "description": "Registration of security information (MFA, TAP, etc.)",
+      "filter": "OperationName has 'security info' or OperationName has 'registered security'"
+    },
+    "pim_activity": {
+      "description": "Privileged Identity Management activities",
+      "filter": "LoggedByService =~ 'Privileged Identity Management' or LoggedByService =~ 'PIM'"
+    },
+    "directory_role_change": {
+      "description": "Changes to directory role assignments",
+      "filter": "OperationName has 'role' and (OperationName has 'Add' or OperationName has 'Remove')"
+    },
+    "resource_creation": {
+      "description": "New resource created in the directory",
+      "filter": "AADOperationType == 'Add'"
+    },
+    "resource_modification": {
+      "description": "Existing resource modified in the directory",
+      "filter": "AADOperationType == 'Update'"
+    },
+    "resource_deletion": {
+      "description": "Resource removed from the directory",
+      "filter": "AADOperationType == 'Delete'"
+    },
+    "risky_consent": {
+      "description": "Application consent blocked due to risk assessment",
+      "filter": "OperationName has 'Consent to application' and Result =~ 'failure'"
+    },
+    "service_principal_activity": {
+      "description": "Activity initiated by a service principal (not a user)",
+      "filter": "isnotempty(InitiatedBy.app)"
+    },
+    "user_initiated_activity": {
+      "description": "Activity initiated by a user account",
+      "filter": "isnotempty(InitiatedBy.user)"
+    }
+  },
+
+  "column_groups": {
+    "activity": [
+      "OperationName",
+      "ActivityDisplayName",
+      "Category",
+      "AADOperationType",
+      "LoggedByService"
+    ],
+    "result": [
+      "Result",
+      "ResultType",
+      "ResultDescription",
+      "ResultReason"
+    ],
+    "identity": [
+      "Identity",
+      "InitiatedBy"
+    ],
+    "target": [
+      "TargetResources"
+    ],
+    "context": [
+      "CorrelationId",
+      "Id",
+      "AdditionalDetails"
+    ],
+    "resource": [
+      "Resource",
+      "ResourceGroup",
+      "ResourceId",
+      "ResourceProvider"
+    ],
+    "temporal": [
+      "TimeGenerated",
+      "ActivityDateTime"
+    ]
+  },
+
+  "dynamic_columns": {
+    "InitiatedBy": {
+      "type": "dynamic",
+      "common_fields": [
+        "user.userPrincipalName",
+        "user.id",
+        "user.ipAddress",
+        "user.displayName",
+        "app.displayName",
+        "app.servicePrincipalId",
+        "app.appId"
+      ],
+      "description": "User or app that initiated the activity. Contains nested 'user' or 'app' object with identity details."
+    },
+    "TargetResources": {
+      "type": "dynamic",
+      "common_fields": [
+        "[0].displayName",
+        "[0].id",
+        "[0].type",
+        "[0].userPrincipalName",
+        "[0].modifiedProperties",
+        "[0].modifiedProperties[*].displayName",
+        "[0].modifiedProperties[*].oldValue",
+        "[0].modifiedProperties[*].newValue"
+      ],
+      "description": "Array of target resources that were changed. Contains type (User, Device, Directory, App, Role, Group, Policy, Other), displayName, id, and modifiedProperties array."
+    },
+    "AdditionalDetails": {
+      "type": "dynamic",
+      "common_fields": [
+        "[*].key",
+        "[*].value",
+        "[0].key",
+        "[0].value",
+        "[1].key",
+        "[1].value"
+      ],
+      "description": "Array of key-value pairs with additional activity details (e.g., User-Agent, AppId)"
+    }
+  },
+
+  "notes": {
+    "result_vs_resulttype": "Both Result and ResultType indicate operation outcome. Result uses lowercase values (success, failure, timeout), while ResultType uses title case (Success, Failure). Queries should use case-insensitive comparison (=~).",
+    "initiatedby_structure": "InitiatedBy contains either a 'user' or 'app' nested object depending on whether a user or service principal performed the action. Always check both paths when extracting initiator identity.",
+    "targetresources_array": "TargetResources is an array even for single targets. Always access as TargetResources[0] for the primary target. The type field indicates the resource type (User, Device, Directory, App, Role, Group, Policy, Other).",
+    "modifiedproperties_parsing": "The modifiedProperties within TargetResources contains oldValue and newValue as JSON strings that often require parse_json() for proper extraction.",
+    "common_operations": "Common OperationName values include: 'Add member to group', 'Add owner to application', 'Consent to application', 'Add user', 'Update user', 'Delete user', 'Admin registered security info'"
+  },
+
+  "metadata": {
+    "version": "1.0.0",
+    "created": "2025-11-24",
+    "last_updated": "2025-11-24",
+    "sources": [
+      "schemas/csl/auditlogs.csl",
+      "microsoft-docs/azure-monitor-docs/articles/azure-monitor/reference/tables/auditlogs.md",
+      "identified-queries/analytics_rules/Azure-Sentinel/Detections/AuditLogs/",
+      "identified-queries/kql_queries/Sentinel-Queries/Azure AD Abuse Detection/",
+      "Microsoft Entra audit logs documentation"
+    ],
+    "coverage": {
+      "total_columns": 27,
+      "documented_dimensions": 9,
+      "semantic_values": 4,
+      "semantic_concepts": 17,
+      "column_groups": 7,
+      "dynamic_columns": 3
+    }
+  }
+}

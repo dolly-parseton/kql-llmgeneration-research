@@ -1,0 +1,31 @@
+{
+  "name": "totimespan()",
+  "category": "scalar_function",
+  "description": "Converts the input to a timespan scalar value.",
+  "syntax": {
+    "pattern": "totimespan(`*value*`)",
+    "input_type": "string",
+    "output_type": "timespan"
+  },
+  "parameters": [
+    {
+      "name": "value",
+      "type": "string",
+      "required": true,
+      "description": "The value to convert to a timespan."
+    }
+  ],
+  "related_entities": [
+    "make-timespan function"
+  ],
+  "common_patterns": [
+    "Converts string representations of time spans to timespan data type",
+    "Deprecated alias: totime()"
+  ],
+  "examples": [
+    {
+      "code": "let value=5;\nprint minsStr=totimespan(\"0.00:03:00\"), days=totimespan(4d), hour=totimespan(value * 1h), \n      mins=totimespan(value * 2m), seconds=totimespan(5 * 4s), timespanMin=timespan(25min)"
+    }
+  ],
+  "source_file": "totimespan-function.md"
+}

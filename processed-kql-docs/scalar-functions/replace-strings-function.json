@@ -1,0 +1,56 @@
+{
+  "name": "replace_strings()",
+  "category": "scalar_function",
+  "description": "Replaces all strings matches with specified strings. To replace an individual string, see replace_string().",
+  "syntax": {
+    "pattern": "replace_strings(`text`, `lookups`, `rewrites`)",
+    "input_type": "string",
+    "output_type": "string"
+  },
+  "parameters": [
+    {
+      "name": "text",
+      "type": "string",
+      "required": true,
+      "description": "The source string."
+    },
+    {
+      "name": "lookups",
+      "type": "dynamic",
+      "required": true,
+      "description": "The array that includes lookup strings. Array element that isn't a string is ignored."
+    },
+    {
+      "name": "rewrites",
+      "type": "dynamic",
+      "required": true,
+      "description": "The array that includes rewrites. Array element that isn't a string is ignored (no replacement made)."
+    }
+  ],
+  "related_entities": [
+    "replace_string()",
+    "replace_regex()",
+    "translate()"
+  ],
+  "common_patterns": [
+    "Replaces all strings matches with specified strings",
+    "Matches don't overlap",
+    "The order of match elements matters: the earlier match takes the precedence",
+    "Array element that isn't a string is ignored"
+  ],
+  "examples": [
+    {
+      "code": "print Message=\"A magic trick can turn a cat into a dog\"\n| extend Outcome = replace_strings(\n        Message,\n        dynamic(['cat', 'dog']), // Lookup strings\n        dynamic(['dog', 'pigeon']) // Replacements\n        )"
+    },
+    {
+      "code": "print Message=\"A magic trick can turn a cat into a dog\"\n| extend Outcome = replace_strings(\n        Message,\n        dynamic(['turn', ' into a dog']), // Lookup strings\n        dynamic(['disappear', '']) // Replacements\n        )"
+    },
+    {
+      "code": " print Message=\"This is an example of using replace_strings()\"\n| extend Outcome1 = replace_strings(\n        Message,\n        dynamic(['This', 'is']), // Lookup strings\n        dynamic(['This', 'was']) // Replacements\n        ),\n        Outcome2 = replace_strings(\n        Message,\n        dynamic(['is', 'This']), // Lookup strings\n        dynamic(['was', 'This']) // Replacements\n        )"
+    },
+    {
+      "code": " print Message=\"This is an example of using replace_strings()\"\n| extend Outcome = replace_strings(\n        Message,\n        dynamic(['This', 'is']), // Lookup strings\n        dynamic([12345, 'was']) // Replacements\n        )"
+    }
+  ],
+  "source_file": "replace-strings-function.md"
+}

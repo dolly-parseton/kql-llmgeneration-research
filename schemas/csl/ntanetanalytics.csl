@@ -1,0 +1,194 @@
+// Schema for NTANetAnalytics
+//
+// Description:
+//   Traffic Analytics records for Flowlog enriched data.
+//
+// Table Attributes:
+//   resource_types: -
+//   categories: Network
+//   solutions: LogManagement
+//   basic_log: false
+//   ingestion_time_transformation: true
+//   sample_queries: -
+//
+// Generated from Microsoft Learn documentation
+// Generated at: 2025-11-24T13:31:40.662832Z
+
+.create-merge table NTANetAnalytics (
+    // Access control list group refers to the network security group associated with the network security group rule name (or) the network group associated with the security admin configuration which allowed or denied the connection.
+    AclGroup: string,
+    // Access control list rule refers to the network security group rule name or the security admin rule name which allowed or denied the connection.
+    AclRule: string,
+    // Count of inbound flows that were allowed. This represents the number of flows that shared the same four-tuple inbound to the network interface at which the flow was captured.
+    AllowedInFlows: long,
+    // Count of outbound flows that were allowed(Outbound to the network interface at which the flow was captured).
+    AllowedOutFlows: long,
+    // Azure region locations.
+    AzureRegion: string,
+    // The record size in bytes
+    _BilledSize: real,
+    // Represents bytes sent from the destination to the source of the flow.
+    BytesDestToSrc: long,
+    // Represents bytes sent from the source to the destination of the flow.
+    BytesSrcToDest: long,
+    // This is populated with non-zero value when a flow gets a Completed event.
+    CompletedFlows: long,
+    // Space separated list of virtual network names.
+    ConnectingVnets: string,
+    // Connection Name.
+    ConnectionName: string,
+    // Type of the connection. Possible values are VNetPeering, VpnGateway, and ExpressRoute.
+    ConnectionType: string,
+    // Two letter country code (ISO 3166-1 alpha-2).
+    Country: string,
+    // Count of inbound flows that were denied(Inbound to the network interface at which the flow was captured).
+    DeniedInFlows: long,
+    // Count of outbound flows that were denied(Outbound to the network interface at which the flow was captured).
+    DeniedOutFlows: long,
+    // Application gateway associated with the destination IP in the flow.
+    DestApplicationGateway: string,
+    // Cloud associated with the source IP in the flow. Possible values can be Public, Mooncake and Fairfax.
+    DestCloud: string,
+    // Environment associated with the destination IP in the flow. Possible values can be Prod and NonProd.
+    DestEnvironment: string,
+    // Express route circuit associated with the destination IP in the flow.
+    DestExpressRouteCircuit: string,
+    // Destination IP address.
+    DestIp: string,
+    // Load balancer associated with the destination IP in the flow.
+    DestLoadBalancer: string,
+    // Local network gateway associated with the destination IP in the flow.
+    DestLocalNetworkGateway: string,
+    // In case destination is tagged with a vnet, this is networkgroups that vnet belongs to.
+    DestNetworkGroups: string,
+    // NIC associated with the destination IP in the flow.
+    DestNic: string,
+    // Destination port.
+    DestPort: int,
+    // Destination public IP addresses flow information.
+    DestPublicIps: string,
+    // Azure region of virtual network/ network interface/ virtual machine to which the destination IP in the flow belongs to.
+    DestRegion: string,
+    // Service ID associated with the destination IP in the flow.
+    DestServiceId: string,
+    // Service Name associated with the destination IP in the flow.
+    DestServiceName: string,
+    // Service tag of DestPublicIps in format <Space separated list of destination public ips grouped by service tag>
+    DestServiceTags: string,
+    // Subnet associated with the destination IP in the flow.
+    DestSubnet: string,
+    // Subscription Id of virtual network/ network interface/ virtual machine to which the destination IP in the flow belongs to.
+    DestSubscription: string,
+    // Tenant ID associated with the destination IP in the flow.
+    DestTenantId: string,
+    // Tenant Name associated with the destination IP in the flow.
+    DestTenantName: string,
+    // Virtual machine associated with the destination IP in the flow.
+    DestVm: string,
+    // The peering type of the associated express route circuit for the flow.
+    ExpressRouteCircuitPeeringType: string,
+    // Schema version for ingestion.
+    FaSchemaVersion: string,
+    // Direction of the flow which can be inbound or outbound.
+    FlowDirection: string,
+    // The type of flow encryption.
+    FlowEncryption: string,
+    // Last occurrence of the flow (which will get aggregated) in the flow log processing interval between 'FlowIntervalStartTime_t' and 'FlowIntervalEndTime_t'. In terms of flow log v2, this field contains the time when the last flow with the same four-tuple started (marked as 'B' in the raw flow record).
+    FlowEndTime: datetime,
+    // Ending time(in UTC) of the flow log processing interval.
+    FlowIntervalEndTime: datetime,
+    // Starting time(in UTC) of the flow log processing interval. This is time from which flow interval is measured.
+    FlowIntervalStartTime: datetime,
+    // The resource Id for the flow log
+    FlowLogResourceId: string,
+    // First occurrence of the flow (which will get aggregated) in the flow log processing interval between 'FlowIntervalStartTime_t' and 'FlowIntervalEndTime_t'.
+    FlowStartTime: datetime,
+    // Status of flow which can be allowed or denied.
+    FlowStatus: string,
+    // Category of the flows(allowed values are IntraVNet, InterVNet, S2S, P2S, AzurePublic, ExternalPublic, MaliciousFlow, Unknown Private, Unknown) based on IP addresses involved in flow.
+    FlowType: string,
+    // Specifies whether ingesting the data is billable. When _IsBillable is `false` ingestion isn't billed to your Azure account
+    _IsBillable: string,
+    // True if flow gets captured at a UDR hop.
+    IsFlowCapturedAtUdrHop: bool,
+    // Transport Protocol,T = TCP, U = UDP.
+    L4Protocol: string,
+    // Application Layer protocol name.
+    L7Protocol: string,
+    // MAC address of the network interface at which the flow was captured.
+    MacAddress: string,
+    // Network Security Group(NSG) associated with the flow. This is a placeholder for NSG flow logging.
+    NsgList: string,
+    // NSG rule that allowed or denied this flow. This is a placeholder for NSG flow logging.
+    NsgRule: string,
+    // The type of Network Security Group(NSG) rule used by the flow. This is a placeholder for NSG flow logging.
+    NsgRuleType: string,
+    // Represents packets sent from the destination to the source of the flow.
+    PacketsDestToSrc: long,
+    // Represents packets sent from the source to the destination of the flow.
+    PacketsSrcToDest: long,
+    // Resource ID of the private endpoint resource.
+    PrivateEndpointResourceId: string,
+    // Resource ID of the private link service.
+    PrivateLinkResourceId: string,
+    // Resource name of the private link service.
+    PrivateLinkResourceName: string,
+    // The type of agent the event was collected by. For example, `OpsManager` for Windows agent, either direct connect or Operations Manager, `Linux` for all Linux agents, or `Azure` for Azure Diagnostics
+    SourceSystem: string,
+    // Application gateway associated with the source IP in the flow.
+    SrcApplicationGateway: string,
+    // Cloud associated with the source IP in the flow. Possible values can be Public, Mooncake and Fairfax.
+    SrcCloud: string,
+    // Environment associated with the source IP in the flow. Possible values can be Prod and NonProd.
+    SrcEnvironment: string,
+    // Express route circuit associated with the source IP in the flow.
+    SrcExpressRouteCircuit: string,
+    // Source IP address.
+    SrcIp: string,
+    // Load balancer associated with the source IP in the flow.
+    SrcLoadBalancer: string,
+    // Local network gateway associated with the source IP in the flow.
+    SrcLocalNetworkGateway: string,
+    // In case source is tagged with a vnet, this is networkgroups that vnet belongs to.
+    SrcNetworkGroups: string,
+    // NIC associated with the source IP in the flow.
+    SrcNic: string,
+    // Pipe Separated Source Ports.
+    SrcPorts: string,
+    // Source public IP addresses flow information.
+    SrcPublicIps: string,
+    // Azure region of virtual network/ network interface/ virtual machine to which the source IP in the flow belongs to.
+    SrcRegion: string,
+    // Service ID associated with the source IP in the flow.
+    SrcServiceId: string,
+    // Service Name associated with the source IP in the flow.
+    SrcServiceName: string,
+    // Service tag of SrcPublicIps in format <Space separated list of source public ips grouped by service tag>
+    SrcServiceTags: string,
+    // Subnet associated with the source IP in the flow.
+    SrcSubnet: string,
+    // Subscription of the Azure virtual network/ network interface/ virtual machine to which the source IP in the flow belongs to.
+    SrcSubscription: string,
+    // Tenant ID associated with the source IP in the flow.
+    SrcTenantId: string,
+    // Tenant Name associated with the source IP in the flow.
+    SrcTenantName: string,
+    // Virtual machine associated with the source IP in the flow.
+    SrcVm: string,
+    // Status of the ingestion. Possible values can be Completed, Partial or Failed.
+    Status: string,
+    // Subtype of the ingestion. Values can be Flowlog and StatusMessage.
+    SubType: string,
+    // Target Resource Id for the resource where flow logging has been enabled.
+    TargetResourceId: string,
+    // Target Resource Type where flow logging is enabled. It can be virtual network(VNET)/subnet(SUBNET)/network interface(NIC).
+    TargetResourceType: string,
+    // The Log Analytics workspace ID
+    TenantId: string,
+    // The time when the data gets ingested into the log analytics workspace.
+    TimeGenerated: datetime,
+    // Time(in UTC) at which the traffic analytics processed the raw flow logs from the storage account.
+    TimeProcessed: datetime,
+    // The name of the table
+    Type: string
+)

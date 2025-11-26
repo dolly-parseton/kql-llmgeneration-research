@@ -1,0 +1,54 @@
+{
+  "name": "geo_polygon_simplify()",
+  "category": "scalar_function",
+  "description": "Simplifies a polygon or a multipolygon by replacing nearly straight chains of short edges with a single long edge on Earth.",
+  "syntax": {
+    "pattern": "geo_polygon_simplify(`*polygon*`, `*tolerance*`)",
+    "input_type": "dynamic",
+    "output_type": "dynamic"
+  },
+  "parameters": [
+    {
+      "name": "polygon",
+      "type": "dynamic",
+      "required": true,
+      "description": "Polygon or multipolygon in the [GeoJSON format](https://tools.ietf.org/html/rfc7946)."
+    },
+    {
+      "name": "tolerance",
+      "type": "int, long, or real",
+      "required": false,
+      "description": "Defines maximum distance in meters between the original planar edge and the converted geodesic edge chain. Supported values are in the range [0.1, 10000]. If unspecified, the default value is  `10`."
+    }
+  ],
+  "related_entities": [
+    "geo_simplify_polygons_array()",
+    "geo_polygon_densify()"
+  ],
+  "common_patterns": [
+    "Simplifies polygons by removing vertices that are within a specified tolerance distance from each other",
+    "If input polygon edges are straight cartesian lines, consider using geo_polygon_densify() to convert planar edges to geodesics",
+    "High tolerance may cause small polygon to disappear"
+  ],
+  "examples": [
+    {
+      "code": "let polygon = dynamic({\"type\":\"Polygon\",\"coordinates\":[[[-73.94885122776031,40.79673476355657],[-73.94885927438736,40.79692258628347],[-73.94887939095497,40.79692055577034],[-73.9488673210144,40.79693476936093],[-73.94888743758202,40.79693476936093],[-73.9488834142685,40.796959135509105],[-73.94890084862709,40.79695304397289],[-73.94906312227248,40.79710736271788],[-73.94923612475395,40.7968708081794],[-73.94885122776031,40.79673476355657]]]});\nprint simplified = geo_polygon_simplify(polygon)"
+    },
+    {
+      "code": "Polygons\n| project polygon = features.geometry\n| project simplified = geo_polygon_simplify(polygon, 1000)\n| summarize lst = make_list(simplified)\n| project geojson = bag_pack(\"type\", \"Feature\",\"geometry\", bag_pack(\"type\", \"GeometryCollection\", \"geometries\", lst), \"properties\", bag_pack(\"name\", \"polygons\"))"
+    },
+    {
+      "code": "US_States\n| project polygon = features.geometry\n| project simplified = geo_polygon_simplify(polygon, 1000)\n| summarize lst = make_list(simplified)\n| project polygons = geo_union_polygons_array(lst)"
+    },
+    {
+      "code": "let polygon = dynamic({\"type\":\"Polygon\",\"coordinates\":[[[5,48],[5,48]]]});\nprint is_invalid_polygon = isnull(geo_polygon_simplify(polygon))"
+    },
+    {
+      "code": "let polygon = dynamic({\"type\":\"Polygon\",\"coordinates\":[[[5,48],[0,50],[0,47],[4,47],[5,48]]]});\nprint is_invalid_polygon = isnull(geo_polygon_simplify(polygon, -0.1))"
+    },
+    {
+      "code": "let polygon = dynamic({\"type\":\"Polygon\",\"coordinates\":[[[5,48],[0,50],[0,47],[4,47],[5,48]]]});\nprint is_invalid_polygon = isnull(geo_polygon_simplify(polygon, 1000000))"
+    }
+  ],
+  "source_file": "geo-polygon-simplify-function.md"
+}

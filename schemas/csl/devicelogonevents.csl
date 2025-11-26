@@ -1,0 +1,128 @@
+// Schema for DeviceLogonEvents
+//
+// Description:
+//   This table is part of Microsoft Defender for Endpoints with Azure Sentinel. This table contains Sign-ins and other authentication events.
+//
+// Table Attributes:
+//   resource_types: -
+//   categories: Security
+//   solutions: SecurityInsights
+//   basic_log: true
+//   ingestion_time_transformation: true
+//   sample_queries: -
+//
+// Generated from Microsoft Learn documentation
+// Generated at: 2025-11-24T13:31:40.605919Z
+
+.create-merge table DeviceLogonEvents (
+    // Domain of the account.
+    AccountDomain: string,
+    // User name of the account.
+    AccountName: string,
+    // Security identifier (SID) of the account.
+    AccountSid: string,
+    // Type of activity that triggered the event.
+    ActionType: string,
+    // Additional information about the entity or event.
+    AdditionalFields: dynamic,
+    // Identifier for the virtualized container used by Application Guard to isolate browser activity.
+    AppGuardContainerId: string,
+    // The record size in bytes
+    _BilledSize: real,
+    // Unique identifier for the device in the service.
+    DeviceId: string,
+    // Fully qualified domain name (FQDN) of the device.
+    DeviceName: string,
+    // Information explaining why the recorded action failed.
+    FailureReason: string,
+    // Domain of the account that ran the process responsible for the event.
+    InitiatingProcessAccountDomain: string,
+    // User name of the account that ran the process responsible for the event.
+    InitiatingProcessAccountName: string,
+    // Azure AD object ID of the user account that ran the process responsible for the event.
+    InitiatingProcessAccountObjectId: string,
+    // Security Identifier (SID) of the account that ran the process responsible for the event.
+    InitiatingProcessAccountSid: string,
+    // User principal name (UPN) of the account that ran the process responsible for the event.
+    InitiatingProcessAccountUpn: string,
+    // Command line used to run the process that initiated the event.
+    InitiatingProcessCommandLine: string,
+    // Date and time when the process that initiated the event was started.
+    InitiatingProcessCreationTime: datetime,
+    // Name of the process that initiated the event.
+    InitiatingProcessFileName: string,
+    // Size in bytes of the process (image file) that initiated the event.
+    InitiatingProcessFileSize: long,
+    // Folder containing the process (image file) that initiated the event.
+    InitiatingProcessFolderPath: string,
+    // Process ID (PID) of the process that initiated the event.
+    InitiatingProcessId: long,
+    // Integrity level of the process that initiated the event. Windows assigns integrity levels to processes based on certain characteristics, such as if they were launched from an internet download. These integrity levels influence permissions to resources.
+    InitiatingProcessIntegrityLevel: string,
+    // MD5 hash of the process (image file) that initiated the event.
+    InitiatingProcessMD5: string,
+    // Date and time when the parent of the process responsible for the event was started.
+    InitiatingProcessParentCreationTime: datetime,
+    // Name of the parent process that spawned the process responsible for the event.
+    InitiatingProcessParentFileName: string,
+    // Process ID (PID) of the parent process that spawned the process responsible for the event.
+    InitiatingProcessParentId: long,
+    // Device name of the remote device from which the initiating process's RDP session was initiated.
+    InitiatingProcessRemoteSessionDeviceName: string,
+    // IP address of the remote device from which the initiating process's RDP session was initiated.
+    InitiatingProcessRemoteSessionIP: string,
+    // Windows session ID of the initiating process.
+    InitiatingProcessSessionId: long,
+    // SHA-1 hash of the process (image file) that initiated the event.
+    InitiatingProcessSHA1: string,
+    // SHA-256 hash of the process (image file) that initiated the event. This field is usually not populated - use the SHA1 column when available.
+    InitiatingProcessSHA256: string,
+    // Token type indicating the presence or absence of User Access Control (UAC) privilege elevation applied to the process that initiated the event.
+    InitiatingProcessTokenElevation: string,
+    // Unique identifier of the initiating process; this is equal to the Process Start Key in Windows devices.
+    InitiatingProcessUniqueId: string,
+    // Company name from the version information of the process (image file) responsible for the event.
+    InitiatingProcessVersionInfoCompanyName: string,
+    // Description from the version information of the process (image file) responsible for the event.
+    InitiatingProcessVersionInfoFileDescription: string,
+    // Internal file name from the version information of the process (image file) responsible for the event.
+    InitiatingProcessVersionInfoInternalFileName: string,
+    // Original file name from the version information of the process (image file) responsible for the event.
+    InitiatingProcessVersionInfoOriginalFileName: string,
+    // Product name from the version information of the process (image file) responsible for the event.
+    InitiatingProcessVersionInfoProductName: string,
+    // Product version from the version information of the process (image file) responsible for the event.
+    InitiatingProcessVersionInfoProductVersion: string,
+    // Specifies whether ingesting the data is billable. When _IsBillable is `false` ingestion isn't billed to your Azure account
+    _IsBillable: string,
+    // Indicates whether the initiating process was run under a remote desktop protocol (RDP) session (true) or locally (false).
+    IsInitiatingProcessRemoteSession: bool,
+    // Boolean indicator of whether the user is a local administrator on the machine.
+    IsLocalAdmin: bool,
+    // Identifier for a logon session. This identifier is unique on the same machine only between restarts.
+    LogonId: long,
+    // Type of logon session, specifically interactive, remote interactive (RDP), network, batch, and service.
+    LogonType: string,
+    // Machine group of the machine. This group is used by role-based access control to determine access to the machine.
+    MachineGroup: string,
+    // Protocol used during the communication.
+    Protocol: string,
+    // Name of the device that performed a remote operation on the affected machine. Depending on the event being reported, this name could be a fully-qualified domain name (FQDN), a NetBIOS name, or a host name without domain information.
+    RemoteDeviceName: string,
+    // IP address that was being connected to.
+    RemoteIP: string,
+    // Type of IP address, for example Public, Private, Reserved, Loopback, Teredo, FourToSixMapping, and Broadcast.
+    RemoteIPType: string,
+    // TCP port on the remote device that was being connected to.
+    RemotePort: int,
+    // Event identifier based on a repeating counter. To identify unique events, this column must be used in conjunction with the ComputerName and EventTime columns.
+    ReportId: long,
+    // The type of agent the event was collected by. For example, `OpsManager` for Windows agent, either direct connect or Operations Manager, `Linux` for all Linux agents, or `Azure` for Azure Diagnostics
+    SourceSystem: string,
+    // The Log Analytics workspace ID
+    TenantId: string,
+    // Date and time the event was recorded by the MDE agent on the endpoint.
+    TimeGenerated: datetime,
+    // The name of the table
+    Type: string
+)

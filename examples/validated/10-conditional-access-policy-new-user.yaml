@@ -1,0 +1,52 @@
+source: ./sources/analytics_rules/Azure-Sentinel/Detections/AuditLogs/ConditionalAccessPolicyModifiedbyNewUser.yaml
+type: ANALYTICS_RULE
+query: |-
+  let known_users = (AuditLogs
+    | where TimeGenerated between(ago(14d)..ago(1d))
+    | where OperationName has "conditional access policy"
+    | where Result =~ "success"
+    | extend InitiatingUserPrincipalName = tostring(InitiatedBy.user.userPrincipalName)
+    | summarize by InitiatingUserPrincipalName);
+    AuditLogs
+    | where TimeGenerated > ago(1d)
+    | where OperationName has "conditional access policy"
+    | where Result =~ "success"
+    | extend InitiatingAppName = tostring(InitiatedBy.app.displayName)
+    | extend InitiatingAppId = tostring(InitiatedBy.app.appId)
+    | extend InitiatingAppServicePrincipalId = tostring(InitiatedBy.app.servicePrincipalId)
+    | extend InitiatingUserPrincipalName = tostring(InitiatedBy.user.userPrincipalName)
+    | extend InitiatingAadUserId = tostring(InitiatedBy.user.id)
+    | extend InitiatingIPAddress = tostring(InitiatedBy.user.ipAddress)
+    | extend CAPolicyName = tostring(TargetResources[0].displayName)
+    | where InitiatingUserPrincipalName !in (known_users)
+    | extend NewPolicyValues = TargetResources[0].modifiedProperties[0].newValue
+    | extend OldPolicyValues = TargetResources[0].modifiedProperties[0].oldValue
+    | extend InitiatingAccountName = tostring(split(InitiatingUserPrincipalName, "@")[0]), InitiatingAccountUPNSuffix = tostring(split(InitiatingUserPrincipalName, "@")[1])
+    | project-reorder TimeGenerated, OperationName, CAPolicyName, InitiatingAppId, InitiatingAppName, InitiatingAppServicePrincipalId, InitiatingUserPrincipalName, InitiatingAadUserId, InitiatingIPAddress, NewPolicyValues, OldPolicyValues
+metadata:
+  field_path: query
+validation:
+  is_valid: true
+  diagnostics: []
+  syntax_nodes_count: 391
+  has_syntax_errors: false
+  has_semantic_errors: false
+  with_semantics: true
+  tables:
+  - AuditLogs
+  columns:
+  - table: AuditLogs
+    name: TimeGenerated
+  - table: AuditLogs
+    name: OperationName
+  - table: AuditLogs
+    name: Result
+  - table: AuditLogs
+    name: InitiatedBy
+  - table: AuditLogs
+    name: TargetResources
+  functions:
+  - ago
+  - tostring
+  - split
+  timestamp_references: []

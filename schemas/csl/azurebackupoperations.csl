@@ -1,0 +1,48 @@
+// Schema for AzureBackupOperations
+//
+// Description:
+//   This table contains details of Azure Backup operations.
+//
+// Table Attributes:
+//   resource_types: microsoft.recoveryservices/vaults
+//   categories: Audit
+//   solutions: LogManagement
+//   basic_log: false
+//   ingestion_time_transformation: true
+//   sample_queries: true
+//
+// Generated from Microsoft Learn documentation
+// Generated at: 2025-11-24T13:31:40.576761Z
+
+.create-merge table AzureBackupOperations (
+    // Type of workload associated with the operation, for example, DPM, Azure Backup Server, Azure Backup Agent (MAB).
+    BackupManagementType: string,
+    // The record size in bytes
+    _BilledSize: real,
+    // Category of the log, for example, AzureBackupOperations.
+    Category: string,
+    // Additional properties applicable to the operation, for example, the associated backup item or server.
+    ExtendedProperties: dynamic,
+    // Specifies whether ingesting the data is billable. When _IsBillable is `false` ingestion isn't billed to your Azure account
+    _IsBillable: string,
+    // High-level name of the action that is logged to this table, for example, DataOperations.
+    OperationName: string,
+    // The start time of the operation.
+    OperationStartTime: datetime,
+    // Type of the Azure Backup operation executed, for example, stop backup with delete data, modify policy, change passphrase.
+    OperationType: string,
+    // A unique identifier for the resource that the record is associated with
+    _ResourceId: string,
+    // The schema version.
+    SchemaVersion: string,
+    // The type of agent the event was collected by. For example, `OpsManager` for Windows agent, either direct connect or Operations Manager, `Linux` for all Linux agents, or `Azure` for Azure Diagnostics
+    SourceSystem: string,
+    // A unique identifier for the subscription that the record is associated with
+    _SubscriptionId: string,
+    // The Log Analytics workspace ID
+    TenantId: string,
+    // The timestamp (UTC) when the log was generated.
+    TimeGenerated: datetime,
+    // The name of the table
+    Type: string
+)

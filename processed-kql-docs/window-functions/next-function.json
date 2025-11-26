@@ -1,0 +1,47 @@
+{
+  "name": "next()",
+  "category": "window_function",
+  "description": "Returns the value of a column in a row that is at some offset following the current row in a serialized row set.",
+  "syntax": {
+    "pattern": "next(`column`, [ `offset`, `default_value` ])",
+    "input_type": "table",
+    "output_type": "varies"
+  },
+  "parameters": [
+    {
+      "name": "column",
+      "type": "string",
+      "required": true,
+      "description": "The column from which to get the values."
+    },
+    {
+      "name": "offset",
+      "type": "int",
+      "required": false,
+      "description": "The amount of rows to move from the current row. Default is 1."
+    },
+    {
+      "name": "default_value",
+      "type": "scalar",
+      "required": false,
+      "description": "The default value when there's no value in the next row. When no default value is specified, `null` is used."
+    }
+  ],
+  "related_entities": [
+    "serialize-operator",
+    "window-functions"
+  ],
+  "common_patterns": [],
+  "examples": [
+    {
+      "code": "TransformedSensorsData\n| where SensorName == 'sensor-9'\n| sort by Timestamp asc\n| extend timeDiffInMilliseconds = datetime_diff('millisecond', next(Timestamp, 1), Timestamp)\n| where timeDiffInMilliseconds > 250"
+    },
+    {
+      "code": "TransformedSensorsData\n| where SensorName == 'sensor-9'\n| sort by Timestamp asc\n| extend timeDiffInMilliseconds = datetime_diff('millisecond', next(Timestamp, 1), Timestamp)\n| summarize avg(timeDiffInMilliseconds)"
+    },
+    {
+      "code": "ConferenceSessions\n| where conference == 'Build 2019'\n| serialize next_session_type = next(session_type)\n| project time_and_duration, session_title, session_type, next_session_type"
+    }
+  ],
+  "source_file": "next-function.md"
+}

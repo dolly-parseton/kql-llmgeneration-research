@@ -1,0 +1,47 @@
+{
+  "name": "Anomaly diagnosis for root cause analysis",
+  "category": "other",
+  "description": "Use machine learning clustering for Root Cause Analysis.",
+  "syntax": {
+    "pattern": "",
+    "input_type": "",
+    "output_type": ""
+  },
+  "parameters": [],
+  "related_entities": [
+    "autocluster",
+    "basket",
+    "diffpatterns"
+  ],
+  "common_patterns": [
+    "Clustering a single record set",
+    "Clustering the difference between two records sets"
+  ],
+  "examples": [
+    {
+      "code": "let min_t = toscalar(demo_clustering1 | summarize min(PreciseTimeStamp));  \nlet max_t = toscalar(demo_clustering1 | summarize max(PreciseTimeStamp));  \ndemo_clustering1\n| make-series num=count() on PreciseTimeStamp from min_t to max_t step 10m\n| render timechart with(title=\"Service exceptions over a week, 10 minutes resolution\")"
+    },
+    {
+      "code": "let min_t=datetime(2016-08-23 11:00);\ndemo_clustering1\n| make-series num=count() on PreciseTimeStamp from min_t to min_t+8h step 1m\n| render timechart with(title=\"Zoom on the 2nd spike, 1 minute resolution\")"
+    },
+    {
+      "code": "let min_peak_t=datetime(2016-08-23 15:00);\nlet max_peak_t=datetime(2016-08-23 15:02);\ndemo_clustering1\n| where PreciseTimeStamp between(min_peak_t..max_peak_t)\n| count"
+    },
+    {
+      "code": "let min_peak_t=datetime(2016-08-23 15:00);\nlet max_peak_t=datetime(2016-08-23 15:02);\ndemo_clustering1\n| where PreciseTimeStamp between(min_peak_t..max_peak_t)\n| take 20"
+    },
+    {
+      "code": "let min_peak_t=datetime(2016-08-23 15:00);\nlet max_peak_t=datetime(2016-08-23 15:02);\ndemo_clustering1\n| where PreciseTimeStamp between(min_peak_t..max_peak_t)\n| evaluate autocluster()"
+    },
+    {
+      "code": "let min_peak_t=datetime(2016-08-23 15:00);\nlet max_peak_t=datetime(2016-08-23 15:02);\ndemo_clustering1\n| where PreciseTimeStamp between(min_peak_t..max_peak_t)\n| evaluate basket()"
+    },
+    {
+      "code": "let min_peak_t=datetime(2016-08-23 15:00);\nlet max_peak_t=datetime(2016-08-23 15:02);\nlet min_baseline_t=datetime(2016-08-23 14:50);\nlet max_baseline_t=datetime(2016-08-23 14:58); // Leave a gap between the baseline and the spike to avoid the transition zone.\nlet splitime=(max_baseline_t+min_peak_t)/2.0;\ndemo_clustering1\n| where (PreciseTimeStamp between(min_baseline_t..max_baseline_t)) or\n        (PreciseTimeStamp between(min_peak_t..max_peak_t))\n| extend AB=iff(PreciseTimeStamp > splitime, 'Anomaly', 'Baseline')\n| evaluate diffpatterns(AB, 'Anomaly', 'Baseline')"
+    },
+    {
+      "code": "let min_t = toscalar(demo_clustering1 | summarize min(PreciseTimeStamp));  \nlet max_t = toscalar(demo_clustering1 | summarize max(PreciseTimeStamp));  \ndemo_clustering1\n| extend seg = iff(Region == \"eau\" and ScaleUnit == \"su7\" and DeploymentId == \"b5d1d4df547d4a04ac15885617edba57\"\nand ServiceHost == \"e7f60c5d-4944-42b3-922a-92e98a8e7dec\", \"Problem\", \"Normal\")\n| make-series num=count() on PreciseTimeStamp from min_t to max_t step 10m by seg\n| render timechart"
+    }
+  ],
+  "source_file": "anomaly-diagnosis.md"
+}

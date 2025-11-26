@@ -1,0 +1,48 @@
+{
+  "name": "sample operator",
+  "category": "tabular_operator",
+  "description": "Returns up to the specified number of random rows from the input table.",
+  "syntax": {
+    "pattern": "{T} | sample {NumberOfRows}",
+    "input_type": "table",
+    "output_type": "table"
+  },
+  "parameters": [
+    {
+      "name": "T",
+      "type": "string",
+      "required": true,
+      "description": "The input tabular expression."
+    },
+    {
+      "name": "NumberOfRows",
+      "type": "int, long, or real",
+      "required": true,
+      "description": "The number of rows to return. You can specify any numeric expression."
+    }
+  ],
+  "related_entities": [
+    "sample-distinct operator",
+    "materialize function"
+  ],
+  "common_patterns": [
+    "sample is geared for speed rather than even distribution of values",
+    "sample is a non-deterministic operator",
+    "recommended to use sample right after the table reference and filters"
+  ],
+  "examples": [
+    {
+      "code": "let _data = range x from 1 to 100 step 1;\nlet _sample = _data | sample 1;\nunion (_sample), (_sample)"
+    },
+    {
+      "code": "let _data = range x from 1 to 100 step 1;\nlet _sample = materialize(_data | sample 1);\nunion (_sample), (_sample)"
+    },
+    {
+      "code": "StormEvents | where rand() < 0.1"
+    },
+    {
+      "code": "let sampleEpisodes = StormEvents | sample-distinct 10 of EpisodeId;\nStormEvents\n| where EpisodeId in (sampleEpisodes)"
+    }
+  ],
+  "source_file": "sample-operator.md"
+}

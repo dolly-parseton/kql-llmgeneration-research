@@ -1,0 +1,54 @@
+// Schema for SynapseDXTableUsageStatistics
+//
+// Description:
+//   Azure date explorer synapse table usage statistics. Logs include DatabaseName, TableName, User that can be used for monitoring cluster's table usage
+//
+// Table Attributes:
+//   resource_types: microsoft.synapse/workspaces
+//   categories: Azure Resources
+//   solutions: LogManagement
+//   basic_log: false
+//   ingestion_time_transformation: false
+//   sample_queries: -
+//
+// Generated from Microsoft Learn documentation
+// Generated at: 2025-11-24T13:31:40.686949Z
+
+.create-merge table SynapseDXTableUsageStatistics (
+    // The name of the application that invoked the command
+    ApplicationName: string,
+    // The record size in bytes
+    _BilledSize: real,
+    // The client request ID
+    CorrelationId: string,
+    // Name of the database
+    DatabaseName: string,
+    // Specifies whether ingesting the data is billable. When _IsBillable is `false` ingestion isn't billed to your Azure account
+    _IsBillable: string,
+    // Lastest extent time of the table
+    MaxCreatedOn: datetime,
+    // Earliest extent time of the table
+    MinCreatedOn: datetime,
+    // Principal that invoked the query like 'aaduser=USER_ID;TENANT'
+    Principal: string,
+    // A unique identifier for the resource that the record is associated with
+    _ResourceId: string,
+    // The root activity ID
+    RootActivityId: string,
+    // The type of agent the event was collected by. For example, `OpsManager` for Windows agent, either direct connect or Operations Manager, `Linux` for all Linux agents, or `Azure` for Azure Diagnostics
+    SourceSystem: string,
+    // The time (UTC) the table usage statistics operation started
+    StartedOn: datetime,
+    // A unique identifier for the subscription that the record is associated with
+    _SubscriptionId: string,
+    // Name of the table
+    TableName: string,
+    // The Log Analytics workspace ID
+    TenantId: string,
+    // The time (UTC) this event was generated
+    TimeGenerated: datetime,
+    // The name of the table
+    Type: string,
+    // User that invoked the query
+    User: string
+)

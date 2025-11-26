@@ -1,0 +1,50 @@
+// Schema for ACSCallClientServiceRequestAndOutcome
+//
+// Description:
+//   Service side request and outcome logs from calling SDK like call join, hangup and state updates as outcomes with http request/response payloads in the property bag.
+//
+// Table Attributes:
+//   resource_types: microsoft.communication/communicationservices
+//   categories: Azure Resources
+//   solutions: LogManagement
+//   basic_log: true
+//   ingestion_time_transformation: false
+//   sample_queries: -
+//
+// Generated from Microsoft Learn documentation
+// Generated at: 2025-11-24T13:31:40.526280Z
+
+.create-merge table ACSCallClientServiceRequestAndOutcome (
+    // The record size in bytes
+    _BilledSize: real,
+    // The log category of the event. Logs with the same log category and resource type will have the same properties fields.
+    Category: string,
+    // The unique gguid per dimension.
+    CorrelationId: string,
+    // Duration of an operation in milliseconds.
+    DurationMs: int,
+    // Specifies whether ingesting the data is billable. When _IsBillable is `false` ingestion isn't billed to your Azure account
+    _IsBillable: string,
+    // Log level like info/error.
+    Level: string,
+    // The operation associated with log record.
+    OperationName: string,
+    // Properties payload based on request/outcome of various calling operations.
+    Properties: dynamic,
+    // A unique identifier for the resource that the record is associated with
+    _ResourceId: string,
+    // HTTP result signature.
+    ResultSignature: int,
+    // Result type like Success/UnexpectedServerError.
+    ResultType: string,
+    // The type of agent the event was collected by. For example, `OpsManager` for Windows agent, either direct connect or Operations Manager, `Linux` for all Linux agents, or `Azure` for Azure Diagnostics
+    SourceSystem: string,
+    // A unique identifier for the subscription that the record is associated with
+    _SubscriptionId: string,
+    // The Log Analytics workspace ID
+    TenantId: string,
+    // The timestamp (UTC) of when the log was generated.
+    TimeGenerated: datetime,
+    // The name of the table
+    Type: string
+)

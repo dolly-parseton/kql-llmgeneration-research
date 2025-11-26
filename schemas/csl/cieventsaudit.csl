@@ -1,0 +1,78 @@
+// Schema for CIEventsAudit
+//
+// Description:
+//   All API requests in the context of the Customer Insights instance, for example all user actions while configuring and using the instance. POST|PUT|DELETE|PATCH operations go into this category.
+//
+// Table Attributes:
+//   resource_types: microsoft.d365customerinsights/instances
+//   categories: Azure Resources, Audit
+//   solutions: LogManagement
+//   basic_log: false
+//   ingestion_time_transformation: true
+//   sample_queries: true
+//
+// Generated from Microsoft Learn documentation
+// Generated at: 2025-11-24T13:31:40.582427Z
+
+.create-merge table CIEventsAudit (
+    // The audience for which the accessToken was requested for.
+    Audience: string,
+    // The record size in bytes
+    _BilledSize: real,
+    // Caller IP address, if the operation corresponds to an API call that would come from an entity with a publicly available IP address.
+    CallerIPAddress: string,
+    // Azure Active Directory ObjectId of the caller.
+    CallerObjectId: string,
+    // Log category of the event. Either Operational or Audit. All POST/PUT/PATCH/DELETE HTTP Requests are tagged with Audit, everything else with Operational.
+    Category: string,
+    // Claims of the user or app JSON web token (JWT). Claim properties vary per organization and the Azure Active Directory configuration.
+    Claims: string,
+    // The ID for the correlated events. Can be used to identify correlated events between multiple tables.
+    CorrelationId: string,
+    // Duration of the operation in milliseconds.
+    DurationMs: long,
+    // Always ApiEvent, marking the log event as API event.
+    EventType: string,
+    // Customer Insights instanceId.
+    InstanceId: string,
+    // Specifies whether ingesting the data is billable. When _IsBillable is `false` ingestion isn't billed to your Azure account
+    _IsBillable: string,
+    // Severity level of the event, is one of: Informational, Warning, Error, or Critical.
+    Level: string,
+    // HTTP method: GET/POST/PUT/PATCH/HEAD
+    Method: string,
+    // Name of the operation represented by this event.
+    OperationName: string,
+    // Success for HTTP status code < 400, ClientError for HTTP status code < 500, Error for HTTP Status >= 500.
+    OperationStatus: string,
+    // URI indicating where a fetch originates from or unknown.
+    Origin: string,
+    // Relative path of the request.
+    Path: string,
+    // Required roles to do the operation. Admin role is allowed to do all operations.
+    RequiredRoles: string,
+    // A unique identifier for the resource that the record is associated with
+    _ResourceId: string,
+    // Sub status of the event. If the operation corresponds to a REST API call, it's the HTTP status code.
+    ResultSignature: string,
+    // Status of the event. Running, Skipped, Successful, Failure.
+    ResultType: string,
+    // The type of agent the event was collected by. For example, `OpsManager` for Windows agent, either direct connect or Operations Manager, `Linux` for all Linux agents, or `Azure` for Azure Diagnostics
+    SourceSystem: string,
+    // A unique identifier for the subscription that the record is associated with
+    _SubscriptionId: string,
+    // The Log Analytics workspace ID
+    TenantId: string,
+    // The timestamp (UTC) of when the log was generated.
+    TimeGenerated: datetime,
+    // The name of the table
+    Type: string,
+    // Absolute request URI.
+    Uri: string,
+    // Browser agent sending the request or unknown.
+    UserAgent: string,
+    // The UserPrincipalName is the Azure AD username for the user accounts.
+    UserPrincipalName: string,
+    // Assigned role for the user or app.
+    UserRole: string
+)

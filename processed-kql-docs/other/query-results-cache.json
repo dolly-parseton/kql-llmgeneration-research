@@ -1,0 +1,38 @@
+{
+  "name": "Query results cache",
+  "category": "other",
+  "description": "Learn how to use the query results cache functionality to get cached results. Kusto includes a query results cache that can return cached results for identical queries, improving performance and reducing resource consumption at the expense of some staleness.",
+  "syntax": {
+    "pattern": "set query_results_cache_max_age = <timespan>;",
+    "input_type": "varies",
+    "output_type": "varies"
+  },
+  "parameters": [
+    {
+      "name": "query_results_cache_max_age",
+      "type": "timespan",
+      "required": false,
+      "description": "Indicates the maximum 'age' of the results cache, measured from the query start time. Beyond the set timespan, the cache entry is obsolete and won't be used again. Setting a value of 0 is equivalent to not setting the option."
+    }
+  ],
+  "related_entities": [
+    "current_principal",
+    "current_principal_details",
+    "current_principal_is_member_of",
+    "evaluate plugin"
+  ],
+  "common_patterns": [
+    "Set query_results_cache_max_age option to control cache behavior",
+    "Cache is shared per cluster node with 1GB capacity using LRU eviction policy",
+    "Shard-level caching is automatically enabled when query results cache is in use"
+  ],
+  "examples": [
+    {
+      "code": "set query_results_cache_max_age = time(5m);\nGithubEvent\n| where CreatedAt > ago(180d)\n| summarize arg_max(CreatedAt, Type) by Id"
+    },
+    {
+      "code": "set query_results_cache_per_shard;\nGithubEvent\n| where CreatedAt > ago(180d)\n| summarize arg_max(CreatedAt, Type) by Id"
+    }
+  ],
+  "source_file": "query-results-cache.md"
+}

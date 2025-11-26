@@ -1,0 +1,65 @@
+{
+  "name": "top-nested operator",
+  "category": "tabular_operator",
+  "description": "The `top-nested` operator performs hierarchical aggregation and value selection. It partitions source data based on criteria set in the first `top-nested` clause, picks the top records in each partition using an aggregation, and refines partitions with subsequent clauses to create a hierarchy of more precise groups.",
+  "syntax": {
+    "pattern": "*T* | top-nested [ *N* ] of *Expr* [with others = *ConstExpr*] by *Aggregation* [asc | desc] [, top-nested ... ]",
+    "input_type": "table",
+    "output_type": "table"
+  },
+  "parameters": [
+    {
+      "name": "T",
+      "type": "string",
+      "required": true,
+      "description": "The input tabular expression."
+    },
+    {
+      "name": "N",
+      "type": "int",
+      "required": false,
+      "description": "The number of top values to be returned for this hierarchy level. If omitted, all distinct values are returned."
+    },
+    {
+      "name": "Expr",
+      "type": "string",
+      "required": true,
+      "description": "An expression over the input record indicating which value to return for this hierarchy level. Typically, it refers to a column from *T* or involves a calculation like bin() on a column. Optionally, set an output column name as *Name* = *Expr*."
+    },
+    {
+      "name": "ConstExpr",
+      "type": "string",
+      "required": false,
+      "description": "If specified, for each hierarchy level, one record is added with the value that is the aggregation over all records that didn't make it to the top."
+    },
+    {
+      "name": "Aggregation",
+      "type": "string",
+      "required": true,
+      "description": "The aggregation function applied to records with the same *Expr* value. The result determines the top records. See Supported aggregation functions. Optionally, set an output column name as *Name* = *Aggregation*."
+    }
+  ],
+  "related_entities": [
+    "partition-operator"
+  ],
+  "common_patterns": [
+    "Hierarchical aggregation with multiple levels",
+    "Using with others clause to group non-top values",
+    "Combining with project-away to clean output"
+  ],
+  "examples": [
+    {
+      "code": "StormEvents  // Data source.\n| top-nested 2 of State by sum(DamageProperty),       // Top 2 States by total damaged property.\n  top-nested 3 of EventType by sum(DamageProperty),   // Top 3 EventType by total damaged property for each State.\n  top-nested 1 of EndLocation by sum(DamageProperty)  // Top 1 EndLocation by total damaged property for each EventType and State.\n| project State, EventType, EndLocation, StateTotalDamage = aggregated_State, EventTypeTotalDamage = aggregated_EventType, EndLocationDamage = aggregated_EndLocation"
+    },
+    {
+      "code": "StormEvents\n| top-nested 5 of State with others=\"OtherStates\" by sum(DamageProperty)\n| render piechart  "
+    },
+    {
+      "code": "StormEvents\n| top-nested of State by Ignore0=max(1),                  // Partition the data by each unique value of state.\n  top-nested 2 of StartTime by Ignore1=max(StartTime),    // Get the 2 most recent events in each state.\n  top-nested of EndTime by Ignore2=max(1),                // Append the EndTime for each event.\n  top-nested of EpisodeId by Ignore3=max(1)               // Append the EpisodeId for each event.\n| project-away Ignore*                                    // Remove the unnecessary aggregation columns.\n| order by State asc, StartTime desc                      // Sort results alphabetically and chronologically."
+    },
+    {
+      "code": "datatable(id: string, timestamp: datetime, otherInformation: string) // Create a source datatable.\n[\n    \"Barak\", datetime(2015-01-01), \"1\",\n    \"Barak\", datetime(2016-01-01), \"2\",\n    \"Barak\", datetime(2017-01-20), \"3\",\n    \"Donald\", datetime(2017-01-20), \"4\",\n    \"Donald\", datetime(2017-01-18), \"5\",\n    \"Donald\", datetime(2017-01-19), \"6\"\n]\n| top-nested of id by Ignore0=max(1),                     // Partition the data by each unique value of id.\n  top-nested 2 of timestamp by Ignore1=max(timestamp),    // Get the 2 most recent events for each state.\n  top-nested of otherInformation by Ignore2=max(1)        // Append otherInformation for each event.\n| project-away Ignore0, Ignore1, Ignore2                  // Remove the unnecessary aggregation columns."
+    }
+  ],
+  "source_file": "top-nested-operator.md"
+}

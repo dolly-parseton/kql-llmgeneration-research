@@ -1,0 +1,35 @@
+{
+  "name": "series_multiply()",
+  "category": "aggregation_function",
+  "description": "Calculates the element-wise multiplication of two numeric series inputs.",
+  "syntax": {
+    "pattern": "series_multiply(`*series1*`, *series2*)",
+    "input_type": "dynamic",
+    "output_type": "dynamic"
+  },
+  "parameters": [
+    {
+      "name": "series1",
+      "type": "dynamic",
+      "required": true,
+      "description": "The arrays of numeric values to be element-wise multiplied."
+    },
+    {
+      "name": "series2",
+      "type": "dynamic",
+      "required": true,
+      "description": "The arrays of numeric values to be element-wise multiplied."
+    }
+  ],
+  "related_entities": [],
+  "common_patterns": [
+    "Element-wise multiplication of two numeric arrays",
+    "Returns null for non-numeric elements or mismatched array sizes"
+  ],
+  "examples": [
+    {
+      "code": "range x from 1 to 3 step 1\n| extend y = x * 2\n| extend z = y * 2\n| project s1 = pack_array(x,y,z), s2 = pack_array(z, y, x)\n| extend s1_multiply_s2 = series_multiply(s1, s2)"
+    }
+  ],
+  "source_file": "series-multiply-function.md"
+}

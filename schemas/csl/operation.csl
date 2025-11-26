@@ -1,0 +1,54 @@
+// Schema for Operation
+//
+// Description:
+//   Operational log of important activities affecting workspace. Includes both user-initiated activities and notifications from Log Analytics workspace services such as data-capping.
+//
+// Table Attributes:
+//   resource_types: -
+//   categories: Azure Monitor
+//   solutions: LogManagement
+//   basic_log: false
+//   ingestion_time_transformation: false
+//   sample_queries: -
+//
+// Generated from Microsoft Learn documentation
+// Generated at: 2025-11-24T13:31:40.667656Z
+
+.create-merge table Operation (
+    // The record size in bytes
+    _BilledSize: real,
+    // Name of a physical or virtual machine having membership with Log Analytics agent.
+    Computer: string,
+    // GUID that is shared with telemetry belonging to the same uber action.
+    CorrelationId: string,
+    // User friendly string that describes further details about the operation
+    Detail: string,
+    // Deprecated.
+    ErrorId: string,
+    // Reference URL for additional contextual information.
+    HelpLink: string,
+    // Specifies whether ingesting the data is billable. When _IsBillable is `false` ingestion isn't billed to your Azure account
+    _IsBillable: string,
+    // Name of the Operations Manager management group for System Center Operations Manager agents.
+    ManagementGroupName: string,
+    // Name of the area that produced the record.
+    OperationCategory: string,
+    // Operation ID. Can be a GUID or string.
+    OperationKey: string,
+    // Operation status description. Ccommon values include Warning Succeeded Failed Error.
+    OperationStatus: string,
+    // A unique identifier for the resource that the record is associated with
+    _ResourceId: string,
+    // Name of the managed solution that produced the record. Can also include other sources such as RestAPI.
+    Solution: string,
+    // Unique GUID identifier for a computer.
+    SourceComputerId: string,
+    // The type of agent the event was collected by. For example, `OpsManager` for Windows agent, either direct connect or Operations Manager, `Linux` for all Linux agents, or `Azure` for Azure Diagnostics
+    SourceSystem: string,
+    // A unique identifier for the subscription that the record is associated with
+    _SubscriptionId: string,
+    // Date and time that the record was created.
+    TimeGenerated: datetime,
+    // The name of the table
+    Type: string
+)

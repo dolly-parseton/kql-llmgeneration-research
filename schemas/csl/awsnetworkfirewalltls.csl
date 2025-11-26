@@ -1,0 +1,54 @@
+// Schema for AWSNetworkFirewallTls
+//
+// Description:
+//   The AWS Platform Firewall TLS logs, ingested from Sentinel's connector, enabling real-time analysis and correlation with other security data sources.
+//
+// Table Attributes:
+//   resource_types: -
+//   categories: Security
+//   solutions: SecurityInsights
+//   basic_log: true
+//   ingestion_time_transformation: true
+//   sample_queries: -
+//
+// Generated from Microsoft Learn documentation
+// Generated at: 2025-11-24T13:31:40.570262Z
+
+.create-merge table AWSNetworkFirewallTls (
+    // The action taken by the firewall (e.g., allowed, dropped, inspected).
+    Action: string,
+    // The AWS Availability Zone where the firewall instance is located.
+    AvailabilityZone: string,
+    // The record size in bytes
+    _BilledSize: real,
+    // The destination IP address of the packet.
+    DestIp: string,
+    // The destination port to which the packet was sent.
+    DestPort: string,
+    // Any error message associated with the event, if applicable.
+    ErrorMessage: string,
+    // The epoch timestamp of when the event occurred.
+    EventTimestamp: datetime,
+    // The name of the AWS Network Firewall instance generating the log.
+    FirewallName: string,
+    // Specifies whether ingesting the data is billable. When _IsBillable is `false` ingestion isn't billed to your Azure account
+    _IsBillable: string,
+    // The SHA-256 fingerprint of the leaf certificate observed in the TLS handshake.
+    LeafCertificateFingerprint: string,
+    // The Server Name Indication (SNI) from TLS traffic.
+    Sni: string,
+    // The type of agent the event was collected by. For example, `OpsManager` for Windows agent, either direct connect or Operations Manager, `Linux` for all Linux agents, or `Azure` for Azure Diagnostics
+    SourceSystem: string,
+    // The source IP address of the packet that triggered the event.
+    SrcIp: string,
+    // The source port from which the packet originated.
+    SrcPort: string,
+    // The status of the TLS inspection event (e.g., success, failure).
+    Status: string,
+    // The Log Analytics workspace ID
+    TenantId: string,
+    // The timestamp when the log entry was created in AWS Network Firewall.
+    TimeGenerated: datetime,
+    // The name of the table
+    Type: string
+)

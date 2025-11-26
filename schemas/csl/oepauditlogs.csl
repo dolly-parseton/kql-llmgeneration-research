@@ -1,0 +1,58 @@
+// Schema for OEPAuditLogs
+//
+// Description:
+//   Audit Logs for Microsoft Energy Data Services.
+//
+// Table Attributes:
+//   resource_types: microsoft.openenergyplatform/energyservices
+//   categories: Audit, Azure Resources
+//   solutions: LogManagement
+//   basic_log: false
+//   ingestion_time_transformation: true
+//   sample_queries: -
+//
+// Generated from Microsoft Learn documentation
+// Generated at: 2025-11-24T13:31:40.664762Z
+
+.create-merge table OEPAuditLogs (
+    // Action performed,which can be CREATE,PUBLISH,UPDATE,DELETE,READ and JOB_RUN.
+    Action: string,
+    // ID of the action performed.
+    ActionId: string,
+    // The record size in bytes
+    _BilledSize: real,
+    // Logs generated as a result of operations executed using OAK APIs are grouped into categories. Categories in OAK are logical groupings based on the data source.
+    Category: string,
+    // Represents the data partition ID.
+    DataPartitionId: string,
+    // Specifies whether ingesting the data is billable. When _IsBillable is `false` ingestion isn't billed to your Azure account
+    _IsBillable: string,
+    // The region of the resource emitting the event.
+    Location: string,
+    // The message about the operation.
+    Message: string,
+    // Description of operation that was performed.
+    OperationDescription: string,
+    // The operation name for which the log entry was created.
+    OperationName: string,
+    // The client ID.
+    Puid: string,
+    // The request ID uniquely identify the request made to Microsoft Energy Data Services for an operation.
+    RequestId: string,
+    // A unique identifier for the resource that the record is associated with
+    _ResourceId: string,
+    // Result of the REST API request.
+    ResultType: string,
+    // The name of service which is emitting the event.
+    ServiceName: string,
+    // The type of agent the event was collected by. For example, `OpsManager` for Windows agent, either direct connect or Operations Manager, `Linux` for all Linux agents, or `Azure` for Azure Diagnostics
+    SourceSystem: string,
+    // A unique identifier for the subscription that the record is associated with
+    _SubscriptionId: string,
+    // The Log Analytics workspace ID
+    TenantId: string,
+    // Timestamp (UTC) when the log was created.
+    TimeGenerated: datetime,
+    // The name of the table
+    Type: string
+)

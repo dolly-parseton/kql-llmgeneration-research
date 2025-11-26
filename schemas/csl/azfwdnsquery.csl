@@ -1,0 +1,66 @@
+// Schema for AZFWDnsQuery
+//
+// Description:
+//   Contains all DNS Proxy events log data.
+//
+// Table Attributes:
+//   resource_types: microsoft.network/azurefirewalls
+//   categories: Security
+//   solutions: LogManagement
+//   basic_log: true
+//   ingestion_time_transformation: true
+//   sample_queries: true
+//
+// Generated from Microsoft Learn documentation
+// Generated at: 2025-11-24T13:31:40.572071Z
+
+.create-merge table AZFWDnsQuery (
+    // The record size in bytes
+    _BilledSize: real,
+    // A flag indicating that the resolver supports DNSSEC records.
+    DnssecOkBit: bool,
+    // Client's EDNS0 buffer size. Specifies the maximum packet size allowed in responses in bytes.
+    EDNS0BufferSize: int,
+    // Description of the error returned to the client. Empty if request is successful.
+    ErrorMessage: string,
+    // Error number matching the returned response code.
+    ErrorNumber: int,
+    // Specifies whether ingesting the data is billable. When _IsBillable is `false` ingestion isn't billed to your Azure account
+    _IsBillable: string,
+    // Protocol used to send the DNS query. For example: TCP, UDP.
+    Protocol: string,
+    // DNS query's query class.
+    QueryClass: string,
+    // DNS query's query ID.
+    QueryId: int,
+    // DNS query's name to resolve.
+    QueryName: string,
+    // DNS query's query type.
+    QueryType: string,
+    // Duration of the DNS request from the time it arrived to the firewall and until a response was sent to the client.
+    RequestDurationSecs: real,
+    // The size of the DNS request in bytes.
+    RequestSize: int,
+    // A unique identifier for the resource that the record is associated with
+    _ResourceId: string,
+    // DNS reponse code.
+    ResponseCode: string,
+    // DNS reponse flags, comma separated.
+    ResponseFlags: string,
+    // DNS reponse syze in bytes.
+    ResponseSize: int,
+    // DNS query's source IP address.
+    SourceIp: string,
+    // DNS query's source Port.
+    SourcePort: int,
+    // The type of agent the event was collected by. For example, `OpsManager` for Windows agent, either direct connect or Operations Manager, `Linux` for all Linux agents, or `Azure` for Azure Diagnostics
+    SourceSystem: string,
+    // A unique identifier for the subscription that the record is associated with
+    _SubscriptionId: string,
+    // The Log Analytics workspace ID
+    TenantId: string,
+    // Timestamp (UTC) when the data plane log was created.
+    TimeGenerated: datetime,
+    // The name of the table
+    Type: string
+)

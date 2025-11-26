@@ -1,0 +1,51 @@
+{
+  "name": "basket plugin",
+  "category": "plugin",
+  "description": "The `basket` plugin finds frequent patterns of attributes in the data and returns the patterns that pass a frequency threshold in that data. A pattern represents a subset of the rows that have the same value across one or more columns.",
+  "syntax": {
+    "pattern": "*T* | `evaluate` `basket` `(`[ *Threshold*`,` *WeightColumn*`,` *MaxDimensions*`,` *CustomWildcard*`,` *CustomWildcard*`,` ... ]`)`",
+    "input_type": "table",
+    "output_type": "table"
+  },
+  "parameters": [
+    {
+      "name": "Threshold",
+      "type": "long",
+      "required": false,
+      "description": "A `double` in the range of 0.015 to 1 that sets the minimal ratio of the rows to be considered frequent. Patterns with a smaller ratio won't be returned. The default value is 0.05. To use the default value, input the tilde: `~`."
+    },
+    {
+      "name": "WeightColumn",
+      "type": "string",
+      "required": false,
+      "description": "The column name to use to consider each row in the input according to the specified weight. Must be a name of a numeric type column, such as `int`, `long`, `real`. By default, each row has a weight of 1. To use the default value, input the tilde: `~`. A common use of a weight column is to take into account sampling or bucketing/aggregation of the data that is already embedded into each row."
+    },
+    {
+      "name": "MaxDimensions",
+      "type": "int",
+      "required": false,
+      "description": "Sets the maximal number of uncorrelated dimensions per basket, limited by default, to minimize the query runtime. The default is 5. To use the default value, input the tilde: `~`."
+    },
+    {
+      "name": "CustomWildcard",
+      "type": "string",
+      "required": false,
+      "description": "Sets the wildcard value for a specific type in the result table that will indicate that the current pattern doesn't have a restriction on this column. The default is `null` except for string columns whose default value is an empty string. If the default is a good value in the data, a different wildcard value should be used, such as `*`. To use the default value, input the tilde: `~`."
+    }
+  ],
+  "related_entities": [],
+  "common_patterns": [
+    "The plugin uses the Apriori algorithm for basket analysis data mining",
+    "Results may vary slightly between multiple runs for patterns whose frequency is close to the threshold",
+    "Optional parameters must be specified in order, with placeholders for preceding optional parameters"
+  ],
+  "examples": [
+    {
+      "code": "StormEvents\n| where monthofyear(StartTime) == 5\n| extend Damage = iff(DamageCrops + DamageProperty > 0 , \"YES\" , \"NO\")\n| project State, EventType, Damage, DamageCrops\n| evaluate basket(0.2)"
+    },
+    {
+      "code": "StormEvents\n| where monthofyear(StartTime) == 5\n| extend Damage = iff(DamageCrops + DamageProperty > 0 , \"YES\" , \"NO\")\n| project State, EventType, Damage, DamageCrops\n| evaluate basket(0.2, '~', '~', '*', int(-1))"
+    }
+  ],
+  "source_file": "basket-plugin.md"
+}

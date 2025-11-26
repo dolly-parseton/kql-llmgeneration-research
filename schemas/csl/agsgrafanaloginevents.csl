@@ -1,0 +1,56 @@
+// Schema for AGSGrafanaLoginEvents
+//
+// Description:
+//   Login events for an instance of Azure Managed Workspace for Grafana including user identity, user Grafana role (in success) and detailed message (in failure).
+//
+// Table Attributes:
+//   resource_types: microsoft.dashboard/grafana
+//   categories: Azure Resources, Audit
+//   solutions: LogManagement
+//   basic_log: false
+//   ingestion_time_transformation: true
+//   sample_queries: true
+//
+// Generated from Microsoft Learn documentation
+// Generated at: 2025-11-24T13:31:40.542442Z
+
+.create-merge table AGSGrafanaLoginEvents (
+    // The record size in bytes
+    _BilledSize: real,
+    // The category of the log record.
+    Category: string,
+    // GUID for the correlated logs.
+    CorrelationId: string,
+    // Specifies whether ingesting the data is billable. When _IsBillable is `false` ingestion isn't billed to your Azure account
+    _IsBillable: string,
+    // The severity level of the log record.
+    Level: string,
+    // The location (region) the Azure Managed Grafana instance was accessed in.
+    Location: string,
+    // The inner message of the log record.
+    Message: string,
+    // The Grafana operation associated with the log record.
+    OperationName: string,
+    // The resource group containing the resource corresponding to the log record.
+    ResourceGroup: string,
+    // A unique identifier for the resource that the record is associated with
+    _ResourceId: string,
+    // The type of agent the event was collected by. For example, `OpsManager` for Windows agent, either direct connect or Operations Manager, `Linux` for all Linux agents, or `Azure` for Azure Diagnostics
+    SourceSystem: string,
+    // A unique identifier for the subscription that the record is associated with
+    _SubscriptionId: string,
+    // The corresponding resource name of the log record.
+    TargetResource: string,
+    // The Log Analytics workspace ID
+    TenantId: string,
+    // Timestamp (UTC) when the log record was generated.
+    TimeGenerated: datetime,
+    // The W3C distributed tracing context for the log record.
+    TraceContext: dynamic,
+    // The name of the table
+    Type: string,
+    // The user identity of the login event.
+    User: string,
+    // The Grafana role of the user for the login event.
+    UserRole: string
+)

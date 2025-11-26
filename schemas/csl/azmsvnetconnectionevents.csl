@@ -1,0 +1,41 @@
+// Schema for AZMSVnetConnectionEvents
+//
+// Description:
+//   Captures all virtual network and IP filtering logs for Azure Event Hubs and Azure Service Bus. These would only be emitted if namespace allows access from selected networks or from specific IP address (IP Filter rules).
+//
+// Table Attributes:
+//   resource_types: microsoft.eventhub/namespaces,
+//
+// Generated from Microsoft Learn documentation
+// Generated at: 2025-11-24T13:31:40.575852Z
+
+.create-merge table AZMSVnetConnectionEvents (
+    // Action done by the service when evaluating connection requests. Supported actions are accept connection and deny connection.
+    Action: string,
+    // IP address of a client connecting to the Event Hubs or Service Bus service.
+    AddressIp: string,
+    // The record size in bytes
+    _BilledSize: real,
+    // Number of occurrences for the given action.
+    Count: int,
+    // Specifies whether ingesting the data is billable. When _IsBillable is `false` ingestion isn't billed to your Azure account
+    _IsBillable: string,
+    // Provides a reason why the action was done.
+    Message: string,
+    // Name of Event Hubs or Service Bus namespace.
+    NamespaceName: string,
+    // Event provider name. Possible values: eventhub, relay, and servicebus.
+    Provider: string,
+    // A unique identifier for the resource that the record is associated with
+    _ResourceId: string,
+    // The type of agent the event was collected by. For example, `OpsManager` for Windows agent, either direct connect or Operations Manager, `Linux` for all Linux agents, or `Azure` for Azure Diagnostics
+    SourceSystem: string,
+    // A unique identifier for the subscription that the record is associated with
+    _SubscriptionId: string,
+    // The Log Analytics workspace ID
+    TenantId: string,
+    // The event generation time (UTC).
+    TimeGenerated: datetime,
+    // The name of the table
+    Type: string
+)

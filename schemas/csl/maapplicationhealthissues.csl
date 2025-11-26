@@ -1,0 +1,42 @@
+// Schema for MAApplicationHealthIssues
+//
+// Description:
+//   Attribute | Value
+//
+// Table Attributes:
+//   resource_types: -
+//   categories: Desktop Analytics
+//   solutions: Microsoft365Analytics
+//   basic_log: false
+//   ingestion_time_transformation: false
+//   sample_queries: -
+//
+// Generated from Microsoft Learn documentation
+// Generated at: 2025-11-24T13:31:40.634404Z
+
+.create-merge table MAApplicationHealthIssues (
+    AppFileDisplayName: string,
+    AppFileName: string,
+    AppFileVersion: string,
+    AppLanguage: string,
+    AppName: string,
+    AppVendor: string,
+    AppVersion: string,
+    // The record size in bytes
+    _BilledSize: real,
+    DeviceId: string,
+    DiagnosticSignature: string,
+    FailureId: string,
+    FailureInstanceCount: int,
+    FirstFailureDate: datetime,
+    // Specifies whether ingesting the data is billable. When _IsBillable is `false` ingestion isn't billed to your Azure account
+    _IsBillable: string,
+    LastFailureDate: datetime,
+    OSVersion: string,
+    ProgramId: string,
+    // The type of agent the event was collected by. For example, `OpsManager` for Windows agent, either direct connect or Operations Manager, `Linux` for all Linux agents, or `Azure` for Azure Diagnostics
+    SourceSystem: string,
+    TimeGenerated: datetime,
+    // The name of the table
+    Type: string
+)

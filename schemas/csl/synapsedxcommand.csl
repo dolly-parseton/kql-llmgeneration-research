@@ -1,0 +1,68 @@
+// Schema for SynapseDXCommand
+//
+// Description:
+//   Azure data explorer synapse command execution summary. Logs include DatabaseName, State, Duration that can be used for monitoring the commands which were invoked on the cluster
+//
+// Table Attributes:
+//   resource_types: microsoft.synapse/workspaces
+//   categories: Azure Resources
+//   solutions: LogManagement
+//   basic_log: false
+//   ingestion_time_transformation: false
+//   sample_queries: -
+//
+// Generated from Microsoft Learn documentation
+// Generated at: 2025-11-24T13:31:40.685841Z
+
+.create-merge table SynapseDXCommand (
+    // The name of the application that invoked the command
+    ApplicationName: string,
+    // The record size in bytes
+    _BilledSize: real,
+    // The log category for these events will be 'Command'
+    Category: string,
+    // Command type. like 'DatabasesShow'
+    CommandType: string,
+    // The client request ID
+    CorrelationId: string,
+    // The name of the database the command ran on
+    DatabaseName: string,
+    // Command duration as a string like '00:00:00.0156250'
+    Duration: string,
+    // The reason for the failure
+    FailureReason: string,
+    // Specifies whether ingesting the data is billable. When _IsBillable is `false` ingestion isn't billed to your Azure account
+    _IsBillable: string,
+    // The last time this command was updated
+    LastUpdatedOn: datetime,
+    // Principal that invoked the query like 'aaduser=USER_ID;TENANT'
+    Principal: string,
+    // A unique identifier for the resource that the record is associated with
+    _ResourceId: string,
+    // Resurce consumption for the exuected command
+    ResourceUtilization: dynamic,
+    // The root activity ID
+    RootActivityId: string,
+    // The type of agent the event was collected by. For example, `OpsManager` for Windows agent, either direct connect or Operations Manager, `Linux` for all Linux agents, or `Azure` for Azure Diagnostics
+    SourceSystem: string,
+    // The time (UTC) when this command started
+    StartedOn: datetime,
+    // The state the command ended with, like 'Completed'
+    State: string,
+    // A unique identifier for the subscription that the record is associated with
+    _SubscriptionId: string,
+    // The Log Analytics workspace ID
+    TenantId: string,
+    // Text of the invoked command
+    Text: string,
+    // The time (UTC) when this event was generated
+    TimeGenerated: datetime,
+    // Total CPU runtime across cluster nodes
+    TotalCPU: string,
+    // The name of the table
+    Type: string,
+    // User that invoked the query
+    User: string,
+    // Workload are a means of resource governance for incoming requests to the cluster
+    WorkloadGroup: string
+)

@@ -1,0 +1,44 @@
+// Schema for AmlOnlineEndpointEventLog
+//
+// Description:
+//   Azure ML online endpoints event logs. It provides event logs regarding the inference-server container's life cycle.
+//
+// Table Attributes:
+//   resource_types: microsoft.machinelearningservices/workspaces
+//   categories: Audit, Azure Resources
+//   solutions: LogManagement
+//   basic_log: false
+//   ingestion_time_transformation: true
+//   sample_queries: true
+//
+// Generated from Microsoft Learn documentation
+// Generated at: 2025-11-24T13:31:40.548332Z
+
+.create-merge table AmlOnlineEndpointEventLog (
+    // The record size in bytes
+    _BilledSize: real,
+    // The name of the deployment associated with this log record.
+    DeploymentName: string,
+    // The ID of the instance that generated this log record.
+    InstanceId: string,
+    // Specifies whether ingesting the data is billable. When _IsBillable is `false` ingestion isn't billed to your Azure account
+    _IsBillable: string,
+    // The content of the inference-server container life cycle event.
+    Message: string,
+    // The name of the inference-server container life cycle event.
+    Name: string,
+    // The operation associated with this log record.
+    OperationName: string,
+    // A unique identifier for the resource that the record is associated with
+    _ResourceId: string,
+    // The type of agent the event was collected by. For example, `OpsManager` for Windows agent, either direct connect or Operations Manager, `Linux` for all Linux agents, or `Azure` for Azure Diagnostics
+    SourceSystem: string,
+    // A unique identifier for the subscription that the record is associated with
+    _SubscriptionId: string,
+    // The Log Analytics workspace ID
+    TenantId: string,
+    // The timestamp (UTC) of when this log was generated.
+    TimeGenerated: datetime,
+    // The name of the table
+    Type: string
+)

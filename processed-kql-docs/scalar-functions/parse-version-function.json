@@ -1,0 +1,37 @@
+{
+  "name": "parse_version()",
+  "category": "scalar_function",
+  "description": "Converts the input string representation of a version number into a decimal number that can be compared.",
+  "syntax": {
+    "pattern": "parse_version ( version )",
+    "input_type": "string",
+    "output_type": "real"
+  },
+  "parameters": [
+    {
+      "name": "version",
+      "type": "string",
+      "required": true,
+      "description": "The version to be parsed.",
+      "constraints": {
+        "max": 99999999,
+        "default": null
+      }
+    }
+  ],
+  "related_entities": [],
+  "common_patterns": [
+    "Version strings with 1-4 parts separated by dots",
+    "Each part can contain up to 8 digits",
+    "Missing parts are considered as trailing zeros"
+  ],
+  "examples": [
+    {
+      "code": "let dt = datatable(v: string)\n    [\n    \"0.0.0.5\", \"0.0.7.0\", \"0.0.3\", \"0.2\", \"0.1.2.0\", \"1.2.3.4\", \"1\"\n];\ndt\n| extend parsedVersion = parse_version(v)"
+    },
+    {
+      "code": "let dt = datatable(lab: string, v: string)\n[\n    \"Lab A\", \"0.0.0.5\",\n    \"Lab B\", \"0.0.7.0\",\n    \"Lab D\",\"0.0.3\",\n    \"Lab C\", \"0.2\", \n    \"Lab G\", \"0.1.2.0\",\n    \"Lab F\", \"1.2.3.4\",\n    \"Lab E\", \"1\",\n];\ndt\n| extend parsed_version = parse_version(v)\n| extend needs_update = iff(parsed_version < parse_version(\"1.0.0.0\"), \"Yes\", \"No\")\n| project lab, v, needs_update\n| sort by lab asc , v, needs_update"
+    }
+  ],
+  "source_file": "parse-version-function.md"
+}

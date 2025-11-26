@@ -1,0 +1,68 @@
+// Schema for AzureLoadTestingOperation
+//
+// Description:
+//   Details about the operations which are performed on the Azure Load Testing resource. For example, operations like creation of a Test, Test run etc.
+//
+// Table Attributes:
+//   resource_types: microsoft.loadtestservice/loadtests
+//   categories: Azure Resources, Audit
+//   solutions: LogManagement
+//   basic_log: false
+//   ingestion_time_transformation: true
+//   sample_queries: true
+//
+// Generated from Microsoft Learn documentation
+// Generated at: 2025-11-24T13:31:40.577457Z
+
+.create-merge table AzureLoadTestingOperation (
+    // The record size in bytes
+    _BilledSize: real,
+    // IP Address of the client that submitted the request.
+    CallerIpAddress: string,
+    // Unique identifier to be used to correlate logs.
+    CorrelationId: string,
+    // Amount of time it took to process request in milliseconds.
+    DurationMs: real,
+    // Details of the error in case if request is failed.
+    FailureDetails: string,
+    // HTTP status code of the API response.
+    HttpStatusCode: int,
+    // JSON structure containing information about the caller.
+    Identity: dynamic,
+    // Specifies whether ingesting the data is billable. When _IsBillable is `false` ingestion isn't billed to your Azure account
+    _IsBillable: string,
+    // Operation identifier for rest api
+    OperationId: string,
+    // Name of the operation attempted on the resource.
+    OperationName: string,
+    // Request api version
+    OperationVersion: string,
+    // Request body of the API calls.
+    RequestBody: dynamic,
+    // Unique identifier to be used to correlate request logs.
+    RequestId: string,
+    // HTTP method of the API request.
+    RequestMethod: string,
+    // URI of the API request.
+    RequestUri: string,
+    // A unique identifier for the resource that the record is associated with
+    _ResourceId: string,
+    // Region where the resource is located.
+    ResourceRegion: string,
+    // Indicates if the request was successful or failed.
+    ResultType: string,
+    // Location of the service which processed the request.
+    ServiceLocation: string,
+    // The type of agent the event was collected by. For example, `OpsManager` for Windows agent, either direct connect or Operations Manager, `Linux` for all Linux agents, or `Azure` for Azure Diagnostics
+    SourceSystem: string,
+    // A unique identifier for the subscription that the record is associated with
+    _SubscriptionId: string,
+    // The Log Analytics workspace ID
+    TenantId: string,
+    // Date and time the record was created.
+    TimeGenerated: datetime,
+    // The name of the table
+    Type: string,
+    // HTTP header passed by the client, if applicable.
+    UserAgent: string
+)

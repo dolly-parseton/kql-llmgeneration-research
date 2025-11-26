@@ -1,0 +1,42 @@
+source: ./sources/kql_queries/KQL-threat-hunting-queries/03.SecOps/identify-endpoints-running-wsl-without-mde-plug-in.md
+type: KQL_QUERY
+query: |-
+  let WSLDevices = DeviceProcessEvents
+  | where ActionType has "ProcessCreated"
+  | where ProcessVersionInfoOriginalFileName has "wsl.exe"
+  | where ProcessVersionInfoFileDescription has "Windows Subsystem for Linux"
+  | project DeviceName;
+  WSLDevices
+      | join kind=leftanti (DeviceTvmSoftwareInventory
+      | where SoftwareName has "microsoft_defender_for_endpoint_plug-in_for_wsl"
+      | project DeviceName
+  ) on DeviceName
+  | distinct DeviceName
+metadata:
+  starting_line: 9
+  num_lines: 11
+validation:
+  is_valid: true
+  diagnostics: []
+  syntax_nodes_count: 75
+  has_syntax_errors: false
+  has_semantic_errors: false
+  with_semantics: true
+  tables:
+  - DeviceProcessEvents
+  - DeviceTvmSoftwareInventory
+  columns:
+  - table: DeviceProcessEvents
+    name: ActionType
+  - table: DeviceProcessEvents
+    name: ProcessVersionInfoOriginalFileName
+  - table: DeviceProcessEvents
+    name: ProcessVersionInfoFileDescription
+  - table: DeviceProcessEvents
+    name: DeviceName
+  - table: DeviceTvmSoftwareInventory
+    name: SoftwareName
+  - table: DeviceTvmSoftwareInventory
+    name: DeviceName
+  functions: []
+  timestamp_references: []

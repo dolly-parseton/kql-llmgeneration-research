@@ -1,0 +1,86 @@
+{
+  "name": "sort",
+  "category": "tabular_operator",
+  "description": "Sorts the rows of the input table into order by one or more columns.",
+  "syntax": {
+    "pattern": "{T} | sort by {column} [asc | desc] [nulls first | nulls last] [, ...]",
+    "input_type": "table",
+    "output_type": "table"
+  },
+  "parameters": [
+    {
+      "name": "T",
+      "type": "string",
+      "required": true,
+      "description": "The tabular input to sort."
+    },
+    {
+      "name": "column",
+      "type": "scalar",
+      "required": true,
+      "description": "The column of T by which to sort. The type of the column values must be numeric, date, time or string."
+    },
+    {
+      "name": "asc",
+      "type": "string",
+      "required": false,
+      "description": "asc sorts into ascending order, low to high. Default is desc, high to low.",
+      "constraints": {
+        "allowed_values": [
+          "asc",
+          "desc"
+        ],
+        "default": "desc"
+      }
+    },
+    {
+      "name": "desc",
+      "type": "string",
+      "required": false,
+      "description": "asc sorts into ascending order, low to high. Default is desc, high to low.",
+      "constraints": {
+        "allowed_values": [
+          "asc",
+          "desc"
+        ],
+        "default": "desc"
+      }
+    },
+    {
+      "name": "nulls first",
+      "type": "string",
+      "required": false,
+      "description": "nulls first will place the null values at the beginning and nulls last will place the null values at the end. Default for asc is nulls first. Default for desc is nulls last.",
+      "constraints": {
+        "allowed_values": [
+          "nulls first",
+          "nulls last"
+        ]
+      }
+    },
+    {
+      "name": "nulls last",
+      "type": "string",
+      "required": false,
+      "description": "nulls first will place the null values at the beginning and nulls last will place the null values at the end. Default for asc is nulls first. Default for desc is nulls last.",
+      "constraints": {
+        "allowed_values": [
+          "nulls first",
+          "nulls last"
+        ]
+      }
+    }
+  ],
+  "related_entities": [],
+  "common_patterns": [
+    "Sorts rows of input table by one or more columns",
+    "Supports ascending and descending order",
+    "Handles null values with configurable placement"
+  ],
+  "examples": [
+    {
+      "code": "StormEvents\n| sort by State asc, StartTime desc"
+    }
+  ],
+  "source_file": "sort-operator.md"
+}

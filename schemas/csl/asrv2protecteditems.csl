@@ -1,0 +1,68 @@
+// Schema for ASRv2ProtectedItems
+//
+// Description:
+//   This table contains records of Azure Site Recovery v2 (ASRv2) protected item related events.
+//
+// Table Attributes:
+//   resource_types: microsoft.datareplication/replicationvaults
+//   categories: Audit
+//   solutions: LogManagement
+//   basic_log: true
+//   ingestion_time_transformation: true
+//   sample_queries: -
+//
+// Generated from Microsoft Learn documentation
+// Generated at: 2025-11-24T13:31:40.565585Z
+
+.create-merge table ASRv2ProtectedItems (
+    // The record size in bytes
+    _BilledSize: real,
+    // The category of the log.
+    Category: string,
+    // The correlation Id of the event.
+    CorrelationId: string,
+    // The fabric agent Id.
+    FabricAgentId: string,
+    // The fabric Id.
+    FabricId: string,
+    // The fabric object Id.
+    FabricObjectId: string,
+    // The fabric object name.
+    FabricObjectName: string,
+    // Specifies whether ingesting the data is billable. When _IsBillable is `false` ingestion isn't billed to your Azure account
+    _IsBillable: string,
+    // The time of the last successful failover the protected item.
+    LastSuccessfulPlannedFailoverTime: datetime,
+    // The name of the operation.
+    OperationName: string,
+    // The name of the replication policy.
+    PolicyName: string,
+    // The current protection state.
+    ProtectionState: string,
+    // The replication provider Id.
+    ProviderId: string,
+    // The name of the replication extension.
+    ReplicationExtensionName: string,
+    // The health of the protected item.
+    ReplicationHealth: string,
+    // A unique identifier for the resource that the record is associated with
+    _ResourceId: string,
+    // The source fabric provider Id.
+    SourceFabricProviderId: string,
+    // The type of agent the event was collected by. For example, `OpsManager` for Windows agent, either direct connect or Operations Manager, `Linux` for all Linux agents, or `Azure` for Azure Diagnostics
+    SourceSystem: string,
+    // A unique identifier for the subscription that the record is associated with
+    _SubscriptionId: string,
+    // The target fabric agent Id.
+    TargetFabricAgentId: string,
+    // The target fabric Id.
+    TargetFabricId: string,
+    // The target fabric provider Id.
+    TargetFabricProviderId: string,
+    // The Log Analytics workspace ID
+    TenantId: string,
+    // The timestamp (UTC) when the log was generated.
+    TimeGenerated: datetime,
+    // The name of the table
+    Type: string
+)

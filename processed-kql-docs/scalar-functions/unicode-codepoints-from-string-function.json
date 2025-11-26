@@ -1,0 +1,34 @@
+{
+  "name": "unicode_codepoints_from_string",
+  "category": "scalar_function",
+  "description": "Returns a dynamic array of the Unicode codepoints of the input string. This function is the inverse operation of unicode_codepoints_to_string() function.",
+  "syntax": {
+    "pattern": "unicode_codepoints_from_string(`value`)",
+    "input_type": "string",
+    "output_type": "dynamic"
+  },
+  "parameters": [
+    {
+      "name": "value",
+      "type": "string",
+      "required": true,
+      "description": "The source string to convert."
+    }
+  ],
+  "related_entities": [
+    "unicode_codepoints_to_string"
+  ],
+  "common_patterns": [],
+  "examples": [
+    {
+      "code": "print arr = unicode_codepoints_from_string(\"⒦⒰⒮⒯⒪\")"
+    },
+    {
+      "code": "print arr = unicode_codepoints_from_string(\"קוסטו - Kusto\")"
+    },
+    {
+      "code": "print str = unicode_codepoints_to_string(unicode_codepoints_from_string(\"Kusto\"))"
+    }
+  ],
+  "source_file": "unicode-codepoints-from-string-function.md"
+}

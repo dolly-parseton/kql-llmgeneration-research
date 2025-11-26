@@ -1,0 +1,44 @@
+{
+  "name": "String operators",
+  "category": "other",
+  "description": "Kusto Query Language (KQL) offers various query operators for searching string data types. The following article describes how string terms are indexed, lists the string query operators, and gives tips for optimizing performance.",
+  "syntax": {
+    "pattern": "",
+    "input_type": "",
+    "output_type": ""
+  },
+  "parameters": [],
+  "related_entities": [
+    "has",
+    "!has",
+    "hasprefix",
+    "!hasprefix",
+    "contains",
+    "!contains",
+    "endswith",
+    "!endswith",
+    "startswith",
+    "!startswith",
+    "in",
+    "!in",
+    "matches regex"
+  ],
+  "common_patterns": [
+    "Kusto indexes all columns, including columns of type string",
+    "Multiple indexes are built for such columns, depending on the actual data",
+    "These indexes aren't directly exposed, but are used in queries with the string operators that have has as part of their name",
+    "Each string value is broken into maximal sequences of alphanumeric characters, and each of those sequences is made into a term",
+    "Kusto builds a term index consisting of all terms that are three characters or more",
+    "If the query looks for a term that is smaller than three characters, or uses a contains operator, then the query will revert to scanning the values in the column",
+    "Scanning is much slower than looking up the term in the term index"
+  ],
+  "examples": [
+    {
+      "code": "Kusto: ad67d136-c1db-4f9f-88ef-d94f3b6b0b5a;KustoExplorerQueryRun"
+    },
+    {
+      "code": "StormEvents | where State has \"North\" | count;\nStormEvents | where State contains \"nor\" | count"
+    }
+  ],
+  "source_file": "datatypes-string-operators.md"
+}

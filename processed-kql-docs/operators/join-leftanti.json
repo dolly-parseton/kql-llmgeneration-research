@@ -1,0 +1,24 @@
+{
+  "name": "leftanti join",
+  "category": "tabular_operator",
+  "description": "The `leftanti` join flavor returns all records from the left side that don't match any record from the right side. The anti join models the \"NOT IN\" query.",
+  "syntax": {
+    "pattern": "*LeftTable* `|` `join` `kind=leftanti` [ *Hints* ] *RightTable* `on` *Conditions*",
+    "input_type": "table",
+    "output_type": "table"
+  },
+  "parameters": [],
+  "related_entities": [
+    "join"
+  ],
+  "common_patterns": [
+    "Returns all records from the left table that don't match records from the right table",
+    "Models the \"NOT IN\" query"
+  ],
+  "examples": [
+    {
+      "code": "let X = datatable(Key:string, Value1:long)\n[\n    'a',1,\n    'b',2,\n    'b',3,\n    'c',4\n];\nlet Y = datatable(Key:string, Value2:long)\n[\n    'b',10,\n    'c',20,\n    'c',30,\n    'd',40\n];\nX | join kind=leftanti Y on Key"
+    }
+  ],
+  "source_file": "join-leftanti.md"
+}

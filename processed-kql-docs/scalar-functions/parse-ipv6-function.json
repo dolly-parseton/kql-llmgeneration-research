@@ -1,0 +1,29 @@
+{
+  "name": "parse_ipv6()",
+  "category": "scalar_function",
+  "description": "Converts IPv6 or IPv4 string to a canonical IPv6 string representation.",
+  "syntax": {
+    "pattern": "parse_ipv6(`ip`)",
+    "input_type": "string",
+    "output_type": "string"
+  },
+  "parameters": [
+    {
+      "name": "ip",
+      "type": "string",
+      "required": true,
+      "description": "The IPv6/IPv4 network address that is converted to canonical IPv6 representation. The value may include net-mask using IP-prefix notation."
+    }
+  ],
+  "related_entities": [],
+  "common_patterns": [
+    "Converts IPv4 addresses to canonical IPv6 format",
+    "Supports IP-prefix notation with netmask"
+  ],
+  "examples": [
+    {
+      "code": "datatable(ipv4: string)\n[\n    '192.168.255.255', '192.168.255.255/24', '255.255.255.255'\n]\n| extend ipv6 = parse_ipv6(ipv4)"
+    }
+  ],
+  "source_file": "parse-ipv6-function.md"
+}

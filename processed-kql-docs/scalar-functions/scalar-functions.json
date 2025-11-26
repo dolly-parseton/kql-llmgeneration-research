@@ -1,0 +1,17 @@
+{
+  "name": "Scalar Functions",
+  "category": "scalar_function",
+  "description": "Learn how to use scalar functions to perform calculations that return a single value.",
+  "syntax": {
+    "pattern": "",
+    "input_type": "",
+    "output_type": ""
+  },
+  "parameters": [],
+  "related_entities": [
+    "Aggregation function types"
+  ],
+  "common_patterns": [],
+  "examples": [],
+  "source_file": "scalar-functions.md"
+}

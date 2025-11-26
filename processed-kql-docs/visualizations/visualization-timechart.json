@@ -1,0 +1,54 @@
+{
+  "name": "Time chart",
+  "category": "visualization",
+  "description": "A time chart visual is a type of line graph. The first column of the query is the x-axis, and should be a datetime. Other numeric columns are y-axes. One string column values are used to group the numeric columns and create different lines in the chart. Other string columns are ignored. The time chart visual is like a line chart except the x-axis is always time.",
+  "syntax": {
+    "pattern": "*T* | render timechart [with (propertyName = propertyValue [, ...])]",
+    "input_type": "table",
+    "output_type": "table"
+  },
+  "parameters": [
+    {
+      "name": "T",
+      "type": "string",
+      "required": true,
+      "description": "Input table name."
+    },
+    {
+      "name": "propertyName",
+      "type": "string",
+      "required": false,
+      "description": "A comma-separated list of key-value property pairs. See supported properties."
+    },
+    {
+      "name": "propertyValue",
+      "type": "string",
+      "required": false,
+      "description": "A comma-separated list of key-value property pairs. See supported properties."
+    }
+  ],
+  "related_entities": [
+    "render operator"
+  ],
+  "common_patterns": [
+    "Used with render operator to visualize time-series data",
+    "X-axis must be datetime column",
+    "Y-axes are numeric columns",
+    "String columns can group data into different lines"
+  ],
+  "examples": [
+    {
+      "code": "let min_t = datetime(2017-01-05);\nlet max_t = datetime(2017-02-03 22:00);\nlet dt = 2h;\ndemo_make_series2\n| make-series num=avg(num) on TimeStamp from min_t to max_t step dt by sid \n| where sid == 'TS1'   //  select a single time series for a cleaner visualization\n| extend (baseline, seasonal, trend, residual) = series_decompose(num, -1, 'linefit')  //  decomposition of a set of time series to seasonal, trend, residual, and baseline (seasonal+trend)\n| render timechart with(title='Web app. traffic over a month, decomposition')"
+    },
+    {
+      "code": "StormEvents\n| where StartTime between (datetime(2007-01-01) .. datetime(2007-12-31)) \n    and DamageCrops > 0\n| summarize EventCount = count() by bin(StartTime, 7d)\n| render timechart\n    with (\n    title=\"Crop damage over time\",\n    xtitle=\"Date\",\n    ytitle=\"Crop damage\",\n    legend=hidden\n    )"
+    },
+    {
+      "code": "StormEvents\n| where State in (\"TEXAS\", \"NEBRASKA\", \"KANSAS\") and EventType == \"Hail\"\n| summarize count() by State, bin(StartTime, 1d)\n| render timechart with (ysplit=panels)"
+    },
+    {
+      "code": "let min_t = datetime(2017-01-05);\nlet max_t = datetime(2017-02-03 22:00);\nlet dt = 2h;\ndemo_make_series2\n| make-series num=avg(num) on TimeStamp from min_t to max_t step dt by sid \n| where sid == 'TS1'   //  select a single time series for a cleaner visualization\n| extend (baseline, seasonal, trend, residual) = series_decompose(num, -1, 'linefit')  //  decomposition of a set of time series to seasonal, trend, residual, and baseline (seasonal+trend)\n| render timechart with(title='Web app. traffic of a month, decomposition')"
+    }
+  ],
+  "source_file": "visualization-timechart.md"
+}

@@ -1,0 +1,120 @@
+// Schema for AZKVAuditLogs
+//
+// Description:
+//   Audit logs can be used to monitor how and when your key vaults are accessed, and by whom. Customers will be able to log all authentication api requests. Operations on the key vault itself, including creation, deletion, setting key vault access policies, and updating key vault attributes such as tags.Operation on keys and secrets in keyvault including creating, deleting, signing.
+//
+// Table Attributes:
+//   resource_types: microsoft.keyvault/vaults
+//   categories: Azure Resources, Audit
+//   solutions: LogManagement
+//   basic_log: true
+//   ingestion_time_transformation: false
+//   sample_queries: true
+//
+// Generated from Microsoft Learn documentation
+// Generated at: 2025-11-24T13:31:40.573830Z
+
+.create-merge table AZKVAuditLogs (
+    // Address type (Public IP, subnet, private connection)
+    AddressAuthorizationType: string,
+    // Algorithm used to generate the key
+    Algorithm: string,
+    // AssignmentId that eiher granted or denied access as part of access check
+    AppliedAssignmentId: string,
+    // The record size in bytes
+    _BilledSize: real,
+    // IP address of the client that made the request
+    CallerIpAddress: string,
+    // Information about certificate issuer properties including provider, id
+    CertificateIssuerProperties: dynamic,
+    // Information about certificate policy properties including keyproperties, secretproperties, issuerproperties
+    CertificatePolicyProperties: dynamic,
+    // Information about certificate audit properties including atttributes, subject, hashing algorithm
+    CertificateProperties: dynamic,
+    // Boolean value indicating if certificate request operation was cancelled
+    CertificateRequestProperties: dynamic,
+    // User agent information
+    ClientInfo: string,
+    // An optional GUID that the client can pass to correlate client-side logs with service-side (Key Vault) logs.
+    CorrelationId: string,
+    // Time it took to service the REST API request, in milliseconds. This does not include the network latency, so the time you measure on the client side might not match this time
+    DurationMs: int,
+    // Specifies if the vault is enabled for deployment
+    EnabledForDeployment: bool,
+    // Specifes if disk encryption is enabled
+    EnabledForDiskEncryption: bool,
+    // Specifies whether template deployment is enabled
+    EnabledForTemplateDeployment: bool,
+    // Specifies if purge protection is enabled
+    EnablePurgeProtection: bool,
+    // Specifies if RBAC authorization is enabled
+    EnableRbacAuthorization: bool,
+    // Specified is the vault is enabled for soft delete
+    EnableSoftDelete: bool,
+    // Resource ID of the HSM pool
+    HsmPoolResourceId: string,
+    // HTTP status code of the request
+    HttpStatusCode: int,
+    // Resourceidentifier (Key ID or secret ID)
+    Id: string,
+    // Identity from the token that was presented in the REST API request. This is usually a user, a service principal, or the combination user+appId, as in the case of a request that results from an Azure PowerShell cmdlet.
+    Identity: dynamic,
+    // True if the tenant matches vault tenant, and if the policy explicitly gives permission to the principal attempting the access.
+    IsAccessPolicyMatch: bool,
+    // Specifies whether request came from an authorized entity
+    IsAddressAuthorized: bool,
+    // Specifies whether ingesting the data is billable. When _IsBillable is `false` ingestion isn't billed to your Azure account
+    _IsBillable: string,
+    // Specifies whether an access was granted or not as part of an access check
+    IsRbacAuthorized: bool,
+    // Information about key properties including type, size, curve
+    KeyProperties: dynamic,
+    // Information about network acls that govern access to the vault
+    NetworkAcls: dynamic,
+    // Network security perimeter properties including access control list, nsp id's associated with profiles.
+    Nsp: dynamic,
+    // Name of the operation
+    OperationName: string,
+    // REST api version requested by the client.
+    OperationVersion: string,
+    // Information that varies based on the operation (Operationname). In most cases, this field contains client information (the user agent string passed by the client), the exact REST API request URI, and the HTTP status code. In addition, when an object is returned as a result of a request (for example, KeyCreate or VaultGet), it also contains the key URI (as id), vault URI, or secret URI.
+    Properties: dynamic,
+    // URI of the request
+    RequestUri: string,
+    // A unique identifier for the resource that the record is associated with
+    _ResourceId: string,
+    // Additional description about the result, when available.
+    ResultDescription: string,
+    // HTTP status of the request/response
+    ResultSignature: string,
+    // Result of the REST API request.
+    ResultType: string,
+    // Information about secret properties including type, atttributes
+    SecretProperties: dynamic,
+    // Information about vault including family, name and capacity
+    Sku: dynamic,
+    // Specifies soft delete retention in days
+    SoftDeleteRetentionInDays: int,
+    // The type of agent the event was collected by. For example, `OpsManager` for Windows agent, either direct connect or Operations Manager, `Linux` for all Linux agents, or `Azure` for Azure Diagnostics
+    SourceSystem: string,
+    // Information about storage account properties including activekeyname, resourceid
+    StorageAccountProperties: dynamic,
+    // Information about storage sas definition properties including sastype, validityperiod
+    StorageSasDefinitionProperties: dynamic,
+    // Id of subnet if request comes from a known subnet
+    SubnetId: string,
+    // A unique identifier for the subscription that the record is associated with
+    _SubscriptionId: string,
+    // The Log Analytics workspace ID
+    TenantId: string,
+    // Timestamp (in UTC) when operation occured.
+    TimeGenerated: datetime,
+    // Network crypto protocol
+    Tlsversion: string,
+    // Specifies whether the principal access the service is a trusted Service. If this field is null, principal is not a trusted service
+    TrustedService: string,
+    // The name of the table
+    Type: string,
+    // Detailed vault properties containing accesspolicy, iprule, virtualnetwork etc
+    VaultProperties: dynamic
+)

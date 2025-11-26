@@ -1,0 +1,28 @@
+{
+  "name": "parse_url()",
+  "category": "scalar_function",
+  "description": "Parses an absolute URL string and returns a dynamic object containing URL parts.",
+  "syntax": {
+    "pattern": "parse_url(`url`)",
+    "input_type": "string",
+    "output_type": "dynamic"
+  },
+  "parameters": [
+    {
+      "name": "url",
+      "type": "string",
+      "required": true,
+      "description": "An absolute URL, including its scheme, or the query part of the URL. For example, use the absolute https://bing.com instead of bing.com."
+    }
+  ],
+  "related_entities": [
+    "parseurl()"
+  ],
+  "common_patterns": [],
+  "examples": [
+    {
+      "code": "print Result=parse_url(\"scheme://username:password@host:1234/this/is/a/path?k1=v1&k2=v2#fragment\")"
+    }
+  ],
+  "source_file": "parse-url-function.md"
+}

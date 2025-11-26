@@ -1,0 +1,56 @@
+{
+  "$comment": "Template for creating new KQL primitive definitions",
+
+  "primitive_id": "operator.type_variant.semantic_variant",
+  "operator": "where|extend|summarize|project|join|...",
+  "description": "Clear description of what this primitive does",
+
+  "input_requirements": {
+    "required_columns": [
+      {
+        "slot": "col_name",
+        "types": ["string", "int", "long", "real", "datetime", "..."],
+        "cardinality": "single|multiple",
+        "description": "What this column represents"
+      }
+    ],
+    "optional_columns": [],
+    "required_values": [
+      {
+        "slot": "value_name",
+        "type": "numeric|string|timespan|identifier|boolean|object",
+        "examples": ["example1", "example2"],
+        "description": "What this value represents"
+      }
+    ],
+    "optional_values": [],
+    "required_tables": []
+  },
+
+  "kql_template": "| operator {slot1} {slot2}",
+
+  "scalar_functions": ["function1", "function2"],
+  "aggregation_functions": [],
+
+  "examples": [
+    {
+      "description": "What this example demonstrates",
+      "bound_to_schema": {
+        "table": "TableName",
+        "columns": {
+          "slot_name": "ActualColumnName"
+        }
+      },
+      "slot_bindings": {
+        "slot_name": "actual_value"
+      },
+      "kql": "TableName\n| operator ActualColumnName actual_value"
+    }
+  ],
+
+  "tags": ["category1", "category2"],
+  "complexity": "simple|moderate|complex",
+  "semantic_equivalents": [],
+  "notes": "Additional information about this primitive",
+  "related_primitives": []
+}

@@ -1,0 +1,106 @@
+{
+  "name": "geo_polygon_lookup plugin",
+  "category": "plugin",
+  "description": "The geo_polygon_lookup plugin looks up a Polygon value in a lookup table and returns rows with matched values. The plugin is invoked with the evaluate operator.",
+  "syntax": {
+    "pattern": "*T* | evaluate geo_polygon_lookup(*LookupTable*, *LookupPolygonKey*, *SourceLongitude*, *SourceLatitude*, [*radius*], [*return_unmatched*], [*lookup_area_radius*], [*return_lookup_key*])",
+    "input_type": "table",
+    "output_type": "table"
+  },
+  "parameters": [
+    {
+      "name": "T",
+      "type": "string",
+      "required": true,
+      "description": "The tabular input whose columns SourceLongitude and SourceLatitude are used for polygon matching."
+    },
+    {
+      "name": "LookupTable",
+      "type": "string",
+      "required": true,
+      "description": "Table or tabular expression with polygons lookup data, whose column LookupPolygonKey is used for polygon matching."
+    },
+    {
+      "name": "LookupPolygonKey",
+      "type": "dynamic",
+      "required": true,
+      "description": "The column of LookupTable with Polygon or multipolygon in the GeoJSON format and of dynamic type that is matched against each SourceLongitude, SourceLatitudes values."
+    },
+    {
+      "name": "SourceLongitude",
+      "type": "real",
+      "required": true,
+      "description": "The column of T with longitude value to be looked up in LookupTable. Longitude value in degrees. Valid value is a real number and in the range [-180, +180].",
+      "constraints": {
+        "min": -180,
+        "max": 180
+      }
+    },
+    {
+      "name": "SourceLatitude",
+      "type": "real",
+      "required": true,
+      "description": "The column of T with latitude value to be looked up in LookupTable. Latitude value in degrees. Valid value is a real number and in the range [-90, +90].",
+      "constraints": {
+        "min": -90,
+        "max": 90
+      }
+    },
+    {
+      "name": "radius",
+      "type": "real",
+      "required": false,
+      "description": "An optional radius value that defines the length from the polygon borders where the location is considered a match."
+    },
+    {
+      "name": "return_unmatched",
+      "type": "bool",
+      "required": false,
+      "description": "An optional boolean flag that defines if the result should include all or only matching rows (default: false - only matching rows returned).",
+      "constraints": {
+        "default": false
+      }
+    },
+    {
+      "name": "lookup_area_radius",
+      "type": "real",
+      "required": false,
+      "description": "An optional lookup area radius distance in meters value that might help in matching locations to their respective polygons."
+    },
+    {
+      "name": "return_lookup_key",
+      "type": "bool",
+      "required": false,
+      "description": "An optional boolean flag that defines if the result should include column LookupPolygonKey (default: false).",
+      "constraints": {
+        "default": false
+      }
+    }
+  ],
+  "related_entities": [
+    "geo_point_in_polygon()",
+    "geo_distance_point_to_polygon()",
+    "geo_polygon_to_s2cells()"
+  ],
+  "common_patterns": [
+    "Point containment in polygon is tested via geo_point_in_polygon(), or if radius is set, then geo_distance_point_to_polygon()",
+    "If the return_unmatched argument is set to true, the resulting table includes both matched and unmatched rows (filled with nulls)",
+    "If the return_unmatched argument is set to false, or omitted (the default value of false is used), the resulting table has as many records as matching results. This variant of lookup has better performance compared to return_unmatched=true execution",
+    "Setting lookup_area_radius length overrides internal matching mechanism and might improve or worsen run time and/or memory consumption. It doesn't affect query correctness"
+  ],
+  "examples": [
+    {
+      "code": "let polygons = datatable(polygon_name:string, polygon:dynamic)\n[\n    \"New York\", dynamic({\"type\":\"Polygon\", \"coordinates\":[[[-73.97375470114766,40.74300078124614],[-73.98653921014294,40.75486501361894],[-73.99910622331991,40.74112695466084],[-73.97375470114766,40.74300078124614]]]}),\n    \"Paris\", dynamic({\"type\":\"Polygon\",\"coordinates\":[[[2.57564669886321,48.769567764921334],[2.420098611499384,49.05163394896812],[2.1016783119165723,48.80113794475062],[2.57564669886321,48.769567764921334]]]}),\n];\nlet locations = datatable(location_name:string, longitude:real, latitude:real)\n[\n    \"Empire State Building\", -73.98567337898565, 40.74842629977377,\n    \"National Museum of Mathematics\", -73.98778501496217, 40.743565232771545,\n    \"Eiffel Tower\", 2.294489426068907, 48.858263476169185,\n    \"London\", -0.13245599272019604, 51.49879464208368,\n    \"Statue of Liberty\",  -74.04462223203123, 40.689195627512674,\n];\nlocations\n| evaluate geo_polygon_lookup(polygons, polygon, longitude, latitude, return_lookup_key = true)"
+    },
+    {
+      "code": "let polygons = datatable(polygon_name:string, polygon:dynamic)\n[\n    \"New York\", dynamic({\"type\":\"Polygon\", \"coordinates\":[[[-73.97375470114766,40.74300078124614],[-73.98653921014294,40.75486501361894],[-73.99910622331991,40.74112695466084],[-73.97375470114766,40.74300078124614]]]}),\n    \"Paris\", dynamic({\"type\":\"Polygon\",\"coordinates\":[[[2.57564669886321,48.769567764921334],[2.420098611499384,49.05163394896812],[2.1016783119165723,48.80113794475062],[2.57564669886321,48.769567764921334]]]}),\n];\nlet locations = datatable(location_name:string, longitude:real, latitude:real)\n[\n    \"Empire State Building\", -73.98567337898565, 40.74842629977377,\n    \"NY National Museum of Mathematics\", -73.98778501496217, 40.743565232771545,\n    \"Eiffel Tower\", 2.294489426068907, 48.858263476169185,\n    \"London\", -0.13245599272019604, 51.49879464208368,\n    \"Statue of Liberty\",  -74.04462223203123, 40.689195627512674,\n];\nlocations\n| evaluate geo_polygon_lookup(polygons, polygon, longitude, latitude, return_unmatched = true, return_lookup_key = true)"
+    },
+    {
+      "code": "let polygons = datatable(polygon_name:string, polygon:dynamic)\n[\n    \"New York\", dynamic({\"type\":\"Polygon\", \"coordinates\":[[[-73.97375470114766,40.74300078124614],[-73.98653921014294,40.75486501361894],[-73.99910622331991,40.74112695466084],[-73.97375470114766,40.74300078124614]]]}),\n    \"Paris\", dynamic({\"type\":\"Polygon\",\"coordinates\":[[[2.57564669886321,48.769567764921334],[2.420098611499384,49.05163394896812],[2.1016783119165723,48.80113794475062],[2.57564669886321,48.769567764921334]]]}),\n];\nlet locations = datatable(location_name:string, longitude:real, latitude:real)\n[\n    \"Empire State Building\", -73.98567337898565, 40.74842629977377,\n    \"NY National Museum of Mathematics\", -73.98778501496217, 40.743565232771545,\n    \"Eiffel Tower\", 2.294489426068907, 48.858263476169185,\n    \"London\", -0.13245599272019604, 51.49879464208368,\n    \"Statue of Liberty\",  -74.04462223203123, 40.689195627512674,\n];\nlocations\n| evaluate geo_polygon_lookup(polygons, polygon, longitude, latitude, radius = 7000, return_unmatched = true, return_lookup_key = true)"
+    },
+    {
+      "code": "let polygons = datatable(polygon_name:string, polygon:dynamic)\n[\n    \"New York\", dynamic({\"type\":\"Polygon\", \"coordinates\":[[[-73.97375470114766,40.74300078124614],[-73.98653921014294,40.75486501361894],[-73.99910622331991,40.74112695466084],[-73.97375470114766,40.74300078124614]]]}),\n    \"Paris\", dynamic({\"type\":\"Polygon\",\"coordinates\":[[[2.57564669886321,48.769567764921334],[2.420098611499384,49.05163394896812],[2.1016783119165723,48.80113794475062],[2.57564669886321,48.769567764921334]]]}),\n];\nlet locations = datatable(location_name:string, longitude:real, latitude:real)\n[\n    \"Empire State Building\", -73.98567337898565, 40.74842629977377,\n    \"NY National Museum of Mathematics\", -73.98778501496217, 40.743565232771545,\n    \"Eiffel Tower\", 2.294489426068907, 48.858263476169185,\n    \"London\", -0.13245599272019604, 51.49879464208368,\n    \"Statue of Liberty\",  -74.04462223203123, 40.689195627512674,\n];\nlocations\n| evaluate geo_polygon_lookup(polygons, polygon, longitude, latitude)\n| summarize count() by polygon_name"
+    }
+  ],
+  "source_file": "geo-polygon-lookup-plugin.md"
+}

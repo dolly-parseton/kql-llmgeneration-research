@@ -1,0 +1,43 @@
+{
+  "name": "any()",
+  "category": "other",
+  "description": "The `any()` graph function evaluates a condition for each *edge* or *inner node* along a variable length path.",
+  "syntax": {
+    "pattern": "any(`edge`, `condition`)",
+    "input_type": "varies",
+    "output_type": "bool"
+  },
+  "parameters": [
+    {
+      "name": "edge",
+      "type": "string",
+      "required": true,
+      "description": "A variable length edge from the graph-match operator or graph-shortest-paths operator pattern."
+    },
+    {
+      "name": "condition",
+      "type": "string",
+      "required": true,
+      "description": "A Boolean expression composed of properties of the edge or inner node, when inner_nodes is used, in the variable length edge."
+    }
+  ],
+  "related_entities": [
+    "graph-match operator",
+    "graph-shortest-paths operator",
+    "inner_nodes()",
+    "map()"
+  ],
+  "common_patterns": [
+    "Used with graph-match and graph-shortest-paths operators",
+    "Evaluates condition for each edge or inner node in variable length path"
+  ],
+  "examples": [
+    {
+      "code": "// Locations table (nodes)\nlet Locations = datatable(LocationName: string, LocationType: string) [\n    \"New York\", \"City\",\n    \"San Francisco\", \"City\",\n    \"Chicago\", \"City\",\n    \"Los Angeles\", \"City\",\n    \"Seattle\", \"Warehouse\"\n];\n// Routes table (edges)\nlet Routes = datatable(OriginLocationID: string, DestinationLocationID: string, TransportMode: string) [\n    \"New York\", \"San Francisco\", \"Truck\",\n    \"New York\", \"Chicago\", \"Train\",\n    \"San Francisco\", \"Los Angeles\", \"Truck\",\n    \"Chicago\", \"Seattle\", \"Train\",\n    \"Los Angeles\", \"New York\", \"Truck\",\n    \"Seattle\", \"San Francisco\", \"Train\"\n];\nRoutes\n| make-graph OriginLocationID --> DestinationLocationID with Locations on LocationName\n| graph-match (src)-[route*1..2]->(dest)\n  where any(route, TransportMode == \"Train\")\n  project src.LocationName, \n        dest.LocationName, \n        route_TransportModes = map(route, TransportMode)"
+    },
+    {
+      "code": "let connections = datatable(from_station:string, to_station:string, line:string) \n[ \n  \"Central\", \"North\", \"red\",\n  \"North\", \"Central\", \"red\", \n  \"Central\", \"South\",  \"red\", \n  \"South\", \"Central\",  \"red\", \n  \"South\", \"South-West\", \"red\", \n  \"South-West\", \"South\", \"red\", \n  \"South-West\", \"West\", \"red\", \n  \"West\", \"South-West\", \"red\", \n  \"Central\", \"East\", \"blue\", \n  \"East\", \"Central\", \"blue\", \n  \"Central\", \"West\", \"blue\",\n  \"West\", \"Central\", \"blue\",\n]; \nlet stations = datatable(station:string, wifi: bool) \n[ \n  \"Central\", true,\n  \"North\", false,\n  \"South\", false,\n  \"South-West\", true,\n  \"West\", true,\n  \"East\", false\n];\nconnections \n| make-graph from_station --> to_station with stations on station\n| graph-match cycles=none  (start)-[connections*2..5]->(destination)\n  where start.station == \"South-West\" and\n        destination.station == \"North\" and \n        any(inner_nodes(connections), wifi)\n  project from = start.station, \n          stations = strcat_array(map(inner_nodes(connections), station), \"->\"), \n          to = destination.station"
+    }
+  ],
+  "source_file": "any-graph-function.md"
+}

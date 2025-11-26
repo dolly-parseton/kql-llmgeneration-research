@@ -1,0 +1,192 @@
+// Schema for ASimRegistryEventLogs
+//
+// Description:
+//   The ASim Registry Event schema represents Windows activity of creating, modifying, or deleting Windows Registry entities. Registry events are specific to Windows systems, but are reported by different systems that monitor Windows, such as EDR (End Point Detection and Response) systems, Sysmon, or Windows itself.
+//
+// Table Attributes:
+//   resource_types: microsoft.securityinsights/asimtables
+//   categories: Security
+//   solutions: SecurityInsights
+//   basic_log: true
+//   ingestion_time_transformation: true
+//   sample_queries: -
+//
+// Generated from Microsoft Learn documentation
+// Generated at: 2025-11-24T13:31:40.563480Z
+
+.create-merge table ASimRegistryEventLogs (
+    // The command line used to run the process.
+    ActingProcessCommandLine: string,
+    // A generated unique identifier of the acting process.
+    ActingProcessGuid: string,
+    // The process ID of the acting process.
+    ActingProcessId: string,
+    // The file name of the acting process image file.
+    ActingProcessName: string,
+    // The original actor user type, if provided by the source.
+    ActorOriginalUserType: string,
+    // The scope, such as Azure AD tenant, in which ActorUserId and ActorUsername are defined.
+    ActorScope: string,
+    // The scope ID, such as Azure AD tenant ID, in which ActorUserId and ActorUsername are defined.
+    ActorScopeId: string,
+    // The unique ID of the login session of the Actor.
+    ActorSessionId: string,
+    // The Azure Active Directory ID of the actor.
+    ActorUserAadId: string,
+    // A unique ID of the Actor.
+    ActorUserId: string,
+    // The type of the ID stored in the ActorUserId field.
+    ActorUserIdType: string,
+    // The user name of the user who initiated the event.
+    ActorUsername: string,
+    // Specifies the type of the user name stored in the ActorUsername field.
+    ActorUsernameType: string,
+    // The Windows user ID (SIDs) of the actor.
+    ActorUserSid: string,
+    // The type of the Actor.
+    ActorUserType: string,
+    // Additional information, represented using key/value pairs provided by the source which do not map to ASim.
+    AdditionalFields: dynamic,
+    // The record size in bytes
+    _BilledSize: real,
+    // For reporting security systems, the action taken by the system.
+    DvcAction: string,
+    // A descriptive text associated with the device.
+    DvcDescription: string,
+    // The domain of the device reporting the event.
+    DvcDomain: string,
+    // The type of DvcDomain.
+    DvcDomainType: string,
+    // The hostname of the device on which the event occurred or which reported the event.
+    DvcFQDN: string,
+    // The hostname of the device reporting the event.
+    DvcHostname: string,
+    // The unique ID of the device on which the event occurred or which reported the event.
+    DvcId: string,
+    // The type of DvcId.
+    DvcIdType: string,
+    // The network interface on which data was captured.
+    DvcInterface: string,
+    // The IP Address of the device reporting the event.
+    DvcIpAddr: string,
+    // The MAC address of the device on which the event occurred or which reported the event.
+    DvcMacAddr: string,
+    // The original DvcAction as provided by the reporting device.
+    DvcOriginalAction: string,
+    // The operating system running on the device on which the event occurred or which reported the event.
+    DvcOs: string,
+    // The version of the operating system on the device on which the event occurred or which reported the event.
+    DvcOsVersion: string,
+    // The cloud platform scope the device belongs to. DvcScope map to a subscription name on Azure and to an account ID on AWS.
+    DvcScope: string,
+    // The cloud platform scope ID the device belongs to. DvcScopeId map to a subscription ID on Azure and to an account ID on AWS.
+    DvcScopeId: string,
+    // The network on which the event occurred or which reported the event.
+    DvcZone: string,
+    // The number of events described by the record.
+    EventCount: int,
+    // The time in which the event ended. If the source supports aggregation and the record represents multiple events, the time when the last event was generated. If not provided by the source record, this field aliases the TimeGenerated field.
+    EventEndTime: datetime,
+    // A general message or description.
+    EventMessage: string,
+    // The original result details provided by the source.
+    EventOriginalResultDetails: string,
+    // The original severity as provided by the reporting device.
+    EventOriginalSeverity: string,
+    // The original event subtype or ID, if provided by the source.
+    EventOriginalSubType: string,
+    // A unique ID of the original record, if provided by the source.
+    EventOriginalType: string,
+    // .
+    EventOriginalUid: string,
+    // The owner of the event, which is usually the department or subsidiary in which it was generated.
+    EventOwner: string,
+    // The product generating the event.
+    EventProduct: string,
+    // The version of the product generating the event.
+    EventProductVersion: string,
+    // A URL provided in the event for a resource that provides more information about the event.
+    EventReportUrl: string,
+    // The outcome of the event, represented by one of the following values: Success, Partial, Failure, NA (Not Applicable). The value may not be provided directly by the sources, in which case it is derived from other event fields, for example, the EventResultDetails field.
+    EventResult: string,
+    // Reason or details for the result reported in the EventResult field.
+    EventResultDetails: string,
+    // The name of the schema.
+    EventSchema: string,
+    // The version of the schema.
+    EventSchemaVersion: string,
+    // The severity of the event. Valid values are: Informational, Low, Medium, or High.
+    EventSeverity: string,
+    // The time in which the event started. If the source supports aggregation and the record represents multiple events, the time when the first event was generated. If not provided by the source record, this field aliases the TimeGenerated field.
+    EventStartTime: datetime,
+    // Describes a subdivision of the operation reported in the EventType field.
+    EventSubType: string,
+    // Describes the operation reported by the record.
+    EventType: string,
+    // The vendor of the product generating the event.
+    EventVendor: string,
+    // Specifies whether ingesting the data is billable. When _IsBillable is `false` ingestion isn't billed to your Azure account
+    _IsBillable: string,
+    // The command line used to run the process.
+    ParentProcessCommandLine: string,
+    // A generated unique identifier of the parent process.
+    ParentProcessGuid: string,
+    // The process ID of the parent process.
+    ParentProcessId: string,
+    // The file name of the parent process image file.
+    ParentProcessName: string,
+    // The registry key associated with the operation, normalized to standard root key naming conventions.
+    RegistryKey: string,
+    // For operations that modify the registry, the original registry key, normalized to standard root key naming.
+    RegistryPreviousKey: string,
+    // For operations that modify the registry, the original value type, normalized to the standard form.
+    RegistryPreviousValue: string,
+    // The original registry data, for operations that modify the registry.
+    RegistryPreviousValueData: string,
+    // For operations that modify the registry, the original value type.
+    RegistryPreviousValueType: string,
+    // The registry value associated with the operation.
+    RegistryValue: string,
+    // The data stored in the registry value.
+    RegistryValueData: string,
+    // The type of registry value, normalized to standard form.
+    RegistryValueType: string,
+    // A unique identifier for the resource that the record is associated with
+    _ResourceId: string,
+    // The name or ID of the rule by associated with the inspection results.
+    RuleName: string,
+    // The number of the rule associated with the inspection results.
+    RuleNumber: int,
+    // The type of agent the event was collected by. For example, `OpsManager` for Windows agent, either direct connect or Operations Manager, `Linux` for all Linux agents, or `Azure` for Azure Diagnostics
+    SourceSystem: string,
+    // A unique identifier for the subscription that the record is associated with
+    _SubscriptionId: string,
+    // The Log Analytics workspace ID
+    TenantId: string,
+    // The category of the threat or malware identified in activity.
+    ThreatCategory: string,
+    // The confidence level of the threat identified, normalized to a value between 0 and a 100.
+    ThreatConfidence: int,
+    // The field for which a threat was identified.
+    ThreatField: string,
+    // The first time the IP address or domain were identified as a threat.
+    ThreatFirstReportedTime: datetime,
+    // The ID of the threat or malware identified in the activity.
+    ThreatId: string,
+    // True ID the threat identified is considered an active threat.
+    ThreatIsActive: bool,
+    // The last time the IP address or domain were identified as a threat.
+    ThreatLastReportedTime: datetime,
+    // The name of the threat or malware identified in the activity.
+    ThreatName: string,
+    // The original confidence level of the threat identified, as reported by the reporting device.
+    ThreatOriginalConfidence: string,
+    // The risk level as reported by the reporting device.
+    ThreatOriginalRiskLevel: string,
+    // The risk level associated with the identified threat. The level should be a number between 0 and 100.
+    ThreatRiskLevel: int,
+    // The timestamp (UTC) reflecting the time in which the event was generated.
+    TimeGenerated: datetime,
+    // The name of the table
+    Type: string
+)

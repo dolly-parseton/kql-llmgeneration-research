@@ -1,0 +1,62 @@
+// Schema for OLPSupplyChainEntityOperations
+//
+// Description:
+//   The OLPSupplyChainEntityOperations table captures every data plane operation performed on a supplychain entity in the workspace. Data Plane requests are operations executed to create, update, delete or retrieve supplychain entities such as Warehouse, Item, DeliveryNode, Shipment etc. within a workspace.
+//
+// Table Attributes:
+//   resource_types: microsoft.openlogisticsplatform/workspaces
+//   categories: Azure Resources
+//   solutions: LogManagement
+//   basic_log: false
+//   ingestion_time_transformation: true
+//   sample_queries: true
+//
+// Generated from Microsoft Learn documentation
+// Generated at: 2025-11-24T13:31:40.667292Z
+
+.create-merge table OLPSupplyChainEntityOperations (
+    // The record size in bytes
+    _BilledSize: real,
+    // Application ID of the client making the API request.
+    ClientApplicationId: string,
+    // Name of the client making the API request.
+    ClientName: string,
+    // Object ID of the client making the API request.
+    ClientObjectId: string,
+    // Tenant ID of the client making the API request.
+    ClientTenantId: string,
+    // Unique identifier to be used to correlate logs.
+    CorrelationId: string,
+    // Client defined arbitrary data in the API request.
+    CustomRequestAttributes: dynamic,
+    // Time it took to service the REST API request, in milliseconds.
+    DurationMs: real,
+    // HTTP status code of the API response.
+    HttpStatusCode: int,
+    // Specifies whether ingesting the data is billable. When _IsBillable is `false` ingestion isn't billed to your Azure account
+    _IsBillable: string,
+    // The operation name for which the log entry was created.
+    OperationName: string,
+    // Request body of the API calls.
+    RequestBody: dynamic,
+    // Unique identifier to be used to correlate request logs.
+    RequestId: string,
+    // HTTP method of the API request.
+    RequestMethod: string,
+    // URI of the API request.
+    RequestUri: string,
+    // A unique identifier for the resource that the record is associated with
+    _ResourceId: string,
+    // Request body of the API calls.
+    ResponseBody: dynamic,
+    // The type of agent the event was collected by. For example, `OpsManager` for Windows agent, either direct connect or Operations Manager, `Linux` for all Linux agents, or `Azure` for Azure Diagnostics
+    SourceSystem: string,
+    // A unique identifier for the subscription that the record is associated with
+    _SubscriptionId: string,
+    // The Log Analytics workspace ID
+    TenantId: string,
+    // Timestamp (UTC) when the log was created.
+    TimeGenerated: datetime,
+    // The name of the table
+    Type: string
+)

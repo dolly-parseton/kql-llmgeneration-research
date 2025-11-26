@@ -1,0 +1,53 @@
+{
+  "name": "bag_zip()",
+  "category": "scalar_function",
+  "description": "Creates a dynamic property-bag from two input dynamic arrays. In the resulting property-bag, the values from the first input array are used as the property keys, while the values from the second input array are used as corresponding property values.",
+  "syntax": {
+    "pattern": "bag_zip(`*KeysArray*`,` *ValuesArray*`)",
+    "input_type": "varies",
+    "output_type": "dynamic"
+  },
+  "parameters": [
+    {
+      "name": "KeysArray",
+      "type": "dynamic",
+      "required": true,
+      "description": "An array of strings. These strings represent the property names for the resulting property-bag."
+    },
+    {
+      "name": "ValuesArray",
+      "type": "dynamic",
+      "required": true,
+      "description": "An array whose values will be the property values for the resulting property-bag."
+    }
+  ],
+  "related_entities": [
+    "zip function"
+  ],
+  "common_patterns": [
+    "If there are more keys than values, missing values are filled with null",
+    "If there are more values than keys, values with no matching keys are ignored",
+    "Keys that aren't strings are ignored"
+  ],
+  "examples": [
+    {
+      "code": "let Data = datatable(KeysArray: dynamic, ValuesArray: dynamic) [\n    dynamic(['a', 'b', 'c']), dynamic([1, '2', 3.4])\n];\nData\n| extend NewBag = bag_zip(KeysArray, ValuesArray)"
+    },
+    {
+      "code": "let Data = datatable(KeysArray: dynamic, ValuesArray: dynamic) [\n    dynamic(['a', 'b', 'c']), dynamic([1, '2'])\n];\nData\n| extend NewBag = bag_zip(KeysArray, ValuesArray)"
+    },
+    {
+      "code": "let Data = datatable(KeysArray: dynamic, ValuesArray: dynamic) [\n    dynamic(['a', 'b']), dynamic([1, '2', 2.5])\n];\nData\n| extend NewBag = bag_zip(KeysArray, ValuesArray)"
+    },
+    {
+      "code": "let Data = datatable(KeysArray: dynamic, ValuesArray: dynamic) [\n    dynamic(['a', 8, 'b']), dynamic([1, '2', 2.5])\n];\nData\n| extend NewBag = bag_zip(KeysArray, ValuesArray)"
+    },
+    {
+      "code": "let Data = datatable(KeysArray: dynamic, ValuesArray: dynamic) [\n    dynamic(['a', 8, 'b']), dynamic(1)\n];\nData\n| extend NewBag = bag_zip(KeysArray, ValuesArray)"
+    },
+    {
+      "code": "let Data = datatable(KeysArray: dynamic, ValuesArray: dynamic) [\n    dynamic('a'), dynamic([1, '2', 2.5])\n];\nData\n| extend NewBag = bag_zip(KeysArray, ValuesArray)\n| extend IsNewBagEmpty=isnull(NewBag)"
+    }
+  ],
+  "source_file": "bag-zip.md"
+}

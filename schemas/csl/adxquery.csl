@@ -1,0 +1,106 @@
+// Schema for ADXQuery
+//
+// Description:
+//   Azure Data Explorer query execution summary.
+//
+// Table Attributes:
+//   resource_types: microsoft.kusto/clusters
+//   categories: -
+//   solutions: LogManagement
+//   basic_log: false
+//   ingestion_time_transformation: true
+//   sample_queries: -
+//
+// Generated from Microsoft Learn documentation
+// Generated at: 2025-11-24T13:31:40.537106Z
+
+.create-merge table ADXQuery (
+    // The name of the application that invoked the query
+    ApplicationName: string,
+    // The record size in bytes
+    _BilledSize: real,
+    // Disk cache hits
+    CacheDiskHits: long,
+    // Disk cache misses
+    CacheDiskMisses: long,
+    // Memory cache hits
+    CacheMemoryHits: long,
+    // Memory cache misses
+    CacheMemoryMisses: long,
+    // Shards cache bypass bytes
+    CacheShardsBypassBytes: long,
+    // Shards cold cache hits
+    CacheShardsColdHits: long,
+    // Shards cold cache misses
+    CacheShardsColdMisses: long,
+    // Shards hot cache hits
+    CacheShardsHotHits: long,
+    // Shards hot cache misses
+    CacheShardsHotMisses: long,
+    // The category of this log for this events it will be Query
+    Category: string,
+    // The client request properties of the query
+    ClientRequestProperties: dynamic,
+    // The entity that caused the query to fail. For example, if the query result is too large, the ComponentFault will be 'Client'. If an internal error occured, it will be 'Server'
+    ComponentFault: string,
+    // The client request ID
+    CorrelationId: string,
+    // The name of the database that the command ran on
+    DatabaseName: string,
+    // Command duration
+    Duration: string,
+    // Maximum data scan time
+    ExtentsMaxDataScannedTime: datetime,
+    // Minimum data scan time
+    ExtentsMinDataScannedTime: datetime,
+    // The failure reason
+    FailureReason: string,
+    // Specifies whether ingesting the data is billable. When _IsBillable is `false` ingestion isn't billed to your Azure account
+    _IsBillable: string,
+    // Time (UTC) at which this command ended
+    LastUpdatedOn: datetime,
+    // Memory peak
+    MemoryPeak: long,
+    // The name of this operation
+    OperationName: string,
+    // The principal that invoked the query
+    Principal: string,
+    // A unique identifier for the resource that the record is associated with
+    _ResourceId: string,
+    // The root activity ID
+    RootActivityId: string,
+    // Scanned extents count
+    ScannedExtentsCount: long,
+    // Scanned rows count
+    ScannedRowsCount: long,
+    // The type of agent the event was collected by. For example, `OpsManager` for Windows agent, either direct connect or Operations Manager, `Linux` for all Linux agents, or `Azure` for Azure Diagnostics
+    SourceSystem: string,
+    // Time (UTC) at which this command started
+    StartedOn: datetime,
+    // The state the command ended with
+    State: string,
+    // A unique identifier for the subscription that the record is associated with
+    _SubscriptionId: string,
+    // Table count
+    TableCount: int,
+    // Tables statistics
+    TablesStatistics: dynamic,
+    // The Log Analytics workspace ID
+    TenantId: string,
+    // The text of the invoked query
+    Text: string,
+    // The time (UTC) at which this event was generated
+    TimeGenerated: datetime,
+    // Total CPU duration
+    TotalCPU: string,
+    // Total extents count
+    TotalExtentsCount: long,
+    // Total rows count
+    TotalRowsCount: long,
+    // The name of the table
+    Type: string,
+    // The user that invoked the query
+    User: string,
+    // The workload group the query was classified to
+    WorkloadGroup: string
+)

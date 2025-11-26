@@ -1,0 +1,19 @@
+{
+  "name": "getschema operator",
+  "category": "tabular_operator",
+  "description": "Produces a table that represents a tabular schema of the input.",
+  "syntax": {
+    "pattern": "*T* | getschema",
+    "input_type": "table",
+    "output_type": "table"
+  },
+  "parameters": [],
+  "related_entities": [],
+  "common_patterns": [],
+  "examples": [
+    {
+      "code": "StormEvents\n| getschema"
+    }
+  ],
+  "source_file": "getschema-operator.md"
+}

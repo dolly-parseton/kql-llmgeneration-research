@@ -1,0 +1,40 @@
+{
+  "name": "trim_start()",
+  "category": "scalar_function",
+  "description": "Removes leading match of the specified regular expression.",
+  "syntax": {
+    "pattern": "trim_start(`regex`, `source`)",
+    "input_type": "string",
+    "output_type": "string"
+  },
+  "parameters": [
+    {
+      "name": "regex",
+      "type": "string",
+      "required": true,
+      "description": "The string or regular expression to be trimmed from the beginning of source."
+    },
+    {
+      "name": "source",
+      "type": "string",
+      "required": true,
+      "description": "The source string from which to trim regex."
+    }
+  ],
+  "related_entities": [
+    "regex"
+  ],
+  "common_patterns": [],
+  "examples": [
+    {
+      "code": "let string_to_trim = @\"https://bing.com\";\nlet substring = \"https://\";\nprint string_to_trim = string_to_trim,trimmed_string = trim_start(substring,string_to_trim)"
+    },
+    {
+      "code": "range x from 1 to 5 step 1\n| project str = strcat(\"-  \",\"Te st\",x,@\"// $\")\n| extend trimmed_str = trim_start(@\"[^\\w]+\",str)"
+    },
+    {
+      "code": "let string_to_trim = @\"    Hello, world!    \";\nlet substring = @\"\\s+\";\nprint\n    string_to_trim = string_to_trim,\n    trimmed_start = trim_start(substring, string_to_trim)"
+    }
+  ],
+  "source_file": "trim-start-function.md"
+}

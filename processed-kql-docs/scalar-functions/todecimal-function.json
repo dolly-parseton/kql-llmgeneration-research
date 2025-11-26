@@ -1,0 +1,29 @@
+{
+  "name": "todecimal",
+  "category": "scalar_function",
+  "description": "Converts the input to a decimal number representation.",
+  "syntax": {
+    "pattern": "todecimal(`*value*`)",
+    "input_type": "varies",
+    "output_type": "decimal"
+  },
+  "parameters": [
+    {
+      "name": "value",
+      "type": "scalar",
+      "required": true,
+      "description": "The value to convert to a decimal."
+    }
+  ],
+  "related_entities": [
+    "decimal",
+    "toint"
+  ],
+  "common_patterns": [],
+  "examples": [
+    {
+      "code": "print todecimal(\"123.45678\") == decimal(123.45678)"
+    }
+  ],
+  "source_file": "todecimal-function.md"
+}

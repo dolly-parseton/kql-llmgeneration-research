@@ -1,0 +1,605 @@
+{
+  "$comment": "Semantic schema for DeviceInfo - MDE device inventory and state enrichment table",
+  "table": "DeviceInfo",
+  "csl_schema": "csl/deviceinfo.csl",
+  "description": "Microsoft Defender for Endpoint device information table containing machine inventory, OS details, onboarding status, exposure levels, and cloud resource associations. Primary use: joining with event tables to add device context.",
+
+  "table_role": {
+    "primary_purpose": "enrichment",
+    "usage_pattern": "join_target",
+    "description": "This table is primarily used as a join target to enrich event data with device context. Contains device inventory with latest state per device. Use arg_max(TimeGenerated, *) by DeviceId for current state."
+  },
+
+  "temporal": {
+    "primary_timestamp": "TimeGenerated",
+    "normalization_required": true,
+    "description": "When the device information was recorded by the MDE agent (UTC). Use arg_max(TimeGenerated, *) by DeviceId to get the latest state for each device."
+  },
+
+  "dimensions": [
+    {
+      "column": "DeviceId",
+      "type": "string",
+      "pattern": "guid",
+      "cardinality": "high",
+      "role": "primary_identity",
+      "description": "Unique device identifier in MDE service - primary join key"
+    },
+    {
+      "column": "DeviceName",
+      "type": "string",
+      "pattern": "fqdn",
+      "cardinality": "high",
+      "role": "primary_identity",
+      "description": "Fully qualified domain name (FQDN) of the device"
+    },
+    {
+      "column": "AadDeviceId",
+      "type": "string",
+      "pattern": "guid",
+      "cardinality": "high",
+      "role": "secondary_identity",
+      "description": "Azure AD device ID - use for AAD-joined device correlation"
+    },
+    {
+      "column": "DeviceObjectId",
+      "type": "string",
+      "pattern": "guid",
+      "cardinality": "high",
+      "role": "secondary_identity",
+      "description": "Azure AD object ID for the device"
+    },
+    {
+      "column": "AzureResourceId",
+      "type": "string",
+      "pattern": "string",
+      "cardinality": "high",
+      "role": "secondary_identity",
+      "description": "Azure resource ID for VMs"
+    },
+    {
+      "column": "AzureVmId",
+      "type": "string",
+      "pattern": "guid",
+      "cardinality": "high",
+      "role": "secondary_identity",
+      "description": "Azure VM identifier"
+    },
+    {
+      "column": "AwsResourceName",
+      "type": "string",
+      "pattern": "string",
+      "cardinality": "high",
+      "role": "secondary_identity",
+      "description": "AWS resource identifier for AWS-hosted devices"
+    },
+    {
+      "column": "GcpFullResourceName",
+      "type": "string",
+      "pattern": "string",
+      "cardinality": "high",
+      "role": "secondary_identity",
+      "description": "GCP resource identifier for GCP-hosted devices"
+    },
+    {
+      "column": "OSPlatform",
+      "type": "string",
+      "pattern": "string",
+      "cardinality": "low",
+      "role": "category",
+      "description": "Operating system platform (Windows 10, Windows 11, Windows Server 2019, Linux, etc.)"
+    },
+    {
+      "column": "OSVersion",
+      "type": "string",
+      "pattern": "string",
+      "cardinality": "medium",
+      "role": "category",
+      "description": "OS version string"
+    },
+    {
+      "column": "OSVersionInfo",
+      "type": "string",
+      "pattern": "string",
+      "cardinality": "medium",
+      "role": "category",
+      "description": "Additional OS version info (build name, codename)"
+    },
+    {
+      "column": "OSDistribution",
+      "type": "string",
+      "pattern": "string",
+      "cardinality": "low",
+      "role": "category",
+      "description": "Linux distribution (Ubuntu, RedHat, etc.)"
+    },
+    {
+      "column": "OSArchitecture",
+      "type": "string",
+      "pattern": "string",
+      "cardinality": "low",
+      "role": "category",
+      "description": "OS architecture (x64, ARM64)"
+    },
+    {
+      "column": "DeviceType",
+      "type": "string",
+      "pattern": "string",
+      "cardinality": "low",
+      "role": "category",
+      "description": "Device type: Workstation, Server, Mobile, Network device, IoT, etc."
+    },
+    {
+      "column": "DeviceCategory",
+      "type": "string",
+      "pattern": "string",
+      "cardinality": "low",
+      "role": "category",
+      "description": "Broad device category: Endpoint, Network device, IoT, Unknown"
+    },
+    {
+      "column": "DeviceSubtype",
+      "type": "string",
+      "pattern": "string",
+      "cardinality": "low",
+      "role": "category",
+      "description": "Device subtype modifier (tablet, smartphone for mobile)"
+    },
+    {
+      "column": "ExposureLevel",
+      "type": "string",
+      "pattern": "string",
+      "cardinality": "low",
+      "role": "category",
+      "description": "Device exposure level: Low, Medium, High"
+    },
+    {
+      "column": "OnboardingStatus",
+      "type": "string",
+      "pattern": "string",
+      "cardinality": "low",
+      "role": "category",
+      "description": "MDE onboarding status: Onboarded, Can be onboarded, Unsupported"
+    },
+    {
+      "column": "SensorHealthState",
+      "type": "string",
+      "pattern": "string",
+      "cardinality": "low",
+      "role": "category",
+      "description": "EDR sensor health: Active, Inactive, ImpairedCommunication, etc."
+    },
+    {
+      "column": "MachineGroup",
+      "type": "string",
+      "pattern": "string",
+      "cardinality": "medium",
+      "role": "category",
+      "description": "Machine group for RBAC and settings"
+    },
+    {
+      "column": "JoinType",
+      "type": "string",
+      "pattern": "string",
+      "cardinality": "low",
+      "role": "category",
+      "description": "Azure AD join type: Azure AD Joined, Hybrid Azure AD Joined, etc."
+    },
+    {
+      "column": "CloudPlatforms",
+      "type": "string",
+      "pattern": "string",
+      "cardinality": "low",
+      "role": "category",
+      "description": "Cloud platform: Azure, AWS, GCP, Azure Arc"
+    },
+    {
+      "column": "Vendor",
+      "type": "string",
+      "pattern": "string",
+      "cardinality": "medium",
+      "role": "category",
+      "description": "Hardware vendor/manufacturer"
+    },
+    {
+      "column": "Model",
+      "type": "string",
+      "pattern": "string",
+      "cardinality": "medium",
+      "role": "category",
+      "description": "Hardware model name/number"
+    },
+    {
+      "column": "PublicIP",
+      "type": "string",
+      "pattern": "ipv4",
+      "cardinality": "high",
+      "role": "source",
+      "description": "Public IP address used to connect to MDE service"
+    }
+  ],
+
+  "semantic_values": {
+    "ExposureLevel": {
+      "column": "ExposureLevel",
+      "value_type": "categorical",
+      "known_values": {
+        "Low": {
+          "meaning": "Device has low exposure to vulnerabilities",
+          "category": "low_risk"
+        },
+        "Medium": {
+          "meaning": "Device has medium exposure to vulnerabilities",
+          "category": "medium_risk"
+        },
+        "High": {
+          "meaning": "Device has high exposure to vulnerabilities",
+          "category": "high_risk"
+        }
+      },
+      "extensible": false
+    },
+    "OnboardingStatus": {
+      "column": "OnboardingStatus",
+      "value_type": "categorical",
+      "known_values": {
+        "Onboarded": {
+          "meaning": "Device is onboarded to MDE",
+          "category": "managed"
+        },
+        "Can be onboarded": {
+          "meaning": "Device can be onboarded but is not yet",
+          "category": "unmanaged"
+        },
+        "Unsupported": {
+          "meaning": "Device OS/type is not supported by MDE",
+          "category": "unsupported"
+        },
+        "Insufficient Data": {
+          "meaning": "Not enough data to determine onboarding status",
+          "category": "unknown"
+        }
+      },
+      "extensible": true,
+      "extensibility_note": "Additional status values may be added"
+    },
+    "SensorHealthState": {
+      "column": "SensorHealthState",
+      "value_type": "categorical",
+      "known_values": {
+        "Active": {
+          "meaning": "EDR sensor is healthy and communicating",
+          "category": "healthy"
+        },
+        "Inactive": {
+          "meaning": "EDR sensor is not active",
+          "category": "unhealthy"
+        },
+        "ImpairedCommunication": {
+          "meaning": "Sensor has communication issues",
+          "category": "degraded"
+        },
+        "NoSensorData": {
+          "meaning": "No sensor data received",
+          "category": "unhealthy"
+        },
+        "NoSensorDataImpairedCommunication": {
+          "meaning": "No data and communication impaired",
+          "category": "unhealthy"
+        }
+      },
+      "extensible": true,
+      "extensibility_note": "Health states may evolve with MDE updates"
+    },
+    "DeviceType": {
+      "column": "DeviceType",
+      "value_type": "categorical",
+      "known_values": {
+        "Workstation": {
+          "meaning": "End-user workstation/desktop/laptop",
+          "category": "endpoint"
+        },
+        "Server": {
+          "meaning": "Server system",
+          "category": "server"
+        },
+        "Mobile": {
+          "meaning": "Mobile device",
+          "category": "mobile"
+        },
+        "Network device": {
+          "meaning": "Network infrastructure device",
+          "category": "infrastructure"
+        },
+        "IoT": {
+          "meaning": "Internet of Things device",
+          "category": "iot"
+        },
+        "Unknown": {
+          "meaning": "Device type not determined",
+          "category": "unknown"
+        }
+      },
+      "extensible": true,
+      "extensibility_note": "New device types added as discovery capabilities expand"
+    },
+    "DeviceCategory": {
+      "column": "DeviceCategory",
+      "value_type": "categorical",
+      "known_values": {
+        "Endpoint": {
+          "meaning": "Traditional endpoint (workstation, server)",
+          "category": "endpoint"
+        },
+        "Network device": {
+          "meaning": "Network infrastructure",
+          "category": "network"
+        },
+        "IoT": {
+          "meaning": "IoT device",
+          "category": "iot"
+        },
+        "Unknown": {
+          "meaning": "Category not determined",
+          "category": "unknown"
+        }
+      },
+      "extensible": false
+    },
+    "IsAzureADJoined": {
+      "column": "IsAzureADJoined",
+      "value_type": "boolean",
+      "known_values": {
+        "true": {
+          "meaning": "Device is joined to Azure AD",
+          "category": "managed"
+        },
+        "false": {
+          "meaning": "Device is not joined to Azure AD",
+          "category": "unmanaged"
+        }
+      },
+      "extensible": false
+    },
+    "IsInternetFacing": {
+      "column": "IsInternetFacing",
+      "value_type": "boolean",
+      "known_values": {
+        "true": {
+          "meaning": "Device is internet-facing (higher exposure)",
+          "category": "exposed"
+        },
+        "false": {
+          "meaning": "Device is not directly internet-facing",
+          "category": "internal"
+        }
+      },
+      "extensible": false
+    },
+    "IsExcluded": {
+      "column": "IsExcluded",
+      "value_type": "boolean",
+      "known_values": {
+        "true": {
+          "meaning": "Device is excluded from vulnerability management",
+          "category": "excluded"
+        },
+        "false": {
+          "meaning": "Device is included in vulnerability management",
+          "category": "included"
+        }
+      },
+      "extensible": false
+    }
+  },
+
+  "semantic_concepts": {
+    "high_exposure_device": {
+      "description": "Device with high vulnerability exposure",
+      "filter": "ExposureLevel == 'High'"
+    },
+    "medium_or_high_exposure": {
+      "description": "Device with medium or high vulnerability exposure",
+      "filter": "ExposureLevel in ('Medium', 'High')"
+    },
+    "onboarded_device": {
+      "description": "Device onboarded to MDE",
+      "filter": "OnboardingStatus == 'Onboarded'"
+    },
+    "not_onboarded_device": {
+      "description": "Device not onboarded to MDE (security gap)",
+      "filter": "OnboardingStatus != 'Onboarded'"
+    },
+    "healthy_sensor": {
+      "description": "Device with healthy EDR sensor",
+      "filter": "SensorHealthState == 'Active'"
+    },
+    "unhealthy_sensor": {
+      "description": "Device with unhealthy or inactive EDR sensor",
+      "filter": "SensorHealthState in ('Inactive', 'ImpairedCommunication', 'NoSensorData', 'NoSensorDataImpairedCommunication')"
+    },
+    "server_device": {
+      "description": "Server systems",
+      "filter": "DeviceType == 'Server'"
+    },
+    "workstation_device": {
+      "description": "End-user workstations",
+      "filter": "DeviceType == 'Workstation'"
+    },
+    "windows_device": {
+      "description": "Windows operating system device",
+      "filter": "OSPlatform startswith 'Windows'"
+    },
+    "linux_device": {
+      "description": "Linux operating system device",
+      "filter": "OSPlatform == 'Linux' or isnotempty(OSDistribution)"
+    },
+    "azure_vm": {
+      "description": "Device is an Azure virtual machine",
+      "filter": "isnotempty(AzureVmId) or CloudPlatforms has 'Azure'"
+    },
+    "aws_device": {
+      "description": "Device hosted on AWS",
+      "filter": "isnotempty(AwsResourceName) or CloudPlatforms has 'AWS'"
+    },
+    "gcp_device": {
+      "description": "Device hosted on GCP",
+      "filter": "isnotempty(GcpFullResourceName) or CloudPlatforms has 'GCP'"
+    },
+    "internet_facing": {
+      "description": "Internet-facing device (higher risk)",
+      "filter": "IsInternetFacing == true"
+    },
+    "aad_joined": {
+      "description": "Azure AD joined device",
+      "filter": "IsAzureADJoined == true"
+    },
+    "iot_device": {
+      "description": "IoT device",
+      "filter": "DeviceCategory == 'IoT' or DeviceType == 'IoT'"
+    },
+    "latest_device_state": {
+      "description": "Pattern to get latest state per device",
+      "filter": "// summarize arg_max(TimeGenerated, *) by DeviceId"
+    }
+  },
+
+  "join_patterns": {
+    "description": "Common patterns for joining DeviceInfo with event tables",
+    "patterns": [
+      {
+        "name": "enrich_by_device_id",
+        "description": "Join on DeviceId (most common)",
+        "example_kql": "DeviceEvents | join kind=leftouter (DeviceInfo | summarize arg_max(TimeGenerated, *) by DeviceId) on DeviceId"
+      },
+      {
+        "name": "enrich_by_device_name",
+        "description": "Join on device name",
+        "example_kql": "SecurityEvent | join kind=leftouter (DeviceInfo | summarize arg_max(TimeGenerated, *) by DeviceName) on $left.Computer == $right.DeviceName"
+      },
+      {
+        "name": "filter_high_exposure",
+        "description": "Filter events from high exposure devices",
+        "example_kql": "DeviceInfo | where ExposureLevel in ('Medium', 'High') | summarize arg_max(TimeGenerated, *) by DeviceId, DeviceName"
+      }
+    ]
+  },
+
+  "column_groups": {
+    "device_identity": [
+      "DeviceId",
+      "DeviceName",
+      "AadDeviceId",
+      "DeviceObjectId",
+      "HardwareUuid",
+      "HostDeviceId"
+    ],
+    "cloud_identity": [
+      "AzureResourceId",
+      "AzureVmId",
+      "AzureVmSubscriptionId",
+      "AwsResourceName",
+      "GcpFullResourceName",
+      "CloudPlatforms"
+    ],
+    "os_info": [
+      "OSPlatform",
+      "OSVersion",
+      "OSVersionInfo",
+      "OSDistribution",
+      "OSArchitecture",
+      "OSBuild",
+      "OsBuildRevision"
+    ],
+    "device_classification": [
+      "DeviceType",
+      "DeviceCategory",
+      "DeviceSubtype",
+      "AssetValue"
+    ],
+    "hardware_info": [
+      "Vendor",
+      "Model"
+    ],
+    "security_state": [
+      "ExposureLevel",
+      "OnboardingStatus",
+      "SensorHealthState",
+      "IsExcluded",
+      "ExclusionReason",
+      "MitigationStatus"
+    ],
+    "network_identity": [
+      "PublicIP",
+      "IsInternetFacing"
+    ],
+    "aad_state": [
+      "IsAzureADJoined",
+      "JoinType"
+    ],
+    "management": [
+      "MachineGroup",
+      "ClientVersion",
+      "DeviceDynamicTags",
+      "DeviceManualTags",
+      "RegistryDeviceTag",
+      "RestrictedDeviceSecurityOperations"
+    ],
+    "device_lifecycle": [
+      "MergedDeviceIds",
+      "MergedToDeviceId",
+      "IsTransient"
+    ]
+  },
+
+  "dynamic_columns": {
+    "LoggedOnUsers": {
+      "type": "dynamic",
+      "common_fields": ["[*].UserName", "[*].DomainName", "[*].Sid"],
+      "description": "JSON array of users logged on to the device at event time. Identify users active on a device during an event."
+    },
+    "AdditionalFields": {
+      "type": "dynamic",
+      "common_fields": [],
+      "description": "Additional device attributes not in fixed columns. Extended device properties."
+    }
+  },
+
+  "notes": {
+    "enrichment_table": "This table is designed as an enrichment source. Best practice is to use arg_max(TimeGenerated, *) by DeviceId to get the latest state before joining.",
+    "mde_dependency": "This table is part of Microsoft Defender for Endpoint. Requires MDE onboarding.",
+    "device_id_stability": "DeviceId is the most stable identifier. DeviceName can change. MergedDeviceIds tracks historical IDs.",
+    "exposure_level_source": "ExposureLevel comes from Defender Vulnerability Management assessment.",
+    "join_performance": "When joining large event tables, consider filtering DeviceInfo first or using materialize() for the device lookup."
+  },
+
+  "metadata": {
+    "version": "1.0.0",
+    "created": "2025-11-24",
+    "last_updated": "2025-11-24",
+    "sources": [
+      "schemas/csl/deviceinfo.csl",
+      "microsoft-docs/azure-monitor-docs/articles/azure-monitor/reference/tables/deviceinfo.md",
+      "Real-world queries from identified-queries collection",
+      "primitives-framework/docs/03-composition-rules.md"
+    ],
+    "related_tables": [
+      "DeviceEvents",
+      "DeviceNetworkInfo",
+      "DeviceProcessEvents",
+      "DeviceFileEvents",
+      "DeviceLogonEvents",
+      "DeviceNetworkEvents",
+      "DeviceRegistryEvents"
+    ],
+    "coverage": {
+      "total_columns": 54,
+      "documented_dimensions": 25,
+      "semantic_values": 8,
+      "semantic_concepts": 17,
+      "column_groups": 10,
+      "dynamic_columns": 2,
+      "join_patterns": 3
+    }
+  }
+}

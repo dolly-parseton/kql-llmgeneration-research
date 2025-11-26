@@ -1,0 +1,358 @@
+{
+  "$comment": "Semantic schema for DeviceNetworkInfo - MDE device network configuration enrichment table",
+  "table": "DeviceNetworkInfo",
+  "csl_schema": "csl/devicenetworkinfo.csl",
+  "description": "Microsoft Defender for Endpoint device network information table containing network adapter properties, IP addresses, MAC addresses, DNS configuration, and connected networks. Primary use: joining with event tables to add network context and IP-to-device correlation.",
+
+  "table_role": {
+    "primary_purpose": "enrichment",
+    "usage_pattern": "join_target",
+    "description": "This table provides network configuration context for devices. Used for IP-to-device correlation and network topology understanding. Contains one record per network adapter per device."
+  },
+
+  "temporal": {
+    "primary_timestamp": "TimeGenerated",
+    "normalization_required": true,
+    "description": "When the network information was recorded by the MDE agent (UTC). Network configuration can change, so use latest records."
+  },
+
+  "dimensions": [
+    {
+      "column": "DeviceId",
+      "type": "string",
+      "pattern": "guid",
+      "cardinality": "high",
+      "role": "primary_identity",
+      "description": "Unique device identifier in MDE service - primary join key to DeviceInfo and other device tables"
+    },
+    {
+      "column": "DeviceName",
+      "type": "string",
+      "pattern": "fqdn",
+      "cardinality": "high",
+      "role": "primary_identity",
+      "description": "Fully qualified domain name (FQDN) of the device"
+    },
+    {
+      "column": "MacAddress",
+      "type": "string",
+      "pattern": "string",
+      "cardinality": "high",
+      "role": "secondary_identity",
+      "description": "MAC address of the network adapter - useful for network correlation"
+    },
+    {
+      "column": "NetworkAdapterName",
+      "type": "string",
+      "pattern": "string",
+      "cardinality": "medium",
+      "role": "secondary_identity",
+      "description": "Name of the network adapter (e.g., 'Ethernet', 'Wi-Fi')"
+    },
+    {
+      "column": "NetworkAdapterType",
+      "type": "string",
+      "pattern": "string",
+      "cardinality": "low",
+      "role": "category",
+      "description": "Type of network adapter (Ethernet, WiFi, etc.)"
+    },
+    {
+      "column": "NetworkAdapterStatus",
+      "type": "string",
+      "pattern": "string",
+      "cardinality": "low",
+      "role": "category",
+      "description": "Operational status of the network adapter (Up, Down, etc.)"
+    },
+    {
+      "column": "NetworkAdapterVendor",
+      "type": "string",
+      "pattern": "string",
+      "cardinality": "medium",
+      "role": "category",
+      "description": "Vendor/manufacturer of the network adapter"
+    },
+    {
+      "column": "IPv4Dhcp",
+      "type": "string",
+      "pattern": "ipv4",
+      "cardinality": "medium",
+      "role": "source",
+      "description": "IPv4 address of the DHCP server"
+    },
+    {
+      "column": "IPv6Dhcp",
+      "type": "string",
+      "pattern": "string",
+      "cardinality": "medium",
+      "role": "source",
+      "description": "IPv6 address of the DHCP server"
+    },
+    {
+      "column": "TunnelType",
+      "type": "string",
+      "pattern": "string",
+      "cardinality": "low",
+      "role": "category",
+      "description": "Tunneling protocol if interface is used for tunneling (6to4, Teredo, ISATAP, PPTP, SSTP, SSH)"
+    },
+    {
+      "column": "MachineGroup",
+      "type": "string",
+      "pattern": "string",
+      "cardinality": "medium",
+      "role": "category",
+      "description": "Machine group for RBAC and access control"
+    }
+  ],
+
+  "semantic_values": {
+    "NetworkAdapterStatus": {
+      "column": "NetworkAdapterStatus",
+      "value_type": "categorical",
+      "known_values": {
+        "Up": {
+          "meaning": "Network adapter is operational and connected",
+          "category": "active"
+        },
+        "Down": {
+          "meaning": "Network adapter is down or disconnected",
+          "category": "inactive"
+        },
+        "Dormant": {
+          "meaning": "Network adapter is in dormant state",
+          "category": "inactive"
+        },
+        "NotPresent": {
+          "meaning": "Network adapter is not present",
+          "category": "unavailable"
+        },
+        "LowerLayerDown": {
+          "meaning": "Lower layer connection is down",
+          "category": "inactive"
+        }
+      },
+      "extensible": true,
+      "extensibility_note": "Additional status values may exist based on OS"
+    },
+    "NetworkAdapterType": {
+      "column": "NetworkAdapterType",
+      "value_type": "categorical",
+      "known_values": {
+        "Ethernet": {
+          "meaning": "Wired Ethernet adapter",
+          "category": "wired"
+        },
+        "Wireless80211": {
+          "meaning": "Wi-Fi adapter (802.11)",
+          "category": "wireless"
+        },
+        "Loopback": {
+          "meaning": "Loopback adapter",
+          "category": "virtual"
+        },
+        "Tunnel": {
+          "meaning": "Tunnel adapter (VPN, etc.)",
+          "category": "virtual"
+        },
+        "Ppp": {
+          "meaning": "Point-to-Point Protocol adapter",
+          "category": "virtual"
+        }
+      },
+      "extensible": true,
+      "extensibility_note": "Additional adapter types exist (TokenRing, Fddi, etc.)"
+    },
+    "TunnelType": {
+      "column": "TunnelType",
+      "value_type": "categorical",
+      "known_values": {
+        "6to4": {
+          "meaning": "IPv6 over IPv4 tunneling",
+          "category": "ipv6_transition"
+        },
+        "Teredo": {
+          "meaning": "Teredo tunneling for IPv6",
+          "category": "ipv6_transition"
+        },
+        "ISATAP": {
+          "meaning": "Intra-Site Automatic Tunnel Addressing Protocol",
+          "category": "ipv6_transition"
+        },
+        "PPTP": {
+          "meaning": "Point-to-Point Tunneling Protocol (VPN)",
+          "category": "vpn"
+        },
+        "SSTP": {
+          "meaning": "Secure Socket Tunneling Protocol (VPN)",
+          "category": "vpn"
+        },
+        "SSH": {
+          "meaning": "SSH tunnel",
+          "category": "secure_tunnel"
+        }
+      },
+      "extensible": true,
+      "extensibility_note": "Additional tunnel types may be reported"
+    }
+  },
+
+  "semantic_concepts": {
+    "active_adapter": {
+      "description": "Network adapter that is operational",
+      "filter": "NetworkAdapterStatus == 'Up'"
+    },
+    "inactive_adapter": {
+      "description": "Network adapter that is not operational",
+      "filter": "NetworkAdapterStatus in ('Down', 'Dormant', 'NotPresent', 'LowerLayerDown')"
+    },
+    "wired_connection": {
+      "description": "Device connected via wired Ethernet",
+      "filter": "NetworkAdapterType == 'Ethernet' and NetworkAdapterStatus == 'Up'"
+    },
+    "wireless_connection": {
+      "description": "Device connected via Wi-Fi",
+      "filter": "NetworkAdapterType == 'Wireless80211' and NetworkAdapterStatus == 'Up'"
+    },
+    "tunnel_adapter": {
+      "description": "Network adapter used for tunneling (VPN, etc.)",
+      "filter": "NetworkAdapterType == 'Tunnel' or isnotempty(TunnelType)"
+    },
+    "vpn_connection": {
+      "description": "Device using VPN tunnel",
+      "filter": "TunnelType in ('PPTP', 'SSTP')"
+    },
+    "device_with_public_network": {
+      "description": "Device connected to a public network category",
+      "filter": "// requires parsing ConnectedNetworks: mv-expand parse_json(ConnectedNetworks) | where ConnectedNetworks.Category == 'Public'"
+    },
+    "dhcp_configured": {
+      "description": "Adapter configured via DHCP",
+      "filter": "isnotempty(IPv4Dhcp) or isnotempty(IPv6Dhcp)"
+    }
+  },
+
+  "join_patterns": {
+    "description": "Common patterns for joining DeviceNetworkInfo with event tables",
+    "patterns": [
+      {
+        "name": "ip_to_device_correlation",
+        "description": "Correlate IP address to device (requires parsing IPAddresses dynamic column)",
+        "example_kql": "DeviceNetworkInfo | mv-expand parse_json(IPAddresses) | extend IP = tostring(IPAddresses.IPAddress) | where IP == '192.168.1.100' | project DeviceId, DeviceName, MacAddress"
+      },
+      {
+        "name": "enrich_by_device_id",
+        "description": "Add network info to device events",
+        "example_kql": "DeviceEvents | join kind=leftouter (DeviceNetworkInfo | summarize arg_max(TimeGenerated, *) by DeviceId, MacAddress) on DeviceId"
+      },
+      {
+        "name": "mac_address_lookup",
+        "description": "Find device by MAC address",
+        "example_kql": "DeviceNetworkInfo | where MacAddress == 'AA:BB:CC:DD:EE:FF' | summarize arg_max(TimeGenerated, *) by DeviceId"
+      }
+    ]
+  },
+
+  "column_groups": {
+    "device_identity": [
+      "DeviceId",
+      "DeviceName",
+      "MachineGroup"
+    ],
+    "adapter_identity": [
+      "NetworkAdapterName",
+      "MacAddress",
+      "NetworkAdapterVendor"
+    ],
+    "adapter_state": [
+      "NetworkAdapterType",
+      "NetworkAdapterStatus",
+      "TunnelType"
+    ],
+    "ip_configuration": [
+      "IPAddresses",
+      "IPv4Dhcp",
+      "IPv6Dhcp",
+      "DefaultGateways",
+      "DnsAddresses"
+    ],
+    "network_connectivity": [
+      "ConnectedNetworks"
+    ]
+  },
+
+  "dynamic_columns": {
+    "IPAddresses": {
+      "type": "dynamic",
+      "common_fields": [
+        "[*].IPAddress",
+        "[*].SubnetPrefix",
+        "[*].AddressType"
+      ],
+      "description": "JSON array of IP addresses assigned to the adapter with subnet and class info. Use mv-expand and parse_json() to access."
+    },
+    "ConnectedNetworks": {
+      "type": "dynamic",
+      "common_fields": [
+        "[*].Name",
+        "[*].Category",
+        "[*].Description",
+        "[*].IsConnectedToInternet"
+      ],
+      "description": "JSON array of networks the adapter is connected to. Determine network type (public/private/domain) and internet connectivity."
+    },
+    "DefaultGateways": {
+      "type": "dynamic",
+      "common_fields": [],
+      "description": "JSON array of default gateway addresses. Network routing context."
+    },
+    "DnsAddresses": {
+      "type": "dynamic",
+      "common_fields": [],
+      "description": "JSON array of DNS server addresses. DNS configuration for the adapter."
+    }
+  },
+
+  "ip_correlation_pattern": {
+    "description": "Standard pattern for IP-to-device correlation",
+    "template": "DeviceNetworkInfo\n| where TimeGenerated > ago({time_range})\n| mv-expand parse_json(IPAddresses)\n| extend IP = tostring(IPAddresses.IPAddress)\n| where IP == '{target_ip}'\n| summarize arg_max(TimeGenerated, *) by DeviceId\n| project DeviceId, DeviceName, MacAddress, IP",
+    "notes": "IPAddresses is a dynamic column requiring mv-expand for individual IP access"
+  },
+
+  "notes": {
+    "enrichment_table": "This table provides network configuration context. One device can have multiple records (one per adapter). Use DeviceId + MacAddress as unique key per adapter.",
+    "ip_extraction": "IPAddresses column is dynamic (JSON array). Use mv-expand and parse_json() to extract individual IP addresses for correlation.",
+    "multiple_adapters": "A single device typically has multiple network adapters (Ethernet, Wi-Fi, loopback, VPN tunnels). Filter by NetworkAdapterType or NetworkAdapterStatus as needed.",
+    "point_in_time": "Network configuration changes over time. For historical correlation, consider the TimeGenerated when the event occurred.",
+    "mde_dependency": "This table is part of Microsoft Defender for Endpoint. Requires MDE onboarding.",
+    "network_category": "ConnectedNetworks.Category indicates Public, Private, or DomainAuthenticated networks - important for security context."
+  },
+
+  "metadata": {
+    "version": "1.0.0",
+    "created": "2025-11-24",
+    "last_updated": "2025-11-24",
+    "sources": [
+      "schemas/csl/devicenetworkinfo.csl",
+      "microsoft-docs/azure-monitor-docs/articles/azure-monitor/reference/tables/devicenetworkinfo.md",
+      "Real-world queries from identified-queries collection",
+      "primitives-framework/docs/03-composition-rules.md"
+    ],
+    "related_tables": [
+      "DeviceInfo",
+      "DeviceEvents",
+      "DeviceNetworkEvents",
+      "DeviceLogonEvents"
+    ],
+    "coverage": {
+      "total_columns": 21,
+      "documented_dimensions": 11,
+      "semantic_values": 3,
+      "semantic_concepts": 8,
+      "column_groups": 5,
+      "dynamic_columns": 4,
+      "join_patterns": 3
+    }
+  }
+}

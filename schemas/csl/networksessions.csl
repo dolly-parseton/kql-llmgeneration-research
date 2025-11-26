@@ -1,0 +1,272 @@
+// Schema for NetworkSessions
+//
+// Description:
+//   Network connections or sessions such as those logged by firewalls, Wire Data, NSG, Netflow, proxy systems and web security gateways.
+//
+// Table Attributes:
+//   resource_types: -
+//   categories: Security
+//   solutions: SecurityInsights
+//   basic_log: true
+//   ingestion_time_transformation: true
+//   sample_queries: true
+//
+// Generated from Microsoft Learn documentation
+// Generated at: 2025-11-24T13:31:40.661265Z
+
+.create-merge table NetworkSessions (
+    // When no respective column in the schema matches, additional fields can be stored in a JSON bag.
+    AdditionalFields: dynamic,
+    // The record size in bytes
+    _BilledSize: real,
+    // The ID of the destination application for an HTTP application as identified by a proxy. This value is usually specific to the proxy used.
+    CloudAppId: string,
+    // The name of the destination application for an HTTP application as identified by a proxy.
+    CloudAppName: string,
+    // The operation the user performed in the context of the destination application for an HTTP application as identified by a proxy. This value is usually specific to the proxy used.
+    CloudAppOperation: string,
+    // The risk level associated with an HTTP application as identified by a proxy. This value is usually specific to the proxy used.
+    CloudAppRiskLevel: string,
+    // The number of bytes sent from the destination to the source for the connection or session.
+    DstBytes: long,
+    // The domain of the destination host.
+    DstDomainHostname: string,
+    // The Domain of the destination device.
+    DstDvcDomain: string,
+    // The fully qualified domain name of the host where the log was created.
+    DstDvcFqdn: string,
+    // The device name of the destination device.
+    DstDvcHostname: string,
+    // The destination IP address of a device that is not directly associated with the network packet.
+    DstDvcIpAddr: string,
+    // The destination MAC address of a device that is not directly associated with the network packet.
+    DstDvcMacAddr: string,
+    // The city associated with the destination IP address.
+    DstGeoCity: string,
+    // The country associated with the source IP address.
+    DstGeoCountry: string,
+    // The latitude of the geographical coordinate associated with the destination IP address.
+    DstGeoLatitude: real,
+    // The longitude of the geographical coordinate associated with the destination IP address
+    DstGeoLongitude: real,
+    // The region within a country associated with the destination IP address.
+    DstGeoRegion: string,
+    // GUID of the network interface which was used for authentication request.
+    DstInterfaceGuid: string,
+    // The network interface used for the connection or session by the destination device.
+    DstInterfaceName: string,
+    // The IP address of the connection or session destination.
+    DstIpAddr: string,
+    // The MAC address of the network interface at which the connection or session terminated.
+    DstMacAddr: string,
+    // If reported by an intermediary NAT device such as a firewall, the IP address used by the NAT device for communication with the source.
+    DstNatIpAddr: string,
+    // If reported by an intermediary NAT device such as a firewall, the port used by the NAT device for communication with the source.
+    DstNatPortNumber: int,
+    // The number of packets sent from the destination to the source for the connection or session. The meaning of a packet is defined by the reporting device.
+    DstPackets: long,
+    // The destination IP port.
+    DstPortNumber: int,
+    // The resource Id of the destination device.
+    DstResourceId: string,
+    // The Azure AD account object ID of the user at the destination end of the session.
+    DstUserAadId: string,
+    // The domain or computer name of the account at the destination of the session.
+    DstUserDomain: string,
+    // The username of the identity associated with the session's destination.
+    DstUserName: string,
+    // The User ID of the identity associated with the session's destination. Typically, the identity used to authenticate a server.
+    DstUserSid: string,
+    // The UPN of the identity associated with the session's destination.
+    DstUserUpn: string,
+    // The network zone of the destination, as defined by the reporting device.
+    DstZone: string,
+    // If reported by an intermediary device such as a firewall, the action taken by device.
+    DvcAction: string,
+    // The device name of the device generating the message.
+    DvcHostname: string,
+    // If reported by an intermediary device such as a firewall, the network interface used by it for the connection to the source device.
+    DvcInboundInterface: string,
+    // The IP address of the device generating the record.
+    DvcIpAddr: string,
+    // The MAC address of the network interface of the reporting device from which the event was sent.
+    DvcMacAddr: string,
+    // If reported by an intermediary device such as a firewall, the network interface used by it for the connection to the destination device.
+    DvcOutboundInterface: string,
+    // The number of events aggregated, if applicable.
+    EventCount: int,
+    // The time in which the event ended.
+    EventEndTime: datetime,
+    // A general message or description, either included in, or generated from the record.
+    EventMessage: string,
+    // The record ID from the reporting device.
+    EventOriginalUid: string,
+    // The product generating the event.
+    EventProduct: string,
+    // The version of the product generating the event.
+    EventProductVersion: string,
+    // A link to the full report created by the reporting device.
+    EventReportUrl: string,
+    // The resource ID of the device generating the message.
+    EventResourceId: string,
+    // The result reported for the activity. Empty value when not applicable.
+    EventResult: string,
+    // Reason for the result reported in EventResult
+    EventResultDetails: string,
+    // Azure Sentinel Schema Version.
+    EventSchemaVersion: string,
+    // If the activity reported has a security impact, denotes the severity of the impact.
+    EventSeverity: string,
+    // The time in which the event stated.
+    EventStartTime: datetime,
+    // Additional description of type if applicable.
+    EventSubType: string,
+    // The time the event was ingested to Azure Sentinel. Will be added by Azure Sentinel.
+    EventTimeIngested: datetime,
+    // Type of event being collected.
+    EventType: string,
+    // Unique identifier used by Sentinel to mark a row.
+    EventUid: string,
+    // The vendor of the product generating the event.
+    EventVendor: string,
+    // The type of the file transmitted over the network connections for protocols such as FTP and HTTP.
+    FileExtension: string,
+    // The MD5 hash value of the file transmitted over the network connections for protocols.
+    FileHashMd5: string,
+    // The SHA1 hash value of the file transmitted over the network connections for protocols.
+    FileHashSha1: string,
+    // The SHA256 hash value of the file transmitted over the network connections for protocols.
+    FileHashSha256: string,
+    // The SHA512 hash value of the file transmitted over the network connections for protocols.
+    FileHashSha512: string,
+    // The MIME type of the file transmitted over the network connections for protocols such as FTP and HTTP.
+    FileMimeType: string,
+    // The filename transmitted over the network connections for protocols such as FTP and HTTP which provide the file name information.
+    FileName: string,
+    // The full path, including file name, of the file.
+    FilePath: string,
+    // The file size, in bytes, of the file transmitted over the network connections for protocols.
+    FileSize: int,
+    // The HTTP Response content type header for HTTP/HTTPS network sessions.
+    HttpContentType: string,
+    // The HTTP referrer header for HTTP/HTTPS network sessions.
+    HttpReferrerOriginal: string,
+    // The HTTP Method for HTTP/HTTPS network sessions.
+    HttpRequestMethod: string,
+    // The amount of time it took to send the request to the server, if applicable.
+    HttpRequestTime: int,
+    // The HTTP X-Forwarded-For header for HTTP/HTTPS network sessions.
+    HttpRequestXff: string,
+    // The amount of time it took to receive a response in the server, if applicable.
+    HttpResponseTime: int,
+    // The HTTP Status Code for HTTP/HTTPS network sessions.
+    HttpStatusCode: string,
+    // The HTTP user agent header for HTTP/HTTPS network sessions.
+    HttpUserAgentOriginal: string,
+    // The HTTP Request Version for HTTP/HTTPS network connections.
+    HttpVersion: string,
+    // Specifies whether ingesting the data is billable. When _IsBillable is `false` ingestion isn't billed to your Azure account
+    _IsBillable: string,
+    // The application layer protocol used by the connection or session.
+    NetworkApplicationProtocol: string,
+    // Number of bytes sent in both directions. If both BytesReceived and BytesSent exist, BytesTotal should equal their sum.
+    NetworkBytes: long,
+    // The direction the connection or session, into or out of the organization.
+    NetworkDirection: string,
+    // The amount of time, in millisecond, for the completion of the network session or connection.
+    NetworkDuration: int,
+    // For an ICMP message, ICMP message type numeric value (RFC 2780 or RFC 4443).
+    NetworkIcmpCode: int,
+    // For an ICMP message, ICMP message type text representation (RFC 2780 or RFC 4443).
+    NetworkIcmpType: string,
+    // Number of packets sent in both directions. If both PacketsReceived and PacketsSent exist, BytesTotal should equal their sum.
+    NetworkPackets: long,
+    // The IP protocol used by the connection or session. Typically, TCP, UDP or ICMP.
+    NetworkProtocol: string,
+    // The name or ID of the rule by which DeviceAction was decided upon.
+    NetworkRuleName: string,
+    // Matched rule number.
+    NetworkRuleNumber: int,
+    // The session identifier as reported by the reporting device.
+    NetworkSessionId: string,
+    // The type of agent the event was collected by. For example, `OpsManager` for Windows agent, either direct connect or Operations Manager, `Linux` for all Linux agents, or `Azure` for Azure Diagnostics
+    SourceSystem: string,
+    // The number of bytes sent from the source to the destination for the connection or session.
+    SrcBytes: long,
+    // Domain of the device from which session was initiated.
+    SrcDvcDomain: string,
+    // The fully qualified domain name of the host where the log was created.
+    SrcDvcFqdn: string,
+    // The device name of the source device.
+    SrcDvcHostname: string,
+    // The source IP address of a device not directly associated with the network packet (collected by a provider or explicitly calculated).
+    SrcDvcIpAddr: string,
+    // The source MAC address of a device that is not directly associated with the network packet.
+    SrcDvcMacAddr: string,
+    // The model of the source device.
+    SrcDvcModelName: string,
+    // The model number of the source device.
+    SrcDvcModelNumber: string,
+    // The OS of the source device.
+    SrcDvcOs: string,
+    // The type of the source device.
+    SrcDvcType: string,
+    // The city associated with the source IP address.
+    SrcGeoCity: string,
+    // The country associated with the source IP address.
+    SrcGeoCountry: string,
+    // The latitude of the geographical coordinate associated with the source IP address.
+    SrcGeoLatitude: real,
+    // The longitude of the geographical coordinate associated with the source IP address.
+    SrcGeoLongitude: real,
+    // The region within a country associated with the source IP address.
+    SrcGeoRegion: string,
+    // GUID of the network interface used.
+    SrcInterfaceGuid: string,
+    // The network interface used for the connection or session by the source device.
+    SrcInterfaceName: string,
+    // The IP address from which the connection or session originated.
+    SrcIpAddr: string,
+    // The MAC address of the network interface from which the connection od session originated.
+    SrcMacAddr: string,
+    // If reported by an intermediary NAT device such as a firewall, the IP address used by the NAT device for communication with the destination.
+    SrcNatIpAddr: string,
+    // If reported by an intermediary NAT device such as a firewall, the port used by the NAT device for communication with the destination.
+    SrcNatPortNumber: int,
+    // The number of packets sent from the source to the destination for the connection or session. The meaning of a packet is defined by the reporting device.
+    SrcPackets: long,
+    // The IP port from which the connection originated. May not be relevant for a session comprising multiple connections.
+    SrcPortNumber: int,
+    // The resource ID of the device generating the message.
+    SrcResourceId: string,
+    // The Azure AD account object ID of the user at the source end of the session.
+    SrcUserAadId: string,
+    // The domain for the account initiating the session.
+    SrcUserDomain: string,
+    // The username of the identity associated with the sessions source. Typically, user performing an action on the client.
+    SrcUserName: string,
+    // The user ID of the identity associated with the sessions source. Typically, user performing an action on the client.
+    SrcUserSid: string,
+    // UPN of the account initiating the session.
+    SrcUserUpn: string,
+    // The network zone of the source, as defined by the reporting device.
+    SrcZone: string,
+    // The Log Analytics workspace ID
+    TenantId: string,
+    // The category of a threat identified by a security system such as Web Security Gateway of an IPS and is associated with this network session.
+    ThreatCategory: string,
+    // The ID of a threat identified by a security system such as Web Security Gateway of an IPS and is associated with this network session.
+    ThreatId: string,
+    // The name of the threat or malware identified.
+    ThreatName: string,
+    // The time the event occurred, as reported by reporting source.
+    TimeGenerated: datetime,
+    // The name of the table
+    Type: string,
+    // The defined grouping of a URL (or could be just based on the domain in the URL) related to what it is (i.e.: adult, news, advertising, parked domains, etc.).
+    UrlCategory: string,
+    // The domain part of an HTTP request URL for HTTP/HTTPS network sessions.
+    UrlHostname: string,
+    // The HTTP request URL for HTTP/HTTPS network sessions.
+    UrlOriginal: string
+)

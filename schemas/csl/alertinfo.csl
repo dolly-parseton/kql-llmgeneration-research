@@ -1,0 +1,44 @@
+// Schema for AlertInfo
+//
+// Description:
+//   Alerts from Microsoft Defender for Endpoint, Microsoft Defender for Office 365, Microsoft Cloud App Security, and Microsoft Defender for Identity, including severity information and threat categorization.
+//
+// Table Attributes:
+//   resource_types: -
+//   categories: Security
+//   solutions: SecurityInsights
+//   basic_log: true
+//   ingestion_time_transformation: true
+//   sample_queries: true
+//
+// Generated from Microsoft Learn documentation
+// Generated at: 2025-11-24T13:31:40.545868Z
+
+.create-merge table AlertInfo (
+    // Unique identifier for the alert.
+    AlertId: string,
+    // MITRE ATT&CK techniques associated with the activity that triggered the alert.
+    AttackTechniques: string,
+    // The record size in bytes
+    _BilledSize: real,
+    // Type of threat indicator or breach activity identified by the alert.
+    Category: string,
+    // Detection technology or sensor that identified the notable component or activity.
+    DetectionSource: string,
+    // Specifies whether ingesting the data is billable. When _IsBillable is `false` ingestion isn't billed to your Azure account
+    _IsBillable: string,
+    // Product or service that provided the alert information.
+    ServiceSource: string,
+    // Indicates the potential impact (high, medium, or low) of the threat indicator or breach activity identified by the alert.
+    Severity: string,
+    // The type of agent the event was collected by. For example, `OpsManager` for Windows agent, either direct connect or Operations Manager, `Linux` for all Linux agents, or `Azure` for Azure Diagnostics
+    SourceSystem: string,
+    // The Log Analytics workspace ID
+    TenantId: string,
+    // Date and time (UTC) when the record was generated.
+    TimeGenerated: datetime,
+    // Title of the alert.
+    Title: string,
+    // The name of the table
+    Type: string
+)

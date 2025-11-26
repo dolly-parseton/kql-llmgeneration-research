@@ -1,0 +1,46 @@
+// Schema for EGNMqttDisconnections
+//
+// Description:
+//   Log for disconnected MQTT connections from an Event Grid namespace.
+//
+// Table Attributes:
+//   resource_types: microsoft.eventgrid/namespaces
+//   categories: Azure Resources
+//   solutions: LogManagement
+//   basic_log: false
+//   ingestion_time_transformation: true
+//   sample_queries: true
+//
+// Generated from Microsoft Learn documentation
+// Generated at: 2025-11-24T13:31:40.612548Z
+
+.create-merge table EGNMqttDisconnections (
+    // The record size in bytes
+    _BilledSize: real,
+    // Value of the client's identity.
+    ClientIdentity: string,
+    // Specifies whether ingesting the data is billable. When _IsBillable is `false` ingestion isn't billed to your Azure account
+    _IsBillable: string,
+    // The name of the operation.
+    OperationName: string,
+    // Protocol used by the client to connect. Possible values are: MQTT3, MQTT3-WS, MQTT5, MQTT5-WS.
+    Protocol: string,
+    // A unique identifier for the resource that the record is associated with
+    _ResourceId: string,
+    // Additional description about the result.
+    ResultDescription: string,
+    // The result of the operation.
+    ResultSignature: string,
+    // Name of the session provided by the client in the MQTT CONNECT packet's clientId field.
+    SessionName: string,
+    // The type of agent the event was collected by. For example, `OpsManager` for Windows agent, either direct connect or Operations Manager, `Linux` for all Linux agents, or `Azure` for Azure Diagnostics
+    SourceSystem: string,
+    // A unique identifier for the subscription that the record is associated with
+    _SubscriptionId: string,
+    // The Log Analytics workspace ID
+    TenantId: string,
+    // Timestamp (UTC) when the log was generated.
+    TimeGenerated: datetime,
+    // The name of the table
+    Type: string
+)

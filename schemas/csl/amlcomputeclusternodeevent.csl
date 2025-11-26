@@ -1,0 +1,68 @@
+// Schema for AmlComputeClusterNodeEvent
+//
+// Description:
+//   AmlCompute Cluster Node events
+//
+// Table Attributes:
+//   resource_types: microsoft.machinelearningservices/workspaces
+//   categories: Azure Resources
+//   solutions: LogManagement
+//   basic_log: false
+//   ingestion_time_transformation: false
+//   sample_queries: -
+//
+// Generated from Microsoft Learn documentation
+// Generated at: 2025-11-24T13:31:40.546287Z
+
+.create-merge table AmlComputeClusterNodeEvent (
+    // The record size in bytes
+    _BilledSize: real,
+    // Time when cluster was created
+    ClusterCreationTime: string,
+    // Name of the cluster
+    ClusterName: string,
+    InternalOperationName: string,
+    // Specifies whether ingesting the data is billable. When _IsBillable is `false` ingestion isn't billed to your Azure account
+    _IsBillable: string,
+    // Time when Node was allocated
+    NodeAllocationTime: datetime,
+    // Time when Node was booted up
+    NodeBootTime: datetime,
+    // ID of the cluster node created
+    NodeId: string,
+    // Offer associated with the VM creation
+    Offer: string,
+    // Name of the operation associated with the log event
+    OperationName: string,
+    // Publisher of the vm image. For example, microsoft-dsvm
+    Publisher: string,
+    // Time when cluster scale up/down ended
+    ResizeEndTime: datetime,
+    // Time when cluster scale up/down started
+    ResizeStartTime: datetime,
+    ResultSignature: string,
+    // Sku of the Node/VM created
+    Sku: string,
+    // The type of agent the event was collected by. For example, `OpsManager` for Windows agent, either direct connect or Operations Manager, `Linux` for all Linux agents, or `Azure` for Azure Diagnostics
+    SourceSystem: string,
+    // Time when task assigned to a node ended
+    StartTaskEndTime: datetime,
+    // Time when task was assigned to a node and started
+    StartTaskStartTime: datetime,
+    // The Log Analytics workspace ID
+    TenantId: string,
+    // Time when the log entry was generated
+    TimeGenerated: datetime,
+    // Total time node was active
+    TotalE2ETimeInSeconds: string,
+    // The name of the table
+    Type: string,
+    // Version of the image used while Node/VM is created
+    Version: string,
+    // Vm family to which the node belongs
+    VmFamilyName: string,
+    // Priority of the node created Dedicated/LowPriority
+    VmPriority: string,
+    // Vm size of the node
+    VmSize: string
+)

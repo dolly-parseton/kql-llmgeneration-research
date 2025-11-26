@@ -1,0 +1,67 @@
+{
+  "name": "lookup operator",
+  "category": "tabular_operator",
+  "description": "Extends the columns of a fact table with values looked-up in a dimension table. The lookup operator performs an operation similar to the join operator with specific differences in behavior and performance assumptions.",
+  "syntax": {
+    "pattern": "*LeftTable* | lookup [`kind` = (`leftouter`|`inner`)] (`*RightTable*`) on *Attributes*",
+    "input_type": "table",
+    "output_type": "table"
+  },
+  "parameters": [
+    {
+      "name": "*LeftTable*",
+      "type": "string",
+      "required": true,
+      "description": "The table or tabular expression that is the basis for the lookup. Denoted as $left."
+    },
+    {
+      "name": "*RightTable*",
+      "type": "string",
+      "required": true,
+      "description": "The table or tabular expression that is used to \"populate\" new columns in the fact table. Denoted as $right."
+    },
+    {
+      "name": "*Attributes*",
+      "type": "string",
+      "required": true,
+      "description": "A comma-delimited list of one or more rules that describe how rows from *LeftTable* are matched to rows from *RightTable*. Multiple rules are evaluated using the and logical operator. See Rules."
+    },
+    {
+      "name": "`kind`",
+      "type": "string",
+      "required": false,
+      "description": "Determines how to treat rows in *LeftTable* that have no match in *RightTable*. By default, `leftouter` is used, which means all those rows appear in the output with null values used for the missing values of *RightTable* columns added by the operator. If `inner` is used, such rows are omitted from the output. Other kinds of join aren't supported by the `lookup` operator.",
+      "constraints": {
+        "allowed_values": [
+          "leftouter",
+          "inner"
+        ],
+        "default": "leftouter"
+      }
+    }
+  ],
+  "related_entities": [
+    "broadcast-join",
+    "join-leftouter",
+    "join-inner",
+    "join-operator"
+  ],
+  "common_patterns": [
+    "Performs a lookup operation similar to join but with different handling of matching columns",
+    "Automatically broadcasts the right table to the left table",
+    "Assumes left table is larger (facts) and right table is smaller (dimensions)",
+    "Supports only leftouter and inner join kinds"
+  ],
+  "examples": [
+    {
+      "code": "FactTable | lookup kind=leftouter (DimensionTable) on CommonColumn, $left.Col1 == $right.Col2"
+    },
+    {
+      "code": "> rightSide\n> | summarize sum(estimate_data_size(*))\n> "
+    },
+    {
+      "code": "let FactTable=datatable(Row:string,Personal:string,Family:string) [\n  \"1\", \"Rowan\",   \"Murphy\",\n  \"2\", \"Ellis\",   \"Turner\",\n  \"3\", \"Ellis\",   \"Turner\",\n  \"4\", \"Maya\",  \"Robinson\",\n  \"5\", \"Quinn\",    \"Campbell\"\n];\nlet DimTable=datatable(Personal:string,Family:string,Alias:string) [\n  \"Rowan\",  \"Murphy\",   \"rowanm\",\n  \"Ellis\",  \"Turner\", \"ellist\",\n  \"Maya\", \"Robinson\", \"mayar\",\n  \"Quinn\",   \"Campbell\",    \"quinnc\"\n];\nFactTable\n| lookup kind=leftouter DimTable on Personal, Family"
+    }
+  ],
+  "source_file": "lookup-operator.md"
+}

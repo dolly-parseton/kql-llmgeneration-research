@@ -1,0 +1,52 @@
+// Schema for KubeEvents
+//
+// Description:
+//   Table that stores Kubernetes events
+//
+// Table Attributes:
+//   resource_types: microsoft.containerservice/managedclusters,
+//
+// Generated from Microsoft Learn documentation
+// Generated at: 2025-11-24T13:31:40.631122Z
+
+.create-merge table KubeEvents (
+    // The record size in bytes
+    _BilledSize: real,
+    // ID of the kubernetes cluster from which the event was sourced
+    ClusterId: string,
+    // ID of the kubernetes cluster from which the event was sourced
+    ClusterName: string,
+    // Computer/node name in the cluster for which the event applies. If not, computer/node name of sourcing computer
+    Computer: string,
+    // Cumulative count of the number of occurences of a specific event [event.count] .
+    Count: real,
+    FirstSeen: datetime,
+    // Specifies whether ingesting the data is billable. When _IsBillable is `false` ingestion isn't billed to your Azure account
+    _IsBillable: string,
+    // Type of kubernetes event [event.type]. Ex;- 'Normal'
+    KubeEventType: string,
+    // Time event was last observed [event.lastTimestamp]
+    LastSeen: datetime,
+    // Event message [event.message]
+    Message: string,
+    // Involved kubernetes object's name [event.InvolvedObject.name]. Ex;- 'autoschedulejob-158393400-gkv4g'
+    Name: string,
+    // Involved kubernetes object's namespace [event.InvolvedObject.namespace]. Ex;- 'kube-system'
+    Namespace: string,
+    // Kind of kubernetes object applicable for the event [event.InvolvedObject.kind] . Ex;- pod
+    ObjectKind: string,
+    // Reason as seen in kubernetes event [event.reason]
+    Reason: string,
+    // A unique identifier for the resource that the record is associated with
+    _ResourceId: string,
+    // Source component that generated the event [event.source.component] . Ex;- default-scheduler
+    SourceComponent: string,
+    // The type of agent the event was collected by. For example, `OpsManager` for Windows agent, either direct connect or Operations Manager, `Linux` for all Linux agents, or `Azure` for Azure Diagnostics
+    SourceSystem: string,
+    // A unique identifier for the subscription that the record is associated with
+    _SubscriptionId: string,
+    // Date and time the record was created.
+    TimeGenerated: datetime,
+    // The name of the table
+    Type: string
+)

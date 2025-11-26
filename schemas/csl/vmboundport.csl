@@ -1,0 +1,65 @@
+// Schema for VMBoundPort
+//
+// Description:
+//   Traffic for open server ports on the monitored machine.
+//
+// Table Attributes:
+//   resource_types: microsoft.compute/virtualmachines,
+//
+// Generated from Microsoft Learn documentation
+// Generated at: 2025-11-24T13:31:40.696805Z
+
+.create-merge table VMBoundPort (
+    // Unique agent GUID for the agent reporting data on the server.
+    AgentId: string,
+    // The record size in bytes
+    _BilledSize: real,
+    // Bytes received on the port
+    BytesReceived: long,
+    // Bytes sent on the port
+    BytesSent: long,
+    // Name of the server
+    Computer: string,
+    // Port IP address. Can be wildcard IP 0.0.0.0.
+    Ip: string,
+    // Specifies whether ingesting the data is billable. When _IsBillable is `false` ingestion isn't billed to your Azure account
+    _IsBillable: string,
+    // Specifies whether connection made as a wildcard bind request.
+    IsWildcardBind: bool,
+    // Count of links established on the port.
+    LinksEstablished: long,
+    // Count of live links at the end of the time period recorded.
+    LinksLive: long,
+    // Count of terminated links over the time periof recorded.
+    LinksTerminated: long,
+    // Unique identifier to the machine in the ServiceMapComputer_CL table.
+    Machine: string,
+    // Port number.
+    Port: int,
+    // Port ID.
+    PortId: string,
+    // Identity of the process or group of processes that the port is associated with.
+    Process: string,
+    // Unique identifier for the process in the ServiceMapProcess_CL table.
+    ProcessName: string,
+    // The protocol. Example tcp or udp (only tcp is currently supported).
+    Protocol: string,
+    // A unique identifier for the resource that the record is associated with
+    _ResourceId: string,
+    // Count of responses in the time period recorded.
+    Responses: long,
+    // Measurement of the maximum time between first and last byte received.
+    ResponseTimeMax: long,
+    // Measurement of the minimum time between first and last byte received.
+    ResponseTimeMin: long,
+    // Measurement of the total time between first and last byte received
+    ResponseTimeSum: long,
+    // The type of agent the event was collected by. For example, `OpsManager` for Windows agent, either direct connect or Operations Manager, `Linux` for all Linux agents, or `Azure` for Azure Diagnostics
+    SourceSystem: string,
+    // A unique identifier for the subscription that the record is associated with
+    _SubscriptionId: string,
+    // Date and time the record was created.
+    TimeGenerated: datetime,
+    // The name of the table
+    Type: string
+)

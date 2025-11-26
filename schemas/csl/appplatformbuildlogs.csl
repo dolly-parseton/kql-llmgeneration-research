@@ -1,0 +1,40 @@
+// Schema for AppPlatformBuildLogs
+//
+// Description:
+//   Azure Spring Cloud build logs of user source codes.
+//
+// Table Attributes:
+//   resource_types: microsoft.appplatform/spring
+//   categories: -
+//   solutions: LogManagement
+//   basic_log: false
+//   ingestion_time_transformation: false
+//   sample_queries: -
+//
+// Generated from Microsoft Learn documentation
+// Generated at: 2025-11-24T13:31:40.555542Z
+
+.create-merge table AppPlatformBuildLogs (
+    // The record size in bytes
+    _BilledSize: real,
+    // The build log for each build stages.
+    BuildLog: string,
+    // The name of the container that emitted the log.
+    ContainerName: string,
+    // Specifies whether ingesting the data is billable. When _IsBillable is `false` ingestion isn't billed to your Azure account
+    _IsBillable: string,
+    // The name of the pod that emitted the log.
+    PodName: string,
+    // A unique identifier for the resource that the record is associated with
+    _ResourceId: string,
+    // The type of agent the event was collected by. For example, `OpsManager` for Windows agent, either direct connect or Operations Manager, `Linux` for all Linux agents, or `Azure` for Azure Diagnostics
+    SourceSystem: string,
+    // A unique identifier for the subscription that the record is associated with
+    _SubscriptionId: string,
+    // The Log Analytics workspace ID
+    TenantId: string,
+    // The timestamp (UTC) when the log is collected by Azure Spring Cloud.
+    TimeGenerated: datetime,
+    // The name of the table
+    Type: string
+)

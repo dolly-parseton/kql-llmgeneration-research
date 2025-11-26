@@ -1,0 +1,50 @@
+{
+  "name": "ipv6_compare()",
+  "category": "scalar_function",
+  "description": "Compares two IPv6 or IPv4 network address strings. The two IPv6 strings are parsed and compared while accounting for the combined IP-prefix mask calculated from argument prefixes, and the optional prefix argument.",
+  "syntax": {
+    "pattern": "ipv6_compare(`ip1`, ip2[, prefix])",
+    "input_type": "string",
+    "output_type": "int"
+  },
+  "parameters": [
+    {
+      "name": "ip1",
+      "type": "string",
+      "required": true,
+      "description": "An expression representing an IPv6 or IPv4 address. IPv6 and IPv4 strings can be masked using IP-prefix notation."
+    },
+    {
+      "name": "ip2",
+      "type": "string",
+      "required": true,
+      "description": "An expression representing an IPv6 or IPv4 address. IPv6 and IPv4 strings can be masked using IP-prefix notation."
+    },
+    {
+      "name": "prefix",
+      "type": "int",
+      "required": false,
+      "description": "An integer from 0 to 128 representing the number of most significant bits that are taken into account.",
+      "constraints": {
+        "min": 0,
+        "max": 128
+      }
+    }
+  ],
+  "related_entities": [
+    "ipv4_is_compare()"
+  ],
+  "common_patterns": [
+    "The function can accept and compare arguments representing both IPv6 and IPv4 network addresses",
+    "If the caller knows that arguments are in IPv4 format, use ipv4_is_compare() function for better runtime performance"
+  ],
+  "examples": [
+    {
+      "code": "datatable(ip1_string:string, ip2_string:string)\n[\n // IPv4 are compared as IPv6 addresses\n '192.168.1.1',    '192.168.1.1',       // Equal IPs\n '192.168.1.1/24', '192.168.1.255',     // 24 bit IP4-prefix is used for comparison\n '192.168.1.1',    '192.168.1.255/24',  // 24 bit IP4-prefix is used for comparison\n '192.168.1.1/30', '192.168.1.255/24',  // 24 bit IP4-prefix is used for comparison\n  // IPv6 cases\n 'fe80::85d:e82c:9446:7994', 'fe80::85d:e82c:9446:7994',         // Equal IPs\n 'fe80::85d:e82c:9446:7994/120', 'fe80::85d:e82c:9446:7998',     // 120 bit IP6-prefix is used for comparison\n 'fe80::85d:e82c:9446:7994', 'fe80::85d:e82c:9446:7998/120',     // 120 bit IP6-prefix is used for comparison\n 'fe80::85d:e82c:9446:7994/120', 'fe80::85d:e82c:9446:7998/120', // 120 bit IP6-prefix is used for comparison\n // Mixed case of IPv4 and IPv6\n '192.168.1.1',      '::ffff:c0a8:0101', // Equal IPs\n '192.168.1.1/24',   '::ffff:c0a8:01ff', // 24 bit IP-prefix is used for comparison\n '::ffff:c0a8:0101', '192.168.1.255/24', // 24 bit IP-prefix is used for comparison\n '::192.168.1.1/30', '192.168.1.255/24', // 24 bit IP-prefix is used for comparison\n]\n| extend result = ipv6_compare(ip1_string, ip2_string)"
+    },
+    {
+      "code": "datatable(ip1_string:string, ip2_string:string, prefix:long)\n[\n // IPv4 are compared as IPv6 addresses \n '192.168.1.1',    '192.168.1.0',   31, // 31 bit IP4-prefix is used for comparison\n '192.168.1.1/24', '192.168.1.255', 31, // 24 bit IP4-prefix is used for comparison\n '192.168.1.1',    '192.168.1.255', 24, // 24 bit IP4-prefix is used for comparison\n   // IPv6 cases\n 'fe80::85d:e82c:9446:7994', 'fe80::85d:e82c:9446:7995',     127, // 127 bit IP6-prefix is used for comparison\n 'fe80::85d:e82c:9446:7994/127', 'fe80::85d:e82c:9446:7998', 120, // 120 bit IP6-prefix is used for comparison\n 'fe80::85d:e82c:9446:7994/120', 'fe80::85d:e82c:9446:7998', 127, // 120 bit IP6-prefix is used for comparison\n // Mixed case of IPv4 and IPv6\n '192.168.1.1/24',   '::ffff:c0a8:01ff', 127, // 127 bit IP6-prefix is used for comparison\n '::ffff:c0a8:0101', '192.168.1.255',    120, // 120 bit IP6-prefix is used for comparison\n '::192.168.1.1/30', '192.168.1.255/24', 127, // 120 bit IP6-prefix is used for comparison\n]\n| extend result = ipv6_compare(ip1_string, ip2_string, prefix)"
+    }
+  ],
+  "source_file": "ipv6-compare-function.md"
+}

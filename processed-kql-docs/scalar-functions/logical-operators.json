@@ -1,0 +1,41 @@
+{
+  "name": "Logical (binary) operators",
+  "category": "scalar_function",
+  "description": "Logical (binary) operators are used to perform comparisons and evaluations, returning a Boolean result. These operators include equality, inequality, logical AND, and logical OR.",
+  "syntax": {
+    "pattern": "left_operand operator right_operand",
+    "input_type": "varies",
+    "output_type": "bool"
+  },
+  "parameters": [],
+  "related_entities": [
+    "case function",
+    "has operator",
+    "in operator",
+    "startswith operator"
+  ],
+  "common_patterns": [
+    "Equality operator (==) returns true if both operands are non-null and equal",
+    "Inequality operator (!=) returns true if any operand is null or operands aren't equal",
+    "Logical AND (and) returns true only if both operands are true",
+    "Logical OR (or) returns true if either operand is true"
+  ],
+  "examples": [
+    {
+      "code": "StormEvents\n| where EventType == \"Tornado\"\n| count"
+    },
+    {
+      "code": "StormEvents\n| where EventType != \"Tornado\"\n| count"
+    },
+    {
+      "code": "StormEvents\n| where EventType == \"Tornado\" and State == \"KANSAS\"\n| count"
+    },
+    {
+      "code": "StormEvents\n| where EventType == \"Tornado\" or EventType == \"Thunderstorm Wind\"\n| count"
+    },
+    {
+      "code": "print print=iff(bool(null) and true, true, false)"
+    }
+  ],
+  "source_file": "logical-operators.md"
+}

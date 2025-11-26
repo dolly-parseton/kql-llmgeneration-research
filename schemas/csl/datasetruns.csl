@@ -1,0 +1,43 @@
+// Schema for DataSetRuns
+//
+// Description:
+//   This table contains status and other information about data sources that were collected as part of DCR datasets.
+//
+// Table Attributes:
+//   resource_types: microsoft.azuremonitordiagnosticsagents/datacollection,
+//
+// Generated from Microsoft Learn documentation
+// Generated at: 2025-11-24T13:31:40.599075Z
+
+.create-merge table DataSetRuns (
+    // The record size in bytes
+    _BilledSize: real,
+    // A set of parameters, in JSON, that provide identifiers or other strings used to correlate triggers or workflows that initiated the data set run. For example, if the collection was triggered by an Alert, this column will contain the Alert Resource ID. This column may be empty if the data set run has no known correlations. This column enables selecting all data associated with a common trigger.
+    CorrelationParams: dynamic,
+    // Randomly generated unique indentifier (brace-less UUID) for each collecction instance. This column enables selecting all data associated with the same collection.
+    DataSetRunId: string,
+    // The ARM resource Id of the Data Collection Rule (DCR) that produced the data. This column enables selecting all data associated with the same DCR.
+    DCRId: string,
+    // Specifies whether ingesting the data is billable. When _IsBillable is `false` ingestion isn't billed to your Azure account
+    _IsBillable: string,
+    // The name field from the DCR used for data collection. Example: CollectPeformanceReport.
+    Name: string,
+    // A unique identifier for the resource that the record is associated with
+    _ResourceId: string,
+    // The type of agent the event was collected by. For example, `OpsManager` for Windows agent, either direct connect or Operations Manager, `Linux` for all Linux agents, or `Azure` for Azure Diagnostics
+    SourceSystem: string,
+    // The operation status of the data set collection. This status could apply to the data set or data source. Example: DataSetRunInProgress or DataSourceCollectionSucceeded.
+    Status: string,
+    // Additional information about the status of the data set collection, in JSON.
+    StatusDetail: dynamic,
+    // A unique identifier for the subscription that the record is associated with
+    _SubscriptionId: string,
+    // The Log Analytics workspace ID
+    TenantId: string,
+    // Date and time (UTC) when the log was generated. This column can be used to construct a time series or to filter data to a specific time window. Example: 2014-05-25T08:20:03.123456Z.
+    TimeGenerated: datetime,
+    // The duration, in minutes, that a data set collection or data source collection can execute before timing out.
+    TimeoutMinutes: int,
+    // The name of the table
+    Type: string
+)

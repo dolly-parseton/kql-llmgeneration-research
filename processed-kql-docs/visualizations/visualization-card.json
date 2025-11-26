@@ -1,0 +1,43 @@
+{
+  "name": "Card",
+  "category": "visualization",
+  "description": "The card visualization only shows one element. If there are multiple columns and rows in the output, the first result record is treated as a set of scalar values and shows as a card.",
+  "syntax": {
+    "pattern": "*T* | render card [with ( *propertyName* = *propertyValue* [, ...] )]",
+    "input_type": "table",
+    "output_type": "table"
+  },
+  "parameters": [
+    {
+      "name": "T",
+      "type": "string",
+      "required": true,
+      "description": "Input table name."
+    },
+    {
+      "name": "propertyName",
+      "type": "string",
+      "required": false,
+      "description": "A comma-separated list of key-value property pairs. See supported properties."
+    },
+    {
+      "name": "propertyValue",
+      "type": "string",
+      "required": false,
+      "description": "A comma-separated list of key-value property pairs. See supported properties."
+    }
+  ],
+  "related_entities": [
+    "render operator"
+  ],
+  "common_patterns": [
+    "Used in the context of the render operator",
+    "Displays single result record as a card visualization"
+  ],
+  "examples": [
+    {
+      "code": "StormEvents\n| where State==\"VIRGINIA\" and EventType==\"Flood\"\n| count\n| render card with (title=\"Floods in Virginia\")"
+    }
+  ],
+  "source_file": "visualization-card.md"
+}

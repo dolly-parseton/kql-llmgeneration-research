@@ -1,0 +1,166 @@
+// Schema for GCPIDS
+//
+// Description:
+//   The Google Cloud Platform IDS data connector provides the capability to ingest Cloud IDS logs into Microsoft Sentinel using the Compute Engine API. This enables the detection and response to potential threats within the Google Cloud environment by monitoring network traffic and identifying suspicious activities.
+//
+// Table Attributes:
+//   resource_types: -
+//   categories: Security
+//   solutions: SecurityInsights
+//   basic_log: true
+//   ingestion_time_transformation: true
+//   sample_queries: -
+//
+// Generated from Microsoft Learn documentation
+// Generated at: 2025-11-24T13:31:40.618483Z
+
+.create-merge table GCPIDS (
+    // Severity of the threat. One of INFORMATIONAL, LOW, MEDIUM, HIGH, or CRITICAL.
+    AlertSeverity: string,
+    // Time when the threat was discovered.
+    AlertTime: datetime,
+    // Suspected traffic's application type-for example, SSH.
+    Application: string,
+    // Email address of the authenticated user or service account initiating the request.
+    AuthenticationInfoPrincipalEmail: string,
+    // Information about permissions or roles evaluated for the operation.
+    AuthorizationInfo: string,
+    // The record size in bytes
+    _BilledSize: real,
+    // Sub-type of the threat.
+    Category: string,
+    // A list of CVEs associated with the threat.
+    CVEs: string,
+    // Suspected traffic's destination IP address.
+    DestinationIPAddress: string,
+    // Suspected traffic's destination port.
+    DestinationPort: string,
+    // Additional information about the type of threat.
+    Details: string,
+    // Suspected traffic's direction (client-to-server or server-to-client).
+    Direction: string,
+    // The elapsed time of the session.
+    ElapsedTime: string,
+    // A unique identifier for the log entry.
+    InsertId: string,
+    // Suspected traffic's IP protocol.
+    IPProtocol: string,
+    // Specifies whether ingesting the data is billable. When _IsBillable is `false` ingestion isn't billed to your Azure account
+    _IsBillable: string,
+    // Threat name.
+    JsonPayloadName: string,
+    // Type of the threat.
+    JsonPayloadType: string,
+    // The full log name including resource path.
+    LogName: string,
+    // Name of the API method or function that was invoked.
+    MethodName: string,
+    // The network associated with the IDS endpoint.
+    Network: string,
+    // Number of items returned in the response, if applicable.
+    NumResponseItems: string,
+    // Indicates if this is the first log entry in a sequence of operations.
+    OperationFirst: bool,
+    // Unique identifier for the operation, useful for tracking and correlating across logs.
+    OperationId: string,
+    // Indicates if this is the last log entry in a sequence of operations.
+    OperationLast: bool,
+    // Component or service that generated the operation.
+    OperationProducer: string,
+    // Type or format of the payload associated with the request.
+    PayloadType: string,
+    // Time the log entry was received by Cloud Logging.
+    ReceiveTimestamp: datetime,
+    // The number of sessions with the same source IP, destination IP, application, and type seen within 5 seconds.
+    RepeatCount: string,
+    // Unique identifier of the endpoint that handled the request.
+    RequestEndpointId: string,
+    // Name of the endpoint to which the request was sent.
+    RequestEndpointName: string,
+    // Network path or name through which the endpoint was accessed.
+    RequestEndpointNetwork: string,
+    // Severity associated with the endpoint in the context of threat detection or access.
+    RequestEndpointSeverity: string,
+    // Threat exceptions applied to the endpoint for this request, if any.
+    RequestEndpointThreatExceptions: string,
+    // Details or references to traffic logs related to the endpoint request.
+    RequestEndpointTrafficLogs: string,
+    // IP address of the caller who initiated the request.
+    RequestMetadataCallerIP: string,
+    // Metadata attributes about the destination service or resource.
+    RequestMetadataDestinationAttributes: string,
+    // Authentication-related request attributes, such as tokens or auth levels.
+    RequestMetadataRequestAttributesAuth: string,
+    // Reason for the request, such as a policy action or user-initiated change.
+    RequestMetadataRequestAttributesReason: string,
+    // Timestamp of when the request attributes were recorded.
+    RequestMetadataRequestAttributesTime: datetime,
+    // Name or identifier of the resource being accessed or modified in the request.
+    RequestName: string,
+    // Parent resource of the request, indicating hierarchy or context.
+    RequestParent: string,
+    // Type of request.
+    RequestType: string,
+    // The paths to be updated in the request.
+    RequestUpdateMaskPaths: string,
+    // Unique identifier for the resource involved in the log entry.
+    ResourceLabelsId: string,
+    // Geographic or regional location of the resource.
+    ResourceLabelsLocation: string,
+    // The method or operation performed on the resource, often linked to an API call or service method.
+    ResourceLabelsMethod: string,
+    // Project ID associated with the resource, typically representing the Google Cloud project.
+    ResourceLabelsProjectId: string,
+    // Name of the container or logical grouping the resource belongs to (e.g., folder, organization).
+    ResourceLabelsResourceContainer: string,
+    // Service label indicating which cloud service.
+    ResourceLabelsService: string,
+    // Current physical or logical location(s) of the resource at the time of the log entry.
+    ResourceLocationCurrentLocations: string,
+    // Name or ID of the resource returned in the response.
+    ResponseName: string,
+    // Network path or identifier associated with the response.
+    ResponseNetwork: string,
+    // Severity level of the response, especially in the context of errors or alerts.
+    ResponseSeverity: string,
+    // State or result of the response action taken for the detected threat.
+    ResponseState: string,
+    // List of any threat exceptions applied during the response, allowing specific threats to bypass enforcement.
+    ResponseThreatExceptions: string,
+    // Indicates whether traffic logs were captured for the session or threat response.
+    ResponseTrafficLogs: bool,
+    // Type or format of the response returned from the operation.
+    ResponseType: string,
+    // Name of the cloud service associated with the log entry or threat detection.
+    ServiceName: string,
+    // An internal numerical identifier applied to each session.
+    SessionId: string,
+    // Indicates the severity level of the log entry or event.
+    Severity: string,
+    // Suspected traffic's source IP address.
+    SourceIPAddress: string,
+    // The source port of the traffic.
+    SourcePort: string,
+    // The type of agent the event was collected by. For example, `OpsManager` for Windows agent, either direct connect or Operations Manager, `Linux` for all Linux agents, or `Azure` for Azure Diagnostics
+    SourceSystem: string,
+    // The time of the session start.
+    StartTime: datetime,
+    // Status of the operation or request, such as SUCCESS, FAILURE, or ERROR.
+    Status: string,
+    // The Log Analytics workspace ID
+    TenantId: string,
+    // Unique threat identifier.
+    ThreatId: string,
+    // The timestamp when the log entry was generated and ingested by the logging system.
+    TimeGenerated: datetime,
+    // The original timestamp of the event as recorded by the source system.
+    Timestamp: datetime,
+    // The total number of bytes transferred in the session.
+    TotalBytes: string,
+    // The total number of packets transferred in the session.
+    TotalPackets: string,
+    // The name of the table
+    Type: string,
+    // URI or filename of the relevant threat, if applicable.
+    URIOrFilename: string
+)

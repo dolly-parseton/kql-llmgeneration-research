@@ -1,0 +1,40 @@
+{
+  "name": "materialized_view()",
+  "category": "scalar_function",
+  "description": "References the materialized part of a materialized view, allowing querying of the materialized portion only with optional max age constraint.",
+  "syntax": {
+    "pattern": "materialized_view(`ViewName`, [ `max_age` ] )",
+    "input_type": "varies",
+    "output_type": "table"
+  },
+  "parameters": [
+    {
+      "name": "ViewName",
+      "type": "string",
+      "required": true,
+      "description": "The name of the materialized view."
+    },
+    {
+      "name": "max_age",
+      "type": "timespan",
+      "required": false,
+      "description": "If not provided, only the materialized part of the view is returned. If provided, the function will return the materialized part of the view if last materialization time is greater than @now - max_age. Otherwise, the entire view is returned, which is identical to querying ViewName directly."
+    }
+  ],
+  "related_entities": [
+    "materialized view"
+  ],
+  "common_patterns": [
+    "Querying the materialized part only when it was last materialized within a specific time window",
+    "Using the function to balance performance and freshness requirements"
+  ],
+  "examples": [
+    {
+      "code": "materialized_view(\"ViewName\")"
+    },
+    {
+      "code": "materialized_view(\"ViewName\", 10m)"
+    }
+  ],
+  "source_file": "materialized-view-function.md"
+}

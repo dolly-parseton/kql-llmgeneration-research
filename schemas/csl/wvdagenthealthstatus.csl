@@ -1,0 +1,66 @@
+// Schema for WVDAgentHealthStatus
+//
+// Description:
+//   Azure Virtual Desktop agent health status.
+//
+// Table Attributes:
+//   resource_types: microsoft.desktopvirtualization/hostpools
+//   categories: Virtual Machines
+//   solutions: LogManagement
+//   basic_log: false
+//   ingestion_time_transformation: true
+//   sample_queries: true
+//
+// Generated from Microsoft Learn documentation
+// Generated at: 2025-11-24T13:31:40.701897Z
+
+.create-merge table WVDAgentHealthStatus (
+    // The number of active sessions on the VM
+    ActiveSessions: string,
+    // The version of the WVD Agent running on the Virtual Machine
+    AgentVersion: string,
+    // State of the AllowNewSession settings of the host pool
+    AllowNewSessions: string,
+    // The record size in bytes
+    _BilledSize: real,
+    // The number of disconnected, or logged off sessions on the VM
+    InactiveSessions: string,
+    // Specifies whether ingesting the data is billable. When _IsBillable is `false` ingestion isn't billed to your Azure account
+    _IsBillable: string,
+    // The time recorded when there was a change in the health status
+    LastHeartBeat: datetime,
+    // The time recorded when there was a change in the upgrade status
+    LastUpgradeTimeStamp: datetime,
+    // The name of the operation
+    OperationName: string,
+    // The version of the operating system
+    OSVersion: string,
+    // A unique identifier for the resource that the record is associated with
+    _ResourceId: string,
+    // The set of results on health checks
+    SessionHostHealthCheckResult: dynamic,
+    // Name of the Virtual Machine
+    SessionHostName: string,
+    // The ARM path of the session host
+    SessionHostResourceId: string,
+    // The type of agent the event was collected by. For example, `OpsManager` for Windows agent, either direct connect or Operations Manager, `Linux` for all Linux agents, or `Azure` for Azure Diagnostics
+    SourceSystem: string,
+    // The current status of the VM, whether its healthy or not
+    Status: string,
+    // The time recorded when there was a change in the health status
+    StatusTimeStamp: datetime,
+    // A unique identifier for the subscription that the record is associated with
+    _SubscriptionId: string,
+    // The version of the reverse connect listener running on the VM
+    SxSStackVersion: string,
+    // The Log Analytics workspace ID
+    TenantId: string,
+    // Date and time when the report was generated (UTC)
+    TimeGenerated: datetime,
+    // The name of the table
+    Type: string,
+    // The version of the reverse connect listener running on the VM
+    UpgradeErrorMsg: string,
+    // The last known state from a previous update
+    UpgradeState: string
+)

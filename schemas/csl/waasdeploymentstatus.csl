@@ -1,0 +1,50 @@
+// Schema for WaaSDeploymentStatus
+//
+// Description:
+//   Attribute | Value
+//
+// Table Attributes:
+//   resource_types: -
+//   categories: Desktop Analytics
+//   solutions: WaaSUpdateInsights
+//   basic_log: false
+//   ingestion_time_transformation: true
+//   sample_queries: true
+//
+// Generated from Microsoft Learn documentation
+// Generated at: 2025-11-24T13:31:40.697950Z
+
+.create-merge table WaaSDeploymentStatus (
+    // The record size in bytes
+    _BilledSize: real,
+    Computer: string,
+    ComputerID: string,
+    DeferralDays: int,
+    DeploymentError: string,
+    DeploymentErrorCode: string,
+    DeploymentStatus: string,
+    DetailedStatus: string,
+    ExpectedInstallDate: datetime,
+    // Specifies whether ingesting the data is billable. When _IsBillable is `false` ingestion isn't billed to your Azure account
+    _IsBillable: string,
+    LastScan: datetime,
+    OriginBuild: string,
+    OSBuild: string,
+    OSRevisionNumber: int,
+    OSServicingBranch: string,
+    OSVersion: string,
+    PauseState: string,
+    RecommendedAction: string,
+    ReleaseName: string,
+    // The type of agent the event was collected by. For example, `OpsManager` for Windows agent, either direct connect or Operations Manager, `Linux` for all Linux agents, or `Azure` for Azure Diagnostics
+    SourceSystem: string,
+    TargetBuild: string,
+    TargetOSRevision: int,
+    TargetOSVersion: string,
+    TimeGenerated: datetime,
+    // The name of the table
+    Type: string,
+    UpdateCategory: string,
+    UpdateClassification: string,
+    UpdateReleasedDate: datetime
+)

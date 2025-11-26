@@ -1,0 +1,38 @@
+{
+  "name": "around()",
+  "category": "scalar_function",
+  "description": "Creates a bool value indicating if the first argument is within a range around the center value.",
+  "syntax": {
+    "pattern": "around(`value`, `center`, `delta`)",
+    "input_type": "varies",
+    "output_type": "bool"
+  },
+  "parameters": [
+    {
+      "name": "value",
+      "type": "int, long, real, datetime, or timespan",
+      "required": true,
+      "description": "The value to compare to the center."
+    },
+    {
+      "name": "center",
+      "type": "int, long, real, datetime, or timespan",
+      "required": true,
+      "description": "The center of the range defined as [(`center`-`delta`) .. (`center` + `delta`)]."
+    },
+    {
+      "name": "delta",
+      "type": "int, long, real, datetime, or timespan",
+      "required": true,
+      "description": "The delta value of the range defined as [(`center`-`delta`) .. (`center` + `delta`)]."
+    }
+  ],
+  "related_entities": [],
+  "common_patterns": [],
+  "examples": [
+    {
+      "code": "range dt \n    from datetime(2021-01-01 01:00) \n    to datetime(2021-01-01 02:00) \n    step 1min\n| where around(dt, datetime(2021-01-01 01:30), 1min)"
+    }
+  ],
+  "source_file": "around-function.md"
+}

@@ -1,0 +1,56 @@
+// Schema for AppServiceAuthenticationLogs
+//
+// Description:
+//   Logs generated through App Service Authentication for your application.
+//
+// Table Attributes:
+//   resource_types: microsoft.web/sites
+//   categories: Azure Resources
+//   solutions: LogManagement
+//   basic_log: false
+//   ingestion_time_transformation: true
+//   sample_queries: true
+//
+// Generated from Microsoft Learn documentation
+// Generated at: 2025-11-24T13:31:40.557279Z
+
+.create-merge table AppServiceAuthenticationLogs (
+    // The record size in bytes
+    _BilledSize: real,
+    // The ID for correlated events.
+    CorrelationId: string,
+    // The event details.
+    Details: string,
+    // The host name of the application.
+    HostName: string,
+    // Specifies whether ingesting the data is billable. When _IsBillable is `false` ingestion isn't billed to your Azure account
+    _IsBillable: string,
+    // The level of log verbosity.
+    Level: string,
+    // The log message.
+    Message: string,
+    // The version of App Service Authentication running.
+    ModuleRuntimeVersion: string,
+    // The name of the operation represented by this event.
+    OperationName: string,
+    // A unique identifier for the resource that the record is associated with
+    _ResourceId: string,
+    // The runtime name of the application.
+    SiteName: string,
+    // The type of agent the event was collected by. For example, `OpsManager` for Windows agent, either direct connect or Operations Manager, `Linux` for all Linux agents, or `Azure` for Azure Diagnostics
+    SourceSystem: string,
+    // The HTTP status code of the operation.
+    StatusCode: int,
+    // A unique identifier for the subscription that the record is associated with
+    _SubscriptionId: string,
+    // The HTTP sub-status code of the request.
+    SubStatusCode: int,
+    // The name of the task being performed.
+    TaskName: string,
+    // The Log Analytics workspace ID
+    TenantId: string,
+    // The timestamp (UTC) of when this event was generated.
+    TimeGenerated: datetime,
+    // The name of the table
+    Type: string
+)

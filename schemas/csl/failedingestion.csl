@@ -1,0 +1,59 @@
+// Schema for FailedIngestion
+//
+// Description:
+//   Failed ingestion operations logs provide detailed information about failed ingest operations. Logs include data source details, as well as error code and failure status (transient or permanent), that can be used for tracking the process of data source ingestion. Users can identify usage errors (permanent bad requests) and handle retries of transient failures. Ingestion logs are supported for queued ingestion to the ingestion endpoint using SDKs, data connections, and connectors.
+//
+// Table Attributes:
+//   resource_types: microsoft.kusto/clusters
+//   categories: Azure Resources
+//   solutions: LogManagement
+//   basic_log: false
+//   ingestion_time_transformation: true
+//   sample_queries: true
+//
+// Generated from Microsoft Learn documentation
+// Generated at: 2025-11-24T13:31:40.614905Z
+
+.create-merge table FailedIngestion (
+    // The record size in bytes
+    _BilledSize: real,
+    // The name of the database holding the target table
+    Database: string,
+    // Detailed description of the failure and error message
+    Details: string,
+    // The failure's error code
+    ErrorCode: string,
+    // Time at which this ingest operation failed
+    FailedOn: datetime,
+    // The failure's status. `Permanent`, or `RetryAttemptsExceeded` indicates that the operation exceeded the max retries or max time limit following a recurring transient error
+    FailureStatus: string,
+    // A unique identifier representing the ingested source
+    IngestionSourceId: string,
+    // The path of the ingestion data sources or the Azure blob storage URI
+    IngestionSourcePath: string,
+    // Specifies whether ingesting the data is billable. When _IsBillable is `false` ingestion isn't billed to your Azure account
+    _IsBillable: string,
+    // The ingestion's operation ID
+    OperationId: string,
+    // Indicates whether or not the failure originate from an update policy
+    OriginatesFromUpdatePolicy: bool,
+    // A unique identifier for the resource that the record is associated with
+    _ResourceId: string,
+    // The final state of this data ingestion operation
+    ResultType: string,
+    // The ingestion's activity ID
+    RootActivityId: string,
+    // Indicates whether or not the failure is transient and should be retried
+    ShouldRetry: bool,
+    // The type of agent the event was collected by. For example, `OpsManager` for Windows agent, either direct connect or Operations Manager, `Linux` for all Linux agents, or `Azure` for Azure Diagnostics
+    SourceSystem: string,
+    // A unique identifier for the subscription that the record is associated with
+    _SubscriptionId: string,
+    // The name of the target table into which the data is ingested
+    Table: string,
+    // The Log Analytics workspace ID
+    TenantId: string,
+    TimeGenerated: datetime,
+    // The name of the table
+    Type: string
+)

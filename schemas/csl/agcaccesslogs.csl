@@ -1,0 +1,84 @@
+// Schema for AGCAccessLogs
+//
+// Description:
+//   Contains details of client requests made to Application Gateway for Containers. Each client request creats a log entry that can be used to identify slow requests, determine error rates, and correlate logs with backend services.
+//
+// Table Attributes:
+//   resource_types: microsoft.servicenetworking/trafficcontrollers
+//   categories: Azure Resources, Network
+//   solutions: LogManagement
+//   basic_log: true
+//   ingestion_time_transformation: true
+//   sample_queries: true
+//
+// Generated from Microsoft Learn documentation
+// Generated at: 2025-11-24T13:31:40.539642Z
+
+.create-merge table AGCAccessLogs (
+    // Address of backend target with appended port. For example <ip>:<port>
+    BackendHost: string,
+    // IP address of backend target Application Gateway for Containers proxies the request to.
+    BackendIp: string,
+    // Port number of the backend target.
+    BackendPort: int,
+    // Time in milliseconds to receive first byte from Application Gateway for Containers to the backend target.
+    BackendResponseLatency: real,
+    // Time in milliseconds for the response to be transmitted from the backend target to Application Gateway for Containers.
+    BackendTimeTaken: int,
+    // The record size in bytes
+    _BilledSize: real,
+    // IP address of the client initiating the request to the frontend of Application Gateway for Containers.
+    ClientIp: string,
+    // Name of the Application Gateway for Containers frontend that received the request from the client.
+    FrontendName: string,
+    // Port number the request was listened on by Application Gateway for Containers.
+    FrontendPort: int,
+    // Host header value received from the client by Application Gateway for Containers.
+    HostName: string,
+    // HTTP Method of the request received from the client by Application Gateway for Containers as per RFC 7231.
+    HttpMethod: string,
+    // HTTP Status code returned from Application Gateway for Containers to the client.
+    HttpStatusCode: int,
+    // HTTP version of the request received from the client by Application Gateway for Containers.
+    HttpVersion: string,
+    // Specifies whether ingesting the data is billable. When _IsBillable is `false` ingestion isn't billed to your Azure account
+    _IsBillable: string,
+    // Name of the operation.
+    OperationName: string,
+    // Referrer header of the request received from the client by Application Gateway for Containers.
+    Referrer: string,
+    // The region where Application Gateway for Containers association is deployed
+    Region: string,
+    // Size in bytes of the body payload of the request received from the client by Application Gateway for Containers.
+    RequestBodyBytes: long,
+    // Size in bytes of the headers of the request received from the client by Application Gateway for Containers.
+    RequestHeaderBytes: long,
+    // URI of the request received from the client by Application Gateway for Containers (everything after <protocol>://<host> of the URL).
+    RequestUri: string,
+    // A unique identifier for the resource that the record is associated with
+    _ResourceId: string,
+    // Size in bytes of the body payload of the response returned to the client by Application Gateway for Containers.
+    ResponseBodyBytes: long,
+    // Size in bytes of the headers of the response returned to the client by Application Gateway for Containers.
+    ResponseHeaderBytes: long,
+    // The type of agent the event was collected by. For example, `OpsManager` for Windows agent, either direct connect or Operations Manager, `Linux` for all Linux agents, or `Azure` for Azure Diagnostics
+    SourceSystem: string,
+    // A unique identifier for the subscription that the record is associated with
+    _SubscriptionId: string,
+    // The Log Analytics workspace ID
+    TenantId: string,
+    // Time (UTC) when the log was created.
+    TimeGenerated: datetime,
+    // Time in milliseconds of the client request received by Application Gateway for Containers and the last byte returned to the client from Application Gateway for Containers.
+    TimeTaken: real,
+    // TLS cipher suite negotiated between the client and Application Gateway for Containers frontend.
+    TlsCipher: string,
+    // TLS version negotiated between the client and Application Gateway for Containers frontend.
+    TlsProtocol: string,
+    // Generated guid by Application Gateway for Containers to help with tracking and debugging. This value correlates to the x-request-id header returned to the client from Application Gateway for Containers.
+    TrackingId: string,
+    // The name of the table
+    Type: string,
+    // User-Agent header of the request received from the client by Application Gateway for Containers.
+    UserAgent: string
+)

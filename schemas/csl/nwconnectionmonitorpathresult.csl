@@ -1,0 +1,110 @@
+// Schema for NWConnectionMonitorPathResult
+//
+// Description:
+//   Connection Monitor path result records.
+//
+// Table Attributes:
+//   resource_types: microsoft.network/networkwatchers/connectionmonitors
+//   categories: Network
+//   solutions: LogManagement
+//   basic_log: false
+//   ingestion_time_transformation: true
+//   sample_queries: true
+//
+// Generated from Microsoft Learn documentation
+// Generated at: 2025-11-24T13:31:40.664157Z
+
+.create-merge table NWConnectionMonitorPathResult (
+    // The additional data for the test
+    AdditionalData: string,
+    // The average round trip time for the test
+    AvgRoundTripTimeMs: real,
+    // The record size in bytes
+    _BilledSize: real,
+    // The total number of checks failed under the test
+    ChecksFailed: int,
+    // The checks failed percent threshold set for the test
+    ChecksFailedPercentThreshold: int,
+    // The total number of checks done under the test
+    ChecksTotal: int,
+    // The connection monitor resource id of the test
+    ConnectionMonitorResourceId: string,
+    // The address of the destination configured for the test
+    DestinationAddress: string,
+    // The destination agent id
+    DestinationAgentId: string,
+    // The IP address of the destination
+    DestinationIP: string,
+    // The destination end point name
+    DestinationName: string,
+    // The destination port configured for the test
+    DestinationPort: int,
+    // The resource id of the Destination machine
+    DestinationResourceId: string,
+    // If applicable, the subnet of the destination
+    DestinationSubnet: string,
+    // The type of the destination machine configured for the test
+    DestinationType: string,
+    // The hop addresses identified for the test
+    HopAddresses: string,
+    // The hop link types identified for the test
+    HopLinkTypes: string,
+    // The hop resource ids identified for the test
+    HopResourceIds: string,
+    // The hops identified for the test
+    Hops: string,
+    // The hop types identified for the test
+    HopTypes: string,
+    // Specifies whether ingesting the data is billable. When _IsBillable is `false` ingestion isn't billed to your Azure account
+    _IsBillable: string,
+    // The issues identified for the test
+    Issues: string,
+    // The mean deviation round trip time for the test
+    JitterMs: real,
+    // The maximum round trip time for the test
+    MaxRoundTripTimeMs: real,
+    // The minimum round trip time (ms) for the test
+    MinRoundTripTimeMs: real,
+    // The result of the test
+    PathTestResult: string,
+    // The result criterion of the test
+    PathTestResultCriterion: string,
+    // The protocol of the test
+    Protocol: string,
+    // The record id for unique identification of test result record
+    RecordId: string,
+    // A unique identifier for the resource that the record is associated with
+    _ResourceId: string,
+    // The round trip threshold (ms) set for the test
+    RoundTripTimeMsThreshold: real,
+    // The address of the source configured for the test
+    SourceAddress: string,
+    // The source agent id
+    SourceAgentId: string,
+    // The IP address of the source
+    SourceIP: string,
+    // The source end point name
+    SourceName: string,
+    // The resource id of the source machine
+    SourceResourceId: string,
+    // The subnet of the source
+    SourceSubnet: string,
+    // The type of agent the event was collected by. For example, `OpsManager` for Windows agent, either direct connect or Operations Manager, `Linux` for all Linux agents, or `Azure` for Azure Diagnostics
+    SourceSystem: string,
+    // The type of the source machine configured for the test
+    SourceType: string,
+    // A unique identifier for the subscription that the record is associated with
+    _SubscriptionId: string,
+    // The Log Analytics workspace ID
+    TenantId: string,
+    // The test configuration name to which the test belongs to
+    TestConfigurationName: string,
+    // The test group name to which the test belongs to
+    TestGroupName: string,
+    // The timestamp (UTC) of when the log was generated.
+    TimeGenerated: datetime,
+    // The topology id of the path record
+    TopologyId: string,
+    // The name of the table
+    Type: string
+)

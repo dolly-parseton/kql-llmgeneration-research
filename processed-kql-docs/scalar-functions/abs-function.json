@@ -1,0 +1,26 @@
+{
+  "name": "abs()",
+  "category": "scalar_function",
+  "description": "Calculates the absolute value of the input.",
+  "syntax": {
+    "pattern": "abs(`x`)",
+    "input_type": "varies",
+    "output_type": "varies"
+  },
+  "parameters": [
+    {
+      "name": "x",
+      "type": "int, real, or timespan",
+      "required": true,
+      "description": "The value to make absolute."
+    }
+  ],
+  "related_entities": [],
+  "common_patterns": [],
+  "examples": [
+    {
+      "code": "print abs(-5)"
+    }
+  ],
+  "source_file": "abs-function.md"
+}

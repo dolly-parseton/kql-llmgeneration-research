@@ -1,0 +1,43 @@
+{
+  "name": "countof()",
+  "category": "scalar_function",
+  "description": "Counts occurrences of a substring in a string. Plain string matches may overlap; regex matches don't.",
+  "syntax": {
+    "pattern": "countof(`source`, `search` [, `kind`])",
+    "input_type": "string",
+    "output_type": "int"
+  },
+  "parameters": [
+    {
+      "name": "source",
+      "type": "string",
+      "required": true,
+      "description": "The value to search."
+    },
+    {
+      "name": "search",
+      "type": "string",
+      "required": true,
+      "description": "The value or [regular expression](regex.md) to match inside source."
+    },
+    {
+      "name": "kind",
+      "type": "string",
+      "required": false,
+      "description": "The value normal or regex. The default is normal.",
+      "constraints": {
+        "allowed_values": [
+          "normal",
+          "regex"
+        ],
+        "default": "normal"
+      }
+    }
+  ],
+  "related_entities": [
+    "regex"
+  ],
+  "common_patterns": [],
+  "examples": [],
+  "source_file": "countof-function.md"
+}

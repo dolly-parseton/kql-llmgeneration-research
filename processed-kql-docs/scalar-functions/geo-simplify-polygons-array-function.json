@@ -1,0 +1,48 @@
+{
+  "name": "geo_simplify_polygons_array()",
+  "category": "scalar_function",
+  "description": "Simplifies polygons by replacing nearly straight chains of short edges with a single long edge on Earth.",
+  "syntax": {
+    "pattern": "geo_simplify_polygons_array(`*polygons*`,` *tolerance*`)",
+    "input_type": "dynamic",
+    "output_type": "dynamic"
+  },
+  "parameters": [
+    {
+      "name": "polygons",
+      "type": "dynamic",
+      "required": true,
+      "description": "Polygon or multipolygon in the GeoJSON format."
+    },
+    {
+      "name": "tolerance",
+      "type": "int, long, or real",
+      "required": false,
+      "description": "Defines minimum distance in meters between any two vertices. Supported values are in the range [0, ~7,800,000 meters]. If unspecified, the default value `10` is used."
+    }
+  ],
+  "related_entities": [
+    "geo_polygon_simplify()",
+    "geo_polygon_densify()"
+  ],
+  "common_patterns": [
+    "Simplifies polygons by replacing nearly straight chains of short edges with a single long edge",
+    "Input polygon edges are interpreted as WGS-84 coordinate reference system",
+    "Polygon edges are geodesics on the sphere"
+  ],
+  "examples": [
+    {
+      "code": "US_States\n| project polygon = features.geometry\n| summarize lst = make_list(polygon)\n| project polygons = geo_simplify_polygons_array(lst, 100)"
+    },
+    {
+      "code": "datatable(polygons:dynamic)\n[\n    dynamic({\"type\":\"Polygon\",\"coordinates\":[[[-73.9495,40.7969],[-73.95807,40.80068],[-73.98201,40.76825],[-73.97317,40.76455],[-73.9495,40.7969]]]}),\n    dynamic({\"type\":\"Polygon\",\"coordinates\":[[[-73.94622,40.79249]]]}),\n    dynamic({\"type\":\"Polygon\",\"coordinates\":[[[-73.97335,40.77274],[-73.9936,40.76630],[-73.97171,40.75655],[-73.97335,40.77274]]]})\n]\n| summarize arr = make_list(polygons)\n| project is_invalid_polygon = isnull(geo_simplify_polygons_array(arr))"
+    },
+    {
+      "code": "datatable(polygons:dynamic)\n[\n    dynamic({\"type\":\"Polygon\",\"coordinates\":[[[-73.9495,40.7969],[-73.95807,40.80068],[-73.98201,40.76825],[-73.97317,40.76455],[-73.9495,40.7969]]]}),\n    dynamic({\"type\":\"Polygon\",\"coordinates\":[[[-73.94622,40.79249],[-73.96888,40.79282],[-73.9577,40.7789],[-73.94622,40.79249]]]}),\n    dynamic({\"type\":\"Polygon\",\"coordinates\":[[[-73.97335,40.77274],[-73.9936,40.76630],[-73.97171,40.75655],[-73.97335,40.77274]]]})\n]\n| summarize arr = make_list(polygons)\n| project is_null = isnull(geo_simplify_polygons_array(arr, -1))"
+    },
+    {
+      "code": "datatable(polygons:dynamic)\n[\n    dynamic({\"type\":\"Polygon\",\"coordinates\":[[[-73.9495,40.7969],[-73.95807,40.80068],[-73.98201,40.76825],[-73.97317,40.76455],[-73.9495,40.7969]]]}),\n    dynamic({\"type\":\"Polygon\",\"coordinates\":[[[-73.94622,40.79249],[-73.96888,40.79282],[-73.9577,40.7789],[-73.94622,40.79249]]]}),\n    dynamic({\"type\":\"Polygon\",\"coordinates\":[[[-73.97335,40.77274],[-73.9936,40.76630],[-73.97171,40.75655],[-73.97335,40.77274]]]})\n]\n| summarize arr = make_list(polygons)\n| project is_null = isnull(geo_simplify_polygons_array(arr, 10000))"
+    }
+  ],
+  "source_file": "geo-simplify-polygons-array-function.md"
+}

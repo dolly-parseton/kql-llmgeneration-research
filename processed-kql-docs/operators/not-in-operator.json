@@ -1,0 +1,57 @@
+{
+  "name": "!in~ operator",
+  "category": "tabular_operator",
+  "description": "Filters a record set for data without a case-insensitive string.",
+  "syntax": {
+    "pattern": "{T} | where {col} !in~ ({expression}, ...)",
+    "input_type": "table",
+    "output_type": "table"
+  },
+  "parameters": [
+    {
+      "name": "T",
+      "type": "string",
+      "required": true,
+      "description": "The tabular input to filter."
+    },
+    {
+      "name": "col",
+      "type": "string",
+      "required": true,
+      "description": "The column by which to filter."
+    },
+    {
+      "name": "expression",
+      "type": "scalar or tabular",
+      "required": true,
+      "description": "An expression that specifies the values for which to search. Each expression can be a scalar value or a tabular expression that produces a set of values. If a tabular expression has multiple columns, the first column is used. The search will consider up to 1,000,000 distinct values."
+    }
+  ],
+  "related_entities": [
+    "in~ operator",
+    "!in operator"
+  ],
+  "common_patterns": [
+    "Used with scalar values in comma-separated list",
+    "Used with dynamic arrays",
+    "Used with tabular expressions"
+  ],
+  "examples": [
+    {
+      "code": "StormEvents \n| where State !in~ (\"Florida\", \"Georgia\", \"New York\") \n| count"
+    },
+    {
+      "code": "StormEvents \n| where State !in~ (dynamic([\"Florida\", \"Georgia\", \"New York\"])) \n| count"
+    },
+    {
+      "code": "let states = dynamic([\"Florida\", \"Georgia\", \"New York\"]);\nStormEvents \n| where State !in~ (states)\n| summarize count() by State"
+    },
+    {
+      "code": "StormEvents \n| where State !in~ (PopulationData | where Population > 5000000 | project State)\n| summarize count() by State"
+    },
+    {
+      "code": "let large_states = PopulationData | where Population > 5000000 | project State;\nStormEvents \n| where State !in~ (large_states)\n| summarize count() by State"
+    }
+  ],
+  "source_file": "not-in-operator.md"
+}

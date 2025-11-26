@@ -1,0 +1,43 @@
+{
+  "name": "bag_set_key()",
+  "category": "scalar_function",
+  "description": "Sets a given key to a given value in a dynamic property-bag. The function overrides any existing value in case the key already exists.",
+  "syntax": {
+    "pattern": "bag_set_key(`*bag*`,`*key*`,`*value*`)",
+    "input_type": "dynamic",
+    "output_type": "dynamic"
+  },
+  "parameters": [
+    {
+      "name": "bag",
+      "type": "dynamic",
+      "required": true,
+      "description": "The property bag to modify."
+    },
+    {
+      "name": "key",
+      "type": "string",
+      "required": true,
+      "description": "The key to set. Either a JSON path (you can specify a key on the nested levels using [JSONPath](jsonpath.md) notation) or the key name for a root level key. Array indexing or root JSON paths aren't supported."
+    },
+    {
+      "name": "value",
+      "type": "varies",
+      "required": true,
+      "description": "The value to which the key is set."
+    }
+  ],
+  "related_entities": [
+    "jsonpath"
+  ],
+  "common_patterns": [],
+  "examples": [
+    {
+      "code": "datatable(input: dynamic) [\n    dynamic({'key1': 1, 'key2': 2}), \n    dynamic({'key1': 1, 'key3': 'abc'}),\n]\n| extend result = bag_set_key(input, 'key3', 3)"
+    },
+    {
+      "code": "datatable(input: dynamic)[\n    dynamic({'key1': 123, 'key2': {'prop1': 123, 'prop2': 'xyz'}}),\n    dynamic({'key1': 123})\n]\n| extend result = bag_set_key(input, '$.key2.prop1', 'abc')"
+    }
+  ],
+  "source_file": "bag-set-key-function.md"
+}

@@ -1,0 +1,30 @@
+{
+  "name": "isfinite()",
+  "category": "scalar_function",
+  "description": "Returns whether the input is a finite value, meaning it's not infinite or NaN.",
+  "syntax": {
+    "pattern": "isfinite(`number`)",
+    "input_type": "real",
+    "output_type": "bool"
+  },
+  "parameters": [
+    {
+      "name": "number",
+      "type": "real",
+      "required": true,
+      "description": "The value to check if finite."
+    }
+  ],
+  "related_entities": [
+    "isnull()",
+    "isinf()",
+    "isnan()"
+  ],
+  "common_patterns": [],
+  "examples": [
+    {
+      "code": "range x from -1 to 1 step 1\n| extend y = 0.0\n| extend div = 1.0*x/y\n| extend isfinite=isfinite(div)"
+    }
+  ],
+  "source_file": "isfinite-function.md"
+}

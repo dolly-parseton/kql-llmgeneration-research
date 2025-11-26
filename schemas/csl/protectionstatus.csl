@@ -1,0 +1,54 @@
+// Schema for ProtectionStatus
+//
+// Description:
+//   Antimalware installation info and security health status of the machine:
+//
+// Table Attributes:
+//   resource_types: microsoft.compute/virtualmachines,
+//
+// Generated from Microsoft Learn documentation
+// Generated at: 2025-11-24T13:31:40.673637Z
+
+.create-merge table ProtectionStatus (
+    AMProductVersion: string,
+    // The record size in bytes
+    _BilledSize: real,
+    Computer: string,
+    ComputerEnvironment: string,
+    ComputerIP_Hidden: string,
+    DetectionId: string,
+    DeviceName: string,
+    // Specifies whether ingesting the data is billable. When _IsBillable is `false` ingestion isn't billed to your Azure account
+    _IsBillable: string,
+    ManagementGroupName: string,
+    OSName: string,
+    ProtectionStatus: string,
+    ProtectionStatusDetails: string,
+    ProtectionStatusRank: int,
+    Resource: string,
+    ResourceGroup: string,
+    ResourceId: string,
+    // A unique identifier for the resource that the record is associated with
+    _ResourceId: string,
+    ResourceProvider: string,
+    ResourceType: string,
+    ScanDate: datetime,
+    SignatureVersion: string,
+    SourceComputerId: string,
+    // The type of agent the event was collected by. For example, `OpsManager` for Windows agent, either direct connect or Operations Manager, `Linux` for all Linux agents, or `Azure` for Azure Diagnostics
+    SourceSystem: string,
+    SubscriptionId: string,
+    // A unique identifier for the subscription that the record is associated with
+    _SubscriptionId: string,
+    // The Log Analytics workspace ID
+    TenantId: string,
+    Threat: string,
+    ThreatStatus: string,
+    ThreatStatusDetails: string,
+    ThreatStatusRank: int,
+    TimeGenerated: datetime,
+    // The name of the table
+    Type: string,
+    TypeofProtection: string,
+    VMUUID: string
+)

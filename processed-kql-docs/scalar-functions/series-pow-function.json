@@ -1,0 +1,35 @@
+{
+  "name": "series_pow()",
+  "category": "scalar_function",
+  "description": "Calculates the element-wise power of two numeric series inputs.",
+  "syntax": {
+    "pattern": "series_pow(`series1`, series2)`",
+    "input_type": "dynamic",
+    "output_type": "dynamic"
+  },
+  "parameters": [
+    {
+      "name": "series1",
+      "type": "dynamic",
+      "required": true,
+      "description": "Arrays of numeric values. The first array, or base, is element-wise raised to the power of the second array, or power, into a dynamic array result."
+    },
+    {
+      "name": "series2",
+      "type": "dynamic",
+      "required": true,
+      "description": "Arrays of numeric values. The first array, or base, is element-wise raised to the power of the second array, or power, into a dynamic array result."
+    }
+  ],
+  "related_entities": [],
+  "common_patterns": [
+    "Element-wise power calculation between two numeric arrays",
+    "Returns null for non-numeric elements or mismatched array sizes"
+  ],
+  "examples": [
+    {
+      "code": "print x = dynamic([1, 2, 3, 4]), y=dynamic([1, 2, 3, 0.5])\n| extend x_pow_y = series_pow(x, y) "
+    }
+  ],
+  "source_file": "series-pow-function.md"
+}

@@ -1,0 +1,236 @@
+// Schema for GCPVPCFlow
+//
+// Description:
+//   The Google Cloud Platform (GCP) VPC Flow Logs enable you to capture network traffic activity at the VPC level, allowing you to monitor access patterns, analyze network performance, and detect potential threats across GCP resources.
+//
+// Table Attributes:
+//   resource_types: -
+//   categories: Security
+//   solutions: SecurityInsights
+//   basic_log: true
+//   ingestion_time_transformation: true
+//   sample_queries: -
+//
+// Generated from Microsoft Learn documentation
+// Generated at: 2025-11-24T13:31:40.620093Z
+
+.create-merge table GCPVPCFlow (
+    // The record size in bytes
+    _BilledSize: real,
+    // Amount of bytes sent from the source to the destination.
+    BytesSent: string,
+    // If the type of the gateway is INTERCONNECT_ATTACHMENT, this field is populated with the name of the Cloud Interconnect connection on which the VLAN attachment is configured.
+    DestGatewayInterconnectName: string,
+    // If the type of the gateway is INTERCONNECT_ATTACHMENT, this field is populated with the Google Cloud project number of the Cloud Interconnect connection on which the VLAN attachment is configured.
+    DestGatewayInterconnectProjectNumber: string,
+    // Region of the destination gateway
+    DestGatewayLocation: string,
+    // Name of the destination gateway
+    DestGatewayName: string,
+    // Google Cloud project ID of the destination gateway
+    DestGatewayProjectId: string,
+    // Type of the destination gateway. Can be INTERCONNECT_ATTACHMENT or VPN_TUNNEL.
+    DestGatewayType: string,
+    // VPC network details of the gateway
+    DestGatewayVpc: dynamic,
+    // Location of the destination cluster. This can be a zone or a region depending if the cluster is zonal or regional.
+    DestGkeClusterLocation: string,
+    // Destination GKE cluster name.
+    DestGkeClusterName: string,
+    // Name of the destination Pod
+    DestGkePodName: string,
+    // Namespace of the destination Pod
+    DestGkePodNamespace: string,
+    // Name of the top-level destination workload controller
+    DestGkePodWorkloadName: string,
+    // Type of the top-level destination workload controller.
+    DestGkePodWorkloadType: string,
+    // Destination GKE Service name.
+    DestGkeService: dynamic,
+    // This field is set to GOOGLE_API if the destination is a Google API service.
+    DestGoogleServiceType: string,
+    // Name of the instance group
+    DestInstanceGroupName: string,
+    // If the instance group is regional, this field is populated with the region of the instance group.
+    DestInstanceGroupRegion: string,
+    // If the instance group is zonal, this field is populated with the zone of the instance group.
+    DestInstanceGroupZone: string,
+    // ID of the Google Cloud project that contains the VM resource
+    DestInstanceProjectId: string,
+    // Region of the VM
+    DestInstanceRegion: string,
+    // Instance name of the VM
+    DestInstanceVmName: string,
+    // Zone of the VM
+    DestInstanceZone: string,
+    // Destination IP address
+    DestIp: string,
+    // The ASN of the external destination network to which this endpoint belongs.
+    DestLocationAsn: string,
+    // City for external destination endpoints.
+    DestLocationCity: string,
+    // Continent for external destination endpoints.
+    DestLocationContinent: string,
+    // Country for external destination endpoints.
+    DestLocationCountry: string,
+    // Region for external destination endpoints.
+    DestLocationRegion: string,
+    // Destination port
+    DestPort: string,
+    // Name of the network
+    DestVpcName: string,
+    // ID of the Google Cloud project containing the VPC
+    DestVpcProjectId: string,
+    // Name of the subnet
+    DestVpcSubnetworkName: string,
+    // Region of the subnet
+    DestVpcSubnetworkRegion: string,
+    // Timestamp of the last observed packet during the aggregated time interval.
+    EndTime: datetime,
+    // Type of the resource (e.g., compute instance, DNS record).
+    GCPResourceType: string,
+    // A unique identifier assigned to each log entry.
+    InsertId: string,
+    // List of relevant AS paths. If there are multiple AS paths available to the flow, the field might contain more than one AS path.
+    InternetRoutingDetailsEgressAsn: string,
+    // Specifies whether ingesting the data is billable. When _IsBillable is `false` ingestion isn't billed to your Azure account
+    _IsBillable: string,
+    // Location of the backend group
+    LbBackendGroupLocation: string,
+    // Name of the backend group
+    LbBackendGroupName: string,
+    // Type of the backend group
+    LbBackendGroupType: string,
+    // Name of the backend service.
+    LbBackendServiceName: string,
+    // Name of the forwarding rule
+    LbForwardingRuleName: string,
+    // Google Cloud project ID of the forwarding rule
+    LbForwardingRuleProjectId: string,
+    // Cloud Load Balancing reporter. Can be either CLIENT or BACKEND
+    LbReporter: string,
+    // Load balancer scheme
+    LbScheme: string,
+    // Load balancer type.
+    LbType: string,
+    // Name of the URL map. Populated if the type of the load balancer is APPLICATION_LOAD_BALANCER.
+    LbUrlMapName: string,
+    // VPC network details of the load balancer
+    LbVpc: dynamic,
+    // Location of the resource.
+    Location: string,
+    // The name of the log where this entry is stored.
+    LogName: string,
+    // If the Differentiated Services field is present in packet headers, this field is populated with the DSCP value.
+    NetworkServiceDscp: string,
+    // Number of packets sent from the source to the destination.
+    PacketsSent: string,
+    // ProjectId of the resource.
+    ProjectId: string,
+    // The IANA protocol number
+    Protocol: string,
+    // Google Cloud project ID of the service attachment
+    PscAttachmentProjectId: string,
+    // Region of the service attachment
+    PscAttachmentRegion: string,
+    // VPC network details of the service attachment
+    PscAttachmentVpc: dynamic,
+    // Private Service Connect connection ID
+    PscEndpointConnectionId: string,
+    // Google Cloud project ID of the Private Service Connect endpoint
+    PscEndpointProjectId: string,
+    // Region of the endpoint. Not populated if the target service type is GLOBAL_GOOGLE_APIS.
+    PscEndpointRegion: string,
+    // Target service type. Can be either GLOBAL_GOOGLE_APIS or PUBLISHED_SERVICE.
+    PscEndpointTargetServiceType: string,
+    // VPC network details of the Private Service Connect endpoint
+    PscEndpointVpc: dynamic,
+    // Timestamp of the event when it was received by the logging service.
+    ReceiveTimestamp: datetime,
+    // The side which reported the flow.
+    Reporter: string,
+    // The measured latency is the time elapsed between sending a SEQ and receiving a corresponding ACK.
+    Rttmsec: string,
+    // The type of agent the event was collected by. For example, `OpsManager` for Windows agent, either direct connect or Operations Manager, `Linux` for all Linux agents, or `Azure` for Azure Diagnostics
+    SourceSystem: string,
+    // If the type of the gateway is INTERCONNECT_ATTACHMENT, this field is populated with the name of the Cloud Interconnect connection on which the VLAN attachment is configured.
+    SrcGatewayInterconnectName: string,
+    // If the type of the gateway is INTERCONNECT_ATTACHMENT, this field is populated with the Google Cloud project number of the Cloud Interconnect connection on which the VLAN attachment is configured.
+    SrcGatewayInterconnectProjectNumber: string,
+    // Region of the gateway
+    SrcGatewayLocation: string,
+    // Name of the gateway
+    SrcGatewayName: string,
+    // Google Cloud project ID of the gateway
+    SrcGatewayProjectId: string,
+    // Type of the gateway. Can be INTERCONNECT_ATTACHMENT or VPN_TUNNEL.
+    SrcGatewayType: string,
+    // VPC network details of the gateway
+    SrcGatewayVpc: dynamic,
+    // Location of the source cluster. This can be a zone or a region depending if the cluster is zonal or regional.
+    SrcGkeClusterLocation: string,
+    // Source GKE cluster name.
+    SrcGkeClusterName: string,
+    // Name of the source Pod
+    SrcGkePodName: string,
+    // Namespace of the source Pod
+    SrcGkePodNamespace: string,
+    // Name of the top-level source workload controller
+    SrcGkePodWorkloadName: string,
+    // Type of the top-level source workload controller.
+    SrcGkePodWorkloadType: string,
+    // Source GKE Service name.
+    SrcGkeService: dynamic,
+    // This field is set to GOOGLE_API if the source is a Google API service.
+    SrcGoogleServiceType: string,
+    // Name of the source instance group
+    SrcInstanceGroupName: string,
+    // If the source instance group is regional, this field is populated with the region of the source instance group.
+    SrcInstanceGroupRegion: string,
+    // If the source instance group is zonal, this field is populated with the zone of the source instance group.
+    SrcInstanceGroupZone: string,
+    // ID of the Google Cloud project that contains the source VM resource
+    SrcInstanceProjectId: string,
+    // Region of the source VM
+    SrcInstanceRegion: string,
+    // Instance name of the source VM
+    SrcInstanceVmName: string,
+    // Zone of the source VM
+    SrcInstanceZone: string,
+    // Source IP address
+    SrcIp: string,
+    // The ASN of the external source network to which this endpoint belongs.
+    SrcLocationAsn: string,
+    // City for external source endpoints.
+    SrcLocationCity: string,
+    // Continent for external source endpoints.
+    SrcLocationContinent: string,
+    // Country for external source endpoints.
+    SrcLocationCountry: string,
+    // Region for external source endpoints.
+    SrcLocationRegion: string,
+    // Source port
+    SrcPort: string,
+    // Name of the source network
+    SrcVpcName: string,
+    // ID of the Google Cloud project containing the VPC
+    SrcVpcProjectId: string,
+    // Name of the source subnet,
+    SrcVpcSubnetworkName: string,
+    // Name of the source region
+    SrcVpcSubnetworkRegion: string,
+    // Timestamp of the first observed packet during the aggregated time interval.
+    StartTime: datetime,
+    // ID of the Google Cloud project containing the VPC
+    SubnetworkId: string,
+    // Name of the subnet
+    SubnetworkName: string,
+    // The Log Analytics workspace ID
+    TenantId: string,
+    // The time the log entry was received by logging.
+    TimeGenerated: datetime,
+    // Timestamp of the log entry.
+    Timestamp: datetime,
+    // The name of the table
+    Type: string
+)

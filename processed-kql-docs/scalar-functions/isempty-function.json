@@ -1,0 +1,22 @@
+{
+  "name": "isempty()",
+  "category": "scalar_function",
+  "description": "Returns true if the argument is an empty string or is null.",
+  "syntax": {
+    "pattern": "isempty(`*value*`)",
+    "input_type": "string",
+    "output_type": "bool"
+  },
+  "parameters": [
+    {
+      "name": "value",
+      "type": "string",
+      "required": true,
+      "description": "The value to check if empty or null."
+    }
+  ],
+  "related_entities": [],
+  "common_patterns": [],
+  "examples": [],
+  "source_file": "isempty-function.md"
+}

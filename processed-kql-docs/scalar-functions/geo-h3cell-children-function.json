@@ -1,0 +1,58 @@
+{
+  "name": "geo_h3cell_children()",
+  "category": "scalar_function",
+  "description": "Calculates the H3 cell children. Read more about H3 Cell.",
+  "syntax": {
+    "pattern": "geo_h3cell_children(`h3cell`, `resolution`)",
+    "input_type": "varies",
+    "output_type": "dynamic"
+  },
+  "parameters": [
+    {
+      "name": "h3cell",
+      "type": "string",
+      "required": true,
+      "description": "An H3 Cell token value as it was calculated by geo_point_to_h3cell().",
+      "constraints": {}
+    },
+    {
+      "name": "resolution",
+      "type": "int",
+      "required": false,
+      "description": "Defines the requested children cells resolution. Supported values are in the range [1, 15]. If unspecified, an immediate children token will be calculated.",
+      "constraints": {
+        "allowed_values": [
+          1,
+          15
+        ]
+      }
+    }
+  ],
+  "related_entities": [
+    "geo_point_to_h3cell()"
+  ],
+  "common_patterns": [
+    "Calculates H3 cell children for a given H3 cell token",
+    "Supports optional resolution parameter with range [1, 15]",
+    "Returns array of H3 Cell children tokens",
+    "Handles invalid cells and excessive resolution differences by returning null"
+  ],
+  "examples": [
+    {
+      "code": "print children = geo_h3cell_children('862a1072fffffff')"
+    },
+    {
+      "code": "let h3_cell = '862a1072fffffff'; \nprint children_count = array_length(geo_h3cell_children(h3_cell, geo_h3cell_level(h3_cell) + 3))"
+    },
+    {
+      "code": "print children = geo_h3cell_children('862a1072fffffff')\n| mv-expand children to typeof(string)\n| project child = geo_h3cell_to_polygon(children)\n| summarize h3_hash_polygon_lst = make_list(child)\n| project geojson = bag_pack(\n    \"type\", \"Feature\",\n    \"geometry\", bag_pack(\"type\", \"GeometryCollection\", \"geometries\", h3_hash_polygon_lst),\n    \"properties\", bag_pack(\"name\", \"H3 polygons collection\"))"
+    },
+    {
+      "code": "print is_null = isnull(geo_h3cell_children('abc'))"
+    },
+    {
+      "code": "print is_null = isnull(geo_h3cell_children(geo_point_to_h3cell(1, 1, 9), 15))"
+    }
+  ],
+  "source_file": "geo-h3cell-children-function.md"
+}

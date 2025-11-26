@@ -1,0 +1,80 @@
+{
+  "name": "Graph exploration basics",
+  "category": "other",
+  "description": "Reusable Kusto Query Language (KQL) query patterns for exploring and analyzing graphs with graph semantics.",
+  "syntax": {
+    "pattern": "",
+    "input_type": "",
+    "output_type": ""
+  },
+  "parameters": [],
+  "related_entities": [
+    "graph-semantics-overview.md",
+    "graph-scenarios.md",
+    "graph-sample-data.md",
+    "graph-function.md",
+    "make-graph-operator.md"
+  ],
+  "common_patterns": [
+    "Graph overview and statistics",
+    "Node analysis",
+    "Edge analysis",
+    "Relationship pattern analysis",
+    "Property analysis",
+    "Topology of the graph"
+  ],
+  "examples": [
+    {
+      "code": "// Get node count\ngraph('Simple')\n| graph-match (node)\n    project node\n| count"
+    },
+    {
+      "code": "// Get edge count\ngraph('Simple')\n| graph-match (source)-[edge]->(target)\n    project edge\n| count"
+    },
+    {
+      "code": "let nodes = view() { graph('Simple') | graph-match (node) project node | count }; \nlet edges = view() { graph('Simple') | graph-match (source)-[edge]->(target) project edge | count };\nunion withsource=['Graph element'] nodes, edges"
+    },
+    {
+      "code": "let nodes = view() { graph('Simple') | graph-to-table nodes | count };\nlet edges = view() { graph('Simple') | graph-to-table edges | count };\nunion nodes, edges"
+    },
+    {
+      "code": "graph('Simple')\n| graph-match (node) \n    project labels = labels(node)\n| mv-expand label = labels to typeof(string)\n| summarize count() by label\n| order by count_ desc"
+    },
+    {
+      "code": "graph('BloodHound_Entra')\n| graph-match (node) \n    project node_id = node.id, labels = labels(node), label_count = array_length(labels(node))\n| where label_count > 1\n| take 3"
+    },
+    {
+      "code": "graph('BloodHound_Entra')\n| graph-match (node) \n    where labels(node) has \"AZUser\"\n    project node_id = node.id, properties = node.properties\n| sample 2"
+    },
+    {
+      "code": "graph('BloodHound_Entra')\n| graph-match (source)-[edge]->(target)\n    project edge_labels = labels(edge)\n| mv-expand label = edge_labels to typeof(string)\n| summarize count() by label\n| top 5 by count_ desc"
+    },
+    {
+      "code": "// Find nodes with highest total degree (in + out)\ngraph('LDBC_SNB_Interactive')\n| graph-match (node)\n    project node_id = node.id, \n            in_degree = node_degree_in(node),\n            out_degree = node_degree_out(node),\n            total_degree = node_degree_in(node) + node_degree_out(node)\n| order by total_degree desc\n| take 5"
+    },
+    {
+      "code": "graph('LDBC_Financial')\n| graph-match (node)\n    project node_id = node.node_id, \n            node_labels = labels(node),\n            in_degree = node_degree_in(node)\n| order by in_degree desc\n| take 3"
+    },
+    {
+      "code": "graph('LDBC_Financial')\n| graph-match (node)\n    project node_id = node.node_id, \n            node_labels = labels(node),\n            out_degree = node_degree_out(node)\n| order by out_degree desc\n| take 3"
+    },
+    {
+      "code": "graph('BloodHound_AD')\n| graph-match (a)-->(b)-->(c)-->(a)\n    where a.id != b.id and b.id != c.id and c.id != a.id\n    project node1 = a.name, node2 = b.name, node3 = c.name\n| take 3"
+    },
+    {
+      "code": "graph('BloodHound_Entra')\n| graph-match (node)\n    where labels(node) has \"AZUser\"  // Replace with actual label\n    project properties = node.properties\n| mv-apply properties on (\n        mv-expand kind=array properties\n        | where isnotempty(properties[1])\n        | extend bag =bag_pack(tostring(properties[0]), properties[1])\n        | summarize properties = make_bag(bag)\n    )\n| summarize buildschema(properties)"
+    },
+    {
+      "code": "graph('LDBC_SNB_Interactive')\n| graph-match (node)\n    project properties = node, labels = labels(node)\n| mv-apply properties on (\n        mv-expand kind=array properties\n        | where isnotempty(properties[1])\n        | summarize properties = make_set(properties[0])\n    )\n| mv-expand label = labels to typeof(string)\n| summarize properties =make_set(properties) by label\n| take 3"
+    },
+    {
+      "code": "graph('BloodHound_AD')\n| graph-match ()-[e]-()\n    project properties = e, labels = labels(e)\n| mv-apply properties on (\n        mv-expand kind=array properties\n        | where isnotempty(properties[1])\n        | summarize properties = make_set(properties[0])\n    )\n| mv-expand label = labels to typeof(string)\n| summarize properties =make_set(properties) by label\n| take 3"
+    },
+    {
+      "code": "graph('BloodHound_Entra')\n| graph-match (node)\n    where isnotempty(node.properties.name)\n    project node_id = node.id, property_value = node.properties.name\n| take 3"
+    },
+    {
+      "code": "//Topology of the graph - What's connected to what?\ngraph('LDBC_Financial')\n| graph-match (src)-[e]->(dst)\n    project SourceLabels = labels(src), EdgeLabels = labels(e), DestinationLabels = labels(dst)\n| mv-expand EdgeLabel = EdgeLabels to typeof(string)\n| mv-expand SourceLabel = SourceLabels to typeof(string)\n| mv-expand DestinationLabel = DestinationLabels to typeof(string)\n| summarize Count = count() by SourceLabel, EdgeLabel, DestinationLabel"
+    }
+  ],
+  "source_file": "graph-exploration-basics.md"
+}

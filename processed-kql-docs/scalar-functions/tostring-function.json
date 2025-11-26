@@ -1,0 +1,31 @@
+{
+  "name": "tostring()",
+  "category": "scalar_function",
+  "description": "Converts the input to a string representation.",
+  "syntax": {
+    "pattern": "tostring(`*value*`)",
+    "input_type": "varies",
+    "output_type": "string"
+  },
+  "parameters": [
+    {
+      "name": "value",
+      "type": "scalar",
+      "required": true,
+      "description": "The value to convert to a string."
+    }
+  ],
+  "related_entities": [
+    "scalar-functions",
+    "tolower-function",
+    "toupper-function",
+    "string-size-function"
+  ],
+  "common_patterns": [],
+  "examples": [
+    {
+      "code": "print tostring(123)"
+    }
+  ],
+  "source_file": "tostring-function.md"
+}

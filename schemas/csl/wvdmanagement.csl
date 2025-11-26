@@ -1,0 +1,51 @@
+// Schema for WVDManagement
+//
+// Description:
+//   Windows Virtual Desktop Management Activity
+//
+// Table Attributes:
+//   resource_types: microsoft.desktopvirtualization/hostpools,
+//
+// Generated from Microsoft Learn documentation
+// Generated at: 2025-11-24T13:31:40.703559Z
+
+.create-merge table WVDManagement (
+    // The AAD tenant Id of the user.
+    AadTenantId: string,
+    // The ARM object scope for the management request - used for session hosts, applications.
+    ArmObjectScope: string,
+    // The record size in bytes
+    _BilledSize: real,
+    // The remote IP address from the client side.
+    ClientSideIPAddress: string,
+    // The activity Id.
+    CorrelationId: string,
+    // Specifies whether ingesting the data is billable. When _IsBillable is `false` ingestion isn't billed to your Azure account
+    _IsBillable: string,
+    // The number of objects that were created.
+    ObjectsCreated: int,
+    // The number of objects that were deleted.
+    ObjectsDeleted: int,
+    // The number of objects that were fetched.
+    ObjectsFetched: int,
+    // The number of objects that were updated.
+    ObjectsUpdated: int,
+    // The ID of the top-level provisioning operation. This maps to the field in WVDSessionHostManagement table called CorrelationId.
+    ProvisioningCorrelationId: string,
+    // A unique identifier for the resource that the record is associated with
+    _ResourceId: string,
+    // The route for the management request.
+    Route: string,
+    // The type of agent the event was collected by. For example, `OpsManager` for Windows agent, either direct connect or Operations Manager, `Linux` for all Linux agents, or `Azure` for Azure Diagnostics
+    SourceSystem: string,
+    // A unique identifier for the subscription that the record is associated with
+    _SubscriptionId: string,
+    // The Log Analytics workspace ID
+    TenantId: string,
+    // The timestamp (UTC) of the event.
+    TimeGenerated: datetime,
+    // The name of the table
+    Type: string,
+    // The user that initiated the management request.
+    UserName: string
+)

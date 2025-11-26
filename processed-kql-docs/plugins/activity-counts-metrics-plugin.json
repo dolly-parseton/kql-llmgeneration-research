@@ -1,0 +1,67 @@
+{
+  "name": "activity_counts_metrics",
+  "category": "plugin",
+  "description": "Calculates useful activity metrics for each time window compared/aggregated to all previous time windows. Metrics include: total count values, distinct count values, distinct count of new values, and aggregated distinct count.",
+  "syntax": {
+    "pattern": "*T* | evaluate activity_counts_metrics(*IdColumn*, *TimelineColumn*, *Start*, *End*, *Step* [, *Dimensions*])",
+    "input_type": "table",
+    "output_type": "table"
+  },
+  "parameters": [
+    {
+      "name": "T",
+      "type": "string",
+      "required": true,
+      "description": "The tabular input used to count activities."
+    },
+    {
+      "name": "IdColumn",
+      "type": "string",
+      "required": true,
+      "description": "The name of the column with ID values that represent user activity."
+    },
+    {
+      "name": "TimelineColumn",
+      "type": "string",
+      "required": true,
+      "description": "The name of the column that represents the timeline."
+    },
+    {
+      "name": "Start",
+      "type": "datetime",
+      "required": true,
+      "description": "The analysis start period."
+    },
+    {
+      "name": "End",
+      "type": "datetime",
+      "required": true,
+      "description": "The analysis end period."
+    },
+    {
+      "name": "Step",
+      "type": "decimal, datetime, or timespan",
+      "required": true,
+      "description": "The analysis window period. The value may also be a string of week, month, or year, in which case all periods would be startofweek, startofmonth, or startofyear."
+    },
+    {
+      "name": "Dimensions",
+      "type": "string",
+      "required": false,
+      "description": "Zero or more comma-separated dimensions columns that slice the activity metrics calculation."
+    }
+  ],
+  "related_entities": [
+    "activity_metrics plugin",
+    "startofweek-function",
+    "startofmonth-function",
+    "startofyear-function"
+  ],
+  "common_patterns": [],
+  "examples": [
+    {
+      "code": "let start=datetime(2017-08-01);\nlet end=datetime(2017-08-04);\nlet window=1d;\nlet T = datatable(UserId:string, Timestamp:datetime)\n[\n'A', datetime(2017-08-01),\n'D', datetime(2017-08-01),\n'J', datetime(2017-08-01),\n'B', datetime(2017-08-01),\n'C', datetime(2017-08-02),\n'T', datetime(2017-08-02),\n'J', datetime(2017-08-02),\n'H', datetime(2017-08-03),\n'T', datetime(2017-08-03),\n'T', datetime(2017-08-03),\n'J', datetime(2017-08-03),\n'B', datetime(2017-08-03),\n'S', datetime(2017-08-03),\n'S', datetime(2017-08-04),\n];\n T\n | evaluate activity_counts_metrics(UserId, Timestamp, start, end, window)"
+    }
+  ],
+  "source_file": "activity-counts-metrics-plugin.md"
+}

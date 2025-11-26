@@ -1,0 +1,31 @@
+{
+  "name": "cursor_before_or_at()",
+  "category": "scalar_function",
+  "description": "A predicate function that runs over the records of a table to compare their ingestion time against the database cursor time.",
+  "syntax": {
+    "pattern": "cursor_before_or_at(`RHS`)",
+    "input_type": "table",
+    "output_type": "bool"
+  },
+  "parameters": [
+    {
+      "name": "RHS",
+      "type": "string",
+      "required": true,
+      "description": "Either an empty string literal or a valid database cursor value."
+    }
+  ],
+  "related_entities": [
+    "database cursors"
+  ],
+  "common_patterns": [
+    "Used to filter records based on ingestion time relative to a database cursor",
+    "Only works on tables with IngestionTime policy enabled"
+  ],
+  "examples": [
+    {
+      "code": "MyTable\n| where cursor_before_or_at('2024-08-01T12:00:00Z')"
+    }
+  ],
+  "source_file": "cursor-before-or-at-function.md"
+}

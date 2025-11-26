@@ -1,0 +1,601 @@
+{
+  "$comment": "Semantic schema for AADNonInteractiveUserSignInLogs - Azure AD non-interactive user sign-in events",
+  "table": "AADNonInteractiveUserSignInLogs",
+  "csl_schema": "csl/aadnoninteractiveusersigninlogs.csl",
+  "description": "Non-interactive Azure Active Directory sign-in logs capturing token refreshes, background authentication, and client app authentication on behalf of users. Often used alongside SigninLogs for complete sign-in visibility.",
+
+  "temporal": {
+    "primary_timestamp": "TimeGenerated",
+    "normalization_required": false,
+    "description": "When the sign-in event was recorded (UTC). CreatedDateTime represents when the sign-in activity occurred."
+  },
+
+  "dimensions": [
+    {
+      "column": "UserPrincipalName",
+      "type": "string",
+      "pattern": "email",
+      "cardinality": "high",
+      "role": "primary_identity",
+      "description": "User identity in UPN format (user@domain.com)"
+    },
+    {
+      "column": "UserId",
+      "type": "string",
+      "pattern": "guid",
+      "cardinality": "high",
+      "role": "primary_identity",
+      "description": "Unique identifier for the user (GUID)"
+    },
+    {
+      "column": "UserDisplayName",
+      "type": "string",
+      "pattern": "string",
+      "cardinality": "high",
+      "role": "secondary_identity",
+      "description": "Display name of the user"
+    },
+    {
+      "column": "Identity",
+      "type": "string",
+      "pattern": "string",
+      "cardinality": "high",
+      "role": "secondary_identity",
+      "description": "Identity from the token (user account, system account, or service principal)"
+    },
+    {
+      "column": "IPAddress",
+      "type": "string",
+      "pattern": "ipv4",
+      "cardinality": "high",
+      "role": "source",
+      "description": "Client IP address used for the sign-in"
+    },
+    {
+      "column": "Location",
+      "type": "string",
+      "pattern": "string",
+      "cardinality": "medium",
+      "role": "source",
+      "description": "Region of the resource emitting the event (2-letter country code)"
+    },
+    {
+      "column": "AppDisplayName",
+      "type": "string",
+      "pattern": "string",
+      "cardinality": "medium",
+      "role": "target",
+      "description": "Application name displayed in Azure Portal"
+    },
+    {
+      "column": "AppId",
+      "type": "string",
+      "pattern": "guid",
+      "cardinality": "medium",
+      "role": "target",
+      "description": "Application identifier (GUID)"
+    },
+    {
+      "column": "ResourceDisplayName",
+      "type": "string",
+      "pattern": "string",
+      "cardinality": "medium",
+      "role": "target",
+      "description": "Name of the resource the user signed into"
+    },
+    {
+      "column": "ResourceIdentity",
+      "type": "string",
+      "pattern": "guid",
+      "cardinality": "medium",
+      "role": "target",
+      "description": "ID of the resource the user signed into"
+    },
+    {
+      "column": "ClientAppUsed",
+      "type": "string",
+      "pattern": "string",
+      "cardinality": "low",
+      "role": "category",
+      "description": "Client app type: Modern Browser, Native App, Exchange ActiveSync, Older Clients, etc."
+    },
+    {
+      "column": "ConditionalAccessStatus",
+      "type": "string",
+      "pattern": "string",
+      "cardinality": "low",
+      "role": "category",
+      "description": "Status of conditional access policies: success, failure, notApplied"
+    },
+    {
+      "column": "RiskLevelDuringSignIn",
+      "type": "string",
+      "pattern": "string",
+      "cardinality": "low",
+      "role": "category",
+      "description": "Risk level during sign-in: none, low, medium, high, hidden"
+    },
+    {
+      "column": "RiskLevelAggregated",
+      "type": "string",
+      "pattern": "string",
+      "cardinality": "low",
+      "role": "category",
+      "description": "Aggregated risk level"
+    },
+    {
+      "column": "RiskState",
+      "type": "string",
+      "pattern": "string",
+      "cardinality": "low",
+      "role": "category",
+      "description": "Risky user state: none, confirmedSafe, remediated, dismissed, atRisk, confirmedCompromised"
+    },
+    {
+      "column": "AuthenticationRequirement",
+      "type": "string",
+      "pattern": "string",
+      "cardinality": "low",
+      "role": "category",
+      "description": "Authentication required: singleFactorAuthentication or multiFactorAuthentication"
+    },
+    {
+      "column": "UserType",
+      "type": "string",
+      "pattern": "string",
+      "cardinality": "low",
+      "role": "category",
+      "description": "User type in tenant: member, guest, unknownFutureValue"
+    },
+    {
+      "column": "CrossTenantAccessType",
+      "type": "string",
+      "pattern": "string",
+      "cardinality": "low",
+      "role": "category",
+      "description": "Cross-tenant access type: none, b2bCollaboration, b2bDirectConnect, microsoftSupport, serviceProvider"
+    }
+  ],
+
+  "semantic_values": {
+    "ResultType": {
+      "column": "ResultType",
+      "value_type": "error_code",
+      "known_values": {
+        "0": {
+          "meaning": "Success",
+          "category": "success"
+        },
+        "50057": {
+          "meaning": "User account is disabled",
+          "category": "account_issue"
+        },
+        "50058": {
+          "meaning": "Silent sign-in failed (app tried without user interaction)",
+          "category": "auth_failure"
+        },
+        "50074": {
+          "meaning": "MFA challenge failed",
+          "category": "auth_failure"
+        },
+        "50076": {
+          "meaning": "MFA required but not completed",
+          "category": "auth_failure"
+        },
+        "50126": {
+          "meaning": "Invalid username or password",
+          "category": "auth_failure"
+        },
+        "50053": {
+          "meaning": "Account locked",
+          "category": "account_issue"
+        },
+        "53003": {
+          "meaning": "Blocked by conditional access",
+          "category": "policy_block"
+        },
+        "500121": {
+          "meaning": "MFA Denied - user declined authentication",
+          "category": "mfa_denied"
+        },
+        "70044": {
+          "meaning": "Session expired",
+          "category": "session_issue"
+        }
+      },
+      "success_condition": "ResultType == '0'",
+      "failure_condition": "ResultType != '0'",
+      "extensible": true,
+      "extensibility_note": "Azure AD has 100+ result codes. These are the most common codes seen in non-interactive sign-in scenarios. Additional codes can be added as discovered."
+    },
+    "ConditionalAccessStatus": {
+      "column": "ConditionalAccessStatus",
+      "value_type": "categorical",
+      "known_values": {
+        "success": {
+          "meaning": "Conditional access policies succeeded",
+          "category": "success"
+        },
+        "failure": {
+          "meaning": "Conditional access policies failed",
+          "category": "failure"
+        },
+        "notApplied": {
+          "meaning": "No conditional access policies applied",
+          "category": "not_evaluated"
+        },
+        "1": {
+          "meaning": "Failure (numeric representation)",
+          "category": "failure"
+        }
+      },
+      "extensible": false
+    },
+    "RiskLevelDuringSignIn": {
+      "column": "RiskLevelDuringSignIn",
+      "value_type": "categorical",
+      "known_values": {
+        "none": {
+          "meaning": "No risk detected",
+          "category": "safe"
+        },
+        "low": {
+          "meaning": "Low risk level",
+          "category": "risk"
+        },
+        "medium": {
+          "meaning": "Medium risk level",
+          "category": "risk"
+        },
+        "high": {
+          "meaning": "High risk level",
+          "category": "risk"
+        },
+        "hidden": {
+          "meaning": "Risk level hidden (user not enabled for Identity Protection)",
+          "category": "unknown"
+        }
+      },
+      "extensible": false
+    },
+    "RiskState": {
+      "column": "RiskState",
+      "value_type": "categorical",
+      "known_values": {
+        "none": {
+          "meaning": "No risk state",
+          "category": "safe"
+        },
+        "confirmedSafe": {
+          "meaning": "Admin confirmed sign-in is safe",
+          "category": "safe"
+        },
+        "remediated": {
+          "meaning": "Risk has been remediated",
+          "category": "resolved"
+        },
+        "dismissed": {
+          "meaning": "Admin dismissed the risk",
+          "category": "resolved"
+        },
+        "atRisk": {
+          "meaning": "Currently at risk",
+          "category": "risk"
+        },
+        "confirmedCompromised": {
+          "meaning": "Admin confirmed sign-in is compromised",
+          "category": "compromised"
+        }
+      },
+      "extensible": false
+    },
+    "AuthenticationRequirement": {
+      "column": "AuthenticationRequirement",
+      "value_type": "categorical",
+      "known_values": {
+        "singleFactorAuthentication": {
+          "meaning": "Single factor authentication (password only)",
+          "category": "single_factor"
+        },
+        "multiFactorAuthentication": {
+          "meaning": "Multi-factor authentication required",
+          "category": "multi_factor"
+        }
+      },
+      "extensible": false
+    },
+    "AuthenticationProtocol": {
+      "column": "AuthenticationProtocol",
+      "value_type": "categorical",
+      "known_values": {
+        "none": {
+          "meaning": "No specific protocol or unlisted protocol",
+          "category": "other"
+        },
+        "oAuth2": {
+          "meaning": "OAuth 2.0 protocol",
+          "category": "modern"
+        },
+        "ropc": {
+          "meaning": "Resource Owner Password Credential flow",
+          "category": "legacy"
+        },
+        "wsFederation": {
+          "meaning": "WS-Federation protocol",
+          "category": "federation"
+        },
+        "saml20": {
+          "meaning": "SAML 2.0 protocol",
+          "category": "federation"
+        },
+        "deviceCode": {
+          "meaning": "Device code flow",
+          "category": "modern"
+        }
+      },
+      "extensible": true,
+      "extensibility_note": "New authentication protocols may be added as Microsoft expands support"
+    },
+    "UserType": {
+      "column": "UserType",
+      "value_type": "categorical",
+      "known_values": {
+        "member": {
+          "meaning": "Member of the tenant",
+          "category": "internal"
+        },
+        "guest": {
+          "meaning": "Guest user (B2B)",
+          "category": "external"
+        }
+      },
+      "extensible": true,
+      "extensibility_note": "May include unknownFutureValue"
+    }
+  },
+
+  "semantic_concepts": {
+    "authentication_failure": {
+      "description": "Any non-interactive sign-in failure (non-zero result code)",
+      "filter": "ResultType != '0'"
+    },
+    "authentication_success": {
+      "description": "Successful non-interactive sign-in",
+      "filter": "ResultType == '0'"
+    },
+    "risky_signin": {
+      "description": "High-risk sign-in attempt or currently at risk",
+      "filter": "RiskLevelDuringSignIn == 'high' or RiskState == 'atRisk'"
+    },
+    "any_risk_signin": {
+      "description": "Any risk detected during sign-in",
+      "filter": "RiskLevelDuringSignIn in ('low', 'medium', 'high') or RiskState in ('atRisk', 'confirmedCompromised')"
+    },
+    "mfa_denied": {
+      "description": "User explicitly declined MFA challenge",
+      "filter": "ResultType == '500121'"
+    },
+    "mfa_failure": {
+      "description": "MFA challenge failed or not completed",
+      "filter": "ResultType in ('50074', '50076')"
+    },
+    "disabled_account_signin": {
+      "description": "Sign-in attempt to disabled account",
+      "filter": "ResultType == '50057'"
+    },
+    "blocked_by_conditional_access": {
+      "description": "Sign-in blocked by conditional access policy",
+      "filter": "ResultType == '53003' or ConditionalAccessStatus == 'failure' or ConditionalAccessStatus == '1'"
+    },
+    "conditional_access_failure": {
+      "description": "Conditional access policy evaluation failed",
+      "filter": "ConditionalAccessStatus == 'failure' or ConditionalAccessStatus == '1'"
+    },
+    "confirmed_compromised": {
+      "description": "Admin confirmed this sign-in is compromised",
+      "filter": "RiskState == 'confirmedCompromised'"
+    },
+    "guest_user_signin": {
+      "description": "Sign-in by guest (B2B) user",
+      "filter": "UserType == 'guest'"
+    },
+    "cross_tenant_signin": {
+      "description": "Sign-in crossing tenant boundaries",
+      "filter": "CrossTenantAccessType != 'none' and isnotempty(CrossTenantAccessType)"
+    },
+    "legacy_authentication": {
+      "description": "Sign-in using legacy authentication protocol",
+      "filter": "AuthenticationProtocol == 'ropc' or ClientAppUsed has_any ('Exchange ActiveSync', 'Older Clients', 'Other clients')"
+    },
+    "token_refresh": {
+      "description": "Non-interactive token refresh activity",
+      "filter": "SignInEventTypes has 'refreshToken'"
+    },
+    "multiple_locations": {
+      "description": "User signed in from multiple cities (requires aggregation)",
+      "filter": "// Use: summarize dcount(tostring(parse_json(LocationDetails).city)) by UserId | where dcount_ > 1"
+    },
+    "session_expired": {
+      "description": "Sign-in failed due to session expiration",
+      "filter": "ResultType == '70044'"
+    }
+  },
+
+  "column_groups": {
+    "identity": [
+      "UserPrincipalName",
+      "UserId",
+      "UserDisplayName",
+      "Identity",
+      "UserType",
+      "AlternateSignInName"
+    ],
+    "authentication": [
+      "ResultType",
+      "ResultDescription",
+      "ResultSignature",
+      "AuthenticationMethodsUsed",
+      "AuthenticationDetails",
+      "AuthenticationRequirement",
+      "AuthenticationProtocol",
+      "AuthenticationProcessingDetails",
+      "AuthenticationRequirementPolicies",
+      "IsInteractive"
+    ],
+    "location": [
+      "IPAddress",
+      "Location",
+      "LocationDetails",
+      "AutonomousSystemNumber",
+      "NetworkLocationDetails",
+      "GlobalSecureAccessIpAddress"
+    ],
+    "risk": [
+      "RiskLevelAggregated",
+      "RiskLevelDuringSignIn",
+      "RiskState",
+      "RiskDetail",
+      "RiskEventTypes",
+      "RiskEventTypes_V2",
+      "IsRisky"
+    ],
+    "application": [
+      "AppDisplayName",
+      "AppId",
+      "AppOwnerTenantId",
+      "ResourceDisplayName",
+      "ResourceIdentity",
+      "ResourceServicePrincipalId",
+      "ResourceOwnerTenantId"
+    ],
+    "conditional_access": [
+      "ConditionalAccessStatus",
+      "ConditionalAccessPolicies",
+      "AuthenticationContextClassReferences"
+    ],
+    "device": [
+      "DeviceDetail",
+      "ClientAppUsed",
+      "UserAgent"
+    ],
+    "session": [
+      "CorrelationId",
+      "SessionId",
+      "OriginalRequestId",
+      "Id",
+      "UniqueTokenIdentifier",
+      "SessionLifetimePolicies"
+    ],
+    "cross_tenant": [
+      "CrossTenantAccessType",
+      "HomeTenantId",
+      "HomeTenantName",
+      "ResourceTenantId"
+    ],
+    "token": [
+      "IncomingTokenType",
+      "TokenIssuerName",
+      "TokenIssuerType",
+      "TokenProtectionStatusDetails",
+      "SignInEventTypes",
+      "SignInIdentifierType"
+    ],
+    "tenant": [
+      "TenantId",
+      "AADTenantId",
+      "HomeTenantId",
+      "ResourceTenantId",
+      "AppOwnerTenantId",
+      "ResourceOwnerTenantId"
+    ],
+    "timing": [
+      "TimeGenerated",
+      "CreatedDateTime",
+      "DurationMs",
+      "ProcessingTimeInMs"
+    ]
+  },
+
+  "dynamic_columns": {
+    "DeviceDetail": {
+      "type": "dynamic",
+      "common_fields": [
+        "deviceId",
+        "operatingSystem",
+        "browser",
+        "displayName",
+        "trustType",
+        "isCompliant"
+      ],
+      "description": "Device information including OS, browser, compliance status. Stored as string, requires todynamic() or parse_json() for access."
+    },
+    "LocationDetails": {
+      "type": "dynamic",
+      "common_fields": [
+        "city",
+        "state",
+        "countryOrRegion",
+        "geoCoordinates"
+      ],
+      "description": "Detailed location including city, state, country, coordinates. Stored as string, requires todynamic() or parse_json() for access."
+    },
+    "Status": {
+      "type": "dynamic",
+      "common_fields": [
+        "errorCode",
+        "failureReason",
+        "additionalDetails"
+      ],
+      "description": "Sign-in status with error code and description. Stored as string, requires todynamic() for access."
+    },
+    "ConditionalAccessPolicies": {
+      "type": "dynamic",
+      "common_fields": [
+        "[*].id",
+        "[*].displayName",
+        "[*].result"
+      ],
+      "description": "Array of conditional access policies evaluated. Access via todynamic() then array indexing."
+    },
+    "AppliedEventListeners": {
+      "type": "dynamic",
+      "common_fields": [],
+      "description": "Details of applied event listeners triggered by authentication events"
+    }
+  },
+
+  "notes": {
+    "non_interactive_definition": "Non-interactive sign-ins are authentication events where the client app authenticates on behalf of the user (token refresh, background auth) rather than the user directly providing credentials. IsInteractive is typically false.",
+    "union_with_signinlogs": "Most analytics rules union this table with SigninLogs using a pattern like: let aadFunc = (tableName:string){ table(tableName) | where ... }; union aadFunc('SigninLogs'), aadFunc('AADNonInteractiveUserSignInLogs')",
+    "string_dynamic_columns": "Several columns (DeviceDetail, LocationDetails, Status, ConditionalAccessPolicies) are typed as string in the schema but contain JSON. Use todynamic() or parse_json() before accessing nested properties.",
+    "conditional_access_status_values": "ConditionalAccessStatus can be string ('success', 'failure', 'notApplied') or numeric (1 for failure). Queries should handle both: ConditionalAccessStatus == 1 or ConditionalAccessStatus =~ 'failure'",
+    "result_type_as_string": "ResultType values should be compared as strings (ResultType == '0') even when they appear numeric, to handle mixed type scenarios.",
+    "identity_protection_licensing": "RiskLevel* and RiskState fields return 'hidden' for tenants without Azure AD Premium P2 licensing."
+  },
+
+  "metadata": {
+    "version": "1.0.0",
+    "created": "2025-11-24",
+    "last_updated": "2025-11-24",
+    "sources": [
+      "schemas/csl/aadnoninteractiveusersigninlogs.csl",
+      "microsoft-docs/azure-monitor-docs/articles/azure-monitor/reference/tables/aadnoninteractiveusersigninlogs.md",
+      "microsoft-docs/azure-monitor-docs/articles/azure-monitor/reference/queries/aadnoninteractiveusersigninlogs.md",
+      "Real-world analytics rules from identified-queries collection",
+      "SigninLogs semantic schema (related table)"
+    ],
+    "related_tables": [
+      "SigninLogs",
+      "AADManagedIdentitySignInLogs",
+      "AADServicePrincipalSignInLogs"
+    ],
+    "coverage": {
+      "total_columns": 83,
+      "documented_dimensions": 18,
+      "semantic_values": 7,
+      "semantic_concepts": 16,
+      "column_groups": 12,
+      "dynamic_columns": 5
+    }
+  }
+}

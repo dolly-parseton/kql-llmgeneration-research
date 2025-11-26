@@ -1,0 +1,116 @@
+// Schema for AppExceptions
+//
+// Description:
+//   Application Insights exceptions.
+//
+// Table Attributes:
+//   resource_types: microsoft.insights/components
+//   categories: Applications
+//   solutions: LogManagement
+//   basic_log: false
+//   ingestion_time_transformation: true
+//   sample_queries: true
+//
+// Generated from Microsoft Learn documentation
+// Generated at: 2025-11-24T13:31:40.554330Z
+
+.create-merge table AppExceptions (
+    // Role instance of the application.
+    AppRoleInstance: string,
+    // Role name of the application.
+    AppRoleName: string,
+    // Version of the application.
+    AppVersion: string,
+    // Exception assembly.
+    Assembly: string,
+    // The record size in bytes
+    _BilledSize: real,
+    // Browser running on the client device.
+    ClientBrowser: string,
+    // City where the client device is located.
+    ClientCity: string,
+    // Country or region where the client device is located.
+    ClientCountryOrRegion: string,
+    // IP address of the client device.
+    ClientIP: string,
+    // Model of the client device.
+    ClientModel: string,
+    // Operating system of the client device.
+    ClientOS: string,
+    // State or province where the client device is located.
+    ClientStateOrProvince: string,
+    // Type of the client device.
+    ClientType: string,
+    // Details of the exception.
+    Details: dynamic,
+    // Type of exception.
+    ExceptionType: string,
+    // Where the exception was seen.
+    HandledAt: string,
+    // Instrumentation key of the Azure resource.
+    IKey: string,
+    // Assembly of the innermost exception.
+    InnermostAssembly: string,
+    // Message of the innermost exception.
+    InnermostMessage: string,
+    // Method of the innermost exception.
+    InnermostMethod: string,
+    // Type of the innermost exception.
+    InnermostType: string,
+    // Specifies whether ingesting the data is billable. When _IsBillable is `false` ingestion isn't billed to your Azure account
+    _IsBillable: string,
+    // Number of telemetry items represented by a single sample item.
+    ItemCount: int,
+    // Application-defined measurements.
+    Measurements: dynamic,
+    // Exception message.
+    Message: string,
+    // Exception method.
+    Method: string,
+    // Application-defined operation ID.
+    OperationId: string,
+    // Application-defined name of the overall operation. The OperationName values typically match the Name values for AppRequests.
+    OperationName: string,
+    // Assembly of the outer exception.
+    OuterAssembly: string,
+    // Message of the outer exception.
+    OuterMessage: string,
+    // Method of the outer exception.
+    OuterMethod: string,
+    // Type of the outer exception.
+    OuterType: string,
+    // ID of the parent operation.
+    ParentId: string,
+    // Problem ID of the exception.
+    ProblemId: string,
+    // Application-defined properties.
+    Properties: dynamic,
+    // Unique, persistent identifier of an Azure resource.
+    ResourceGUID: string,
+    // A unique identifier for the resource that the record is associated with
+    _ResourceId: string,
+    // Version of the SDK used by the application to generate this telemetry item.
+    SDKVersion: string,
+    // Application-defined session ID.
+    SessionId: string,
+    // Severity level of the exception.
+    SeverityLevel: int,
+    // The type of agent the event was collected by. For example, `OpsManager` for Windows agent, either direct connect or Operations Manager, `Linux` for all Linux agents, or `Azure` for Azure Diagnostics
+    SourceSystem: string,
+    // A unique identifier for the subscription that the record is associated with
+    _SubscriptionId: string,
+    // Synthetic source of the operation.
+    SyntheticSource: string,
+    // The Log Analytics workspace ID
+    TenantId: string,
+    // Date and time when request was recorded.
+    TimeGenerated: datetime,
+    // The name of the table
+    Type: string,
+    // Application-defined account associated with the user.
+    UserAccountId: string,
+    // Persistent string that uniquely represents each authenticated user in the application.
+    UserAuthenticatedId: string,
+    // Anonymous ID of a user accessing the application.
+    UserId: string
+)

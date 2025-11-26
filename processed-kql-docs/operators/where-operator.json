@@ -1,0 +1,43 @@
+{
+  "name": "where operator",
+  "category": "tabular_operator",
+  "description": "Filters a table to the subset of rows that satisfy a predicate.",
+  "syntax": {
+    "pattern": "*T* | where *Predicate*",
+    "input_type": "table",
+    "output_type": "table"
+  },
+  "parameters": [
+    {
+      "name": "T",
+      "type": "string",
+      "required": true,
+      "description": "Tabular input whose records are to be filtered."
+    },
+    {
+      "name": "Predicate",
+      "type": "string",
+      "required": true,
+      "description": "Expression that evaluates to a bool for each row in *T*."
+    }
+  ],
+  "related_entities": [
+    "isnull-function.md",
+    "isnotnull-function.md",
+    "isempty-function.md",
+    "isnotempty-function.md"
+  ],
+  "common_patterns": [
+    "Use simple comparisons between column names and constants",
+    "Put simplest terms first when using multiple clauses with 'and'"
+  ],
+  "examples": [
+    {
+      "code": "StormEvents\n| project DamageProperty, EventType, BeginLocation, EndLocation\n| where DamageProperty > 0\n    and EventType == \"Flood\"\n    and BeginLocation != EndLocation "
+    },
+    {
+      "code": "StormEvents\n| where * has \"cow\""
+    }
+  ],
+  "source_file": "where-operator.md"
+}

@@ -1,0 +1,63 @@
+{
+  "name": "geo_line_locate_point()",
+  "category": "aggregation_function",
+  "description": "Calculates fraction value as a ratio of a line length from line start till a point on a line which is closest to a given point and a whole line length on Earth.",
+  "syntax": {
+    "pattern": "geo_line_locate_point(`lineString`, `longitude`,`latitude`,`[ use_spheroid ]`)",
+    "input_type": "varies",
+    "output_type": "real"
+  },
+  "parameters": [
+    {
+      "name": "lineString",
+      "type": "dynamic",
+      "required": true,
+      "description": "A line in the [GeoJSON format](https://tools.ietf.org/html/rfc7946)."
+    },
+    {
+      "name": "longitude",
+      "type": "real",
+      "required": true,
+      "description": "The geospatial coordinate longitude value in degrees. A valid value is in the range [-180, +180].",
+      "constraints": {
+        "min": -180,
+        "max": 180
+      }
+    },
+    {
+      "name": "latitude",
+      "type": "real",
+      "required": true,
+      "description": "The geospatial coordinate latitude value in degrees. A valid value is in the range [-90, +90].",
+      "constraints": {
+        "min": -90,
+        "max": 90
+      }
+    },
+    {
+      "name": "use_spheroid",
+      "type": "bool",
+      "required": false,
+      "description": "If `false` will use a sphere as [geodetic datum](https://en.wikipedia.org/wiki/Geodetic_datum) for measuring distance. If `true` will measure distance using spheroid. If unspecified, the default value `false` is used."
+    }
+  ],
+  "related_entities": [
+    "geo_line_densify",
+    "geo_line_interpolate_point"
+  ],
+  "common_patterns": [
+    "The function calculates a fraction between 0 and 1 representing the position of the closest point on a line to a given coordinate.",
+    "The function uses WGS-84 coordinate reference system.",
+    "If use_spheroid is true, it measures distance using a spheroid model for better accuracy.",
+    "Line segments are geodesics on the sphere when use_spheroid is false, or on a spheroid when use_spheroid is true."
+  ],
+  "examples": [
+    {
+      "code": "let line = dynamic({\"type\":\"LineString\",\"coordinates\":[[-73.95796, 40.80042], [-73.97317, 40.764486]]});\nprint fraction = geo_line_locate_point(line, -73.965, 40.792);"
+    },
+    {
+      "code": "print is_bad_line = isnull(geo_line_locate_point(dynamic({\"type\":\"LineString\",\"coordinates\":[[1, 1]]}), 1, 1))"
+    }
+  ],
+  "source_file": "geo-line-locate-point-function.md"
+}

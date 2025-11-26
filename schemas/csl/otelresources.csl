@@ -1,0 +1,46 @@
+// Schema for OTelResources
+//
+// Description:
+//   Resource attributes emitted by an OpenTelemetry source.
+//
+// Table Attributes:
+//   resource_types: microsoft.operationalinsights/workspaces
+//   categories: Applications
+//   solutions: LogManagement
+//   basic_log: false
+//   ingestion_time_transformation: true
+//   sample_queries: -
+//
+// Generated from Microsoft Learn documentation
+// Generated at: 2025-11-24T13:31:40.668586Z
+
+.create-merge table OTelResources (
+    // Resource attributes emitted by an OpenTelemetry source.
+    Attributes: dynamic,
+    // The record size in bytes
+    _BilledSize: real,
+    // A unique identifier for the resource attributes record.
+    Id: string,
+    // Specifies whether ingesting the data is billable. When _IsBillable is `false` ingestion isn't billed to your Azure account
+    _IsBillable: string,
+    // A unique identifier for the resource that the record is associated with
+    _ResourceId: string,
+    // A simplified service identifier combining ServiceNamespace and ServiceName.
+    RoleName: string,
+    // A unique identifier for the instance of the service. This is the value of the 'service.instance.id' resource attribute.
+    ServiceInstanceId: string,
+    // Logical name of the service. This is the value of the 'service.name' resource attribute.
+    ServiceName: string,
+    // A namespace for ServiceName. This is the value of the 'service.namespace' resource attribute.
+    ServiceNamespace: string,
+    // The type of agent the event was collected by. For example, `OpsManager` for Windows agent, either direct connect or Operations Manager, `Linux` for all Linux agents, or `Azure` for Azure Diagnostics
+    SourceSystem: string,
+    // A unique identifier for the subscription that the record is associated with
+    _SubscriptionId: string,
+    // The Log Analytics workspace ID
+    TenantId: string,
+    // The timestamp (UTC) of when the resource attributes were effective.
+    TimeGenerated: datetime,
+    // The name of the table
+    Type: string
+)

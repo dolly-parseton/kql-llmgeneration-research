@@ -1,0 +1,32 @@
+{
+  "name": "has_any_index",
+  "category": "scalar_function",
+  "description": "Searches the string for items specified in the array and returns the position in the array of the first item found in the string.",
+  "syntax": {
+    "pattern": "has_any_index (source, values)",
+    "input_type": "string",
+    "output_type": "int"
+  },
+  "parameters": [
+    {
+      "name": "source",
+      "type": "string",
+      "required": true,
+      "description": "The value to search."
+    },
+    {
+      "name": "values",
+      "type": "dynamic",
+      "required": true,
+      "description": "An array of scalar or literal expressions to look up."
+    }
+  ],
+  "related_entities": [],
+  "common_patterns": [],
+  "examples": [
+    {
+      "code": "print\n idx1 = has_any_index(\"this is an example\", dynamic(['this', 'example']))  // first lookup found in input string\n , idx2 = has_any_index(\"this is an example\", dynamic(['not', 'example'])) // last lookup found in input string\n , idx3 = has_any_index(\"this is an example\", dynamic(['not', 'found'])) // no lookup found in input string\n , idx4 = has_any_index(\"Example number 2\", range(1, 3, 1)) // Lookup array of integers\n , idx5 = has_any_index(\"this is an example\", dynamic([]))  // Empty lookup array"
+    }
+  ],
+  "source_file": "has-any-index-function.md"
+}

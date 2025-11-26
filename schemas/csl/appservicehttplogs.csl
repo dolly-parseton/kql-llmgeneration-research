@@ -1,0 +1,70 @@
+// Schema for AppServiceHTTPLogs
+//
+// Description:
+//   Incoming HTTP requests on App Service. Use these logs to monitor application health, performance and usage patterns.
+//
+// Table Attributes:
+//   resource_types: microsoft.web/sites
+//   categories: Azure Resources
+//   solutions: LogManagement
+//   basic_log: false
+//   ingestion_time_transformation: true
+//   sample_queries: true
+//
+// Generated from Microsoft Learn documentation
+// Generated at: 2025-11-24T13:31:40.558018Z
+
+.create-merge table AppServiceHTTPLogs (
+    // The record size in bytes
+    _BilledSize: real,
+    // IP address of the client
+    CIp: string,
+    // The name of the server on which the log file entry was generated.
+    ComputerName: string,
+    // Cookie on HTTP request
+    Cookie: string,
+    // Number of bytes received by server
+    CsBytes: int,
+    // Host name header on HTTP request
+    CsHost: string,
+    // The request HTTP verb
+    CsMethod: string,
+    // URI query on HTTP request
+    CsUriQuery: string,
+    // The target of the request
+    CsUriStem: string,
+    // The name of the authenticated user on HTTP request
+    CsUsername: string,
+    // Specifies whether ingesting the data is billable. When _IsBillable is `false` ingestion isn't billed to your Azure account
+    _IsBillable: string,
+    // The site that the user last visited. This site provided a link to the current site
+    Referer: string,
+    // A unique identifier for the resource that the record is associated with
+    _ResourceId: string,
+    // Success / Failure of HTTP request
+    Result: string,
+    // Number of bytes sent by server
+    ScBytes: int,
+    // HTTP status code
+    ScStatus: int,
+    // Substatus error code on HTTP request
+    ScSubStatus: string,
+    // Windows status code on HTTP request
+    ScWin32Status: string,
+    // The type of agent the event was collected by. For example, `OpsManager` for Windows agent, either direct connect or Operations Manager, `Linux` for all Linux agents, or `Azure` for Azure Diagnostics
+    SourceSystem: string,
+    // Server port number
+    SPort: string,
+    // A unique identifier for the subscription that the record is associated with
+    _SubscriptionId: string,
+    // The Log Analytics workspace ID
+    TenantId: string,
+    // Time when event is generated
+    TimeGenerated: datetime,
+    // Time taken by HTTP request in milliseconds
+    TimeTaken: int,
+    // The name of the table
+    Type: string,
+    // User agent on HTTP request
+    UserAgent: string
+)

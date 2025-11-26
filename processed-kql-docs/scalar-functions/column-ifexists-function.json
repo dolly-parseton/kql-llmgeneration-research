@@ -1,0 +1,36 @@
+{
+  "name": "column_ifexists()",
+  "category": "scalar_function",
+  "description": "Returns a reference to the column if it exists, otherwise returns the default column.",
+  "syntax": {
+    "pattern": "column_ifexists(`*columnName*`, `*defaultValue*`)",
+    "input_type": "varies",
+    "output_type": "varies"
+  },
+  "parameters": [
+    {
+      "name": "columnName",
+      "type": "string",
+      "required": true,
+      "description": "The name of the column to return."
+    },
+    {
+      "name": "defaultValue",
+      "type": "scalar",
+      "required": true,
+      "description": "The default column to return if *columnName* doesn't exist in the table. This value can be any scalar expression. For example, a reference to another column."
+    }
+  ],
+  "related_entities": [
+    "columnifexists()"
+  ],
+  "common_patterns": [
+    "Used to safely reference columns that may or may not exist in a table."
+  ],
+  "examples": [
+    {
+      "code": "StormEvents | project column_ifexists(\"Capital\", State)"
+    }
+  ],
+  "source_file": "column-ifexists-function.md"
+}

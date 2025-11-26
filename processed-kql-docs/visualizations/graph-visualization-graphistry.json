@@ -1,0 +1,26 @@
+{
+  "name": "Graph Visualization with Graphistry",
+  "category": "visualization",
+  "description": "Overview of Graphistry integration for scalable GPU-accelerated KQL graph visualization.",
+  "syntax": {
+    "pattern": "",
+    "input_type": "",
+    "output_type": ""
+  },
+  "parameters": [],
+  "related_entities": [
+    "Graph sample data",
+    "Graph operators",
+    "Graph semantics overview",
+    "Graph best practices"
+  ],
+  "common_patterns": [
+    "Graphistry adds server-side GPU layout and filtering on top of KQL graph semantics",
+    "heavy parallel layout/clustering runs on a managed GPU",
+    "light render data streams to the browser for consistent responsiveness",
+    "rapid refine–explore cycles on focused KQL results",
+    "deploy in your subscription, limit exported attributes, keep stable identifiers, filter early, iterate as needed"
+  ],
+  "examples": [],
+  "source_file": "graph-visualization-graphistry.md"
+}

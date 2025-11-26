@@ -1,0 +1,15 @@
+{
+  "name": "Python plugin",
+  "category": "plugin",
+  "description": "The Python plugin allows you to run user-defined functions using a Python script.",
+  "syntax": {
+    "pattern": "evaluate python( <script> [ , <parameters> ] )",
+    "input_type": "varies",
+    "output_type": "varies"
+  },
+  "parameters": [],
+  "related_entities": [],
+  "common_patterns": [],
+  "examples": [],
+  "source_file": "python-plugin.md"
+}

@@ -1,0 +1,50 @@
+// Schema for WebPubSubMessaging
+//
+// Description:
+//   Messaging logs provide tracing information for the Azure Web PubSub hub messages received and sent via Azure Web PubSub service. For example, tracing ID and message type of the message. Typically the message is recorded when it arrives at or leaves from service and is helpful for troubleshooting message-related issues.
+//
+// Table Attributes:
+//   resource_types: microsoft.signalrservice/webpubsub
+//   categories: Azure Resources
+//   solutions: LogManagement
+//   basic_log: false
+//   ingestion_time_transformation: true
+//   sample_queries: -
+//
+// Generated from Microsoft Learn documentation
+// Generated at: 2025-11-24T13:31:40.699395Z
+
+.create-merge table WebPubSubMessaging (
+    // The record size in bytes
+    _BilledSize: real,
+    // The IP of the client or server connects to Web PubSub service.
+    CallerIpAddress: string,
+    // The unique identifier of the connection connected to service.
+    ConnectionId: string,
+    // Specifies whether ingesting the data is billable. When _IsBillable is `false` ingestion isn't billed to your Azure account
+    _IsBillable: string,
+    // The level of the log. Can be 'Informational', 'Warning', 'Error' or 'Critical'.
+    Level: string,
+    // The location of Azure Web PubSub service.
+    Location: string,
+    // The message of the log event. It provides details about the event.
+    Message: string,
+    // The operation of the log event. It can be used to filter the log based on a specific operation name.
+    OperationName: string,
+    // A unique identifier for the resource that the record is associated with
+    _ResourceId: string,
+    // The type of agent the event was collected by. For example, `OpsManager` for Windows agent, either direct connect or Operations Manager, `Linux` for all Linux agents, or `Azure` for Azure Diagnostics
+    SourceSystem: string,
+    // A unique identifier for the subscription that the record is associated with
+    _SubscriptionId: string,
+    // The Log Analytics workspace ID
+    TenantId: string,
+    // The timestamp (UTC) of the log.
+    TimeGenerated: datetime,
+    // The unique identifier of the invocations. It's used for tracing invocations.
+    TraceId: string,
+    // The name of the table
+    Type: string,
+    // The unique identifier of the user. It is defined by the client or app server.
+    UserId: string
+)

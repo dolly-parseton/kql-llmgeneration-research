@@ -1,0 +1,57 @@
+{
+  "name": "between operator",
+  "category": "tabular_operator",
+  "description": "Filters a record set for data matching the values in an inclusive range. The between operator returns a record set of values in an inclusive range for which the predicate evaluates to true.",
+  "syntax": {
+    "pattern": "{T} | where {expr} between ({leftRange} .. {rightRange})",
+    "input_type": "table",
+    "output_type": "table"
+  },
+  "parameters": [
+    {
+      "name": "T",
+      "type": "string",
+      "required": true,
+      "description": "The tabular input whose records are to be matched. For example, the table name."
+    },
+    {
+      "name": "expr",
+      "type": "scalar",
+      "required": true,
+      "description": "The expression used to filter."
+    },
+    {
+      "name": "leftRange",
+      "type": "int, long, real, or datetime",
+      "required": true,
+      "description": "The expression of the left range. The range is inclusive."
+    },
+    {
+      "name": "rightRange",
+      "type": "int, long, real, datetime, or timespan",
+      "required": true,
+      "description": "The expression of the right range. The range is inclusive. This value can only be of type timespan if expr and leftRange are both of type datetime."
+    }
+  ],
+  "related_entities": [],
+  "common_patterns": [
+    "The between operator filters records based on an inclusive range",
+    "Can operate on numeric, datetime, or timespan expressions",
+    "Supports both date and time range filtering"
+  ],
+  "examples": [
+    {
+      "code": "range x from 1 to 100 step 1\n| where x between (50 .. 55)"
+    },
+    {
+      "code": "StormEvents\n| where StartTime between (datetime(2007-07-27) .. datetime(2007-07-30))\n| count"
+    },
+    {
+      "code": "StormEvents\n| where StartTime between (datetime(2007-12-01T01:30:00) .. datetime(2007-12-01T08:00:00))\n| count"
+    },
+    {
+      "code": "StormEvents\n| where StartTime between (datetime(2007-07-27) .. 3d)\n| count"
+    }
+  ],
+  "source_file": "between-operator.md"
+}

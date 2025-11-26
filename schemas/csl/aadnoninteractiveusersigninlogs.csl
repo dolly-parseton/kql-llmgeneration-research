@@ -1,0 +1,184 @@
+// Schema for AADNonInteractiveUserSignInLogs
+//
+// Description:
+//   Non-interactive Azure Active Directory sign-in logs from user.
+//
+// Table Attributes:
+//   resource_types: -
+//   categories: Audit, Security
+//   solutions: LogManagement
+//   basic_log: true
+//   ingestion_time_transformation: true
+//   sample_queries: true
+//
+// Generated from Microsoft Learn documentation
+// Generated at: 2025-11-24T13:31:40.520634Z
+
+.create-merge table AADNonInteractiveUserSignInLogs (
+    // The AADTenantId GUID that's associated with the logs
+    AADTenantId: string,
+    // Details of agentic sign-in.
+    Agent: string,
+    // Provides the on-premises UPN of the user sign-ing into Azure AD.e.g. Phone number sign-in.
+    AlternateSignInName: string,
+    // App name displayed in the Azure portal.
+    AppDisplayName: string,
+    // Unique GUID representing the app ID in the Azure Active Directory.
+    AppId: string,
+    // Detailed information about the applied event listeners or listeners that are triggered by the corresponding events in an authentication activity. It's called appliedEventListeners in ALP and MSGraph, but use Authentication Events to match name on UX.
+    AppliedEventListeners: dynamic,
+    // The tenant identifier of the owenr of the application in Azure Active Directory.
+    AppOwnerTenantId: string,
+    // The authentication contexts of the sign-in.
+    AuthenticationContextClassReferences: string,
+    // A record of each step of authentication undertaken in the sign-in.
+    AuthenticationDetails: string,
+    // List of authentication methods used.
+    AuthenticationMethodsUsed: string,
+    // Provides the details associated with authentication processor.
+    AuthenticationProcessingDetails: string,
+    // Lists the protocol type or grant type used in the authentication. The possible values are: none, oAuth2, ropc, wsFederation, saml20, deviceCode, unknownFutureValue. For authentications that use protocols other than the possible values listed, the protocol type is listed as none.
+    AuthenticationProtocol: string,
+    // Type of authentication required for the sign-in. If set to multiFactorAuthentication, an MFA step was required. If set to singleFactorAuthentication, no MFA was required.
+    AuthenticationRequirement: string,
+    // Set of CA policies that apply to this sign-in, each as CA: policy name, and/or MFA: Per-user.
+    AuthenticationRequirementPolicies: string,
+    // Autonomous System Number for the network.
+    AutonomousSystemNumber: string,
+    // The record size in bytes
+    _BilledSize: real,
+    // Category of the sign-in event.
+    Category: string,
+    // Details outlining app auth used (Legacy vs non Legacy) Eg: Modern Browser, Native App, Exchange Activty Sync and Older Clients.
+    ClientAppUsed: string,
+    // The type of client credential used. Examples include client assertion, client secret, etc.
+    ClientCredentialType: string,
+    // Details of the conditional access policies being applied for the sign-in.
+    ConditionalAccessPolicies: string,
+    // Status of all the conditionalAccess policies related to the sign-in.
+    ConditionalAccessStatus: string,
+    // ID to provide sign-in trail.
+    CorrelationId: string,
+    // Datetime of the sign-in activity.
+    CreatedDateTime: datetime,
+    // Describes the type of cross-tenant access used by the actor to access the resource. Possible values are: none, b2bCollaboration, b2bDirectConnect, microsoftSupport, serviceProvider, unknownFutureValue. If the sign in did not cross tenant boundaries, the value is none.
+    CrossTenantAccessType: string,
+    // Details of the device used for the sign-in.
+    DeviceDetail: string,
+    // The duration of the operation in milliseconds.
+    DurationMs: long,
+    // Federated Credential Id.
+    FederatedCredentialId: string,
+    // Global secure IP address that user signed in from.
+    GlobalSecureAccessIpAddress: string,
+    // The home tenant ID for cross-tenant scenarios.
+    HomeTenantId: string,
+    // The tenant name of the external tenant who homes the entitity taking action in the customer's tenant.
+    HomeTenantName: string,
+    // Unique ID representing the sign-in activity.
+    Id: string,
+    // The identity from the token that was presented when you made the request. It can be a user account, system account, or service principal.
+    Identity: string,
+    // The type of token utilized to signIn (examples: primary refresh token, saml assertion).
+    IncomingTokenType: string,
+    // IP address of the client used to sign in.
+    IPAddress: string,
+    // Specifies whether ingesting the data is billable. When _IsBillable is `false` ingestion isn't billed to your Azure account
+    _IsBillable: string,
+    // Indicates if a sign-in is interactive or not.
+    IsInteractive: bool,
+    // Indicates if a sign-in is considered risky or not.
+    IsRisky: bool,
+    // Indicates if a signIn is under a tenant restrictions policy or not.
+    IsTenantRestricted: bool,
+    // Displays whether or not a user came through Global Secure Access service or not.
+    IsThroughGlobalSecureAccess: bool,
+    // The severity level of the event.
+    Level: string,
+    // The region of the resource emitting the event.
+    Location: string,
+    // Details of the sign-in location.
+    LocationDetails: string,
+    // Details of the Multi-factor authentication.
+    MfaDetail: string,
+    // Provides the details associated with authentication processor.
+    NetworkLocationDetails: string,
+    // For sign-ins, this value is always Sign-in activity.
+    OperationName: string,
+    // The REST API version that's requested by the client.
+    OperationVersion: string,
+    // The request id of the first request in the authentication sequence.
+    OriginalRequestId: string,
+    // Transfer method used to initiate a session throughout all subsequent requests.
+    OriginalTransferMethod: string,
+    // Request processing time in milliseconds in AD STS.
+    ProcessingTimeInMs: string,
+    // Name of the resource that the user signed into.
+    ResourceDisplayName: string,
+    // Resource group for the logs.
+    ResourceGroup: string,
+    // ID of the resource that the user signed into.
+    ResourceIdentity: string,
+    // The tenant identifier of the owner of the resource referenced in the sign in.
+    ResourceOwnerTenantId: string,
+    // Service Principal Id of the resource.
+    ResourceServicePrincipalId: string,
+    // The resource tenant ID for cross-tenant scenarios.
+    ResourceTenantId: string,
+    // Provides the error description for the sign-in operation.
+    ResultDescription: string,
+    // Contains the error code, if any, for the sign-in operation.
+    ResultSignature: string,
+    // The result of the sign-in operation can be Success or Failure.
+    ResultType: string,
+    // Risky user state details.
+    RiskDetail: string,
+    // The list of risk event types associated with the sign-in.
+    RiskEventTypes: string,
+    // The list of risk event types associated with the sign-in. These are strings.
+    RiskEventTypes_V2: string,
+    // Aggregated risk level.
+    RiskLevelAggregated: string,
+    // Risk level during sign-in.
+    RiskLevelDuringSignIn: string,
+    // Risky user state.
+    RiskState: string,
+    // ID of the service principal who initiated the sign-in.
+    ServicePrincipalId: string,
+    // Id of the session that was generated during the signIn.
+    SessionId: string,
+    // Policies and settings that applied to the sign-in that enforced or revoked a session lifetime.
+    SessionLifetimePolicies: string,
+    // The types that are associated with the sign-in. Examples include 'interactive', 'refreshToken', 'managedIdentity', 'continuousAccessEvaluation' and many more.
+    SignInEventTypes: string,
+    // The type of sign in identifier. Possible values are: userPrincipalName, phoneNumber, proxyAddress, qrCode, onPremisesUserPrincipalName, unknownFutureValue.
+    SignInIdentifierType: string,
+    // The type of agent the event was collected by. For example, `OpsManager` for Windows agent, either direct connect or Operations Manager, `Linux` for all Linux agents, or `Azure` for Azure Diagnostics
+    SourceSystem: string,
+    // Details of the sign-in status.
+    Status: string,
+    // The Log Analytics workspace ID
+    TenantId: string,
+    // The date and time of the event in UTC.
+    TimeGenerated: datetime,
+    // Name of the identity provider (e.g. sts.microsoft.com ).
+    TokenIssuerName: string,
+    // Type of identityProvider (Azure AD, AD Federation Services).
+    TokenIssuerType: string,
+    // Token protection creates a cryptographically secure tie between the token and the device it's issued to. This field indicates whether the signin token was bound to the device or not.
+    TokenProtectionStatusDetails: string,
+    // The name of the table
+    Type: string,
+    // Unique token identifier for the request.
+    UniqueTokenIdentifier: string,
+    // User Agent for the sign-in.
+    UserAgent: string,
+    // Display name of the user that initiated the sign-in.
+    UserDisplayName: string,
+    // ID of the user that initiated the sign-in.
+    UserId: string,
+    // User principal name of the user that initiated the sign-in.
+    UserPrincipalName: string,
+    // Identifies whether the user is a member or guest in the tenant. Possible values are: member, guest, unknownFutureValue.
+    UserType: string
+)

@@ -1,0 +1,41 @@
+{
+  "name": "hash_xxhash64()",
+  "category": "scalar_function",
+  "description": "Returns an xxhash64 value for the input value.",
+  "syntax": {
+    "pattern": "hash_xxhash64(`*source*` [`,` *mod*]`)",
+    "input_type": "varies",
+    "output_type": "long"
+  },
+  "parameters": [
+    {
+      "name": "source",
+      "type": "scalar",
+      "required": true,
+      "description": "The value to be hashed."
+    },
+    {
+      "name": "mod",
+      "type": "int",
+      "required": false,
+      "description": "A modulo value to be applied to the hash result, so that the output value is between `0` and `mod - 1`. This parameter is useful for limiting the range of possible output values or for compressing the output of the hash function into a smaller range."
+    }
+  ],
+  "related_entities": [],
+  "common_patterns": [
+    "The function can be used with various data types including strings and datetime values.",
+    "When the mod parameter is provided, the hash result is taken modulo the specified value to constrain the output range."
+  ],
+  "examples": [
+    {
+      "code": "print result=hash_xxhash64(\"World\")"
+    },
+    {
+      "code": "print result=hash_xxhash64(\"World\", 100)"
+    },
+    {
+      "code": "print result=hash_xxhash64(datetime(\"2015-01-01\"))"
+    }
+  ],
+  "source_file": "hash-xxhash64-function.md"
+}

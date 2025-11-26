@@ -1,0 +1,28 @@
+{
+  "name": "stdevp()",
+  "category": "aggregation_function",
+  "description": "Calculates the standard deviation of *expr* across the group, considering the group as a population for a large dataset that is representative of the population.",
+  "syntax": {
+    "pattern": "stdevp(`expr`)",
+    "input_type": "table",
+    "output_type": "real"
+  },
+  "parameters": [
+    {
+      "name": "expr",
+      "type": "string",
+      "required": true,
+      "description": "The expression used for the standards deviation aggregation calculation."
+    }
+  ],
+  "related_entities": [
+    "stdev() (aggregation function)"
+  ],
+  "common_patterns": [],
+  "examples": [
+    {
+      "code": "range x from 1 to 5 step 1\n| summarize make_list(x), stdevp(x)"
+    }
+  ],
+  "source_file": "stdevp-aggregation-function.md"
+}

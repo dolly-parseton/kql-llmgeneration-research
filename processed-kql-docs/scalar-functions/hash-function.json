@@ -1,0 +1,50 @@
+{
+  "name": "hash()",
+  "category": "scalar_function",
+  "description": "Returns a hash value for the input value. The function calculates hashes using the xxhash64 algorithm.",
+  "syntax": {
+    "pattern": "hash(`source` [, `mod`])",
+    "input_type": "varies",
+    "output_type": "long"
+  },
+  "parameters": [
+    {
+      "name": "source",
+      "type": "scalar",
+      "required": true,
+      "description": "The value to be hashed."
+    },
+    {
+      "name": "mod",
+      "type": "int",
+      "required": false,
+      "description": "A modulo value to be applied to the hash result, so that the output value is between `0` and `mod - 1`. This parameter is useful for limiting the range of possible output values or for compressing the output of the hash function into a smaller range."
+    }
+  ],
+  "related_entities": [
+    "hash_sha256()",
+    "hash_sha1()",
+    "hash_md5()",
+    "bitwise operator"
+  ],
+  "common_patterns": [
+    "Use hash() for data distribution analysis",
+    "Use hash() with mod parameter to limit output range",
+    "Use hash() for sampling data when values are uniformly distributed"
+  ],
+  "examples": [
+    {
+      "code": "print result=hash(\"World\")"
+    },
+    {
+      "code": "print result=hash(\"World\", 100)"
+    },
+    {
+      "code": "print result=hash(datetime(\"2015-01-01\"))"
+    },
+    {
+      "code": "StormEvents \n| where hash(StartTime, 10) == 0\n| summarize StormCount = count(), TypeOfStorms = dcount(EventType) by State \n| top 5 by StormCount desc"
+    }
+  ],
+  "source_file": "hash-function.md"
+}

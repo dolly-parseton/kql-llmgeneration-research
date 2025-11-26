@@ -1,0 +1,37 @@
+{
+  "name": "now()",
+  "category": "scalar_function",
+  "description": "Returns the current UTC time, optionally offset by a given timespan. The current UTC time will stay the same across all uses of `now()` in a single query statement, even if there's technically a small time difference between when each `now()` runs.",
+  "syntax": {
+    "pattern": "now([ offset ])",
+    "input_type": "varies",
+    "output_type": "datetime"
+  },
+  "parameters": [
+    {
+      "name": "offset",
+      "type": "timespan",
+      "required": false,
+      "description": "A timespan to add to the current UTC clock time. The default value is 0."
+    }
+  ],
+  "related_entities": [
+    "ago-function"
+  ],
+  "common_patterns": [],
+  "examples": [
+    {
+      "code": "print now()"
+    },
+    {
+      "code": "print now(-2d)"
+    },
+    {
+      "code": "StormEvents\n| extend Elapsed=now() - StartTime\n| take 10"
+    },
+    {
+      "code": "let T = datatable(label: string, timespanValue: timespan) [\n    \"minute\", 60s, \n    \"hour\", 1h, \n    \"day\", 1d, \n    \"year\", 365d\n];\nT \n| extend timeAgo = now() - timespanValue"
+    }
+  ],
+  "source_file": "now-function.md"
+}

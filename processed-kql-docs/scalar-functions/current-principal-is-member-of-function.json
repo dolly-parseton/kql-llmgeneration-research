@@ -1,0 +1,32 @@
+{
+  "name": "current_principal_is_member_of()",
+  "category": "scalar_function",
+  "description": "Checks group membership or principal identity of the current principal running the query.",
+  "syntax": {
+    "pattern": "current_principal_is_member_of(`*group*`)",
+    "input_type": "varies",
+    "output_type": "bool"
+  },
+  "parameters": [
+    {
+      "name": "group",
+      "type": "dynamic",
+      "required": true,
+      "description": "An array of string literals in which each literal represents a Microsoft Entra principal. See examples for Microsoft Entra principals."
+    }
+  ],
+  "related_entities": [],
+  "common_patterns": [
+    "The function only works with string literals to avoid throttling from Microsoft Entra ID",
+    "Uses cached group membership behavior"
+  ],
+  "examples": [
+    {
+      "code": "print result=current_principal_is_member_of(\n    'aaduser=user1@fabrikam.com', \n    'aadgroup=group1@fabrikam.com',\n    'aadapp=66ad1332-3a94-4a69-9fa2-17732f093664;72f988bf-86f1-41af-91ab-2d7cd011db47'\n    )"
+    },
+    {
+      "code": "print result=current_principal_is_member_of(\n    dynamic([\n    'aaduser=user1@fabrikam.com', \n    'aadgroup=group1@fabrikam.com',\n    'aadapp=66ad1332-3a94-4a69-9fa2-17732f093664;72f988bf-86f1-41af-91ab-2d7cd011db47'\n    ]))"
+    }
+  ],
+  "source_file": "current-principal-is-member-of-function.md"
+}

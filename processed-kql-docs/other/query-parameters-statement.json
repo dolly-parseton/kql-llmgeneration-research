@@ -1,0 +1,44 @@
+{
+  "name": "Query parameters declaration statement",
+  "category": "other",
+  "description": "The query parameters declaration statement allows you to parameterize queries and protect against injection attacks by declaring name-value pairs that can be referenced in queries. It provides a mechanism to safely incorporate user-provided input into queries.",
+  "syntax": {
+    "pattern": "declare query_parameters ( *Name1* : *Type1* [ = *DefaultValue1* ] [, ...] );",
+    "input_type": "varies",
+    "output_type": "varies"
+  },
+  "parameters": [
+    {
+      "name": "Name1",
+      "type": "string",
+      "required": true,
+      "description": "The name of a query parameter used in the query."
+    },
+    {
+      "name": "Type1",
+      "type": "string",
+      "required": true,
+      "description": "The corresponding type, such as string or datetime. The values provided by the user are encoded as strings. The appropriate parse method is applied to the query parameter to get a strongly typed value."
+    },
+    {
+      "name": "DefaultValue1",
+      "type": "string",
+      "required": false,
+      "description": "A default value for the parameter. This value must be a literal of the appropriate scalar type."
+    }
+  ],
+  "related_entities": [
+    "user defined functions"
+  ],
+  "common_patterns": [
+    "Query parameters are provided as string values by client applications",
+    "Values are parsed according to the type specified in the query parameters declaration statement",
+    "Query parameters cannot have default values when they are of type dynamic"
+  ],
+  "examples": [
+    {
+      "code": "declare query_parameters(maxInjured:long = 90);\nStormEvents \n| where InjuriesDirect + InjuriesIndirect > maxInjured\n| project EpisodeId, EventType, totalInjuries = InjuriesDirect + InjuriesIndirect"
+    }
+  ],
+  "source_file": "query-parameters-statement.md"
+}

@@ -1,0 +1,34 @@
+{
+  "name": "varianceif",
+  "category": "aggregation_function",
+  "description": "Calculates the variance of expr in records for which predicate evaluates to true.",
+  "syntax": {
+    "pattern": "varianceif(`expr`, predicate)`",
+    "input_type": "table",
+    "output_type": "real"
+  },
+  "parameters": [
+    {
+      "name": "expr",
+      "type": "string",
+      "required": true,
+      "description": "The expression to use for the variance calculation."
+    },
+    {
+      "name": "predicate",
+      "type": "string",
+      "required": true,
+      "description": "If predicate evaluates to true, the expr calculated value will be added to the variance."
+    }
+  ],
+  "related_entities": [
+    "variance"
+  ],
+  "common_patterns": [],
+  "examples": [
+    {
+      "code": "range x from 1 to 100 step 1\n| summarize varianceif(x, x%2 == 0)"
+    }
+  ],
+  "source_file": "varianceif-aggregation-function.md"
+}

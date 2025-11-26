@@ -1,0 +1,44 @@
+{
+  "name": "has operator",
+  "category": "tabular_operator",
+  "description": "Filters a record set for data with a case-insensitive string. `has` searches for indexed terms, where an indexed term is three or more characters. If your term is fewer than three characters, the query scans the values in the column, which is slower than looking up the term in the term index.",
+  "syntax": {
+    "pattern": "{T} | where {Column} has ({Expression})",
+    "input_type": "table",
+    "output_type": "table"
+  },
+  "parameters": [
+    {
+      "name": "T",
+      "type": "string",
+      "required": true,
+      "description": "The tabular input whose records are to be filtered."
+    },
+    {
+      "name": "Column",
+      "type": "string",
+      "required": true,
+      "description": "The column used to filter the records."
+    },
+    {
+      "name": "Expression",
+      "type": "scalar or tabular",
+      "required": true,
+      "description": "An expression for which to search. If the value is a tabular expression and has multiple columns, the first column is used."
+    }
+  ],
+  "related_entities": [
+    "has_cs operator"
+  ],
+  "common_patterns": [
+    "case-insensitive string search",
+    "indexed term search (3+ characters)",
+    "slower scan for terms < 3 characters"
+  ],
+  "examples": [
+    {
+      "code": "StormEvents\n| summarize event_count=count() by State\n| where State has \"New\"\n| where event_count > 10\n| project State, event_count"
+    }
+  ],
+  "source_file": "has-operator.md"
+}

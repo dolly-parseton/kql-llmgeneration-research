@@ -1,0 +1,26 @@
+source: ./sources/kql_queries/Sentinel-Queries/README.md
+type: KQL_QUERY
+query: |-
+  SigninLogs
+  | where TimeGenerated > ago(14d)
+  | where UserPrincipalName !contains "reprise_99"
+metadata:
+  starting_line: 252
+  num_lines: 3
+validation:
+  is_valid: true
+  diagnostics: []
+  syntax_nodes_count: 27
+  has_syntax_errors: false
+  has_semantic_errors: false
+  with_semantics: true
+  tables:
+  - SigninLogs
+  columns:
+  - table: SigninLogs
+    name: TimeGenerated
+  - table: SigninLogs
+    name: UserPrincipalName
+  functions:
+  - ago
+  timestamp_references: []

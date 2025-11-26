@@ -1,0 +1,50 @@
+// Schema for AZMSCustomerManagedKeyUserLogs
+//
+// Description:
+//   Captures operations related to customer-managed key.
+//
+// Table Attributes:
+//   resource_types: microsoft.eventhub/namespaces
+//   categories: Azure Resources, Audit
+//   solutions: LogManagement
+//   basic_log: true
+//   ingestion_time_transformation: true
+//   sample_queries: -
+//
+// Generated from Microsoft Learn documentation
+// Generated at: 2025-11-24T13:31:40.574734Z
+
+.create-merge table AZMSCustomerManagedKeyUserLogs (
+    // The record size in bytes
+    _BilledSize: real,
+    // Type of category for a message. It's one of the following values: error and info. For example, if the key from your key vault is being disabled, then it would be an information category or if a key can't be unwrapped, it could fall under error.
+    Category: string,
+    // Specifies whether ingesting the data is billable. When _IsBillable is `false` ingestion isn't billed to your Azure account
+    _IsBillable: string,
+    // The name of the key-vault key that's used to encrypt the Event Hubs namespace.
+    Key: string,
+    // The name of the key vault resource.
+    KeyVault: string,
+    // The message, which provides detailes about an error or informational message.
+    Message: string,
+    // The operation that's performed on the key in your key vault. For example, disable/enable the key, wrap, or unwrap.
+    Operation: string,
+    // Event provider name. Possible values: eventhub, relay, and servicebus.
+    Provider: string,
+    // A unique identifier for the resource that the record is associated with
+    _ResourceId: string,
+    // The type of agent the event was collected by. For example, `OpsManager` for Windows agent, either direct connect or Operations Manager, `Linux` for all Linux agents, or `Azure` for Azure Diagnostics
+    SourceSystem: string,
+    // The code that's associated with the operation. Example: Error code, 404 means that key wasn't found.
+    StatusCode: string,
+    // A unique identifier for the subscription that the record is associated with
+    _SubscriptionId: string,
+    // The Log Analytics workspace ID
+    TenantId: string,
+    // The event start time(UTC).
+    TimeGenerated: datetime,
+    // The name of the table
+    Type: string,
+    // The version of the key-vault key.
+    Version: string
+)

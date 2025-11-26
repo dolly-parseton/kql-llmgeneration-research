@@ -1,0 +1,32 @@
+{
+  "name": "binary_or()",
+  "category": "scalar_function",
+  "description": "Performs a bitwise OR operation on two values.",
+  "syntax": {
+    "pattern": "binary_or(`value1`, value2)`",
+    "input_type": "long",
+    "output_type": "long"
+  },
+  "parameters": [
+    {
+      "name": "value1",
+      "type": "long",
+      "required": true,
+      "description": "The left-hand value of the bitwise OR operation."
+    },
+    {
+      "name": "value2",
+      "type": "long",
+      "required": true,
+      "description": "The right-hand value of the bitwise OR operation."
+    }
+  ],
+  "related_entities": [],
+  "common_patterns": [],
+  "examples": [
+    {
+      "code": "print result = binary_or(5, 3)"
+    }
+  ],
+  "source_file": "binary-or-function.md"
+}

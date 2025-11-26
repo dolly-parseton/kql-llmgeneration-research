@@ -1,0 +1,52 @@
+// Schema for SentinelHealth
+//
+// Description:
+//   Health logs for operations performed by Microsoft Sentinel resources such as Data Connectors, Analytic Rules and more. These logs can be used to monitor the health of your Microsoft Sentinel resources.
+//
+// Table Attributes:
+//   resource_types: -
+//   categories: Security
+//   solutions: SecurityInsights
+//   basic_log: false
+//   ingestion_time_transformation: true
+//   sample_queries: -
+//
+// Generated from Microsoft Learn documentation
+// Generated at: 2025-11-24T13:31:40.679479Z
+
+.create-merge table SentinelHealth (
+    // The record size in bytes
+    _BilledSize: real,
+    // The operation description.
+    Description: string,
+    // Additional information based on the resource type.
+    ExtendedProperties: dynamic,
+    // Specifies whether ingesting the data is billable. When _IsBillable is `false` ingestion isn't billed to your Azure account
+    _IsBillable: string,
+    // The name of the operation that triggered the event.
+    OperationName: string,
+    // The operation reason.
+    Reason: string,
+    // A unique record identifier.
+    RecordId: string,
+    // The Sentinel resource ID.
+    SentinelResourceId: string,
+    // The resource kind, for example: connector kind (such as Office365, AmazonWebServicesCloudTrail), alert rule kind (scheduld).
+    SentinelResourceKind: string,
+    // The Sentinel resource name.
+    SentinelResourceName: string,
+    // The resource type, for example: DataConnector, AlertRule, etc.
+    SentinelResourceType: string,
+    // The type of agent the event was collected by. For example, `OpsManager` for Windows agent, either direct connect or Operations Manager, `Linux` for all Linux agents, or `Azure` for Azure Diagnostics
+    SourceSystem: string,
+    // Status of the operation, for example: Success, Failure, Warning, Informational, Partial Success.
+    Status: string,
+    // The Log Analytics workspace ID
+    TenantId: string,
+    // The timestamp (UTC) of when the event was generated.
+    TimeGenerated: datetime,
+    // The name of the table
+    Type: string,
+    // The workspace ID.
+    WorkspaceId: string
+)

@@ -1,0 +1,22 @@
+{
+  "name": "tan()",
+  "category": "scalar_function",
+  "description": "Returns the tangent value of the specified number.",
+  "syntax": {
+    "pattern": "tan(`x`)",
+    "input_type": "real",
+    "output_type": "real"
+  },
+  "parameters": [
+    {
+      "name": "x",
+      "type": "real",
+      "required": true,
+      "description": "The number for which to calculate the tangent."
+    }
+  ],
+  "related_entities": [],
+  "common_patterns": [],
+  "examples": [],
+  "source_file": "tan-function.md"
+}

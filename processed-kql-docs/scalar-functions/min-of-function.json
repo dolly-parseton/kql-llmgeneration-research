@@ -1,0 +1,45 @@
+{
+  "name": "min_of()",
+  "category": "scalar_function",
+  "description": "Returns the minimum value of several evaluated scalar expressions.",
+  "syntax": {
+    "pattern": "min_of (arg, arg_2, [ arg_3, ... ])",
+    "input_type": "varies",
+    "output_type": "varies"
+  },
+  "parameters": [
+    {
+      "name": "arg",
+      "type": "scalar",
+      "required": true,
+      "description": "A comma separated list of 2-64 scalar expressions to compare. The function returns the minimum value among these expressions."
+    },
+    {
+      "name": "arg_2",
+      "type": "scalar",
+      "required": true,
+      "description": "A comma separated list of 2-64 scalar expressions to compare. The function returns the minimum value among these expressions."
+    },
+    {
+      "name": "arg_3",
+      "type": "scalar",
+      "required": false,
+      "description": "A comma separated list of 2-64 scalar expressions to compare. The function returns the minimum value among these expressions."
+    }
+  ],
+  "related_entities": [],
+  "common_patterns": [
+    "All arguments must be of the same type",
+    "Maximum of 64 arguments is supported",
+    "Non-null values take precedence to null values"
+  ],
+  "examples": [
+    {
+      "code": "print result=min_of(10, 1, -3, 17) "
+    },
+    {
+      "code": "datatable (A: int, B: int)\n[\n    5, 2,\n    10, 1,\n    int(null), 3,\n    1, int(null),\n    int(null), int(null)\n]\n| project min_of(A, B)"
+    }
+  ],
+  "source_file": "min-of-function.md"
+}

@@ -1,0 +1,32 @@
+{
+  "name": "set_intersect()",
+  "category": "scalar_function",
+  "description": "Returns a dynamic array of the set of all distinct values that are in all arrays - (arr1 ∩ arr2 ∩ ...).",
+  "syntax": {
+    "pattern": "set_intersect(`set1`, set2 [, set3, ...])",
+    "input_type": "varies",
+    "output_type": "dynamic"
+  },
+  "parameters": [
+    {
+      "name": "set1...setN",
+      "type": "dynamic",
+      "required": true,
+      "description": "Arrays used to create an intersect set. A minimum of 2 arrays are required. See pack_array."
+    }
+  ],
+  "related_entities": [
+    "set_union()",
+    "set_difference()"
+  ],
+  "common_patterns": [],
+  "examples": [
+    {
+      "code": "range x from 1 to 3 step 1\n| extend y = x * 2\n| extend z = y * 2\n| extend w = z * 2\n| extend a1 = pack_array(x,y,x,z), a2 = pack_array(x, y), a3 = pack_array(w,x)\n| project set_intersect(a1, a2, a3)"
+    },
+    {
+      "code": "print arr = set_intersect(dynamic([1, 2, 3]), dynamic([4,5]))"
+    }
+  ],
+  "source_file": "set-intersect-function.md"
+}

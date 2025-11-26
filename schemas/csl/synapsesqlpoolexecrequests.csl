@@ -1,0 +1,84 @@
+// Schema for SynapseSqlPoolExecRequests
+//
+// Description:
+//   Information about SQL requests or queries in an Azure Synapse dedicated SQL pool.
+//
+// Table Attributes:
+//   resource_types: microsoft.synapse/workspaces
+//   categories: Azure Resources
+//   solutions: LogManagement
+//   basic_log: true
+//   ingestion_time_transformation: true
+//   sample_queries: -
+//
+// Generated from Microsoft Learn documentation
+// Generated at: 2025-11-24T13:31:40.688744Z
+
+.create-merge table SynapseSqlPoolExecRequests (
+    // The record size in bytes
+    _BilledSize: real,
+    // The category of the log.
+    Category: string,
+    // The classifier name of the execution requests.
+    ClassifierName: string,
+    // The correlation set by client/user.
+    ClientCorrelationId: string,
+    // The SQL command of the execution requests.
+    Command: string,
+    // The databaseId of the execution requests.
+    DatabaseId: string,
+    // The end compile time (UTC) of the execution requests.
+    EndCompileTime: datetime,
+    // The end time (UTC) for the execution requests.
+    EndTime: datetime,
+    // The errorId of the execution requests.
+    ErrorId: string,
+    // The output explain of the execution requests.
+    ExplainOutput: string,
+    // The importance of the execution requests.
+    Importance: string,
+    // Specifies whether ingesting the data is billable. When _IsBillable is `false` ingestion isn't billed to your Azure account
+    _IsBillable: string,
+    // The label of the execution requests.
+    Label: string,
+    // The logical server name of the SQL DW.
+    LogicalServerName: string,
+    // The operation associated with log record.
+    OperationName: string,
+    // The requestId of the execution requests.
+    RequestId: string,
+    // The resource allocation percent of the execution requests.
+    ResourceAllocationPercent: string,
+    // The resource class of the execution requests.
+    ResourceClass: string,
+    // The azure resourceGroup of the SQL DW.
+    ResourceGroup: string,
+    // A unique identifier for the resource that the record is associated with
+    _ResourceId: string,
+    // The result cache hit of the execution requests.
+    ResultCacheHit: string,
+    // The rootQueryId of the execution requests.
+    RootQueryId: string,
+    // The scope depth of the execution requests.
+    ScopeDepth: int,
+    // The Session ID of the SQL pool instance.
+    SessionId: string,
+    // The type of agent the event was collected by. For example, `OpsManager` for Windows agent, either direct connect or Operations Manager, `Linux` for all Linux agents, or `Azure` for Azure Diagnostics
+    SourceSystem: string,
+    // The startTime (UTC) of the execution requests.
+    StartTime: datetime,
+    // The statement type of the execution requests.
+    StatementType: string,
+    // The status of the execution requests.
+    Status: string,
+    // The submitTime (UTC) of the execution requests.
+    SubmitTime: datetime,
+    // A unique identifier for the subscription that the record is associated with
+    _SubscriptionId: string,
+    // The Log Analytics workspace ID
+    TenantId: string,
+    // The timestamp (UTC) of when the log was generated.
+    TimeGenerated: datetime,
+    // The name of the table
+    Type: string
+)

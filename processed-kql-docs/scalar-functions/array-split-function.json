@@ -1,0 +1,35 @@
+{
+  "name": "array_split()",
+  "category": "scalar_function",
+  "description": "Splits an array to multiple arrays according to the split indices and packs the generated array in a dynamic array.",
+  "syntax": {
+    "pattern": "array_split(array, index)",
+    "input_type": "dynamic",
+    "output_type": "dynamic"
+  },
+  "parameters": [
+    {
+      "name": "array",
+      "type": "dynamic",
+      "required": true,
+      "description": "The array to split."
+    },
+    {
+      "name": "index",
+      "type": "int or dynamic",
+      "required": true,
+      "description": "An integer or dynamic array of integers used to indicate the location at which to split the array. The start index of arrays is zero. Negative values are converted to array_length + value."
+    }
+  ],
+  "related_entities": [],
+  "common_patterns": [],
+  "examples": [
+    {
+      "code": "print arr=dynamic([1,2,3,4,5]) \n| extend arr_split=array_split(arr, 2)"
+    },
+    {
+      "code": "print arr=dynamic([1,2,3,4,5]) \n| extend arr_split=array_split(arr, dynamic([1,3]))"
+    }
+  ],
+  "source_file": "array-split-function.md"
+}

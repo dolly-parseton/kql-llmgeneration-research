@@ -1,0 +1,67 @@
+{
+  "name": "project-reorder operator",
+  "category": "tabular_operator",
+  "description": "Reorders columns in the output table.",
+  "syntax": {
+    "pattern": "*T* | project-reorder *ColumnNameOrPattern* [`asc` | `desc` | `granny-asc` | `granny-desc`] [`,` ...]",
+    "input_type": "table",
+    "output_type": "table"
+  },
+  "parameters": [
+    {
+      "name": "T",
+      "type": "string",
+      "required": true,
+      "description": "The input tabular data."
+    },
+    {
+      "name": "ColumnNameOrPattern",
+      "type": "string",
+      "required": true,
+      "description": "The name of the column or column wildcard pattern by which to order the columns."
+    },
+    {
+      "name": "asc",
+      "type": "string",
+      "required": false,
+      "description": "Indicates how to order the columns when a wildcard pattern is used. Orders columns by column name in ascending manner."
+    },
+    {
+      "name": "desc",
+      "type": "string",
+      "required": false,
+      "description": "Indicates how to order the columns when a wildcard pattern is used. Orders columns by column name in descending manner."
+    },
+    {
+      "name": "granny-asc",
+      "type": "string",
+      "required": false,
+      "description": "Indicates how to order the columns when a wildcard pattern is used. Orders by ascending manner, while secondarily sorting by the next numeric value."
+    },
+    {
+      "name": "granny-desc",
+      "type": "string",
+      "required": false,
+      "description": "Indicates how to order the columns when a wildcard pattern is used. Orders by descending manner, while secondarily sorting by the next numeric value."
+    }
+  ],
+  "related_entities": [
+    "project-away",
+    "project-keep",
+    "project-rename"
+  ],
+  "common_patterns": [
+    "Reordering columns in a table by specifying column names or patterns",
+    "Using asc, desc, granny-asc, and granny-desc for sorting when using wildcard patterns",
+    "Columns not explicitly specified appear as the last columns of the output table"
+  ],
+  "examples": [
+    {
+      "code": "print a='a', b='b', c='c'\n|  project-reorder b"
+    },
+    {
+      "code": "print b = 'b', a2='a2', a3='a3', a1='a1'\n|  project-reorder a* asc"
+    }
+  ],
+  "source_file": "project-reorder-operator.md"
+}

@@ -1,0 +1,42 @@
+// Schema for SynapseScopePoolScopeJobsStateChange
+//
+// Description:
+//   SCOPE job state change event.
+//
+// Table Attributes:
+//   resource_types: microsoft.synapse/workspaces
+//   categories: Azure Resources
+//   solutions: LogManagement
+//   basic_log: false
+//   ingestion_time_transformation: true
+//   sample_queries: -
+//
+// Generated from Microsoft Learn documentation
+// Generated at: 2025-11-24T13:31:40.688348Z
+
+.create-merge table SynapseScopePoolScopeJobsStateChange (
+    // The record size in bytes
+    _BilledSize: real,
+    // A GUID used to group together a set of related events.
+    CorrelationId: string,
+    // A JSON blob that describes the identity of the user or application that performed the operation.
+    Identity: dynamic,
+    // Specifies whether ingesting the data is billable. When _IsBillable is `false` ingestion isn't billed to your Azure account
+    _IsBillable: string,
+    // The operation associated with log record.
+    OperationName: string,
+    // Extended properties related to this event.
+    Properties: dynamic,
+    // A unique identifier for the resource that the record is associated with
+    _ResourceId: string,
+    // The type of agent the event was collected by. For example, `OpsManager` for Windows agent, either direct connect or Operations Manager, `Linux` for all Linux agents, or `Azure` for Azure Diagnostics
+    SourceSystem: string,
+    // A unique identifier for the subscription that the record is associated with
+    _SubscriptionId: string,
+    // The Log Analytics workspace ID
+    TenantId: string,
+    // The timestamp (UTC) of when the log was generated.
+    TimeGenerated: datetime,
+    // The name of the table
+    Type: string
+)

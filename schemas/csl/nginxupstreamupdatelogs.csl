@@ -1,0 +1,48 @@
+// Schema for NginxUpstreamUpdateLogs
+//
+// Description:
+//   NGINX upstream update logs captured by NGINXaaS.
+//
+// Table Attributes:
+//   resource_types: nginx.nginxplus/nginxdeployments
+//   categories: Azure Resources
+//   solutions: LogManagement
+//   basic_log: true
+//   ingestion_time_transformation: true
+//   sample_queries: true
+//
+// Generated from Microsoft Learn documentation
+// Generated at: 2025-11-24T13:31:40.661578Z
+
+.create-merge table NginxUpstreamUpdateLogs (
+    // The record size in bytes
+    _BilledSize: real,
+    // Upstream's NGINX context: http or stream.
+    Context: string,
+    // Error message.
+    Error: string,
+    // Specifies whether ingesting the data is billable. When _IsBillable is `false` ingestion isn't billed to your Azure account
+    _IsBillable: string,
+    // The log level of the log record.
+    Level: string,
+    // The location (region) the NGINX instance was accessed in.
+    Location: string,
+    // The message of the log record.
+    Message: string,
+    // A unique identifier for the resource that the record is associated with
+    _ResourceId: string,
+    // The type of agent the event was collected by. For example, `OpsManager` for Windows agent, either direct connect or Operations Manager, `Linux` for all Linux agents, or `Azure` for Azure Diagnostics
+    SourceSystem: string,
+    // A unique identifier for the subscription that the record is associated with
+    _SubscriptionId: string,
+    // The tag of log records from syslog.
+    Tag: string,
+    // The Log Analytics workspace ID
+    TenantId: string,
+    // Timestamp (UTC) when the log record was generated.
+    TimeGenerated: datetime,
+    // The name of the table
+    Type: string,
+    // Name of the upstream as shown in the config.
+    UpstreamName: string
+)

@@ -1,0 +1,32 @@
+{
+  "name": "geo_info_from_ip_address()",
+  "category": "scalar_function",
+  "description": "Retrieves geolocation information about IPv4 or IPv6 addresses.",
+  "syntax": {
+    "pattern": "geo_info_from_ip_address(`Ip`)",
+    "input_type": "string",
+    "output_type": "dynamic"
+  },
+  "parameters": [
+    {
+      "name": "IpAddress",
+      "type": "string",
+      "required": true,
+      "description": "IPv4 or IPv6 address to retrieve geolocation information about."
+    }
+  ],
+  "related_entities": [],
+  "common_patterns": [
+    "The function returns a dynamic object containing geolocation information such as country, state, city, latitude, and longitude.",
+    "The function uses free GeoLite2-City data from MaxMind for IP geolocation."
+  ],
+  "examples": [
+    {
+      "code": "print ip_location=geo_info_from_ip_address('20.53.203.50')"
+    },
+    {
+      "code": "print ip_location=geo_info_from_ip_address('2a03:2880:f12c:83:face:b00c::25de')"
+    }
+  ],
+  "source_file": "geo-info-from-ip-address-function.md"
+}

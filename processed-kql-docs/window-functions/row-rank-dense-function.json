@@ -1,0 +1,39 @@
+{
+  "name": "row_rank_dense()",
+  "category": "window_function",
+  "description": "Returns the current row's dense rank in a serialized row set. The row rank starts by default at 1 for the first row, and is incremented by 1 whenever the provided Term is different than the previous row's Term.",
+  "syntax": {
+    "pattern": "row_rank_dense ( *Term* )",
+    "input_type": "varies",
+    "output_type": "long"
+  },
+  "parameters": [
+    {
+      "name": "Term",
+      "type": "string",
+      "required": true,
+      "description": "An expression indicating the value to consider for the rank. The rank is increased whenever the Term changes."
+    },
+    {
+      "name": "restart",
+      "type": "bool",
+      "required": false,
+      "description": "Indicates when the numbering is to be restarted to the StartingIndex value. The default is false."
+    }
+  ],
+  "related_entities": [],
+  "common_patterns": [
+    "Used in window functions context",
+    "Ranks rows in serialized row sets",
+    "Dense ranking where ties receive the same rank"
+  ],
+  "examples": [
+    {
+      "code": "datatable (Airport:string, Airline:string, Departures:long)\n[\n  \"SEA\", \"LH\", 3,\n  \"SEA\", \"LY\", 100,\n  \"SEA\", \"UA\", 3,\n  \"SEA\", \"BA\", 2,\n  \"SEA\", \"EL\", 3\n]\n| sort by Departures asc\n| extend Rank=row_rank_dense(Departures)"
+    },
+    {
+      "code": "datatable (Airport:string, Airline:string, Departures:long)\n[\n  \"SEA\", \"LH\", 3,\n  \"SEA\", \"LY\", 100,\n  \"SEA\", \"UA\", 3,\n  \"SEA\", \"BA\", 2,\n  \"SEA\", \"EL\", 3,\n  \"AMS\", \"EL\", 1,\n  \"AMS\", \"BA\", 1\n]\n| sort by Airport desc, Departures asc\n| extend Rank=row_rank_dense(Departures, prev(Airport) != Airport)"
+    }
+  ],
+  "source_file": "row-rank-dense-function.md"
+}

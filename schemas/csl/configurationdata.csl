@@ -1,0 +1,88 @@
+// Schema for ConfigurationData
+//
+// Description:
+//   View the last reported state for in-guest configuration data such as Files Software Registry Keys Windows Services and Linux Daemons
+//
+// Table Attributes:
+//   resource_types: microsoft.compute/virtualmachines,
+//
+// Generated from Microsoft Learn documentation
+// Generated at: 2025-11-24T13:31:40.584860Z
+
+.create-merge table ConfigurationData (
+    // The Access-Control List specifies which users or system processes are granted access to objects
+    Acls: string,
+    // Instruction set architecture for the software being tracked
+    Architecture: string,
+    Attributes: string,
+    // The record size in bytes
+    _BilledSize: real,
+    Computer: string,
+    // Type of configuration item: Files Software WindowsServices Registry Daemons
+    ConfigDataType: string,
+    // Current software version
+    CurrentVersion: string,
+    // Created date of the file
+    DateCreated: datetime,
+    // Last modified date of the file
+    DateModified: datetime,
+    // Checksum of the reporting file
+    FileContentChecksum: string,
+    // File system path for the reporting file
+    FileSystemPath: string,
+    // Registry hive for the reporting registry key
+    Hive: string,
+    // Specifies whether ingesting the data is billable. When _IsBillable is `false` ingestion isn't billed to your Azure account
+    _IsBillable: string,
+    Location: string,
+    ManagementGroupName: string,
+    Name: string,
+    // Software publisher name
+    Publisher: string,
+    // Registy key name
+    RegistryKey: string,
+    // A unique identifier for the resource that the record is associated with
+    _ResourceId: string,
+    // Size of the file
+    Size: long,
+    // Description of the software
+    SoftwareDescription: string,
+    // Name of the software
+    SoftwareName: string,
+    // Type of the software: Application Package Update
+    SoftwareType: string,
+    SourceComputerId: string,
+    // The type of agent the event was collected by. For example, `OpsManager` for Windows agent, either direct connect or Operations Manager, `Linux` for all Linux agents, or `Azure` for Azure Diagnostics
+    SourceSystem: string,
+    // A unique identifier for the subscription that the record is associated with
+    _SubscriptionId: string,
+    // User account that is associated with the service executable explicitly to provide a security context for the service
+    SvcAccount: string,
+    // Service property that was changed
+    SvcController: string,
+    // Parent process for the daemon
+    SvcDescription: string,
+    // Human-frinedly name for the service
+    SvcDisplayName: string,
+    // Name of the service
+    SvcName: string,
+    // The file path to the executable for the service
+    SvcPath: string,
+    // Modes used by the daemon for system operation
+    SvcRunlevels: string,
+    // Startup behavior of the service
+    SvcStartupType: string,
+    // Current state of the service
+    SvcState: string,
+    // Date and time the record was created.
+    TimeGenerated: datetime,
+    // The name of the table
+    Type: string,
+    // Data contained in the value and registry key being tracked
+    ValueData: string,
+    // Name of the value for the registry key being tracked
+    ValueName: string,
+    // Type of the value for the registry key being tracked
+    ValueType: string,
+    VMUUID: string
+)

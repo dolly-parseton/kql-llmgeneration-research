@@ -1,0 +1,56 @@
+{
+  "name": "bag_pack()",
+  "category": "scalar_function",
+  "description": "Creates a dynamic property bag object from a list of keys and values.",
+  "syntax": {
+    "pattern": "bag_pack( key1 , value1 , key2 , value2 , ... )",
+    "input_type": "varies",
+    "output_type": "dynamic"
+  },
+  "parameters": [
+    {
+      "name": "key1",
+      "type": "string",
+      "required": true,
+      "description": "The key name."
+    },
+    {
+      "name": "value1",
+      "type": "varies",
+      "required": true,
+      "description": "The key value."
+    },
+    {
+      "name": "key2",
+      "type": "string",
+      "required": true,
+      "description": "The key name."
+    },
+    {
+      "name": "value2",
+      "type": "varies",
+      "required": true,
+      "description": "The key value."
+    }
+  ],
+  "related_entities": [
+    "pack-all function",
+    "bag-unpack plugin"
+  ],
+  "common_patterns": [
+    "Creates a dynamic property bag from alternating key-value pairs",
+    "Keys and values must be provided in pairs with even total length"
+  ],
+  "examples": [
+    {
+      "code": "print bag_pack(\"Level\", \"Information\", \"ProcessID\", 1234, \"Data\", bag_pack(\"url\", \"www.bing.com\"))"
+    },
+    {
+      "code": "datatable (\n    Source: int,\n    Destination: int,\n    Message: string\n) [\n    1234, 100, \"Hi\", \n    4567, 200, \"Hello\",\n    1212, 300, \"Hey\" \n]\n| extend MyBag=bag_pack(\"Dest\", Destination, \"Text\", Message)\n| project-away Source, Destination, Message\n| extend MyBag_Dest=MyBag.Dest, MyBag_Text=MyBag.Text"
+    },
+    {
+      "code": "let SmsMessages = datatable (\n    SourceNumber: string,\n    TargetNumber: string,\n    CharsCount: string\n) [\n    \"555-555-1234\", \"555-555-1212\", \"46\", \n    \"555-555-1234\", \"555-555-1213\", \"50\",\n    \"555-555-1212\", \"555-555-1234\", \"32\" \n];\nlet MmsMessages = datatable (\n    SourceNumber: string,\n    TargetNumber: string,\n    FileSize: string,\n    FileName: string\n) [\n    \"555-555-1212\", \"555-555-1213\", \"200\", \"Pic1\",\n    \"555-555-1234\", \"555-555-1212\", \"250\", \"Pic2\",\n    \"555-555-1234\", \"555-555-1213\", \"300\", \"Pic3\"\n];\nSmsMessages \n| join kind=inner MmsMessages on SourceNumber\n| extend Packed=bag_pack(\"CharsCount\", CharsCount, \"FileSize\", FileSize, \"FileName\", FileName) \n| where SourceNumber == \"555-555-1234\"\n| project SourceNumber, TargetNumber, Packed"
+    }
+  ],
+  "source_file": "pack-function.md"
+}

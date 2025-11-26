@@ -1,0 +1,35 @@
+{
+  "name": "parse_csv()",
+  "category": "scalar_function",
+  "description": "Splits a given string representing a single record of comma-separated values and returns a string array with these values.",
+  "syntax": {
+    "pattern": "parse_csv(`csv_text`)",
+    "input_type": "string",
+    "output_type": "array"
+  },
+  "parameters": [
+    {
+      "name": "csv_text",
+      "type": "string",
+      "required": true,
+      "description": "A single record of comma-separated values."
+    }
+  ],
+  "related_entities": [],
+  "common_patterns": [
+    "Embedded line feeds, commas, and quotes may be escaped using the double quotation mark ('\"').",
+    "This function doesn't support multiple records per row (only the first record is taken)."
+  ],
+  "examples": [
+    {
+      "code": "ConferenceSessions\n| where array_length(parse_csv(participants)) > 3\n| distinct *"
+    },
+    {
+      "code": "print result=parse_csv('aa,\"b,b,b\",cc,\"Escaping quotes: \"\"Title\"\"\",\"line1\\nline2\"')"
+    },
+    {
+      "code": "print result_multi_record=parse_csv('record1,a,b,c\\nrecord2,x,y,z')"
+    }
+  ],
+  "source_file": "parse-csv-function.md"
+}

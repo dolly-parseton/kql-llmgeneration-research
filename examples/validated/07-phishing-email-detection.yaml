@@ -1,0 +1,73 @@
+source: ./sources/kql_queries/KQL-threat-hunting-queries/02.ThreatDetection/recently-received-emails-with-phishing-related-subject-keywords.md
+type: KQL_QUERY
+query: |-
+  let CompromizedEmailAddress = ""; // Insert the email address of the compromised email address
+  let SuspiciousKeywords = externaldata(Keywords: string)[@"https://raw.githubusercontent.com/cyb3rmik3/Hunting-Lists/main/phishing-keywords.csv"] with (format="csv", ignoreFirstRecord=True);
+  let Timeframe = 2d; // Choose the best timeframe for your investigation
+  EmailEvents
+      | where RecipientEmailAddress == CompromizedEmailAddress
+      | where Timestamp > ago(Timeframe)
+      | where Subject has_any (SuspiciousKeywords)
+      | where DeliveryAction == "Delivered"
+      | project Timestamp, SenderMailFromAddress, SenderFromAddress, SenderDisplayName, SenderMailFromDomain, SenderFromDomain, SenderIPv4, AttachmentCount, UrlCount, LatestDeliveryAction
+      | sort by Timestamp desc
+metadata:
+  starting_line: 12
+  num_lines: 10
+validation:
+  is_valid: true
+  diagnostics:
+  - message: The name 'Timestamp' does not refer to any known column, table, variable or function.
+    severity: Error
+    start: 442
+    length: 9
+    code: KS142
+    canBeIgnored: true
+  - message: The name 'Timestamp' does not refer to any known column, table, variable or function.
+    severity: Error
+    start: 574
+    length: 9
+    code: KS142
+    canBeIgnored: true
+  syntax_nodes_count: 127
+  has_syntax_errors: false
+  has_semantic_errors: false
+  with_semantics: true
+  tables:
+  - EmailEvents
+  columns:
+  - table: EmailEvents
+    name: RecipientEmailAddress
+  - table: EmailEvents
+    name: Subject
+  - table: EmailEvents
+    name: DeliveryAction
+  - table: EmailEvents
+    name: SenderMailFromAddress
+  - table: EmailEvents
+    name: SenderFromAddress
+  - table: EmailEvents
+    name: SenderDisplayName
+  - table: EmailEvents
+    name: SenderMailFromDomain
+  - table: EmailEvents
+    name: SenderFromDomain
+  - table: EmailEvents
+    name: SenderIPv4
+  - table: EmailEvents
+    name: AttachmentCount
+  - table: EmailEvents
+    name: UrlCount
+  - table: EmailEvents
+    name: LatestDeliveryAction
+  functions:
+  - ago
+  timestamp_references:
+  - column: Timestamp
+    start: 442
+    length: 9
+    context: "Address\n    | where Timestamp > ago(Timeframe)"
+  - column: Timestamp
+    start: 574
+    length: 9
+    context: "ered\"\n    | project Timestamp, SenderMailFromAddr"

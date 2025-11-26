@@ -1,0 +1,26 @@
+{
+  "name": "sign()",
+  "category": "scalar_function",
+  "description": "Returns the sign of the numeric expression.",
+  "syntax": {
+    "pattern": "sign(`number`)",
+    "input_type": "real",
+    "output_type": "int"
+  },
+  "parameters": [
+    {
+      "name": "number",
+      "type": "real",
+      "required": true,
+      "description": "The number for which to return the sign."
+    }
+  ],
+  "related_entities": [],
+  "common_patterns": [],
+  "examples": [
+    {
+      "code": "print s1 = sign(-42), s2 = sign(0), s3 = sign(11.2)"
+    }
+  ],
+  "source_file": "sign-function.md"
+}

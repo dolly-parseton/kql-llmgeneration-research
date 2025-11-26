@@ -1,0 +1,38 @@
+{
+  "name": "geo_union_polygons_array()",
+  "category": "scalar_function",
+  "description": "Calculates the union of polygons or multipolygons on Earth.",
+  "syntax": {
+    "pattern": "geo_union_polygons_array(`*polygons*`)",
+    "input_type": "dynamic",
+    "output_type": "dynamic"
+  },
+  "parameters": [
+    {
+      "name": "polygons",
+      "type": "dynamic",
+      "required": true,
+      "description": "An array of polygons or multipolygons in the [GeoJSON format](https://tools.ietf.org/html/rfc7946)."
+    }
+  ],
+  "related_entities": [
+    "geo_polygon_densify_function"
+  ],
+  "common_patterns": [
+    "Performs geospatial union on polygon rows",
+    "Performs geospatial union on polygon columns",
+    "Returns null result when any polygon is invalid"
+  ],
+  "examples": [
+    {
+      "code": "datatable(polygons:dynamic)\n[\n    dynamic({\"type\":\"Polygon\",\"coordinates\":[[[-73.9495,40.7969],[-73.95807,40.80068],[-73.98201,40.76825],[-73.97317,40.76455],[-73.9495,40.7969]]]}),\n    dynamic({\"type\":\"Polygon\",\"coordinates\":[[[-73.94622,40.79249],[-73.96888,40.79282],[-73.9577,40.7789],[-73.94622,40.79249]]]}),\n    dynamic({\"type\":\"Polygon\",\"coordinates\":[[[-73.97335,40.77274],[-73.9936,40.76630],[-73.97171,40.75655],[-73.97335,40.77274]]]})\n]\n| summarize polygons_arr = make_list(polygons)\n| project polygons_union = geo_union_polygons_array(polygons_arr)"
+    },
+    {
+      "code": "datatable(polygon1:dynamic, polygon2:dynamic)\n[\n    dynamic({\"type\":\"Polygon\",\"coordinates\":[[[-73.9495,40.7969],[-73.95807,40.80068],[-73.98201,40.76825],[-73.97317,40.76455],[-73.9495,40.7969]]]}), dynamic({\"type\":\"Polygon\",\"coordinates\":[[[-73.94622,40.79249],[-73.96888,40.79282],[-73.9577,40.7789],[-73.94622,40.79249]]]})\n]\n| project polygons_arr = pack_array(polygon1, polygon2)\n| project polygons_union = geo_union_polygons_array(polygons_arr)"
+    },
+    {
+      "code": "datatable(polygons:dynamic)\n[\n    dynamic({\"type\":\"Polygon\",\"coordinates\":[[[-73.9495,40.7969],[-73.95807,40.80068],[-73.98201,40.76825],[-73.97317,40.76455],[-73.9495,40.7969]]]}),\n    dynamic({\"type\":\"Polygon\",\"coordinates\":[[[-73.94622,40.79249]]]})\n]\n| summarize polygons_arr = make_list(polygons)\n| project invalid_union = isnull(geo_union_polygons_array(polygons_arr))"
+    }
+  ],
+  "source_file": "geo-union-polygons-array-function.md"
+}

@@ -1,0 +1,74 @@
+// Schema for AmlComputeCpuGpuUtilization
+//
+// Description:
+//   Azure Machine Learning services CPU and GPU utilizaion logs.
+//
+// Table Attributes:
+//   resource_types: microsoft.machinelearningservices/workspaces
+//   categories: Azure Resources
+//   solutions: LogManagement
+//   basic_log: false
+//   ingestion_time_transformation: true
+//   sample_queries: true
+//
+// Generated from Microsoft Learn documentation
+// Generated at: 2025-11-24T13:31:40.546483Z
+
+.create-merge table AmlComputeCpuGpuUtilization (
+    // The record size in bytes
+    _BilledSize: real,
+    // The caller IP address.
+    CallerIpAddress: string,
+    // Compute cluster name for AmlCompute clusters. In case of singularity this would be VirtualCluster(VC) name.
+    ClusterName: string,
+    // A GUID used to group together a set of related events.
+    CorrelationId: string,
+    // DeviceId of GPU.
+    DeviceId: string,
+    // Type of compute, either CPU or GPU.
+    DeviceType: string,
+    // The duration of the operation in milliseconds.
+    DurationMs: string,
+    // Identity of the user or application that performed the operation.
+    Identity: string,
+    // Specifies whether ingesting the data is billable. When _IsBillable is `false` ingestion isn't billed to your Azure account
+    _IsBillable: string,
+    // The severity level of the event. Must be one of Informational, Warning, Error, or Critical.
+    Level: string,
+    // The region of the resource emitting the event.
+    Location: string,
+    // Metric name. This would be Cpu/Gpu utilization metric eg. GpuMemoryUtilization, GpuUtilization, CpuUtilization etc.
+    MetricName: string,
+    // NodeId on the cluster.
+    NodeId: string,
+    // The name of the operation associated with the log entry.
+    OperationName: string,
+    // The api-version associated with the operation, if the operationName was performed using an API.
+    OperationVersion: string,
+    // A unique identifier for the resource that the record is associated with
+    _ResourceId: string,
+    // The static text description of this operation.
+    ResultDescription: string,
+    // The sub status of the event. If this operation corresponds to a REST API call, this is the HTTP status code of the corresponding REST call.
+    ResultSignature: string,
+    // The status of the event. Typical values include Started, In Progress, Succeeded, Failed, Active, and Resolved.
+    ResultType: string,
+    // Unique run identifier.
+    RunId: string,
+    // The type of agent the event was collected by. For example, `OpsManager` for Windows agent, either direct connect or Operations Manager, `Linux` for all Linux agents, or `Azure` for Azure Diagnostics
+    SourceSystem: string,
+    // A unique identifier for the subscription that the record is associated with
+    _SubscriptionId: string,
+    // The Log Analytics workspace ID
+    TenantId: string,
+    // The timestamp (UTC) of the event.
+    TimeGenerated: datetime,
+    // The name of the table
+    Type: string,
+    // Compute utilization of node.
+    Utilization: string,
+    // Unique workspace identifer.
+    WorkspaceId: string,
+    // User friendly workspace identifier.
+    WorkspaceName: string
+)

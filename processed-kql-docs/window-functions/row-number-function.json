@@ -1,0 +1,40 @@
+{
+  "name": "row_number()",
+  "category": "window_function",
+  "description": "Returns the current row's index in a serialized row set. The row index starts by default at 1 for the first row, and is incremented by 1 for each additional row. Optionally, the row index can start at a different value than 1, and may be reset according to some provided predicate.",
+  "syntax": {
+    "pattern": "row_number( [*StartingIndex* [, *Restart*]] )",
+    "input_type": "varies",
+    "output_type": "long"
+  },
+  "parameters": [
+    {
+      "name": "StartingIndex",
+      "type": "long",
+      "required": false,
+      "description": "The value of the row index to start at or restart to. The default value is 1."
+    },
+    {
+      "name": "restart",
+      "type": "bool",
+      "required": false,
+      "description": "Indicates when the numbering is to be restarted to the StartingIndex value. The default is false."
+    }
+  ],
+  "related_entities": [
+    "window_functions"
+  ],
+  "common_patterns": [],
+  "examples": [
+    {
+      "code": "range a from 1 to 10 step 1\n| sort by a desc\n| extend rn=row_number()"
+    },
+    {
+      "code": "range a from 1 to 10 step 1\n| sort by a desc\n| extend rn=row_number(7)"
+    },
+    {
+      "code": "datatable (Airport:string, Airline:string, Departures:long)\n[\n  \"TLV\", \"LH\", 1,\n  \"TLV\", \"LY\", 100,\n  \"SEA\", \"LH\", 1,\n  \"SEA\", \"BA\", 2,\n  \"SEA\", \"LY\", 0\n]\n| sort by Airport asc, Departures desc\n| extend Rank=row_number(1, prev(Airport) != Airport)"
+    }
+  ],
+  "source_file": "row-number-function.md"
+}

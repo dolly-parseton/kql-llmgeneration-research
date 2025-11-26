@@ -1,0 +1,66 @@
+// Schema for DeviceFileCertificateInfo
+//
+// Description:
+//   Certificate information of signed files obtained from certificate verification events on endpoints.
+//
+// Table Attributes:
+//   resource_types: -
+//   categories: Security
+//   solutions: SecurityInsights
+//   basic_log: true
+//   ingestion_time_transformation: true
+//   sample_queries: -
+//
+// Generated from Microsoft Learn documentation
+// Generated at: 2025-11-24T13:31:40.604299Z
+
+.create-merge table DeviceFileCertificateInfo (
+    // The record size in bytes
+    _BilledSize: real,
+    // Date and time (UTC) the certificate was countersigned.
+    CertificateCountersignatureTime: datetime,
+    // Date and time (UTC) the certificate was created.
+    CertificateCreationTime: datetime,
+    // Certificate expiry date and time (UTC).
+    CertificateExpirationTime: datetime,
+    // Identifier for the certificate that is unique to the issuing certificate authority (CA).
+    CertificateSerialNumber: string,
+    // A list of network shares URLs that contains certificates and certificate revocation (CRLs).
+    CrlDistributionPointUrls: string,
+    // Unique identifier for the device in the service.
+    DeviceId: string,
+    // Fully qualified domain name (FQDN) of the device.
+    DeviceName: string,
+    // Specifies whether ingesting the data is billable. When _IsBillable is `false` ingestion isn't billed to your Azure account
+    _IsBillable: string,
+    // Indicates whether the signer of the root certificate is Microsoft.
+    IsRootSignerMicrosoft: bool,
+    // Indicates whether the file is signed.
+    IsSigned: bool,
+    // Information about the issuing certificate authority (CA).
+    Issuer: string,
+    // Unique hash value identifying issuing certificate authority (CA).
+    IssuerHash: string,
+    // Indicates whether the file is trusted based on the results of the WinVerifyTrust function, which checks for unknown root certificate information, invalid signatures, revoked certificates, and other questionable attributes.
+    IsTrusted: bool,
+    // Machine group of the machine. This group is used by role-based access control to determine access to the machine.
+    MachineGroup: string,
+    // Unique identifier for the event.
+    ReportId: long,
+    // SHA-1 hash of the file that the recorded action was applied to.
+    SHA1: string,
+    // Indicates whether signature information was read as embedded content in the file itself or read from an external catalog file.
+    SignatureType: string,
+    // Information about the signer of the file.
+    Signer: string,
+    // Unique hash value identifying the signer.
+    SignerHash: string,
+    // The type of agent the event was collected by. For example, `OpsManager` for Windows agent, either direct connect or Operations Manager, `Linux` for all Linux agents, or `Azure` for Azure Diagnostics
+    SourceSystem: string,
+    // The Log Analytics workspace ID
+    TenantId: string,
+    // Date and time the event was recorded by the MDE agent on the endpoint.
+    TimeGenerated: datetime,
+    // The name of the table
+    Type: string
+)

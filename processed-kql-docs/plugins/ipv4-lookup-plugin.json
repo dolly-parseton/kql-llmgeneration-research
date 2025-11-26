@@ -1,0 +1,78 @@
+{
+  "name": "ipv4_lookup plugin",
+  "category": "plugin",
+  "description": "The ipv4_lookup plugin looks up an IPv4 value in a lookup table and returns rows with matched values. The plugin is invoked with the evaluate operator.",
+  "syntax": {
+    "pattern": "*T* | evaluate ipv4_lookup( *LookupTable* , *SourceIPv4Key* , *IPv4LookupKey* [, *ExtraKey1* [.. , *ExtraKeyN* [, *return_unmatched* ]]] )",
+    "input_type": "table",
+    "output_type": "table"
+  },
+  "parameters": [
+    {
+      "name": "T",
+      "type": "string",
+      "required": true,
+      "description": "The tabular input whose column *SourceIPv4Key* is used for IPv4 matching."
+    },
+    {
+      "name": "LookupTable",
+      "type": "string",
+      "required": true,
+      "description": "Table or tabular expression with IPv4 lookup data, whose column *LookupKey* is used for IPv4 matching. IPv4 values can be masked using IP-prefix notation."
+    },
+    {
+      "name": "SourceIPv4Key",
+      "type": "string",
+      "required": true,
+      "description": "The column of *T* with IPv4 string to be looked up in *LookupTable*. IPv4 values can be masked using IP-prefix notation."
+    },
+    {
+      "name": "IPv4LookupKey",
+      "type": "string",
+      "required": true,
+      "description": "The column of *LookupTable* with IPv4 string that is matched against each *SourceIPv4Key* value."
+    },
+    {
+      "name": "ExtraKey1",
+      "type": "string",
+      "required": false,
+      "description": "Additional column references that are used for lookup matches. Similar to join operation: records with equal values are considered matching. Column name references must exist both is source table *T* and *LookupTable*."
+    },
+    {
+      "name": "ExtraKeyN",
+      "type": "string",
+      "required": false,
+      "description": "Additional column references that are used for lookup matches. Similar to join operation: records with equal values are considered matching. Column name references must exist both is source table *T* and *LookupTable*."
+    },
+    {
+      "name": "return_unmatched",
+      "type": "bool",
+      "required": false,
+      "description": "A boolean flag that defines if the result should include all or only matching rows (default: false - only matching rows returned)."
+    }
+  ],
+  "related_entities": [
+    "evaluate",
+    "lookup"
+  ],
+  "common_patterns": [
+    "The plugin is invoked with the evaluate operator",
+    "IPv4 values can be masked using IP-prefix notation",
+    "The performance of the plugin will depend on the sizes of the lookup and data source tables, the number of columns, and number of matching records"
+  ],
+  "examples": [
+    {
+      "code": "// IP lookup table: IP_Data\n// Partial data from: https://raw.githubusercontent.com/datasets/geoip2-ipv4/master/data/geoip2-ipv4.csv\nlet IP_Data = datatable(network:string, continent_code:string ,continent_name:string, country_iso_code:string, country_name:string)\n[\n  \"111.68.128.0/17\",\"AS\",\"Asia\",\"JP\",\"Japan\",\n  \"5.8.0.0/19\",\"EU\",\"Europe\",\"RU\",\"Russia\",\n  \"223.255.254.0/24\",\"AS\",\"Asia\",\"SG\",\"Singapore\",\n  \"46.36.200.51/32\",\"OC\",\"Oceania\",\"CK\",\"Cook Islands\",\n  \"2.20.183.0/24\",\"EU\",\"Europe\",\"GB\",\"United Kingdom\",\n];\nlet IPs = datatable(ip:string)\n[\n  '2.20.183.12',   // United Kingdom\n  '5.8.1.2',       // Russia\n  '192.165.12.17', // Unknown\n];\nIPs\n| evaluate ipv4_lookup(IP_Data, ip, network)"
+    },
+    {
+      "code": "// IP lookup table: IP_Data\n// Partial data from: \n// https://raw.githubusercontent.com/datasets/geoip2-ipv4/master/data/geoip2-ipv4.csv\nlet IP_Data = datatable(network:string,continent_code:string ,continent_name:string ,country_iso_code:string ,country_name:string )\n[\n    \"111.68.128.0/17\",\"AS\",\"Asia\",\"JP\",\"Japan\",\n    \"5.8.0.0/19\",\"EU\",\"Europe\",\"RU\",\"Russia\",\n    \"223.255.254.0/24\",\"AS\",\"Asia\",\"SG\",\"Singapore\",\n    \"46.36.200.51/32\",\"OC\",\"Oceania\",\"CK\",\"Cook Islands\",\n    \"2.20.183.0/24\",\"EU\",\"Europe\",\"GB\",\"United Kingdom\",\n];\nlet IPs = datatable(ip:string)\n[\n    '2.20.183.12',   // United Kingdom\n    '5.8.1.2',       // Russia\n    '192.165.12.17', // Unknown\n];\nIPs\n| evaluate ipv4_lookup(IP_Data, ip, network, return_unmatched = true)"
+    },
+    {
+      "code": "let IP_Data = external_data(network:string,geoname_id:long,continent_code:string,continent_name:string ,country_iso_code:string,country_name:string,is_anonymous_proxy:bool,is_satellite_provider:bool)\n    ['https://raw.githubusercontent.com/datasets/geoip2-ipv4/master/data/geoip2-ipv4.csv'];\nlet IPs = datatable(ip:string)\n[\n    '2.20.183.12',   // United Kingdom\n    '5.8.1.2',       // Russia\n    '192.165.12.17', // Sweden\n];\nIPs\n| evaluate ipv4_lookup(IP_Data, ip, network, return_unmatched = true)"
+    },
+    {
+      "code": "let IP_Data = external_data(network:string,geoname_id:long,continent_code:string,continent_name:string ,country_iso_code:string,country_name:string,is_anonymous_proxy:bool,is_satellite_provider:bool)\n    ['https://raw.githubusercontent.com/datasets/geoip2-ipv4/master/data/geoip2-ipv4.csv'];\nlet IPs = datatable(ip:string, continent_name:string, country_iso_code:string)\n[\n    '2.20.183.12',   'Europe', 'GB', // United Kingdom\n    '5.8.1.2',       'Europe', 'RU', // Russia\n    '192.165.12.17', 'Europe', '',   // Sweden is 'SE' - so it won't be matched\n];\nIPs\n| evaluate ipv4_lookup(IP_Data, ip, network, continent_name, country_iso_code)"
+    }
+  ],
+  "source_file": "ipv4-lookup-plugin.md"
+}

@@ -1,0 +1,56 @@
+// Schema for PGSQLQueryStoreWaits
+//
+// Description:
+//   Query Store wait statistics sampled of an Azure Database for PostgreSQL Flexible Server. Wait event types combine different wait events into buckets by similarity.
+//
+// Table Attributes:
+//   resource_types: microsoft.dbforpostgresql/flexibleservers
+//   categories: Audit, Azure Resources
+//   solutions: LogManagement
+//   basic_log: true
+//   ingestion_time_transformation: true
+//   sample_queries: true
+//
+// Generated from Microsoft Learn documentation
+// Generated at: 2025-11-24T13:31:40.671273Z
+
+.create-merge table PGSQLQueryStoreWaits (
+    // The record size in bytes
+    _BilledSize: real,
+    // Number of the same event captured for this entry. Entries are aggregated by time buckets.
+    Calls: long,
+    // ID (OID) of database in which the statement was executed. 0 indicates it is a background worker or a system call.
+    DatabaseId: int,
+    // The end time corresponding to the time bucket for this entry. Entries are aggregated by time buckets.
+    EndTime: datetime,
+    // The PostgreSQL wait event name if backend is currently waiting.
+    Event: string,
+    // The PostgreSQL type of event for which the backend is waiting.
+    EventType: string,
+    // Specifies whether ingesting the data is billable. When _IsBillable is `false` ingestion isn't billed to your Azure account
+    _IsBillable: string,
+    // Location of Azure Database for PostgreSQL Flexible server.
+    Location: string,
+    // Logical name of the instance.
+    LogicalServerName: string,
+    // Unique query ID of the statement that is an internal hash code, computed from the statement's parse tree. 0 indicates it was a background worker or system call.
+    QueryId: string,
+    // Replica role example. Primary or secondary.
+    ReplicaRole: string,
+    // A unique identifier for the resource that the record is associated with
+    _ResourceId: string,
+    // The type of agent the event was collected by. For example, `OpsManager` for Windows agent, either direct connect or Operations Manager, `Linux` for all Linux agents, or `Azure` for Azure Diagnostics
+    SourceSystem: string,
+    // The start time corresponding to the time bucket for this entry. Entries are aggregated by time buckets.
+    StartTime: datetime,
+    // A unique identifier for the subscription that the record is associated with
+    _SubscriptionId: string,
+    // The Log Analytics workspace ID
+    TenantId: string,
+    // The timestamp (UTC) of when the log was generated.
+    TimeGenerated: datetime,
+    // The name of the table
+    Type: string,
+    // ID (OID) of the user that executed the statement. 0 indicates it is a background worker or a system call.
+    UserId: int
+)

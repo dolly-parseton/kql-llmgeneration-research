@@ -1,0 +1,53 @@
+{
+  "name": "range()",
+  "category": "scalar_function",
+  "description": "Generates a dynamic array holding a series of equally spaced values.",
+  "syntax": {
+    "pattern": "range(`start`, stop [, step])",
+    "input_type": "varies",
+    "output_type": "dynamic"
+  },
+  "parameters": [
+    {
+      "name": "start",
+      "type": "scalar",
+      "required": true,
+      "description": "The value of the first element in the resulting array."
+    },
+    {
+      "name": "stop",
+      "type": "scalar",
+      "required": true,
+      "description": "The maximum value of the last element in the resulting array, such that the last value in the series is less than or equal to the stop value."
+    },
+    {
+      "name": "step",
+      "type": "scalar",
+      "required": false,
+      "description": "The difference between two consecutive elements of the array. The default value for *step* is `1` for numeric and `1h` for `timespan` or `datetime`."
+    }
+  ],
+  "related_entities": [],
+  "common_patterns": [
+    "The range function supports a maximum of 1,048,576 (2^20) results.",
+    "The range function generates arrays with equally spaced values."
+  ],
+  "examples": [
+    {
+      "code": "print r = range(1, 8, 3)"
+    },
+    {
+      "code": "print r = range(datetime(2007-01-01), datetime(2007-12-31), 1d)"
+    },
+    {
+      "code": "print range(1, 3)"
+    },
+    {
+      "code": "print range(1h, 5h)"
+    },
+    {
+      "code": "print r = range(1,1000000000) \n| mv-expand r \n| count"
+    }
+  ],
+  "source_file": "range-function.md"
+}

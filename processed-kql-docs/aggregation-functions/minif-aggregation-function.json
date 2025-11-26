@@ -1,0 +1,40 @@
+{
+  "name": "minif",
+  "category": "aggregation_function",
+  "description": "Returns the minimum of Expr in records for which Predicate evaluates to true.",
+  "syntax": {
+    "pattern": "minif (Expr,Predicate)",
+    "input_type": "table",
+    "output_type": "varies"
+  },
+  "parameters": [
+    {
+      "name": "Expr",
+      "type": "string",
+      "required": true,
+      "description": "Expression that will be used for aggregation calculation."
+    },
+    {
+      "name": "Predicate",
+      "type": "string",
+      "required": true,
+      "description": "Expression that will be used to filter rows."
+    }
+  ],
+  "related_entities": [
+    "min()",
+    "maxif",
+    "min_of",
+    "arg_max"
+  ],
+  "common_patterns": [
+    "Used in summarize operator context",
+    "Filters records based on predicate before calculating minimum"
+  ],
+  "examples": [
+    {
+      "code": "StormEvents\n| extend Damage=DamageCrops+DamageProperty, Deaths=DeathsDirect+DeathsIndirect\n| summarize MinDamageWithCasualties=minif(Damage,(Deaths >0) and (Damage >0)) by State \n| where MinDamageWithCasualties >0 and isnotnull(MinDamageWithCasualties)"
+    }
+  ],
+  "source_file": "minif-aggregation-function.md"
+}

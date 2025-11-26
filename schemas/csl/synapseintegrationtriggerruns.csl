@@ -1,0 +1,68 @@
+// Schema for SynapseIntegrationTriggerRuns
+//
+// Description:
+//   Logs for Synapse integration trigger runs.
+//
+// Table Attributes:
+//   resource_types: microsoft.synapse/workspaces
+//   categories: Azure Resources
+//   solutions: LogManagement
+//   basic_log: false
+//   ingestion_time_transformation: true
+//   sample_queries: -
+//
+// Generated from Microsoft Learn documentation
+// Generated at: 2025-11-24T13:31:40.687667Z
+
+.create-merge table SynapseIntegrationTriggerRuns (
+    // The annotation details of the log record.
+    Annotations: dynamic,
+    // The record size in bytes
+    _BilledSize: real,
+    // The category of the log.
+    Category: string,
+    // The correlationId for the log record.
+    CorrelationId: string,
+    // Specifies whether ingesting the data is billable. When _IsBillable is `false` ingestion isn't billed to your Azure account
+    _IsBillable: string,
+    // The log type info level of the record.
+    Level: string,
+    // The location of the resource in the cloud where this log is originated.
+    Location: string,
+    // The operation associated with log record.
+    OperationName: string,
+    // The parameter details of the pipeline run.
+    Parameters: dynamic,
+    // The tenantId details of the pipeline run.
+    PipelineTenantId: string,
+    // A unique identifier for the resource that the record is associated with
+    _ResourceId: string,
+    // The type of agent the event was collected by. For example, `OpsManager` for Windows agent, either direct connect or Operations Manager, `Linux` for all Linux agents, or `Azure` for Azure Diagnostics
+    SourceSystem: string,
+    // The start time (UTC) of the trigger run.
+    Start: datetime,
+    // The Status of the SQL requests.
+    Status: string,
+    // A unique identifier for the subscription that the record is associated with
+    _SubscriptionId: string,
+    // The system parameter details of the pipeline run.
+    SystemParameters: dynamic,
+    // The associated tags of the log record.
+    Tags: dynamic,
+    // The Log Analytics workspace ID
+    TenantId: string,
+    // The timestamp (UTC) of when the log was generated.
+    TimeGenerated: datetime,
+    // The trigger id of the log record.
+    TriggerEvent: string,
+    // The trigger id of the log record.
+    TriggerId: string,
+    // The trigger name of the log record.
+    TriggerName: string,
+    // The trigger type of the log record.
+    TriggerType: string,
+    // The type of the pipeline run.
+    Type: string,
+    // The user properties of the log record.
+    UserProperties: dynamic
+)

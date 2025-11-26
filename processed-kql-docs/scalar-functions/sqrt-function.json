@@ -1,0 +1,22 @@
+{
+  "name": "sqrt()",
+  "category": "scalar_function",
+  "description": "Returns the square root of the input.",
+  "syntax": {
+    "pattern": "sqrt( number )",
+    "input_type": "varies",
+    "output_type": "real"
+  },
+  "parameters": [
+    {
+      "name": "number",
+      "type": "real",
+      "required": true,
+      "description": "The number for which to calculate the square root."
+    }
+  ],
+  "related_entities": [],
+  "common_patterns": [],
+  "examples": [],
+  "source_file": "sqrt-function.md"
+}

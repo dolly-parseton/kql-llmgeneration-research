@@ -1,0 +1,52 @@
+// Schema for AppServiceIPSecAuditLogs
+//
+// Description:
+//   Logs generated through your application and pushed to Azure Monitoring.
+//
+// Table Attributes:
+//   resource_types: microsoft.web/sites
+//   categories: -
+//   solutions: LogManagement
+//   basic_log: false
+//   ingestion_time_transformation: true
+//   sample_queries: -
+//
+// Generated from Microsoft Learn documentation
+// Generated at: 2025-11-24T13:31:40.558193Z
+
+.create-merge table AppServiceIPSecAuditLogs (
+    // The record size in bytes
+    _BilledSize: real,
+    // IP address of the client
+    CIp: string,
+    // Host header of the HTTP request
+    CsHost: string,
+    // Additional information
+    Details: string,
+    // Specifies whether ingesting the data is billable. When _IsBillable is `false` ingestion isn't billed to your Azure account
+    _IsBillable: string,
+    // A unique identifier for the resource that the record is associated with
+    _ResourceId: string,
+    // The result whether the access is Allowed or Denied
+    Result: string,
+    // This indicates whether the access is via Virtual Network Service Endpoint communication
+    ServiceEndpoint: string,
+    // The type of agent the event was collected by. For example, `OpsManager` for Windows agent, either direct connect or Operations Manager, `Linux` for all Linux agents, or `Azure` for Azure Diagnostics
+    SourceSystem: string,
+    // A unique identifier for the subscription that the record is associated with
+    _SubscriptionId: string,
+    // The Log Analytics workspace ID
+    TenantId: string,
+    // Time of the Http Request
+    TimeGenerated: datetime,
+    // The name of the table
+    Type: string,
+    // X-Azure-FDID header (Azure Frontdoor Id) of the HTTP request
+    XAzureFDID: string,
+    // X-FD-HealthProbe (Azure Frontdoor Health Probe) of the HTTP request
+    XFDHealthProbe: string,
+    // X-Forwarded-For header of the HTTP request
+    XForwardedFor: string,
+    // X-Forwarded-Host header of the HTTP request
+    XForwardedHost: string
+)

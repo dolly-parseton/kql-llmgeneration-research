@@ -1,0 +1,46 @@
+{
+  "name": "datetime_add()",
+  "category": "scalar_function",
+  "description": "Calculates a new datetime from a specified period multiplied by a specified amount, added to, or subtracted from a specified datetime.",
+  "syntax": {
+    "pattern": "datetime_add(`*period*`, `*amount*`, `*datetime*`)",
+    "input_type": "varies",
+    "output_type": "datetime"
+  },
+  "parameters": [
+    {
+      "name": "period",
+      "type": "string",
+      "required": true,
+      "description": "The length of time by which to increment."
+    },
+    {
+      "name": "amount",
+      "type": "int",
+      "required": true,
+      "description": "The number of *periods* to add to or subtract from *datetime*."
+    },
+    {
+      "name": "datetime",
+      "type": "datetime",
+      "required": true,
+      "description": "The date to increment by the result of the *period* x *amount* calculation."
+    }
+  ],
+  "related_entities": [
+    "datetime"
+  ],
+  "common_patterns": [
+    "Add or subtract time intervals from a datetime value",
+    "Use specific period strings to define the time unit"
+  ],
+  "examples": [
+    {
+      "code": "print  year = datetime_add('year',1,make_datetime(2017,1,1)),\nquarter = datetime_add('quarter',1,make_datetime(2017,1,1)),\nmonth = datetime_add('month',1,make_datetime(2017,1,1)),\nweek = datetime_add('week',1,make_datetime(2017,1,1)),\nday = datetime_add('day',1,make_datetime(2017,1,1)),\nhour = datetime_add('hour',1,make_datetime(2017,1,1)),\nminute = datetime_add('minute',1,make_datetime(2017,1,1)),\nsecond = datetime_add('second',1,make_datetime(2017,1,1))"
+    },
+    {
+      "code": "print  year = datetime_add('year',-5,make_datetime(2017,1,1)),\nquarter = datetime_add('quarter',12,make_datetime(2017,1,1)),\nmonth = datetime_add('month',-15,make_datetime(2017,1,1)),\nweek = datetime_add('week',100,make_datetime(2017,1,1))"
+    }
+  ],
+  "source_file": "datetime-add-function.md"
+}

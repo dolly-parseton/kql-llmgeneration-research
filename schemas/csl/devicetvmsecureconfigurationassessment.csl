@@ -1,0 +1,54 @@
+// Schema for DeviceTvmSecureConfigurationAssessment
+//
+// Description:
+//   Threat & vulnerability management assessment events, indicating the status of various security configurations on devices.
+//
+// Table Attributes:
+//   resource_types: -
+//   categories: Security
+//   solutions: SecurityInsights
+//   basic_log: true
+//   ingestion_time_transformation: true
+//   sample_queries: true
+//
+// Generated from Microsoft Learn documentation
+// Generated at: 2025-11-24T13:31:40.607525Z
+
+.create-merge table DeviceTvmSecureConfigurationAssessment (
+    // The record size in bytes
+    _BilledSize: real,
+    // Category or grouping to which the configuration belongs
+    ConfigurationCategory: string,
+    // Unique identifier for a specific configuration
+    ConfigurationId: string,
+    // Rated impact of the configuration to the overall configuration score (1-10)
+    ConfigurationImpact: real,
+    // Subcategory or subgrouping to which the configuration belongs. In many cases, this describes specific capabilities or features.
+    ConfigurationSubcategory: string,
+    // Machine data configuration context
+    Context: dynamic,
+    // Unique identifier for the device in the service
+    DeviceId: string,
+    // Fully qualified domain name (FQDN) of the device
+    DeviceName: string,
+    // Indicates whether the configuration or policy is applicable
+    IsApplicable: bool,
+    // Specifies whether ingesting the data is billable. When _IsBillable is `false` ingestion isn't billed to your Azure account
+    _IsBillable: string,
+    // Indicates whether the configuration or policy is properly configured
+    IsCompliant: bool,
+    // Indicates if user impact is expected when configuration applied
+    IsExpectedUserImpact: bool,
+    // Platform of the operating system running on the device. This indicates specific operating systems, including variations within the same family, such as Windows 10 and Windows 7
+    OSPlatform: string,
+    // The type of agent the event was collected by. For example, `OpsManager` for Windows agent, either direct connect or Operations Manager, `Linux` for all Linux agents, or `Azure` for Azure Diagnostics
+    SourceSystem: string,
+    // The Log Analytics workspace ID
+    TenantId: string,
+    // Date and time when the record was generated
+    TimeGenerated: datetime,
+    // Date and time when the record was generated
+    Timestamp: datetime,
+    // The name of the table
+    Type: string
+)

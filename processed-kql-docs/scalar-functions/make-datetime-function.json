@@ -1,0 +1,64 @@
+{
+  "name": "make_datetime()",
+  "category": "scalar_function",
+  "description": "Creates a datetime scalar value from the specified date and time components.",
+  "syntax": {
+    "pattern": "make_datetime(year, month, day)",
+    "input_type": "varies",
+    "output_type": "datetime"
+  },
+  "parameters": [
+    {
+      "name": "year",
+      "type": "int",
+      "required": true,
+      "description": "The year value between 0 to 9999."
+    },
+    {
+      "name": "month",
+      "type": "int",
+      "required": true,
+      "description": "The month value between 1 to 12."
+    },
+    {
+      "name": "day",
+      "type": "int",
+      "required": true,
+      "description": "The day value between 1 to 28-31, depending on the month."
+    },
+    {
+      "name": "hour",
+      "type": "int",
+      "required": false,
+      "description": "The hour value between 0 to 23."
+    },
+    {
+      "name": "minute",
+      "type": "int",
+      "required": false,
+      "description": "The minute value between 0 to 59."
+    },
+    {
+      "name": "second",
+      "type": "real",
+      "required": false,
+      "description": "The second value between 0 to 59.9999999."
+    }
+  ],
+  "related_entities": [
+    "todatetime function"
+  ],
+  "common_patterns": [],
+  "examples": [
+    {
+      "code": "print year_month_day = make_datetime(2017,10,01)"
+    },
+    {
+      "code": "print year_month_day_hour_minute = make_datetime(2017,10,01,12,10)"
+    },
+    {
+      "code": "print year_month_day_hour_minute_second = make_datetime(2017,10,01,12,11,0.1234567)"
+    }
+  ],
+  "source_file": "make-datetime-function.md"
+}

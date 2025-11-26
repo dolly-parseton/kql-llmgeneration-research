@@ -1,0 +1,19 @@
+{
+  "name": "Timezone",
+  "category": "other",
+  "description": "This article is about the timezones supported by the Internet Assigned Numbers Authority Time Zone Database (IANA).",
+  "syntax": {
+    "pattern": "",
+    "input_type": "",
+    "output_type": ""
+  },
+  "parameters": [],
+  "related_entities": [
+    "datetime_local_to_utc()",
+    "datetime_utc_to_local()",
+    "datetime_list_timezones()"
+  ],
+  "common_patterns": [],
+  "examples": [],
+  "source_file": "timezone.md"
+}

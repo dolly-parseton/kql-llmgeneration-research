@@ -1,0 +1,64 @@
+// Schema for DevCenterBillingEventLogs
+//
+// Description:
+//   Billing event related to DevCenter resources. Logs contains information about the quantity and unit charged per meter.
+//
+// Table Attributes:
+//   resource_types: microsoft.devcenter/devcenters
+//   categories: Azure Resources
+//   solutions: LogManagement
+//   basic_log: true
+//   ingestion_time_transformation: true
+//   sample_queries: true
+//
+// Generated from Microsoft Learn documentation
+// Generated at: 2025-11-24T13:31:40.600475Z
+
+.create-merge table DevCenterBillingEventLogs (
+    // The resource within the DevCenter that gets billed.
+    BilledResourceId: string,
+    // The record size in bytes
+    _BilledSize: real,
+    // The billing region of the consomption resource.
+    BillingRegion: string,
+    // Time (UTC) when the consumption ended.
+    EndTime: datetime,
+    // The event ID used for deduping consumption events.
+    EventId: string,
+    // Specifies whether ingesting the data is billable. When _IsBillable is `false` ingestion isn't billed to your Azure account
+    _IsBillable: string,
+    // Whether the consumption is included in the monthly cap.
+    IsOverMonthlyBillingCap: bool,
+    // The meter ID for the consumption.
+    MeterId: string,
+    // The resource operation name for the log.
+    OperationName: string,
+    // The amount of usage in terms of the specified unit.
+    Quantity: real,
+    // A unique identifier for the resource that the record is associated with
+    _ResourceId: string,
+    // The Sku of the consumption resource. Can be DZH319G7LNXM, DZH3144F2XK5, DZH31814TZNG, etc.
+    Sku: string,
+    // The type of agent the event was collected by. For example, `OpsManager` for Windows agent, either direct connect or Operations Manager, `Linux` for all Linux agents, or `Azure` for Azure Diagnostics
+    SourceSystem: string,
+    // Time (UTC) when the consumption started.
+    StartTime: datetime,
+    // A unique identifier for the subscription that the record is associated with
+    _SubscriptionId: string,
+    // The Log Analytics workspace ID
+    TenantId: string,
+    // Time (UTC) when the log was created.
+    TimeGenerated: datetime,
+    // The name of the table
+    Type: string,
+    // The unit in which the type of usage is measured. Can be Hourly or Monthly.
+    UnitType: string,
+    // The name of the consumption resource.
+    UsageResourceName: string,
+    // The unique ID of the consumption resource.
+    UsageResourceUniqueId: string,
+    // The type of resource being consumed.
+    UsageType: string,
+    // User ID consuming the resource.
+    UserId: string
+)

@@ -1,0 +1,37 @@
+{
+  "name": "sumif()",
+  "category": "aggregation_function",
+  "description": "Calculates the sum of *expr* in records for which *predicate* evaluates to `true`.",
+  "syntax": {
+    "pattern": "sumif(`expr`, `predicate`)",
+    "input_type": "varies",
+    "output_type": "varies"
+  },
+  "parameters": [
+    {
+      "name": "expr",
+      "type": "string",
+      "required": true,
+      "description": "The expression used for the aggregation calculation."
+    },
+    {
+      "name": "predicate",
+      "type": "string",
+      "required": true,
+      "description": "The expression used to filter rows. If the predicate evaluates to `true`, the row will be included in the result."
+    }
+  ],
+  "related_entities": [
+    "sum()"
+  ],
+  "common_patterns": [],
+  "examples": [
+    {
+      "code": "StormEvents\n| summarize DamageNoCasualties=sumif((DamageCrops+DamageProperty),(DeathsDirect+DeathsIndirect)==0) by State"
+    },
+    {
+      "code": "let T = datatable(name:string, day_of_birth:long)\n[\n   \"John\", 9,\n   \"Paul\", 18,\n   \"George\", 25,\n   \"Ringo\", 7\n];\nT\n| summarize sumif(day_of_birth, strlen(name) > 4)"
+    }
+  ],
+  "source_file": "sumif-aggregation-function.md"
+}

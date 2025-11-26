@@ -1,0 +1,71 @@
+// Schema for AuditLogs
+//
+// Description:
+//   Audit log for Azure Active Directory. Includes system activity information about user and group management managed applications and directory activities.
+//
+// Table Attributes:
+//   resource_types: microsoft.azureadgraph/tenants,
+//
+// Generated from Microsoft Learn documentation
+// Generated at: 2025-11-24T13:31:40.566934Z
+
+.create-merge table AuditLogs (
+    // Type of the operation. Possible values are Add Update Delete and Other.
+    AADOperationType: string,
+    // ID of the ADD tenant
+    AADTenantId: string,
+    // Date and time the activity was performed in UTC.
+    ActivityDateTime: datetime,
+    // Activity name or the operation name. Examples include Create User and Add member to group. For full list see Azure AD activity list.
+    ActivityDisplayName: string,
+    // Indicates additional details on the activity.
+    AdditionalDetails: dynamic,
+    // The record size in bytes
+    _BilledSize: real,
+    // Currently Audit is the only supported value.
+    Category: string,
+    // Optional GUID that's passed by the client. Can help correlate client-side operations with server-side operations and is useful when tracking logs that span services.
+    CorrelationId: string,
+    // Property is not used and can be ignored.
+    DurationMs: long,
+    // GUID that uniquely identifies the activity.
+    Id: string,
+    // Identity from the token that was presented when the request was made. The identity can be a user account system account or service principal.
+    Identity: string,
+    // User or app initiated the activity.
+    InitiatedBy: dynamic,
+    // Specifies whether ingesting the data is billable. When _IsBillable is `false` ingestion isn't billed to your Azure account
+    _IsBillable: string,
+    // Message type. This is currently always Informational.
+    Level: string,
+    // Location of the datacenter.
+    Location: string,
+    // Service that initiated the activity (For example: Self-service Password Management Core Directory B2C Invited Users Microsoft Identity Manager Privileged Identity Management.
+    LoggedByService: string,
+    // Name of the operation.
+    OperationName: string,
+    // REST API version that's requested by the client.
+    OperationVersion: string,
+    Resource: string,
+    ResourceGroup: string,
+    ResourceId: string,
+    ResourceProvider: string,
+    // Result of the activity. Possible values are: success failure timeout unknownFutureValue.
+    Result: string,
+    // Additional description of the result.
+    ResultDescription: string,
+    // Describes cause of failure or timeout results.
+    ResultReason: string,
+    // Property is not used and can be ignored.
+    ResultSignature: string,
+    // Result of the operation. Possible values are Success and Failure.
+    ResultType: string,
+    // The type of agent the event was collected by. For example, `OpsManager` for Windows agent, either direct connect or Operations Manager, `Linux` for all Linux agents, or `Azure` for Azure Diagnostics
+    SourceSystem: string,
+    // Indicates information on which resource was changed due to the activity. Target Resource Type can be User Device Directory App Role Group Policy or Other.
+    TargetResources: dynamic,
+    // Date and time the record was created.
+    TimeGenerated: datetime,
+    // The name of the table
+    Type: string
+)

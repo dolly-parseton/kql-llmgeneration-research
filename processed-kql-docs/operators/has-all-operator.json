@@ -1,0 +1,52 @@
+{
+  "name": "has_all operator",
+  "category": "tabular_operator",
+  "description": "Filters a record set for data with one or more case-insensitive search strings. `has_all` searches for indexed terms, where an indexed term is three or more characters.",
+  "syntax": {
+    "pattern": "*T* | where *col* has_all (*expression*, ...)",
+    "input_type": "table",
+    "output_type": "table"
+  },
+  "parameters": [
+    {
+      "name": "T",
+      "type": "string",
+      "required": true,
+      "description": "The tabular input to filter."
+    },
+    {
+      "name": "col",
+      "type": "string",
+      "required": true,
+      "description": "The column by which to filter."
+    },
+    {
+      "name": "expression",
+      "type": "scalar or tabular",
+      "required": true,
+      "description": "An expression that specifies the values for which to search. Each expression can be a scalar value or a tabular expression that produces a set of values. If a tabular expression has multiple columns, the first column is used. The search will consider up to 256 distinct values."
+    }
+  ],
+  "related_entities": [
+    "has operator",
+    "has_any operator",
+    "datatypes string operators"
+  ],
+  "common_patterns": [
+    "has_all can be used with comma-separated scalar values",
+    "has_all can be used with dynamic array notation",
+    "has_all can be used with let statements"
+  ],
+  "examples": [
+    {
+      "code": "StormEvents \n| where EpisodeNarrative has_all (\"cold\", \"strong\", \"afternoon\", \"hail\")\n| summarize Count=count() by EventType\n| top 3 by Count"
+    },
+    {
+      "code": "StormEvents \n| where EpisodeNarrative has_all (dynamic([\"cold\", \"strong\", \"afternoon\", \"hail\"]))\n| summarize Count=count() by EventType\n| top 3 by Count"
+    },
+    {
+      "code": "let criteria = dynamic([\"cold\", \"strong\", \"afternoon\", \"hail\"]);\nStormEvents \n| where EpisodeNarrative has_all (criteria)\n| summarize Count=count() by EventType\n| top 3 by Count"
+    }
+  ],
+  "source_file": "has-all-operator.md"
+}

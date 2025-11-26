@@ -1,0 +1,25 @@
+{
+  "name": "Queries",
+  "category": "other",
+  "description": "Learn how to use queries to explore and process data in the context of databases. A query is a read-only operation against data ingested into your cluster. Queries always run in the context of a particular database in the cluster.",
+  "syntax": {
+    "pattern": "",
+    "input_type": "",
+    "output_type": ""
+  },
+  "parameters": [],
+  "related_entities": [],
+  "common_patterns": [
+    "A query consists of source data references and one or more query operators applied in sequence, indicated visually by the use of a pipe character (`|`) to delimit operators.",
+    "Each filter prefixed by the pipe character `|` is an instance of an *operator*",
+    "The input to the operator is the table that is the result of the preceding pipeline",
+    "The result of a query is always a table, even if it only has one column and one row",
+    "T is used in query to denote the preceding pipeline or source table"
+  ],
+  "examples": [
+    {
+      "code": "StormEvents \n| where State == 'FLORIDA' and StartTime > datetime(2000-01-01)\n| count"
+    }
+  ],
+  "source_file": "queries.md"
+}

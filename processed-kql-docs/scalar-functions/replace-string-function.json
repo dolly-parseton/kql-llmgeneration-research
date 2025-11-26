@@ -1,0 +1,48 @@
+{
+  "name": "replace_string()",
+  "category": "scalar_function",
+  "description": "Replaces all string matches with a specified string. Deprecated aliases: replace(). To replace multiple strings, see replace_strings().",
+  "syntax": {
+    "pattern": "replace_string(`text`, `lookup`, `rewrite`)",
+    "input_type": "string",
+    "output_type": "string"
+  },
+  "parameters": [
+    {
+      "name": "text",
+      "type": "string",
+      "required": true,
+      "description": "The source string."
+    },
+    {
+      "name": "lookup",
+      "type": "string",
+      "required": true,
+      "description": "The string to be replaced."
+    },
+    {
+      "name": "rewrite",
+      "type": "string",
+      "required": true,
+      "description": "The replacement string."
+    }
+  ],
+  "related_entities": [
+    "replace_strings()",
+    "replace_regex()",
+    "translate()"
+  ],
+  "common_patterns": [
+    "Replace all occurrences of a substring with another substring",
+    "Used for string manipulation and transformation"
+  ],
+  "examples": [
+    {
+      "code": "print Message=\"A magic trick can turn a cat into a dog\"\n| extend Outcome = replace_string(\n        Message, \"cat\", \"hamster\")  // Lookup strings"
+    },
+    {
+      "code": "range x from 1 to 5 step 1\n| extend str=strcat('Number is ', tostring(x))\n| extend replaced=replace_string(str, 'is', 'was')"
+    }
+  ],
+  "source_file": "replace-string-function.md"
+}

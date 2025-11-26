@@ -1,0 +1,62 @@
+// Schema for SentinelBehaviorInfo
+//
+// Description:
+//   Microsoft Sentinel behaviors table. Contains information about behaviors, which refers to a conclusion or insight based on one or more raw events, which can provide analysts more context in investigations.
+//
+// Table Attributes:
+//   resource_types: microsoft.securityinsights/securityinsights
+//   categories: Security
+//   solutions: SecurityInsights
+//   basic_log: true
+//   ingestion_time_transformation: false
+//   sample_queries: -
+//
+// Generated from Microsoft Learn documentation
+// Generated at: 2025-11-24T13:31:40.679305Z
+
+.create-merge table SentinelBehaviorInfo (
+    // Unique identifier for the account in Microsoft Entra ID.
+    AccountObjectId: string,
+    // User principal name (UPN) of the account.
+    AccountUpn: string,
+    // Type of behavior.
+    ActionType: string,
+    // Additional information about the entity or event.
+    AdditionalFields: string,
+    // MITRE ATT&CK techniques associated with the activity that triggered the behavior.
+    AttackTechniques: string,
+    // Unique identifier for the behavior.
+    BehaviorId: string,
+    // The record size in bytes
+    _BilledSize: real,
+    // Types of threat indicator or breach activity identified by the behavior.
+    Categories: string,
+    // Products or services that provided information for the behavior.
+    DataSources: string,
+    // Description of the behavior.
+    Description: string,
+    // Detection technology or sensor that identified the notable component or activity.
+    DetectionSource: string,
+    // Unique identifier for the device in the service.
+    DeviceId: string,
+    // Date and time of the last activity related to the behavior.
+    EndTime: datetime,
+    // Specifies whether ingesting the data is billable. When _IsBillable is `false` ingestion isn't billed to your Azure account
+    _IsBillable: string,
+    // A unique identifier for the resource that the record is associated with
+    _ResourceId: string,
+    // Product or service that provided the behavior.
+    ServiceSource: string,
+    // The type of agent the event was collected by. For example, `OpsManager` for Windows agent, either direct connect or Operations Manager, `Linux` for all Linux agents, or `Azure` for Azure Diagnostics
+    SourceSystem: string,
+    // Date and time of the first activity related to the behavior.
+    StartTime: datetime,
+    // A unique identifier for the subscription that the record is associated with
+    _SubscriptionId: string,
+    // The Log Analytics workspace ID
+    TenantId: string,
+    // Date and time when the record was generated.
+    TimeGenerated: datetime,
+    // The name of the table
+    Type: string
+)

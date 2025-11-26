@@ -1,0 +1,61 @@
+{
+  "name": "geo_polygon_densify()",
+  "category": "scalar_function",
+  "description": "Converts polygon or multipolygon planar edges to geodesics by adding intermediate points.",
+  "syntax": {
+    "pattern": "geo_polygon_densify(`*polygon*`, `*tolerance*`, [ `*preserve_crossing*` ])",
+    "input_type": "dynamic",
+    "output_type": "dynamic"
+  },
+  "parameters": [
+    {
+      "name": "polygon",
+      "type": "dynamic",
+      "required": true,
+      "description": "Polygon or multipolygon in the [GeoJSON format](https://tools.ietf.org/html/rfc7946)."
+    },
+    {
+      "name": "tolerance",
+      "type": "int, long, or real",
+      "required": false,
+      "description": "Defines maximum distance in meters between the original planar edge and the converted geodesic edge chain. Supported values are in the range [0.1, 10000]. If unspecified, the default value is `10`.",
+      "constraints": {
+        "min": 0.1,
+        "max": 10000,
+        "default": 10
+      }
+    },
+    {
+      "name": "preserve_crossing",
+      "type": "bool",
+      "required": false,
+      "description": "If `true`, preserves edge crossing over antimeridian. If unspecified, the default value `false` is used.",
+      "constraints": {
+        "default": false
+      }
+    }
+  ],
+  "related_entities": [
+    "geo_polygon_densify"
+  ],
+  "common_patterns": [
+    "Densifies polygon edges to geodesics",
+    "Supports both Polygon and MultiPolygon formats in GeoJSON",
+    "Tolerance parameter controls the maximum distance between planar and geodesic edges"
+  ],
+  "examples": [
+    {
+      "code": "print densified_polygon = tostring(geo_polygon_densify(dynamic({\"type\":\"Polygon\",\"coordinates\":[[[-73.958244,40.800719],[-73.949146,40.79695],[-73.973093,40.764226],[-73.982062,40.768159],[-73.958244,40.800719]]]})))"
+    },
+    {
+      "code": "print densified_polygon = tostring(geo_polygon_densify(dynamic({\"type\":\"Polygon\",\"coordinates\":[[[10,10],[11,10],[11,11],[10,11],[10,10]]]})))"
+    },
+    {
+      "code": "print densified_polygon = geo_polygon_densify(dynamic({\"type\":\"Polygon\",\"coordinates\":[[[10,900],[11,10],[11,11],[10,11],[10,10]]]}))"
+    },
+    {
+      "code": "print densified_polygon = geo_polygon_densify(dynamic({\"type\":\"Polygon\",\"coordinates\":[[[10,10],[11,10],[11,11],[10,11],[10,10]]]}), 0)"
+    }
+  ],
+  "source_file": "geo-polygon-densify-function.md"
+}

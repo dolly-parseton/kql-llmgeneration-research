@@ -1,0 +1,60 @@
+// Schema for AMSKeyDeliveryRequests
+//
+// Description:
+//   Key delivery requests logs from Azure Media Services. This table captures details for every HTTP request for key or license acquisition sent to Azure Media Services. It can be used to monitor encrypted content playback, and to diagnose issues with DRM license acquisition or Clear Key acquisition.
+//
+// Table Attributes:
+//   resource_types: microsoft.media/mediaservices
+//   categories: Audit, Azure Resources
+//   solutions: LogManagement
+//   basic_log: true
+//   ingestion_time_transformation: true
+//   sample_queries: true
+//
+// Generated from Microsoft Learn documentation
+// Generated at: 2025-11-24T13:31:40.549686Z
+
+.create-merge table AMSKeyDeliveryRequests (
+    // The record size in bytes
+    _BilledSize: real,
+    // Azure Media Services operation duration in milli-seconds.
+    DurationMs: int,
+    // Specifies whether ingesting the data is billable. When _IsBillable is `false` ingestion isn't billed to your Azure account
+    _IsBillable: string,
+    // The ID of the requested key.
+    KeyId: string,
+    // Could be one of the following values: Clear (no encryption), FairPlay, PlayReady, or Widevine.
+    KeyType: string,
+    // Message level. Possible values are Informational, Warning, Error, Critical and Verbose.
+    Level: string,
+    // Location of the service sending the log.
+    Location: string,
+    // The name of the operation that triggered the event.
+    OperationName: string,
+    // Azure Media Services operation version.
+    OperationVersion: string,
+    // The Azure Resource Manager name of the policy.
+    PolicyName: string,
+    // Id of the request.
+    RequestId: string,
+    // A unique identifier for the resource that the record is associated with
+    _ResourceId: string,
+    // Azure Media Services operation result signature.
+    ResultSignature: string,
+    // Azure Media Services operation result type.
+    ResultType: string,
+    // The type of agent the event was collected by. For example, `OpsManager` for Windows agent, either direct connect or Operations Manager, `Linux` for all Linux agents, or `Azure` for Azure Diagnostics
+    SourceSystem: string,
+    // The status message.
+    StatusMessage: string,
+    // A unique identifier for the subscription that the record is associated with
+    _SubscriptionId: string,
+    // The Log Analytics workspace ID
+    TenantId: string,
+    // The timestamp (UTC) of when the event was generated.
+    TimeGenerated: datetime,
+    // The token type.
+    TokenType: string,
+    // The name of the table
+    Type: string
+)

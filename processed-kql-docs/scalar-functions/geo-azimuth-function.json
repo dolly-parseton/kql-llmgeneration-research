@@ -1,0 +1,74 @@
+{
+  "name": "geo_azimuth()",
+  "category": "scalar_function",
+  "description": "Calculates clockwise angle in radians between the line from point1 to true north and a line from point1 to point2 on Earth.",
+  "syntax": {
+    "pattern": "geo_azimuth(`p1_longitude`,`p1_latitude`,`p2_longitude`,`p2_latitude`)",
+    "input_type": "varies",
+    "output_type": "real"
+  },
+  "parameters": [
+    {
+      "name": "p1_longitude",
+      "type": "real",
+      "required": true,
+      "description": "The longitude value in degrees of the first geospatial coordinate. A valid value is in the range [-180, +180].",
+      "constraints": {
+        "min": -180,
+        "max": 180
+      }
+    },
+    {
+      "name": "p1_latitude",
+      "type": "real",
+      "required": true,
+      "description": "The latitude value in degrees of the first geospatial coordinate. A valid value is in the range [-90, +90].",
+      "constraints": {
+        "min": -90,
+        "max": 90
+      }
+    },
+    {
+      "name": "p2_longitude",
+      "type": "real",
+      "required": true,
+      "description": "The longitude value in degrees of the second geospatial coordinate. A valid value is in the range [-180, +180].",
+      "constraints": {
+        "min": -180,
+        "max": 180
+      }
+    },
+    {
+      "name": "p2_latitude",
+      "type": "real",
+      "required": true,
+      "description": "The latitude value in degrees of the second geospatial coordinate. A valid value is in the range [-90, +90].",
+      "constraints": {
+        "min": -90,
+        "max": 90
+      }
+    }
+  ],
+  "related_entities": [],
+  "common_patterns": [
+    "Azimuth 0 points north. Azimuth Pi/2 points east. Azimuth Pi points south. Azimuth 3Pi/2 points west.",
+    "If the coordinates are invalid, the query will produce a null result.",
+    "If point1 is equal to point2, the query will produce a null result.",
+    "If point1 and point2 are antipodal, the query will produce a null result."
+  ],
+  "examples": [
+    {
+      "code": "print azimuth_in_radians = geo_azimuth(5, 10, 10, -40)"
+    },
+    {
+      "code": "let azimuth_in_radians = geo_azimuth(5, 10, 10, -40);\nprint azimuth_in_degrees = degrees(azimuth_in_radians);"
+    },
+    {
+      "code": "let get_direction = (azimuth:real)\n{\n    let pi = pi();\n    iff(azimuth < pi/2,   \"North-East\",\n    iff(azimuth < pi,     \"South-East\",\n    iff(azimuth < 3*pi/2, \"South-West\",\n                          \"North-West\")));\n};\ndatatable(timestamp:datetime, lng:real, lat:real)\n[\n    datetime(2024-01-01T00:01:53.048506Z), -115.4036607693417, 36.40551631046261,\n    datetime(2024-01-01T00:02:53.048506Z), -115.3256807623232, 36.34102142760111,\n    datetime(2024-01-01T00:03:53.048506Z), -115.2732290602112, 36.28458914829917,\n    datetime(2024-01-01T00:04:53.048506Z), -115.2513186233914, 36.27622394664352,\n    datetime(2024-01-01T00:05:53.048506Z), -115.2352055633212, 36.27545547038515,\n    datetime(2024-01-01T00:06:53.048506Z), -115.1894341934856, 36.28266934431671,\n    datetime(2024-01-01T00:07:53.048506Z), -115.1054318118468, 36.28957085435267,\n    datetime(2024-01-01T00:08:53.048506Z), -115.0648614339413, 36.28110743285072,\n    datetime(2024-01-01T00:09:53.048506Z), -114.9858032867736, 36.29780696509714,\n    datetime(2024-01-01T00:10:53.048506Z), -114.9016966527561, 36.36556196813566,\n]\n| sort by timestamp asc \n| extend prev_lng = prev(lng), prev_lat = prev(lat)\n| where isnotnull(prev_lng) and isnotnull(prev_lat)\n| extend direction = get_direction(geo_azimuth(prev_lng, prev_lat, lng, lat))\n| project direction, lng, lat\n| render scatterchart with (kind = map)"
+    },
+    {
+      "code": "print is_null = isnull(geo_azimuth(5, 10, 5, 10))"
+    }
+  ],
+  "source_file": "geo-azimuth-function.md"
+}

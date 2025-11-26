@@ -1,0 +1,68 @@
+// Schema for UCClientReadinessStatus
+//
+// Description:
+//   Update Compliance - Status message for an UC client device, which indicates update readiness of the given device for a specific target version.
+//
+// Table Attributes:
+//   resource_types: -
+//   categories: -
+//   solutions: LogManagement, WaaSUpdateInsights
+//   basic_log: false
+//   ingestion_time_transformation: true
+//   sample_queries: -
+//
+// Generated from Microsoft Learn documentation
+// Generated at: 2025-11-24T13:31:40.693187Z
+
+.create-merge table UCClientReadinessStatus (
+    // A GUID corresponding to the AAD tenant to which the device belongs.
+    AzureADDeviceId: string,
+    // A GUID corresponding to this device's AAD device ID.
+    AzureADTenantId: string,
+    // The record size in bytes
+    _BilledSize: real,
+    // The Device given name.
+    DeviceName: string,
+    // Microsoft internal global device identifier.
+    GlobalDeviceId: string,
+    // Specifies whether ingesting the data is billable. When _IsBillable is `false` ingestion isn't billed to your Azure account
+    _IsBillable: string,
+    // The currently-installed Windows 10 Build in the format 'Major'.'Revision'. 'Major' corresponds to which Feature Update the device is on, whereas 'Revision' corresponds to which quality update the device is on. Mappings between Feature release and Major, as well as Revision and KBs, are available aka.ms/win10releaseinfo.
+    OSBuild: string,
+    // The version of Windows 10 as is organized on aka.ms/win10releaseinfo.
+    OSName: string,
+    // The version of Windows 10 as is organized on aka.ms/win10releaseinfo.
+    OSVersion: string,
+    // The time the readiness report expires.
+    ReadinessExpiryTime: datetime,
+    // Reason why the device is not capable of taking target OS and version.
+    ReadinessReason: string,
+    // The time the readiness generated this specific record.
+    ReadinessScanTime: datetime,
+    // Whether or not the device is capable of taking target OS and version.
+    ReadinessStatus: string,
+    // A GUID corresponding to the SCCM client ID on the device.
+    SCCMClientId: string,
+    // The time the readiness report expires.
+    SetupReadinessExpiryTime: datetime,
+    // Reason why the device is not capable of taking target OS and version when setup ran.
+    SetupReadinessReason: string,
+    // Whether or not the device is capable of taking target OS and version when setup ran.
+    SetupReadinessStatus: string,
+    // The time the readiness generated this specific record when setup ran.
+    SetupReadinessTime: datetime,
+    // The type of agent the event was collected by. For example, `OpsManager` for Windows agent, either direct connect or Operations Manager, `Linux` for all Linux agents, or `Azure` for Azure Diagnostics
+    SourceSystem: string,
+    // The currently-installed Windows 10 Build in the format 'Major'.'Revision'. 'Major' corresponds to which Feature Update the device is on, whereas 'Revision' corresponds to which quality update the device is on. Mappings between Feature release and Major, as well as Revision and KBs, are available aka.ms/win10releaseinfo.
+    TargetOSBuild: string,
+    // The version of Windows 10 as is organized on aka.ms/win10releaseinfo.
+    TargetOSName: string,
+    // The version of Windows 10 as is organized on aka.ms/win10releaseinfo.
+    TargetOSVersion: string,
+    // The Log Analytics workspace ID
+    TenantId: string,
+    // Time at which this event is generated.
+    TimeGenerated: datetime,
+    // The name of the table
+    Type: string
+)

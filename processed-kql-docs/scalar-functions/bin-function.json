@@ -1,0 +1,51 @@
+{
+  "name": "bin()",
+  "category": "scalar_function",
+  "description": "Rounds values down to an integer multiple of a given bin size. Used frequently in combination with summarize by ...",
+  "syntax": {
+    "pattern": "bin(`value`, `roundTo`)",
+    "input_type": "varies",
+    "output_type": "varies"
+  },
+  "parameters": [
+    {
+      "name": "value",
+      "type": "int, long, real, timespan, datetime",
+      "required": true,
+      "description": "The value to round down."
+    },
+    {
+      "name": "roundTo",
+      "type": "int, long, real, timespan",
+      "required": true,
+      "description": "The \"bin size\" that divides value."
+    }
+  ],
+  "related_entities": [
+    "summarize",
+    "floor"
+  ],
+  "common_patterns": [
+    "Used frequently in combination with summarize by ...",
+    "Groups scattered values into smaller set of specific values",
+    "Null values, a null bin size, or a negative bin size will result in null"
+  ],
+  "examples": [
+    {
+      "code": "print bin(4.5, 1)"
+    },
+    {
+      "code": "print bin(time(16d), 7d)"
+    },
+    {
+      "code": "print bin(datetime(1970-05-11 13:45:07), 1d)"
+    },
+    {
+      "code": "let Start = datetime('2007-04-07');\nlet End = Start + 7d;\nStormEvents\n| where StartTime between (Start .. End)\n| where State == \"CALIFORNIA\" and EventType == \"Strong Wind\"\n| summarize PropertyDamage=sum(DamageProperty) by bin(StartTime, 1d)"
+    },
+    {
+      "code": "let Start = datetime('2007-04-07');\nlet End = Start + 7d;\nStormEvents\n| where StartTime between (Start .. End)\n| where State == \"CALIFORNIA\" and EventType == \"Strong Wind\"\n| union (\n    range x from 1 to 1 step 1\n    | mv-expand StartTime=range(Start, End, 1d) to typeof(datetime)\n    | extend PropertyDamage=0\n    )\n| summarize PropertyDamage=sum(DamageProperty) by bin(StartTime, 1d)"
+    }
+  ],
+  "source_file": "bin-function.md"
+}

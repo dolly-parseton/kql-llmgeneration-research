@@ -1,0 +1,31 @@
+{
+  "name": "isnull()",
+  "category": "scalar_function",
+  "description": "Evaluates an expression and returns a Boolean result indicating whether the value is null.",
+  "syntax": {
+    "pattern": "isnull(`*Expr*`)",
+    "input_type": "scalar",
+    "output_type": "bool"
+  },
+  "parameters": [
+    {
+      "name": "Expr",
+      "type": "scalar",
+      "required": true,
+      "description": "The expression to evaluate whether the value is null. The expression can be any scalar value other than strings, arrays, or objects that always return `false`."
+    }
+  ],
+  "related_entities": [
+    "isempty"
+  ],
+  "common_patterns": [
+    "Checks if a scalar expression evaluates to null",
+    "Returns true for null values, false for all other values including empty strings, arrays, and objects"
+  ],
+  "examples": [
+    {
+      "code": "StormEvents\n| where isnull(BeginLat) and isnull(BeginLon)\n| project StartTime, EndTime, EpisodeId, EventId, State, EventType, BeginLat, BeginLon"
+    }
+  ],
+  "source_file": "isnull-function.md"
+}

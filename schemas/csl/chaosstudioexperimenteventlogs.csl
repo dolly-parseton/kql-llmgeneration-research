@@ -1,0 +1,56 @@
+// Schema for ChaosStudioExperimentEventLogs
+//
+// Description:
+//   Chao Studio Experiment Orchestration events. Displays Start/Stop events of each Step/Branch/Action in experiment runs.
+//
+// Table Attributes:
+//   resource_types: microsoft.chaos/experiments
+//   categories: Azure Resources, Audit
+//   solutions: LogManagement
+//   basic_log: true
+//   ingestion_time_transformation: true
+//   sample_queries: true
+//
+// Generated from Microsoft Learn documentation
+// Generated at: 2025-11-24T13:31:40.582228Z
+
+.create-merge table ChaosStudioExperimentEventLogs (
+    // Fault name of the action.
+    Action: string,
+    // The record size in bytes
+    _BilledSize: real,
+    // Experiment Branch ID of the span.
+    Branch: string,
+    // The ID for the Experiment run.
+    CorrelationId: string,
+    // Error detail of the span.
+    Error: string,
+    // Specifies whether ingesting the data is billable. When _IsBillable is `false` ingestion isn't billed to your Azure account
+    _IsBillable: string,
+    // The location of the experiment.
+    Location: string,
+    // The operation associated with event.
+    OperationName: string,
+    // A unique identifier for the resource that the record is associated with
+    _ResourceId: string,
+    // Severity level of the event, one of: Informational, Warning, Error, Critical.
+    SeverityLevel: string,
+    // The type of agent the event was collected by. For example, `OpsManager` for Windows agent, either direct connect or Operations Manager, `Linux` for all Linux agents, or `Azure` for Azure Diagnostics
+    SourceSystem: string,
+    // One of experiment span types: Experiment, Branch, Step, or Action.
+    SpanType: string,
+    // Status of the span. For SpanType of Step or Branch, status is one of Started or Stopped. For Action, status is one of Started, Stopping, Stopped or Failed. For Experiment run, status is one of Started, Complete, Cancelling, Cancelled, Failed.
+    Status: string,
+    // Experiment Step ID of the span.
+    Step: string,
+    // A unique identifier for the subscription that the record is associated with
+    _SubscriptionId: string,
+    // Target resource ID of the fault.
+    Target: string,
+    // The Log Analytics workspace ID
+    TenantId: string,
+    // The timestamp (UTC) of when the event was generated.
+    TimeGenerated: datetime,
+    // The name of the table
+    Type: string
+)

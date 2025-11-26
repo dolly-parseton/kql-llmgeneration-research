@@ -1,0 +1,54 @@
+// Schema for TSIIngress
+//
+// Description:
+//   The Ingress category tracks errors that occur in the ingress pipeline. This category includes errors that occur when receiving events (such as failures to connect to an Event Source) and processing events (such as errors when parsing an event payload).
+//
+// Table Attributes:
+//   resource_types: microsoft.timeseriesinsights/environments
+//   categories: Azure Resources
+//   solutions: LogManagement
+//   basic_log: false
+//   ingestion_time_transformation: true
+//   sample_queries: true
+//
+// Generated from Microsoft Learn documentation
+// Generated at: 2025-11-24T13:31:40.690828Z
+
+.create-merge table TSIIngress (
+    // The record size in bytes
+    _BilledSize: real,
+    // Category of the log event.
+    Category: string,
+    // The correlation ID of the request.
+    CorrelationId: string,
+    // The code associated with the error
+    ErrorCode: string,
+    // A collection of properties specific to your event source. Contains details such as the consumer group and the access key name.
+    EventSourceProperties: dynamic,
+    // The type of event source. It could either be Event hub or IoT hub.
+    EventSourceType: string,
+    // Specifies whether ingesting the data is billable. When _IsBillable is `false` ingestion isn't billed to your Azure account
+    _IsBillable: string,
+    // The severity level of the event.
+    Level: string,
+    // The location of the resource.
+    Location: string,
+    // The message associated with the error. Includes details on what went wrong and how to mitigate the error.
+    Message: string,
+    // Operation name of the event.
+    OperationName: string,
+    // A unique identifier for the resource that the record is associated with
+    _ResourceId: string,
+    // Description of the result of the operation, such as 'Received forbidden error'.
+    ResultDescription: string,
+    // The type of agent the event was collected by. For example, `OpsManager` for Windows agent, either direct connect or Operations Manager, `Linux` for all Linux agents, or `Azure` for Azure Diagnostics
+    SourceSystem: string,
+    // A unique identifier for the subscription that the record is associated with
+    _SubscriptionId: string,
+    // The Log Analytics workspace ID
+    TenantId: string,
+    // Time (UTC) at which this event is generated.
+    TimeGenerated: datetime,
+    // The name of the table
+    Type: string
+)

@@ -1,0 +1,212 @@
+// Schema for GCPIAM
+//
+// Description:
+//   The Google Cloud Platform IAM audit logs, ingested from Sentinel's connector, eAudit logs relating to Identity and Access Management (IAM) activities within Google Cloud.
+//
+// Table Attributes:
+//   resource_types: -
+//   categories: Security
+//   solutions: SecurityInsights
+//   basic_log: true
+//   ingestion_time_transformation: true
+//   sample_queries: -
+//
+// Generated from Microsoft Learn documentation
+// Generated at: 2025-11-24T13:31:40.618162Z
+
+.create-merge table GCPIAM (
+    // Subject associated with the authenticated principal in the request.
+    AuthenticationInfoPrincipalSubject: string,
+    // The email address associated with the principal (e.g., user, service account) performing the action.
+    AuthInfoPrincipalEmail: string,
+    // The subject or identifier associated with the principal performing the action.
+    AuthInfoPrincipalSubject: string,
+    // Delegation information for a service account.
+    AuthInfoServiceAccountDelegationInfo: string,
+    // Information related to the authorization of the request.
+    AuthorizationInfo: string,
+    // The record size in bytes
+    _BilledSize: real,
+    // The name of the resource involved in the request or logged event.
+    GCPResourceName: string,
+    // The type of resource involved in the request.
+    GCPResourceType: string,
+    // A unique identifier for the log entry, typically used for deduplication.
+    InsertId: string,
+    // Specifies whether ingesting the data is billable. When _IsBillable is `false` ingestion isn't billed to your Azure account
+    _IsBillable: string,
+    // The name of the log in which the entry resides.
+    LogName: string,
+    // A chain of delegated identities for the request.
+    MetadataIdentityDelegationChain: string,
+    // Mapped principal in the metadata.
+    MetadataMappedPrincipal: string,
+    // The type of metadata being provided.
+    MetadataType: string,
+    // The name of the method being invoked.
+    MethodName: string,
+    // The number of items returned in the response.
+    NumResponseItems: string,
+    // Boolean indicating whether this is the first operation in a sequence.
+    OperationFirst: bool,
+    // A unique identifier for the operation.
+    OperationId: string,
+    // Boolean indicating whether this is the last operation in a sequence.
+    OperationLast: bool,
+    // The producer (system or service) that initiated the operation.
+    OperationProducer: string,
+    // The type of payload being processed or transmitted.
+    PayloadType: string,
+    // Timestamp representing the time when the log entry was received by the system.
+    ReceiveTimestamp: datetime,
+    // Account ID associated with the request.
+    RequestAccountId: string,
+    // Full name of the resource requested.
+    RequestFullResourceName: string,
+    // The grant type associated with the request.
+    RequestGrantType: string,
+    // Boolean indicating whether inactive API roles should be included in the request.
+    RequestIncludeInactiveApiRoles: bool,
+    // Types of keys involved in the request.
+    RequestKeyTypes: string,
+    // The IP address from which the request originated.
+    RequestMetadataCallerIp: string,
+    // The user-agent String provided by the caller during the request.
+    RequestMetadataCallerSuppliedUserAgent: string,
+    // Time-related attributes of the request metadata.
+    RequestMetadataRequestAttributesTime: string,
+    // The name of the request.
+    RequestName: string,
+    // The version of the policy requested.
+    RequestOptionsRequestedPolicyVersion: string,
+    // The size of the page requested in a paginated request.
+    RequestPageSize: string,
+    // Token for pagination in the request.
+    RequestPageToken: string,
+    // The parent resource of the request.
+    RequestParent: string,
+    // Configuration for auditing in the request policy.
+    RequestPolicyAuditConfigs: string,
+    // Binding configurations associated with the request policy.
+    RequestPolicyBindings: string,
+    // The ETag value for the request policy.
+    RequestPolicyEtag: string,
+    // Type of private key being used in the request.
+    RequestPrivateKeyType: string,
+    // Boolean indicating if deleted service accounts should be removed.
+    RequestRemoveDeletedServiceAccounts: bool,
+    // The type of token requested.
+    RequestRequestedTokenType: string,
+    // The resource being requested.
+    RequestResource: string,
+    // Description of the role being requested.
+    RequestRoleDescription: string,
+    // The unique identifier for the role.
+    RequestRoleId: string,
+    // Permissions included in the role in the request.
+    RequestRoleIncludedPermissions: string,
+    // Title of the role being requested.
+    RequestRoleTitle: string,
+    // Description of the service account being requested.
+    RequestServiceAccountDescription: string,
+    // Display name of the service account being requested.
+    RequestServiceAccountDisplayName: string,
+    // Boolean indicating if deleted items should be included in the response.
+    RequestShowDeleted: bool,
+    // Boolean indicating whether the visibility check for the request should be skipped.
+    RequestSkipVisibilityCheck: bool,
+    // The type of subject token being used in the request.
+    RequestSubjectTokenType: string,
+    // The type of request being made.
+    RequestType: string,
+    // The paths to be updated in the request.
+    RequestUpdateMaskPaths: string,
+    // The view or perspective for the request.
+    RequestView: string,
+    // Email identifier associated with the resource.
+    ResourceLabelsEmailId: string,
+    // The geographical or logical location of the resource.
+    ResourceLabelsLocation: string,
+    // The method associated with the resource, often used for filtering or categorization.
+    ResourceLabelsMethod: string,
+    // Project ID for the resource being accessed or logged.
+    ResourceLabelsProjectId: string,
+    // The name of the role associated with the resource.
+    ResourceLabelsRoleName: string,
+    // The service to which the resource belongs.
+    ResourceLabelsService: string,
+    // The topic ID associated with the resource.
+    ResourceLabelsTopicId: string,
+    // A unique identifier for the resource.
+    ResourceLabelsUniqueId: string,
+    // The version of the resource being logged.
+    ResourceLabelsVersion: string,
+    // Audit configurations in the response.
+    ResponseAuditConfigs: string,
+    // The bindings used in the response.
+    ResponseBindings: string,
+    // Description of the response.
+    ResponseDescription: string,
+    // Display name associated with the response.
+    ResponseDisplayName: string,
+    // Email associated with the response.
+    ResponseEmail: string,
+    // The ETag value for the response.
+    ResponseEtag: string,
+    // The group name for the response.
+    ResponseGroupName: string,
+    // The title of the group in the response.
+    ResponseGroupTitle: string,
+    // Permissions included in the response.
+    ResponseIncludedPermissions: string,
+    // The key algorithm used in the response.
+    ResponseKeyAlgorithm: string,
+    // The origin of the key in the response.
+    ResponseKeyOrigin: string,
+    // The type of key used in the response.
+    ResponseKeyType: string,
+    // Name associated with the response.
+    ResponseName: string,
+    // OAuth2 client ID associated with the response.
+    ResponseOauth2ClientId: string,
+    // The type of private key used in the response.
+    ResponsePrivateKeyType: string,
+    // Project ID associated with the response.
+    ResponseProjectId: string,
+    // Title associated with the response.
+    ResponseTitle: string,
+    // The type of response being returned.
+    ResponseType: string,
+    // Unique identifier for the response.
+    ResponseUniqueId: string,
+    // Time in seconds after which the response becomes valid.
+    ResponseValidAfterTimeSeconds: string,
+    // Time in seconds before the response becomes valid.
+    ResponseValidBeforeTimeSeconds: string,
+    // Permissions that were added in the service data policy.
+    ServiceDataPermissionDeltaAddedPermissions: string,
+    // Permissions that were removed in the service data policy.
+    ServiceDataPermissionDeltaRemovedPermissions: string,
+    // Changes to policy bindings in the response.
+    ServiceDataPolicyDeltaBindingDeltas: string,
+    // The type of service data being logged.
+    ServiceDataType: string,
+    // The name of the service that generated the log entry.
+    ServiceName: string,
+    // The severity level of the log entry or request.
+    Severity: string,
+    // The type of agent the event was collected by. For example, `OpsManager` for Windows agent, either direct connect or Operations Manager, `Linux` for all Linux agents, or `Azure` for Azure Diagnostics
+    SourceSystem: string,
+    // The HTTP or operation status code for the response.
+    StatusCode: string,
+    // The message associated with the status code.
+    StatusMessage: string,
+    // The Log Analytics workspace ID
+    TenantId: string,
+    // Timestamp representing the time at which the log entry was generated.
+    TimeGenerated: datetime,
+    // The timestamp when the log entry or event occurred.
+    Timestamp: datetime,
+    // The name of the table
+    Type: string
+)

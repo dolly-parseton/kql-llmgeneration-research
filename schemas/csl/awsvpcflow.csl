@@ -1,0 +1,108 @@
+// Schema for AWSVPCFlow
+//
+// Description:
+//   VPC Flow Logs, which ingested from Sentinel's connector, enables you to capture IP traffic going to and from your AWS VPC network interfaces.
+//
+// Table Attributes:
+//   resource_types: -
+//   categories: Security
+//   solutions: SecurityInsights
+//   basic_log: true
+//   ingestion_time_transformation: true
+//   sample_queries: true
+//
+// Generated from Microsoft Learn documentation
+// Generated at: 2025-11-24T13:31:40.571088Z
+
+.create-merge table AWSVPCFlow (
+    // The AWS account ID of the owner of the source network interface for which traffic is recorded. If the network interface is created by an AWS service, for example when creating a VPC endpoint or Network Load Balancer, the record may display unknown for this field.
+    AccountId: string,
+    // The action that is associated with the traffic.
+    Action: string,
+    // The ID of the Availability Zone.
+    AzId: string,
+    // The record size in bytes
+    _BilledSize: real,
+    // The number of bytes transferred during the flow.
+    Bytes: long,
+    // The destination address for outgoing traffic.
+    DstAddr: string,
+    // The destination port of the traffic.
+    DstPort: int,
+    // Optional. Providing a unique identifier for the log entry allows Logging to remove duplicate entries with the same timestamp and insertId in a single query result.
+    EcsClusterArn: string,
+    // Optional. Providing a unique identifier for the log entry allows Logging to remove duplicate entries with the same timestamp and insertId in a single query result.
+    EcsClusterName: string,
+    // Optional. Providing a unique identifier for the log entry allows Logging to remove duplicate entries with the same timestamp and insertId in a single query result.
+    EcsContainerId: string,
+    // Optional. Providing a unique identifier for the log entry allows Logging to remove duplicate entries with the same timestamp and insertId in a single query result.
+    EcsContainerInstanceArn: string,
+    // Optional. Providing a unique identifier for the log entry allows Logging to remove duplicate entries with the same timestamp and insertId in a single query result.
+    EcsContainerInstanceId: string,
+    // Optional. Providing a unique identifier for the log entry allows Logging to remove duplicate entries with the same timestamp and insertId in a single query result.
+    EcsSecondContainerId: string,
+    // Optional. Providing a unique identifier for the log entry allows Logging to remove duplicate entries with the same timestamp and insertId in a single query result.
+    EcsServiceName: string,
+    // Optional. Providing a unique identifier for the log entry allows Logging to remove duplicate entries with the same timestamp and insertId in a single query result.
+    EcsTaskArn: string,
+    // Optional. Providing a unique identifier for the log entry allows Logging to remove duplicate entries with the same timestamp and insertId in a single query result.
+    EcsTaskDefinitionArn: string,
+    // Optional. Providing a unique identifier for the log entry allows Logging to remove duplicate entries with the same timestamp and insertId in a single query result.
+    EcsTaskId: string,
+    // The time when the last packet of the flow was received within the aggregation interval.
+    End: datetime,
+    // The direction of the flow with respect to the interface where traffic is captured.
+    FlowDirection: string,
+    // The ID of the instance that's associated with network interface for which the traffic is recorded.
+    InstanceId: string,
+    // The ID of the network interface for which the traffic is recorded.
+    InterfaceId: string,
+    // Specifies whether ingesting the data is billable. When _IsBillable is `false` ingestion isn't billed to your Azure account
+    _IsBillable: string,
+    // The logging status of the flow log.
+    LogStatus: string,
+    // The number of packets transferred during the flow.
+    Packets: int,
+    // The packet-level (original) destination IP address for the traffic.
+    PktDstAddr: string,
+    // The name of the subset of IP address ranges for the PktDstAddr field, if the destination IP address is for an AWS service.
+    PktDstAwsService: string,
+    // The packet-level (original) source IP address of the traffic.
+    PktSrcAddr: string,
+    // The name of the subset of IP address ranges for the PktSrcAddr field, if the source IP address is for an AWS service.
+    PktSrcAwsService: string,
+    // The IANA protocol number of the traffic.
+    Protocol: int,
+    // The Region that contains the network interface for which traffic is recorded.
+    Region: string,
+    // The type of agent the event was collected by. For example, `OpsManager` for Windows agent, either direct connect or Operations Manager, `Linux` for all Linux agents, or `Azure` for Azure Diagnostics
+    SourceSystem: string,
+    // The source address for incoming traffic.
+    SrcAddr: string,
+    // The source port of the traffic.
+    SrcPort: int,
+    // The remote ip of the request.
+    Start: datetime,
+    // The ID of the sublocation that contains the network interface for which traffic is recorded.
+    SublocationId: string,
+    // The type of sublocation that is returned in the sublocationId field.
+    SublocationType: string,
+    // The ID of the subnet.
+    SubnetId: string,
+    // The bitmask value for the following TCP flags.
+    TcpFlags: int,
+    // The Log Analytics workspace ID
+    TenantId: string,
+    // The timestamp (UTC) of when the event was generated. This value will be the same as 'start' input field or the data arrival time to Azure Monitor in case the 'start' input field is empty or missing.
+    TimeGenerated: datetime,
+    // The path that egress traffic takes to the destination.
+    TrafficPath: string,
+    // The type of traffic. The possible values are: IPv4, IPv6, and EFA. For more information search for 'Elastic Fabric Adapter (EFA)'.
+    TrafficType: string,
+    // The name of the table
+    Type: string,
+    // The VPC Flow Logs version.
+    Version: int,
+    // The ID of the VPC.
+    VpcId: string
+)

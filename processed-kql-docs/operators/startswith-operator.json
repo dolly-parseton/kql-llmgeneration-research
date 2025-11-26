@@ -1,0 +1,43 @@
+{
+  "name": "startswith",
+  "category": "tabular_operator",
+  "description": "Filters a record set for data with a case-insensitive string starting sequence.",
+  "syntax": {
+    "pattern": "{T} | where {col} startswith ({expression})",
+    "input_type": "table",
+    "output_type": "table"
+  },
+  "parameters": [
+    {
+      "name": "T",
+      "type": "string",
+      "required": true,
+      "description": "The tabular input to filter."
+    },
+    {
+      "name": "col",
+      "type": "string",
+      "required": true,
+      "description": "The column used to filter."
+    },
+    {
+      "name": "expression",
+      "type": "string",
+      "required": true,
+      "description": "The expression by which to filter."
+    }
+  ],
+  "related_entities": [
+    "startswith_cs"
+  ],
+  "common_patterns": [
+    "case-insensitive string filtering",
+    "performance tip: use case-sensitive startswith_cs when possible"
+  ],
+  "examples": [
+    {
+      "code": "StormEvents\n| summarize event_count=count() by State\n| where State startswith \"Lo\"\n| where event_count > 10\n| project State, event_count"
+    }
+  ],
+  "source_file": "startswith-operator.md"
+}

@@ -1,0 +1,72 @@
+// Schema for ADXCommand
+//
+// Description:
+//   Azure Data Explorer command execution summary.
+//
+// Table Attributes:
+//   resource_types: microsoft.kusto/clusters
+//   categories: -
+//   solutions: LogManagement
+//   basic_log: false
+//   ingestion_time_transformation: true
+//   sample_queries: -
+//
+// Generated from Microsoft Learn documentation
+// Generated at: 2025-11-24T13:31:40.536202Z
+
+.create-merge table ADXCommand (
+    // The name of the application that invoked the command
+    ApplicationName: string,
+    // The record size in bytes
+    _BilledSize: real,
+    // The category of this log for this events it will be Command
+    Category: string,
+    // The client request properties of the command
+    ClientRequestProperties: dynamic,
+    // Command type
+    CommandType: string,
+    // The client request ID
+    CorrelationId: string,
+    // The name of the database the command ran on
+    DatabaseName: string,
+    // Command duration
+    Duration: string,
+    // The failure reason
+    FailureReason: string,
+    // Specifies whether ingesting the data is billable. When _IsBillable is `false` ingestion isn't billed to your Azure account
+    _IsBillable: string,
+    // Time (UTC) at which this command ended
+    LastUpdatedOn: datetime,
+    // The name of this operation
+    OperationName: string,
+    // The principal that invoked the query
+    Principal: string,
+    // A unique identifier for the resource that the record is associated with
+    _ResourceId: string,
+    // Command resource utilization
+    ResourceUtilization: dynamic,
+    // The root activity ID
+    RootActivityId: string,
+    // The type of agent the event was collected by. For example, `OpsManager` for Windows agent, either direct connect or Operations Manager, `Linux` for all Linux agents, or `Azure` for Azure Diagnostics
+    SourceSystem: string,
+    // Time (UTC) at which this command started
+    StartedOn: datetime,
+    // The State the command ended with
+    State: string,
+    // A unique identifier for the subscription that the record is associated with
+    _SubscriptionId: string,
+    // The Log Analytics workspace ID
+    TenantId: string,
+    // The text of the invoked command
+    Text: string,
+    // The time (UTC) at which this event was generated
+    TimeGenerated: datetime,
+    // Total CPU duration
+    TotalCPU: string,
+    // The name of the table
+    Type: string,
+    // The user that invoked the query
+    User: string,
+    // The workload group the command was classified to
+    WorkloadGroup: string
+)

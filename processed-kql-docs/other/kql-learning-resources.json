@@ -1,0 +1,20 @@
+{
+  "name": "Kusto Query Language Learning Resources",
+  "category": "other",
+  "description": "Learn KQL from scratch with curated resources, including tutorials, demos, and training programs for data analysts and professionals.",
+  "syntax": {
+    "pattern": "",
+    "input_type": "",
+    "output_type": ""
+  },
+  "parameters": [],
+  "related_entities": [
+    "index.md",
+    "tutorials/learn-common-operators.md",
+    "tutorials/use-agaggregation-functions.md",
+    "tutorials/join-data-from-multiple-tables.md"
+  ],
+  "common_patterns": [],
+  "examples": [],
+  "source_file": "kql-learning-resources.md"
+}

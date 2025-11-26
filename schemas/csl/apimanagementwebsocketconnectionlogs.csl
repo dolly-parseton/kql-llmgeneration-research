@@ -1,0 +1,46 @@
+// Schema for ApiManagementWebSocketConnectionLogs
+//
+// Description:
+//   Websocket connection logs provides logs on websocket connection events for API Management Gateway. Logging starts when the request arrives to API Management Gateway for handshake and till the request gets terminated. Every request log can be uniquely identified with CorrelationId.
+//
+// Table Attributes:
+//   resource_types: microsoft.apimanagement/service
+//   categories: Azure Resources
+//   solutions: LogManagement
+//   basic_log: true
+//   ingestion_time_transformation: false
+//   sample_queries: -
+//
+// Generated from Microsoft Learn documentation
+// Generated at: 2025-11-24T13:31:40.552005Z
+
+.create-merge table ApiManagementWebSocketConnectionLogs (
+    // The record size in bytes
+    _BilledSize: real,
+    // Unique id to group related events for a websocket request.
+    CorrelationId: string,
+    // The destination of the request/message for the websocket connection.
+    Destination: string,
+    // Error details if any for the websocket connection.
+    Error: string,
+    // Name of the event describing the operation.
+    EventName: string,
+    // Specifies whether ingesting the data is billable. When _IsBillable is `false` ingestion isn't billed to your Azure account
+    _IsBillable: string,
+    // Country or region where API Management Gateway is located.
+    Region: string,
+    // A unique identifier for the resource that the record is associated with
+    _ResourceId: string,
+    // The source of the request/message for the websocket connection.
+    Source: string,
+    // The type of agent the event was collected by. For example, `OpsManager` for Windows agent, either direct connect or Operations Manager, `Linux` for all Linux agents, or `Azure` for Azure Diagnostics
+    SourceSystem: string,
+    // A unique identifier for the subscription that the record is associated with
+    _SubscriptionId: string,
+    // The Log Analytics workspace ID
+    TenantId: string,
+    // Date and time when request processing started.
+    TimeGenerated: datetime,
+    // The name of the table
+    Type: string
+)

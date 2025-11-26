@@ -1,0 +1,38 @@
+{
+  "name": "infer_storage_schema_with_suggestions plugin",
+  "category": "plugin",
+  "description": "This plugin infers the schema of external data and returns a JSON object. For each column, the object provides inferred type, a recommended type, and the recommended mapping transformation.",
+  "syntax": {
+    "pattern": "evaluate infer_storage_schema_with_suggestions( Options )",
+    "input_type": "table",
+    "output_type": "table"
+  },
+  "parameters": [
+    {
+      "name": "Options",
+      "type": "dynamic",
+      "required": true,
+      "description": "A property bag specifying the properties of the request."
+    }
+  ],
+  "related_entities": [
+    "infer_storage_schema plugin"
+  ],
+  "common_patterns": [
+    "Used with the evaluate operator to infer schema from external data",
+    "Supports various storage authentication methods including impersonation, SAS tokens, and Azure AD access tokens",
+    "Can infer schema from specific file formats and with optional filtering by file extension or prefix"
+  ],
+  "examples": [
+    {
+      "code": "let options = dynamic({\n  'StorageContainers': [\n    h@'https://storageaccount.blob.core.windows.net/MobileEvents;secretKey'\n  ],\n  'FileExtension': '.json',\n  'FileNamePrefix': 'js-',\n  'DataFormat': 'json'\n});\nevaluate infer_storage_schema_with_suggestions(options)"
+    },
+    {
+      "code": "    {\n        \"source\": \"DataExplorer\",\n        \"created_at\": \"2022-04-10 15:47:57\",\n        \"author_id\": 739144091473215488,\n        \"time_millisec\":1547083647000\n    }"
+    },
+    {
+      "code": "{\n  \"Columns\": [\n    {\n      \"OriginalColumn\": {\n        \"Name\": \"source\",\n        \"CslType\": {\n          \"type\": \"string\",\n          \"IsNumeric\": false,\n          \"IsSummable\": false\n        }\n      },\n      \"RecommendedColumn\": {\n        \"Name\": \"source\",\n        \"CslType\": {\n          \"type\": \"string\",\n          \"IsNumeric\": false,\n          \"IsSummable\": false\n        }\n      },\n      \"ApplicableTransformationMapping\": \"None\"\n    },\n    {\n      \"OriginalColumn\": {\n        \"Name\": \"created_at\",\n        \"CslType\": {\n          \"type\": \"datetime\",\n          \"IsNumeric\": false,\n          \"IsSummable\": true\n        }\n      },\n      \"RecommendedColumn\": {\n        \"Name\": \"created_at\",\n        \"CslType\": {\n          \"type\": \"datetime\",\n          \"IsNumeric\": false,\n          \"IsSummable\": true\n        }\n      },\n      \"ApplicableTransformationMapping\": \"None\"\n    },\n    {\n      \"OriginalColumn\": {\n        \"Name\": \"author_id\",\n        \"CslType\": {\n          \"type\": \"long\",\n          \"IsNumeric\": true,\n          \"IsSummable\": true\n        }\n      },\n      \"RecommendedColumn\": {\n        \"Name\": \"author_id\",\n        \"CslType\": {\n          \"type\": \"string\",\n          \"IsNumeric\": false,\n          \"IsSummable\": false\n        }\n      },\n      \"ApplicableTransformationMapping\": \"None\"\n    },\n    {\n      \"OriginalColumn\": {\n        \"Name\": \"time_millisec\",\n        \"CslType\": {\n          \"type\": \"long\",\n          \"IsNumeric\": true,\n          \"IsSummable\": true\n        }\n      },\n      \"RecommendedColumn\": {\n        \"Name\": \"time_millisec\",\n        \"CslType\": {\n          \"type\": \"datetime\",\n          \"IsNumeric\": false,\n          \"IsSummable\": true\n        }\n      },\n      \"ApplicableTransformationMapping\": \"DateTimeFromUnixMilliseconds\"\n    }\n  ]\n}"
+    }
+  ],
+  "source_file": "infer-storage-schema-with-suggestions-plugin.md"
+}

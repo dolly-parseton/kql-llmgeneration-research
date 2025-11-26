@@ -1,0 +1,81 @@
+{
+  "name": "funnel_sequence_completion plugin",
+  "category": "plugin",
+  "description": "Calculates a funnel of completed sequence steps while comparing different time periods. The plugin is invoked with the [`evaluate`](evaluate-operator.md) operator.",
+  "syntax": {
+    "pattern": "*T* | evaluate funnel_sequence_completion(*IdColumn*, *TimelineColumn*, *Start*, *End*, *BinSize*, *StateColumn*, *Sequence*, *MaxSequenceStepWindows*)",
+    "input_type": "table",
+    "output_type": "table"
+  },
+  "parameters": [
+    {
+      "name": "T",
+      "type": "string",
+      "required": true,
+      "description": "The input tabular expression."
+    },
+    {
+      "name": "IdColumn",
+      "type": "string",
+      "required": true,
+      "description": "The column reference representing the ID. The column must be present in *T*."
+    },
+    {
+      "name": "TimelineColumn",
+      "type": "string",
+      "required": true,
+      "description": "The column reference representing the timeline. The column must be present in *T*."
+    },
+    {
+      "name": "Start",
+      "type": "datetime, timespan, or long",
+      "required": true,
+      "description": "The analysis start period."
+    },
+    {
+      "name": "End",
+      "type": "datetime, timespan, or long",
+      "required": true,
+      "description": "The analysis end period."
+    },
+    {
+      "name": "BinSize",
+      "type": "datetime, timespan, or long",
+      "required": true,
+      "description": "The analysis window size. Each window is analyzed separately."
+    },
+    {
+      "name": "StateColumn",
+      "type": "string",
+      "required": true,
+      "description": "The column reference representing the state. The column must be present in *T*."
+    },
+    {
+      "name": "Sequence",
+      "type": "dynamic",
+      "required": true,
+      "description": "An array with the sequence values that are looked up in `StateColumn`."
+    },
+    {
+      "name": "MaxSequenceStepPeriods",
+      "type": "dynamic",
+      "required": true,
+      "description": "An array with the values of the max allowed timespan between the first and last sequential steps in the sequence. Each period in the array generates a funnel analysis result."
+    }
+  ],
+  "related_entities": [
+    "evaluate",
+    "scan-operator"
+  ],
+  "common_patterns": [
+    "Used with evaluate operator to analyze sequence completion over time periods",
+    "Analyzes funnel steps with distinct count of IDs",
+    "Supports multiple time windows for comparison"
+  ],
+  "examples": [
+    {
+      "code": "let _start = datetime(2007-01-01);\nlet _end =  datetime(2008-01-01);\nlet _windowSize = 365d;\nlet _sequence = dynamic(['Hail', 'Tornado', 'Thunderstorm Wind']);\nlet _periods = dynamic([1h, 4h, 1d]);\nStormEvents\n| evaluate funnel_sequence_completion(EpisodeId, StartTime, _start, _end, _windowSize, EventType, _sequence, _periods) "
+    }
+  ],
+  "source_file": "funnel-sequence-completion-plugin.md"
+}

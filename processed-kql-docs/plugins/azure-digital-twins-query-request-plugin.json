@@ -1,0 +1,40 @@
+{
+  "name": "azure_digital_twins_query_request",
+  "category": "plugin",
+  "description": "The azure_digital_twins_query_request plugin runs an Azure Digital Twins query as part of a Kusto Query Language (KQL) query. The plugin is invoked with the evaluate operator.",
+  "syntax": {
+    "pattern": "evaluate azure_digital_twins_query_request (AdtInstanceEndpoint, AdtQuery)",
+    "input_type": "varies",
+    "output_type": "varies"
+  },
+  "parameters": [
+    {
+      "name": "AdtInstanceEndpoint",
+      "type": "string",
+      "required": true,
+      "description": "The Azure Digital Twins instance endpoint to be queried."
+    },
+    {
+      "name": "AdtQuery",
+      "type": "string",
+      "required": true,
+      "description": "The query to run against the Azure Digital Twins endpoint. This query is written in a custom SQL-like query language for Azure Digital Twins, called the Azure Digital Twins query language."
+    }
+  ],
+  "related_entities": [
+    "evaluate"
+  ],
+  "common_patterns": [
+    "Used with the evaluate operator to query Azure Digital Twins",
+    "Can be combined with Kusto expressions for additional operations"
+  ],
+  "examples": [
+    {
+      "code": "evaluate azure_digital_twins_query_request(\n  'https://contoso.api.wcus.digitaltwins.azure.net',\n  'SELECT T AS Twins FROM DIGITALTWINS T')"
+    },
+    {
+      "code": "evaluate azure_digital_twins_query_request(\n  'https://contoso.api.wcus.digitaltwins.azure.net',\n  'SELECT T.Temperature, T.Humidity FROM DIGITALTWINS T WHERE IS_PRIMITIVE(T.Temperature) AND IS_PRIMITIVE(T.Humidity)')\n| where Temperature > 20\n| project TemperatureInC = Temperature, Humidity"
+    }
+  ],
+  "source_file": "azure-digital-twins-query-request-plugin.md"
+}

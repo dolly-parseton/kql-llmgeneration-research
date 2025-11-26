@@ -1,0 +1,82 @@
+// Schema for CDBDataPlaneRequests
+//
+// Description:
+//   The DataPlaneRequests table captures every data plane operation for the Cosmos DB account. Data Plane requests are operations executed to create, update, delete or retrieve data within the account.
+//
+// Table Attributes:
+//   resource_types: microsoft.documentdb/databaseaccounts
+//   categories: Azure Resources, Audit
+//   solutions: LogManagement
+//   basic_log: true
+//   ingestion_time_transformation: true
+//   sample_queries: -
+//
+// Generated from Microsoft Learn documentation
+// Generated at: 2025-11-24T13:31:40.580528Z
+
+.create-merge table CDBDataPlaneRequests (
+    // The ID of the applied role assignment for the caller issuing the data plane request.
+    AadAppliedRoleAssignmentId: string,
+    // The AAD Principal ID of the caller issuing the data plane request.
+    AadPrincipalId: string,
+    // The name of the Cosmos DB account.
+    AccountName: string,
+    // The unique identifier (GUID) for this data plane operation
+    ActivityId: string,
+    // The authorization type (System Read/Write key) for this request by the Cosmos DB Gateway service when running in Gateway mode or using the REST API.
+    AuthTokenType: string,
+    // The record size in bytes
+    _BilledSize: real,
+    // The IP address of the client VM issuing the request.
+    ClientIpAddress: string,
+    // The Cosmos DB container against which the request was issued.
+    CollectionName: string,
+    // The connection mode used by the client issuing the request - (Direct or Gateway mode).
+    ConnectionMode: string,
+    // The Cosmos DB database against which the request was issued.
+    DatabaseName: string,
+    // The server-side execution time (in milliseconds) for this request.
+    DurationMs: real,
+    // Specifies whether ingesting the data is billable. When _IsBillable is `false` ingestion isn't billed to your Azure account
+    _IsBillable: string,
+    // The authorization type (Primary/Secondary Read/Write key) for this request when running in Direct mode.
+    KeyType: string,
+    // The specific data plane operation executed against the account.
+    OperationName: string,
+    // The physical partition ID for the Cosmos DB container against which the request was issued.
+    PartitionId: string,
+    // The Azure region to which this request was issued.
+    RegionName: string,
+    // The RUs (Request Units) consumed by this operation.
+    RequestCharge: real,
+    // The payload size (in bytes) for the request.
+    RequestLength: real,
+    // The ID of the specific Cosmos DB resource within the account against which the data plane request was executed.
+    RequestResourceId: string,
+    // The Cosmos DB resource type within the account against which the data plane request was executed, can be one of Database, Collection, Document, Attachment, User, Permission, StoredProcedure, Trigger, UserDefinedFunction, Offer.
+    RequestResourceType: string,
+    // A unique identifier for the resource that the record is associated with
+    _ResourceId: string,
+    // The ID of the resource token associated with the resource accessed by this request.
+    ResourceTokenPermissionId: string,
+    // The permission mode of the resource token associated with the resource accessed by this request.
+    ResourceTokenPermissionMode: string,
+    // The user ID associated with the resource token for the resource accessed by this request.
+    ResourceTokenUserRid: string,
+    // The payload size (in bytes) of the server response.
+    ResponseLength: real,
+    // The type of agent the event was collected by. For example, `OpsManager` for Windows agent, either direct connect or Operations Manager, `Linux` for all Linux agents, or `Azure` for Azure Diagnostics
+    SourceSystem: string,
+    // The HTTP status code response for the data plane request, highlighting details of the success/failure of the request.
+    StatusCode: int,
+    // A unique identifier for the subscription that the record is associated with
+    _SubscriptionId: string,
+    // The Log Analytics workspace ID
+    TenantId: string,
+    // Timestamp (in UTC) when the data plane request was issued.
+    TimeGenerated: datetime,
+    // The name of the table
+    Type: string,
+    // The name of the user specified user agent suffix (as specified when initializing the Cosmos DB client) when running in Direct mode.
+    UserAgent: string
+)

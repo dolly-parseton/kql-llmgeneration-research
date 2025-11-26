@@ -1,0 +1,64 @@
+// Schema for AmlPipelineEvent
+//
+// Description:
+//   Events when ML pipeline draft or endpoint or module are accessed (read, created, or deleted).
+//
+// Table Attributes:
+//   resource_types: microsoft.machinelearningservices/workspaces
+//   categories: Azure Resources, Audit
+//   solutions: LogManagement
+//   basic_log: false
+//   ingestion_time_transformation: true
+//   sample_queries: -
+//
+// Generated from Microsoft Learn documentation
+// Generated at: 2025-11-24T13:31:40.548717Z
+
+.create-merge table AmlPipelineEvent (
+    // The AAD tenant ID the operation was submitted for.
+    AadTenantId: string,
+    // The unique ID of the module.
+    AmlModuleId: string,
+    // The name of the AML Module.
+    AmlModuleName: string,
+    // The ID of the parent AML pipeline (in the case of cloning).
+    AmlParentPipelineId: string,
+    // The ID of the AML pipeline draft.
+    AmlPipelineDraftId: string,
+    // The name of the AML pipeline draft.
+    AmlPipelineDraftName: string,
+    // The ID of the AML pipeline endpoint.
+    AmlPipelineEndpointId: string,
+    // The name of the AML pipeline endpoint.
+    AmlPipelineEndpointName: string,
+    // The ID of the AML pipeline.
+    AmlPipelineId: string,
+    // The unique ID of the AML workspace.
+    AmlWorkspaceId: string,
+    // The name of the AML workspace.
+    AmlWorkspaceName: string,
+    // The record size in bytes
+    _BilledSize: real,
+    // A GUID used to group together a set of related events.
+    CorrelationId: string,
+    // The identity of the user or application that performed the operation.
+    Identity: dynamic,
+    // Specifies whether ingesting the data is billable. When _IsBillable is `false` ingestion isn't billed to your Azure account
+    _IsBillable: string,
+    // The name of the operation associated with the log entry.
+    OperationName: string,
+    // A unique identifier for the resource that the record is associated with
+    _ResourceId: string,
+    // The status of the event. Typical values include Started, In Progress, Succeeded, Failed, Active, and Resolved.
+    ResultType: string,
+    // The type of agent the event was collected by. For example, `OpsManager` for Windows agent, either direct connect or Operations Manager, `Linux` for all Linux agents, or `Azure` for Azure Diagnostics
+    SourceSystem: string,
+    // A unique identifier for the subscription that the record is associated with
+    _SubscriptionId: string,
+    // The Log Analytics workspace ID
+    TenantId: string,
+    // The timestamp (UTC) of the event.
+    TimeGenerated: datetime,
+    // The name of the table
+    Type: string
+)

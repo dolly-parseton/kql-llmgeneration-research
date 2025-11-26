@@ -1,0 +1,51 @@
+// Schema for WindowsFirewall
+//
+// Description:
+//   Attribute | Value
+//
+// Table Attributes:
+//   resource_types: microsoft.compute/virtualmachines,
+//
+// Generated from Microsoft Learn documentation
+// Generated at: 2025-11-24T13:31:40.700169Z
+
+.create-merge table WindowsFirewall (
+    // The record size in bytes
+    _BilledSize: real,
+    CommunicationDirection: string,
+    Computer: string,
+    Confidence: string,
+    Description: string,
+    DestinationIP: string,
+    DestinationPort: int,
+    FirewallAction: string,
+    FirstReportedDateTime: string,
+    FullDestinationAddress: string,
+    IndicatorThreatType: string,
+    Info: string,
+    IsActive: string,
+    // Specifies whether ingesting the data is billable. When _IsBillable is `false` ingestion isn't billed to your Azure account
+    _IsBillable: string,
+    LastReportedDateTime: string,
+    MaliciousIP: string,
+    MaliciousIPCountry: string,
+    MaliciousIPLatitude: real,
+    MaliciousIPLongitude: real,
+    ManagementGroupName: string,
+    Protocol: string,
+    RemoteIP: string,
+    RequestSizeInBytes: long,
+    // A unique identifier for the resource that the record is associated with
+    _ResourceId: string,
+    Severity: int,
+    SourceIP: string,
+    SourcePort: int,
+    // The type of agent the event was collected by. For example, `OpsManager` for Windows agent, either direct connect or Operations Manager, `Linux` for all Linux agents, or `Azure` for Azure Diagnostics
+    SourceSystem: string,
+    // A unique identifier for the subscription that the record is associated with
+    _SubscriptionId: string,
+    TimeGenerated: datetime,
+    TLPLevel: string,
+    // The name of the table
+    Type: string
+)

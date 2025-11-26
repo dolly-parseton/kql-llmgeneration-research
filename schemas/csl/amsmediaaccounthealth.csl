@@ -1,0 +1,44 @@
+// Schema for AMSMediaAccountHealth
+//
+// Description:
+//   Media Account Health Status. This table captures the Azure Media Services account health status. It can be used to diagnose issues for unhealthy accounts.
+//
+// Table Attributes:
+//   resource_types: microsoft.media/mediaservices
+//   categories: Audit, Azure Resources
+//   solutions: LogManagement
+//   basic_log: true
+//   ingestion_time_transformation: true
+//   sample_queries: true
+//
+// Generated from Microsoft Learn documentation
+// Generated at: 2025-11-24T13:31:40.550032Z
+
+.create-merge table AMSMediaAccountHealth (
+    // The record size in bytes
+    _BilledSize: real,
+    // The event code.
+    EventCode: string,
+    // The event status message.
+    EventMessage: string,
+    // Specifies whether ingesting the data is billable. When _IsBillable is `false` ingestion isn't billed to your Azure account
+    _IsBillable: string,
+    // Message level. Possible values are Informational, Warning, Error, Critical and Verbose.
+    Level: string,
+    // Location of the service sending the log.
+    Location: string,
+    // The name of the operation that triggered the event.
+    OperationName: string,
+    // A unique identifier for the resource that the record is associated with
+    _ResourceId: string,
+    // The type of agent the event was collected by. For example, `OpsManager` for Windows agent, either direct connect or Operations Manager, `Linux` for all Linux agents, or `Azure` for Azure Diagnostics
+    SourceSystem: string,
+    // A unique identifier for the subscription that the record is associated with
+    _SubscriptionId: string,
+    // The Log Analytics workspace ID
+    TenantId: string,
+    // The timestamp (UTC) of when the event was generated.
+    TimeGenerated: datetime,
+    // The name of the table
+    Type: string
+)

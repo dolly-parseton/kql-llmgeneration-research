@@ -1,0 +1,78 @@
+{
+  "name": "cosmosdb_sql_request plugin",
+  "category": "plugin",
+  "description": "The cosmosdb_sql_request plugin sends a SQL query to an Azure Cosmos DB SQL network endpoint and returns the results of the query. This plugin is primarily designed for querying small datasets, for example, enriching data with reference data stored in Azure Cosmos DB.",
+  "syntax": {
+    "pattern": "evaluate cosmosdb_sql_request (ConnectionString, SqlQuery [, SqlParameters [, Options]]) [: OutputSchema]",
+    "input_type": "varies",
+    "output_type": "table"
+  },
+  "parameters": [
+    {
+      "name": "ConnectionString",
+      "type": "string",
+      "required": true,
+      "description": "The connection string that points to the Azure Cosmos DB collection to query. It must include AccountEndpoint, Database, and Collection. It might include AccountKey if a master key is used for authentication."
+    },
+    {
+      "name": "SqlQuery",
+      "type": "string",
+      "required": true,
+      "description": "The query to execute."
+    },
+    {
+      "name": "SqlParameters",
+      "type": "dynamic",
+      "required": false,
+      "description": "The property bag object to pass as parameters along with the query. Parameter names must begin with @."
+    },
+    {
+      "name": "Options",
+      "type": "dynamic",
+      "required": false,
+      "description": "A property bag object of advanced settings. If an AccountKey isn't provided in the ConnectionString, then the armResourceId field of this parameter is required."
+    },
+    {
+      "name": "OutputSchema",
+      "type": "varies",
+      "required": false,
+      "description": "The names and types of the expected columns of the cosmosdb_sql_request plugin output. Use the following syntax: (ColumnName : ColumnType [, ...])"
+    }
+  ],
+  "related_entities": [
+    "evaluate",
+    "cosmosdb_sql_request"
+  ],
+  "common_patterns": [
+    "The plugin is invoked with the evaluate operator",
+    "Authentication can be done via managed identity, Azure Resource Manager resource ID, account key, or token",
+    "OutputSchema parameter enables multiple query optimizations"
+  ],
+  "examples": [
+    {
+      "code": "[\n  {\n    \"CalloutType\": \"CosmosDB\",\n    \"CalloutUriRegex\": \"my_endpoint1\\\\.documents\\\\.azure\\\\.com\",\n    \"CanCall\": true\n  },\n  {\n    \"CalloutType\": \"CosmosDB\",\n    \"CalloutUriRegex\": \"my_endpoint2\\\\.documents\\\\.azure\\\\.com\",\n    \"CanCall\": true\n  }\n]"
+    },
+    {
+      "code": ".alter cluster policy callout @'[{\"CalloutType\": \"cosmosdb\", \"CalloutUriRegex\": \"\\\\.documents\\\\.azure\\\\.com\", \"CanCall\": true}]'"
+    },
+    {
+      "code": "evaluate cosmosdb_sql_request(\n  'AccountEndpoint=https://cosmosdbacc.documents.azure.com/;Database=<MyDatabase>;Collection=<MyCollection>;AccountKey='h'<AccountKey>',\n  'SELECT c.Id, c.Name from c') : (Id:long, Name:string) "
+    },
+    {
+      "code": "evaluate cosmosdb_sql_request(\n  'AccountEndpoint=https://cosmosdbacc.documents.azure.com/;Database=<MyDatabase>;Collection=<MyCollection>;AccountKey='h'<AccountKey>',\n  'SELECT * from c') // OutputSchema is unknown, so it is not specified. This may harm the performance of the query."
+    },
+    {
+      "code": "evaluate cosmosdb_sql_request(\n   'AccountEndpoint=https://cosmosdbacc.documents.azure.com/;Database=<MyDatabase>;Collection=<MyCollection>;AccountKey='h'<AccountKey>',\n    \"SELECT c.id, c.lastName, @param0 as Column0 FROM c WHERE c.dob >= '1970-01-01T00:00:00Z'\",\n    dynamic({'@param0': datetime(2019-04-16 16:47:26.7423305)}),\n    dynamic({'preferredLocations': ['East US']})) : (Id:long, Name:string, Column0: datetime) \n| where lastName == 'Smith'"
+    },
+    {
+      "code": "evaluate cosmosdb_sql_request(\n    'AccountEndpoint=https://cosmosdbacc.documents.azure.com/;Database=<MyDatabase>;Collection=<MyCollection>;AccountKey='h'<AccountKey>',\n    \"SELECT c.id, c.Partner, c. phoneNumber FROM c\") : (Id:long, Partner:string, phoneNumber:string) \n| join kind=innerunique Partner on Partner\n| project id, Partner, phoneNumber, website, Contact\n| sort by Partner"
+    },
+    {
+      "code": "evaluate cosmosdb_sql_request(\n    'AccountEndpoint=https://cosmosdbacc.documents.azure.com/;Database=<MyDatabase>;Collection=<MyCollection>;',\n    \"SELECT c.Id, c.Name, c.City FROM c\",\n    dynamic(null),\n    dynamic({'token': h'abc123...'})\n) : (Id:long, Name:string, City:string)"
+    },
+    {
+      "code": "evaluate cosmosdb_sql_request(\n    'AccountEndpoint=https://cosmosdbacc.documents.azure.com/;Database=<MyDatabase>;Collection=<MyCollection>;',\n    \"SELECT c.Id, c.Name, c.City FROM c\",\n    dynamic({'armResourceId': '/subscriptions/<SubscriptionId>/resourceGroups/<ResourceGroup>/providers/Microsoft.DocumentDb/databaseAccounts/<DatabaseAccount>'})\n) : (Id:long, Name:string, City:string)"
+    }
+  ],
+  "source_file": "cosmosdb-plugin.md"
+}

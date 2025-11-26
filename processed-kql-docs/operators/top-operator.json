@@ -1,0 +1,67 @@
+{
+  "name": "top operator",
+  "category": "tabular_operator",
+  "description": "Returns the first N records sorted by the specified column.",
+  "syntax": {
+    "pattern": "T | top NumberOfRows by Expression [asc | desc] [nulls first | nulls last]",
+    "input_type": "table",
+    "output_type": "table"
+  },
+  "parameters": [
+    {
+      "name": "T",
+      "type": "string",
+      "required": true,
+      "description": "The tabular input to sort."
+    },
+    {
+      "name": "NumberOfRows",
+      "type": "int",
+      "required": true,
+      "description": "The number of rows of T to return."
+    },
+    {
+      "name": "Expression",
+      "type": "string",
+      "required": true,
+      "description": "The scalar expression by which to sort."
+    },
+    {
+      "name": "asc or desc",
+      "type": "string",
+      "required": false,
+      "description": "Controls whether the selection is from the \"bottom\" or \"top\" of the range. Default desc.",
+      "constraints": {
+        "allowed_values": [
+          "asc",
+          "desc"
+        ],
+        "default": "desc"
+      }
+    },
+    {
+      "name": "nulls first or nulls last",
+      "type": "string",
+      "required": false,
+      "description": "Controls whether null values appear at the \"bottom\" or \"top\" of the range. Default for asc is nulls first. Default for desc is nulls last.",
+      "constraints": {
+        "allowed_values": [
+          "nulls first",
+          "nulls last"
+        ]
+      }
+    }
+  ],
+  "related_entities": [
+    "top-nested operator"
+  ],
+  "common_patterns": [
+    "top 5 by name is equivalent to the expression sort by name | take 5 both from semantic and performance perspectives"
+  ],
+  "examples": [
+    {
+      "code": "StormEvents\n| top 3 by InjuriesDirect"
+    }
+  ],
+  "source_file": "top-operator.md"
+}

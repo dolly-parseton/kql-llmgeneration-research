@@ -1,0 +1,31 @@
+{
+  "name": "punycode_from_string",
+  "category": "scalar_function",
+  "description": "Encodes input string to Punycode form. The result string contains only ASCII characters. The result string doesn't start with \"xn--\".",
+  "syntax": {
+    "pattern": "punycode_from_string('input_string')",
+    "input_type": "string",
+    "output_type": "string"
+  },
+  "parameters": [
+    {
+      "name": "input_string",
+      "type": "string",
+      "required": true,
+      "description": "A string to be encoded to punycode form. The function accepts one string argument."
+    }
+  ],
+  "related_entities": [
+    "punycode_to_string"
+  ],
+  "common_patterns": [],
+  "examples": [
+    {
+      "code": " print encoded = punycode_from_string('académie-française')"
+    },
+    {
+      "code": " print domain='艺术.com'\n| extend domain_vec = split(domain, '.')\n| extend encoded_host = punycode_from_string(tostring(domain_vec[0]))\n| extend encoded_domain = strcat('xn--', encoded_host, '.', domain_vec[1])"
+    }
+  ],
+  "source_file": "punycode-from-string-function.md"
+}

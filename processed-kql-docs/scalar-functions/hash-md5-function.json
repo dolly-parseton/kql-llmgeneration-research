@@ -1,0 +1,31 @@
+{
+  "name": "hash_md5()",
+  "category": "scalar_function",
+  "description": "Returns an MD5 hash value of the input.",
+  "syntax": {
+    "pattern": "hash_md5(`*source*`)",
+    "input_type": "scalar",
+    "output_type": "string"
+  },
+  "parameters": [
+    {
+      "name": "source",
+      "type": "scalar",
+      "required": true,
+      "description": "The value to be hashed."
+    }
+  ],
+  "related_entities": [
+    "hash()"
+  ],
+  "common_patterns": [],
+  "examples": [
+    {
+      "code": "print \nh1=hash_md5(\"World\"),\nh2=hash_md5(datetime(2020-01-01))"
+    },
+    {
+      "code": "StormEvents\n| summarize StormCount = count() by State, StateHash=hash_md5(State)\n| top 5 by StormCount"
+    }
+  ],
+  "source_file": "hash-md5-function.md"
+}

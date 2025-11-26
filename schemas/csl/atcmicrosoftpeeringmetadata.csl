@@ -1,0 +1,54 @@
+// Schema for ATCMicrosoftPeeringMetadata
+//
+// Description:
+//   This table has Microsoft Peering public IP metadata.
+//
+// Table Attributes:
+//   resource_types: microsoft.networkfunction/azuretrafficcollectors
+//   categories: Azure Resources
+//   solutions: LogManagement
+//   basic_log: false
+//   ingestion_time_transformation: true
+//   sample_queries: -
+//
+// Generated from Microsoft Learn documentation
+// Generated at: 2025-11-24T13:31:40.566557Z
+
+.create-merge table ATCMicrosoftPeeringMetadata (
+    // Azure Traffic Collector (ATC) deployment region.
+    ATCRegion: string,
+    // Azure resource ID of Azure Traffic Collector (ATC).
+    ATCResourceId: string,
+    // The record size in bytes
+    _BilledSize: real,
+    // Mask of Microsoft Peering IP prefix.
+    IpMask: string,
+    // Subnet of Microsoft Peering IP prefix.
+    IpSubnet: string,
+    // Specifies whether ingesting the data is billable. When _IsBillable is `false` ingestion isn't billed to your Azure account
+    _IsBillable: string,
+    // The specific Azure Traffic Collector (ATC) operation that emitted this record.
+    OperationName: string,
+    // Azure region of the IP prefix.
+    PrefixRegion: string,
+    // Region-based Border Gateway Protocol (BGP) Community tag.
+    RegionalBgpCommunity: string,
+    // A unique identifier for the resource that the record is associated with
+    _ResourceId: string,
+    // Flow record schema version.
+    SchemaVersion: string,
+    // Service-based Border Gateway Protocol (BGP) Community tag.
+    ServiceBgpCommunity: string,
+    // Type of service the IP prefix is.
+    ServiceName: string,
+    // The type of agent the event was collected by. For example, `OpsManager` for Windows agent, either direct connect or Operations Manager, `Linux` for all Linux agents, or `Azure` for Azure Diagnostics
+    SourceSystem: string,
+    // A unique identifier for the subscription that the record is associated with
+    _SubscriptionId: string,
+    // The Log Analytics workspace ID
+    TenantId: string,
+    // Timestamp (UTC) when the Azure Traffic Collector (ATC) emitted this record.
+    TimeGenerated: datetime,
+    // The name of the table
+    Type: string
+)

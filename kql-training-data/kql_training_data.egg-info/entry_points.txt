@@ -1,0 +1,3 @@
+[console_scripts]
+kql-training-data = kql_training_data.cli:main
+

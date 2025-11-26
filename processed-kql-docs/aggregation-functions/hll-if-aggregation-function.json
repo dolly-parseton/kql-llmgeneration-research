@@ -1,0 +1,56 @@
+{
+  "name": "hll_if()",
+  "category": "aggregation_function",
+  "description": "Calculates the intermediate results of dcount in records for which the predicate evaluates to true.",
+  "syntax": {
+    "pattern": "hll_if(`expr`, predicate [, accuracy])",
+    "input_type": "table",
+    "output_type": "dynamic"
+  },
+  "parameters": [
+    {
+      "name": "expr",
+      "type": "string",
+      "required": true,
+      "description": "The expression used for the aggregation calculation."
+    },
+    {
+      "name": "predicate",
+      "type": "string",
+      "required": true,
+      "description": "The Expr used to filter records to add to the intermediate result of dcount."
+    },
+    {
+      "name": "accuracy",
+      "type": "int",
+      "required": false,
+      "description": "The value that controls the balance between speed and accuracy. If unspecified, the default value is 1. For supported values, see Estimation accuracy.",
+      "constraints": {
+        "allowed_values": [
+          0,
+          1,
+          2,
+          3,
+          4
+        ],
+        "default": 1
+      }
+    }
+  ],
+  "related_entities": [
+    "dcount",
+    "hll_merge",
+    "dcount_hll"
+  ],
+  "common_patterns": [
+    "Used to calculate intermediate results for dcount aggregation",
+    "Can be used with predicates to filter records",
+    "Accuracy parameter controls speed vs. accuracy tradeoff"
+  ],
+  "examples": [
+    {
+      "code": "StormEvents\n| where State in (\"IOWA\", \"KANSAS\")\n| summarize hll_flood = hll_if(Source, EventType == \"Flood\") by State\n| project State, SourcesOfFloodEvents = dcount_hll(hll_flood)"
+    }
+  ],
+  "source_file": "hll-if-aggregation-function.md"
+}

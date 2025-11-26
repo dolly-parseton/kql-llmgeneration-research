@@ -1,0 +1,90 @@
+// Schema for AWSWAF
+//
+// Description:
+//   AWS WAF logs, collected in AWS S3 buckets, to Microsoft Sentinel. AWS WAF logs are detailed records of traffic that web access control lists (ACLs) analyze, which are essential for maintaining the security and performance of web applications.
+//
+// Table Attributes:
+//   resource_types: -
+//   categories: Security
+//   solutions: SecurityInsights
+//   basic_log: true
+//   ingestion_time_transformation: true
+//   sample_queries: -
+//
+// Generated from Microsoft Learn documentation
+// Generated at: 2025-11-24T13:31:40.571320Z
+
+.create-merge table AWSWAF (
+    // The terminating action taken by AWS WAF (ALLOW, BLOCK, CAPTCHA, or Challenge).
+    Action: string,
+    // The query string parameters of the request.
+    Args: string,
+    // The record size in bytes
+    _BilledSize: real,
+    // Status of the CAPTCHA action for the request.
+    CaptchaResponse: dynamic,
+    // Status of the security challenge for the request.
+    ChallengeResponse: dynamic,
+    // IP address of the client making the request.
+    ClientIp: string,
+    // Country of origin for the request.
+    Country: string,
+    // Rules excluded from evaluation in the rule group.
+    ExcludedRules: dynamic,
+    // Version of the AWS WAF log format.
+    FormatVersion: string,
+    // Headers included in the HTTP request.
+    Headers: dynamic,
+    // The HTTP method (GET, POST, etc.) of the request.
+    HttpMethod: string,
+    // Metadata about the HTTP request.
+    HttpRequest: dynamic,
+    // ID of the associated resource (e.g., CloudFront distribution, Load Balancer).
+    HttpSourceId: string,
+    // Source of the request (e.g., CF, APIGW, ALB).
+    HttpSourceName: string,
+    // HTTP version used in the request.
+    HttpVersion: string,
+    // Specifies whether ingesting the data is billable. When _IsBillable is `false` ingestion isn't billed to your Azure account
+    _IsBillable: string,
+    // JA3 fingerprint of the TLS Client Hello.
+    Ja3Fingerprint: string,
+    // Labels applied to the request by rules.
+    Labels: dynamic,
+    // List of rules that matched but didn't terminate the request.
+    NonTerminatingMatchingRules: dynamic,
+    // Fields in the request that exceeded AWS WAF inspection limits.
+    OversizeFields: dynamic,
+    // List of rate-based rules applied to the request.
+    RateBasedRuleList: dynamic,
+    // Headers inserted for custom request handling.
+    RequestHeadersInserted: dynamic,
+    // Request ID for the network request.
+    RequestId: string,
+    // HTTP response code sent to the client.
+    ResponseCodeSent: int,
+    // ID of the rule group that matched.
+    RuleGroupId: string,
+    // List of rule groups that acted on the request.
+    RuleGroupList: dynamic,
+    // The type of agent the event was collected by. For example, `OpsManager` for Windows agent, either direct connect or Operations Manager, `Linux` for all Linux agents, or `Azure` for Azure Diagnostics
+    SourceSystem: string,
+    // The Log Analytics workspace ID
+    TenantId: string,
+    // The rule that terminated the request. If this is present, it contains action, ruleId, ruleMatchDetails, and any additional information provided for each rule varies according factors such as the rule configuration, rule match type, and details of the match.
+    TerminatingRule: dynamic,
+    // ID of the network rule that matched.
+    TerminatingRuleId: string,
+    // Details of the rule that terminated the request.
+    TerminatingRuleMatchDetails: dynamic,
+    // Type of rule that terminated the request.
+    TerminatingRuleType: string,
+    // Timestamp when the log was processed.
+    TimeGenerated: datetime,
+    // The name of the table
+    Type: string,
+    // The URI of the request.
+    Uri: string,
+    // The GUID of the web ACL applied to the request.
+    WebAclId: string
+)

@@ -1,0 +1,62 @@
+// Schema for ADXDataOperation
+//
+// Description:
+//   Azure Data Explorer data operation summary.
+//
+// Table Attributes:
+//   resource_types: -
+//   categories: -
+//   solutions: LogManagement
+//   basic_log: false
+//   ingestion_time_transformation: false
+//   sample_queries: -
+//
+// Generated from Microsoft Learn documentation
+// Generated at: 2025-11-24T13:31:40.536386Z
+
+.create-merge table ADXDataOperation (
+    // The record size in bytes
+    _BilledSize: real,
+    // The category of this log for this events it will be DataOperation
+    Category: string,
+    // The client request id
+    CorrelationId: string,
+    // The name of the database related to this data operation
+    DatabaseName: string,
+    // The kind of the data operation activity
+    DataOperationKind: string,
+    // Data operation duration
+    Duration: string,
+    // The total number of extents ingested on this operation
+    ExtentCount: int,
+    // The size of extents (compressed size + index size) ingested (in bytes)
+    ExtentSize: long,
+    // Specifies whether ingesting the data is billable. When _IsBillable is `false` ingestion isn't billed to your Azure account
+    _IsBillable: string,
+    // The name of this operation
+    OperationName: string,
+    // The original size of data ingested (in bytes)
+    OriginalSize: long,
+    // The principal that invoked the data operation
+    Principal: string,
+    // A unique identifier for the resource that the record is associated with
+    _ResourceId: string,
+    // The root activity id
+    RootActivityId: string,
+    // The number of rows ingested
+    RowCount: long,
+    // The type of agent the event was collected by. For example, `OpsManager` for Windows agent, either direct connect or Operations Manager, `Linux` for all Linux agents, or `Azure` for Azure Diagnostics
+    SourceSystem: string,
+    // A unique identifier for the subscription that the record is associated with
+    _SubscriptionId: string,
+    // The name of the table related to this data operation
+    TableName: string,
+    // The Log Analytics workspace ID
+    TenantId: string,
+    // The time (UTC) at which this event was generated
+    TimeGenerated: datetime,
+    // Total CPU duration
+    TotalCPU: string,
+    // The name of the table
+    Type: string
+)

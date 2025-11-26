@@ -1,0 +1,47 @@
+{
+  "name": "extract_json()",
+  "category": "scalar_function",
+  "description": "Get a specified element out of a JSON text using a path expression. Optionally convert the extracted string to a specific type.",
+  "syntax": {
+    "pattern": "extract_json(`jsonPath`, `dataSource`, `type`)",
+    "input_type": "string",
+    "output_type": "varies"
+  },
+  "parameters": [
+    {
+      "name": "jsonPath",
+      "type": "string",
+      "required": true,
+      "description": "A JSONPath that defines an accessor into the JSON document."
+    },
+    {
+      "name": "dataSource",
+      "type": "string",
+      "required": true,
+      "description": "A JSON document."
+    },
+    {
+      "name": "type",
+      "type": "string",
+      "required": false,
+      "description": "An optional type literal. If provided, the extracted value is converted to this type. For example, `typeof(long)` will convert the extracted value to a `long`."
+    }
+  ],
+  "related_entities": [
+    "extract",
+    "extract-all",
+    "parse"
+  ],
+  "common_patterns": [
+    "Apply where-clauses before using extract_json()",
+    "Consider using a regular expression match with extract instead",
+    "Use parse_json() if you need to extract more than one value from the JSON",
+    "Consider having the JSON parsed at ingestion by declaring the type of the column to be dynamic"
+  ],
+  "examples": [
+    {
+      "code": "let json = '{\"name\": \"John\", \"age\": 30, \"city\": \"New York\"}';\nprint extract_json(\"$.name\", json, typeof(string));"
+    }
+  ],
+  "source_file": "extract-json-function.md"
+}

@@ -1,0 +1,54 @@
+{
+  "name": "array_iff()",
+  "category": "scalar_function",
+  "description": "Element-wise iif function on dynamic arrays. Returns a dynamic array of the values taken either from the when_true or when_false array values, according to the corresponding value of the condition array.",
+  "syntax": {
+    "pattern": "array_iff(condition_array, when_true, when_false)",
+    "input_type": "dynamic",
+    "output_type": "dynamic"
+  },
+  "parameters": [
+    {
+      "name": "condition_array",
+      "type": "dynamic",
+      "required": true,
+      "description": "An array of boolean or numeric values."
+    },
+    {
+      "name": "when_true",
+      "type": "dynamic or scalar",
+      "required": true,
+      "description": "An array of values or primitive value. It's the result when condition_array is true."
+    },
+    {
+      "name": "when_false",
+      "type": "dynamic or scalar",
+      "required": true,
+      "description": "An array of values or primitive value. It's the result when condition_array is false."
+    }
+  ],
+  "related_entities": [
+    "mv-apply",
+    "mv-expand"
+  ],
+  "common_patterns": [
+    "Numeric condition values are considered true if not equal to 0",
+    "Non-numeric and non-boolean condition values is null in the corresponding index of the return value",
+    "If when_true or when_false is shorter than condition_array, missing values are treated as null"
+  ],
+  "examples": [
+    {
+      "code": "print condition=dynamic([true,false,true]), if_true=dynamic([1,2,3]), if_false=dynamic([4,5,6]) \n| extend res= array_iff(condition, if_true, if_false)"
+    },
+    {
+      "code": "print condition=dynamic([1,0,50]), if_true=\"yes\", if_false=\"no\" \n| extend res= array_iff(condition, if_true, if_false)"
+    },
+    {
+      "code": "print condition=dynamic([\"some string value\", datetime(\"01-01-2022\"), null]), if_true=1, if_false=0\n| extend res= array_iff(condition, if_true, if_false)"
+    },
+    {
+      "code": "print condition=dynamic([true,true,true]), if_true=dynamic([1,2]), if_false=dynamic([3,4]) \n| extend res= array_iff(condition, if_true, if_false)"
+    }
+  ],
+  "source_file": "array-iff-function.md"
+}

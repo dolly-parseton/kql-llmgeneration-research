@@ -1,0 +1,44 @@
+{
+  "name": "unicode_codepoints_to_string()",
+  "category": "scalar_function",
+  "description": "Returns the string represented by the Unicode codepoints. This function is the inverse operation of unicode_codepoints_from_string() function.",
+  "syntax": {
+    "pattern": "unicode_codepoints_to_string ( values )",
+    "input_type": "varies",
+    "output_type": "string"
+  },
+  "parameters": [
+    {
+      "name": "values",
+      "type": "varies",
+      "required": true,
+      "description": "One or more comma-separated values to convert. The values may also be a dynamic array."
+    }
+  ],
+  "related_entities": [
+    "unicode_codepoints_from_string()"
+  ],
+  "common_patterns": [
+    "Converts Unicode codepoint values to a UTF-8 string",
+    "Accepts up to 64 arguments",
+    "Returns null for invalid Unicode codepoints"
+  ],
+  "examples": [
+    {
+      "code": "print str = unicode_codepoints_to_string(75, 117, 115, 116, 111)"
+    },
+    {
+      "code": "print str = unicode_codepoints_to_string(dynamic([75, 117, 115, 116, 111]))"
+    },
+    {
+      "code": "print str = unicode_codepoints_to_string(dynamic([75, 117, 115]), 116, 111)"
+    },
+    {
+      "code": "print str = unicode_codepoints_to_string(75, 10, 117, 10, 115, 10, 116, 10, 111)"
+    },
+    {
+      "code": "print str = unicode_codepoints_to_string(range(48,57), range(65,90), range(97,122))"
+    }
+  ],
+  "source_file": "unicode-codepoints-to-string-function.md"
+}

@@ -1,0 +1,17 @@
+{
+  "name": "Python plugin packages",
+  "category": "plugin",
+  "description": "Learn about the Python packages available in the Python plugin.",
+  "syntax": {
+    "pattern": "",
+    "input_type": "",
+    "output_type": ""
+  },
+  "parameters": [],
+  "related_entities": [
+    "Python plugin"
+  ],
+  "common_patterns": [],
+  "examples": [],
+  "source_file": "python-package-reference.md"
+}

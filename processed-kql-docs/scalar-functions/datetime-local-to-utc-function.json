@@ -1,0 +1,43 @@
+{
+  "name": "datetime_local_to_utc()",
+  "category": "scalar_function",
+  "description": "Converts local datetime to UTC datetime using a time-zone specification.",
+  "syntax": {
+    "pattern": "datetime_local_to_utc(`from`, `timezone`)",
+    "input_type": "varies",
+    "output_type": "datetime"
+  },
+  "parameters": [
+    {
+      "name": "from",
+      "type": "datetime",
+      "required": true,
+      "description": "The local datetime to convert."
+    },
+    {
+      "name": "timezone",
+      "type": "string",
+      "required": true,
+      "description": "The timezone of the desired datetime. The value must be one of the supported timezones."
+    }
+  ],
+  "related_entities": [
+    "datetime_utc_to_local()",
+    "timezone",
+    "datetime_list_timezones()",
+    "format_datetime()"
+  ],
+  "common_patterns": [
+    "Converts local datetime to UTC datetime",
+    "Uses timezone specification for conversion"
+  ],
+  "examples": [
+    {
+      "code": "datatable(local_dt: datetime, tz: string)\n[ datetime(2020-02-02 20:02:20), 'US/Pacific', \n  datetime(2020-02-02 20:02:20), 'America/Chicago', \n  datetime(2020-02-02 20:02:20), 'Europe/Paris']\n| extend utc_dt = datetime_local_to_utc(local_dt, tz)"
+    },
+    {
+      "code": "range Local from datetime(2022-03-27 01:00:00.0000000) to datetime(2022-03-27 04:00:00.0000000) step 1h\n| extend UTC=datetime_local_to_utc(Local, 'Europe/Brussels')\n| extend BackToLocal=datetime_utc_to_local(UTC, 'Europe/Brussels')\n| extend diff=Local-BackToLocal"
+    }
+  ],
+  "source_file": "datetime-local-to-utc-function.md"
+}

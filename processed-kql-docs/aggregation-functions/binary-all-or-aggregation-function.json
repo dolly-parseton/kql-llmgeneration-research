@@ -1,0 +1,31 @@
+{
+  "name": "binary_all_or()",
+  "category": "aggregation_function",
+  "description": "Accumulates values using the binary OR operation for each summarization group, or in total if a group isn't specified.",
+  "syntax": {
+    "pattern": "binary_all_or (expr)",
+    "input_type": "table",
+    "output_type": "long"
+  },
+  "parameters": [
+    {
+      "name": "expr",
+      "type": "long",
+      "required": true,
+      "description": "The value used for the binary OR calculation."
+    }
+  ],
+  "related_entities": [
+    "binary_all_or() (aggregation function)",
+    "binary_all_xor() (aggregation function)",
+    "binary_and()",
+    "binary_or()"
+  ],
+  "common_patterns": [],
+  "examples": [
+    {
+      "code": "datatable(num:long)\n[\n  0x88888008,\n  0x42000000,\n  0x00767000,\n  0x00000005, \n]\n| summarize result = toupper(tohex(binary_all_or(num)))"
+    }
+  ],
+  "source_file": "binary-all-or-aggregation-function.md"
+}

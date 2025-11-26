@@ -1,0 +1,52 @@
+{
+  "name": "ipv4_compare()",
+  "category": "scalar_function",
+  "description": "Compares two IPv4 strings. The two IPv4 strings are parsed and compared while accounting for the combined IP-prefix mask calculated from argument prefixes, and the optional PrefixMask argument.",
+  "syntax": {
+    "pattern": "ipv4_compare(`*Expr1*`,`*Expr2*`[,`*PrefixMask*`])",
+    "input_type": "string",
+    "output_type": "int"
+  },
+  "parameters": [
+    {
+      "name": "Expr1",
+      "type": "string",
+      "required": true,
+      "description": "A string expression representing an IPv4 address. IPv4 strings can be masked using IP-prefix notation."
+    },
+    {
+      "name": "Expr2",
+      "type": "string",
+      "required": true,
+      "description": "A string expression representing an IPv4 address. IPv4 strings can be masked using IP-prefix notation."
+    },
+    {
+      "name": "PrefixMask",
+      "type": "int",
+      "required": false,
+      "description": "An integer from 0 to 32 representing the number of most-significant bits that are taken into account.",
+      "constraints": {
+        "min": 0,
+        "max": 32
+      }
+    }
+  ],
+  "related_entities": [
+    "ipv4_compare",
+    "scalar-functions"
+  ],
+  "common_patterns": [
+    "IPv4 strings can be masked using IP-prefix notation",
+    "The function compares two IPv4 strings and returns 0, 1, or -1 based on comparison results",
+    "Optional PrefixMask parameter allows specifying number of most-significant bits to consider"
+  ],
+  "examples": [
+    {
+      "code": "datatable(ip1_string:string, ip2_string:string)\n[\n '192.168.1.0',    '192.168.1.0',       // Equal IPs\n '192.168.1.1/24', '192.168.1.255',     // 24 bit IP-prefix is used for comparison\n '192.168.1.1',    '192.168.1.255/24',  // 24 bit IP-prefix is used for comparison\n '192.168.1.1/30', '192.168.1.255/24',  // 24 bit IP-prefix is used for comparison\n]\n| extend result = ipv4_compare(ip1_string, ip2_string)"
+    },
+    {
+      "code": "datatable(ip1_string:string, ip2_string:string, prefix:long)\n[\n '192.168.1.1',    '192.168.1.0',   31, // 31 bit IP-prefix is used for comparison\n '192.168.1.1/24', '192.168.1.255', 31, // 24 bit IP-prefix is used for comparison\n '192.168.1.1',    '192.168.1.255', 24, // 24 bit IP-prefix is used for comparison\n]\n| extend result = ipv4_compare(ip1_string, ip2_string, prefix)"
+    }
+  ],
+  "source_file": "ipv4-compare-function.md"
+}

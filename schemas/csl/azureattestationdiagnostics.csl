@@ -1,0 +1,66 @@
+// Schema for AzureAttestationDiagnostics
+//
+// Description:
+//   Logs from attestation requests.
+//
+// Table Attributes:
+//   resource_types: microsoft.attestation/attestationproviders
+//   categories: Azure Resources
+//   solutions: LogManagement
+//   basic_log: false
+//   ingestion_time_transformation: true
+//   sample_queries: true
+//
+// Generated from Microsoft Learn documentation
+// Generated at: 2025-11-24T13:31:40.576489Z
+
+.create-merge table AzureAttestationDiagnostics (
+    // The record size in bytes
+    _BilledSize: real,
+    // IP Address of the client that submitted the request.
+    CallerIpAddress: string,
+    // Length of the content body in bytes.
+    ContentLength: int,
+    // Content-Type header value passed by the client.
+    ContentType: string,
+    // Amount of time it took to process request in milliseconds.
+    DurationMs: real,
+    // Details of the request failure, if it failed. Blank if the request succeeded.
+    FailureDetails: string,
+    // JSON structure containing information about the caller.
+    Identity: dynamic,
+    // Specifies whether ingesting the data is billable. When _IsBillable is `false` ingestion isn't billed to your Azure account
+    _IsBillable: string,
+    // Error or Informational message indicating if the service processed the request.
+    Level: string,
+    // Name of the operation attempted on the resource.
+    OperationName: string,
+    // A unique identifier for the resource that the record is associated with
+    _ResourceId: string,
+    // Region where the resource is located.
+    ResourceRegion: string,
+    // URI of the resource.
+    ResourceUri: string,
+    // Detailed response messages included in the result, if available.
+    ResultDetails: string,
+    // HTTP status code returned from the service.
+    ResultSignature: string,
+    // Indicates if the request was successful or failed.
+    ResultType: string,
+    // Location of the service which processed the request.
+    ServiceLocation: string,
+    // The type of agent the event was collected by. For example, `OpsManager` for Windows agent, either direct connect or Operations Manager, `Linux` for all Linux agents, or `Azure` for Azure Diagnostics
+    SourceSystem: string,
+    // A unique identifier for the subscription that the record is associated with
+    _SubscriptionId: string,
+    // The Log Analytics workspace ID
+    TenantId: string,
+    // Date and time the record was created.
+    TimeGenerated: datetime,
+    // W3C trace context.
+    TraceContext: dynamic,
+    // The name of the table
+    Type: string,
+    // HTTP header passed by the client, if applicable.
+    UserAgent: string
+)

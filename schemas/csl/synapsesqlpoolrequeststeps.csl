@@ -1,0 +1,66 @@
+// Schema for SynapseSqlPoolRequestSteps
+//
+// Description:
+//   Information about request steps that compose a given SQL request or query in an Azure Synapse dedicated SQL pool.
+//
+// Table Attributes:
+//   resource_types: microsoft.synapse/workspaces
+//   categories: Azure Resources
+//   solutions: LogManagement
+//   basic_log: true
+//   ingestion_time_transformation: true
+//   sample_queries: -
+//
+// Generated from Microsoft Learn documentation
+// Generated at: 2025-11-24T13:31:40.688933Z
+
+.create-merge table SynapseSqlPoolRequestSteps (
+    // The record size in bytes
+    _BilledSize: real,
+    // The category of the log.
+    Category: string,
+    // The SQL command of the execution requests.
+    Command: string,
+    // The distribution type of the execution requests.
+    DistributionType: string,
+    // The end compile time (UTC) of the execution requests.
+    EndCompileTime: datetime,
+    // The end time (UTC) for the execution requests.
+    EndTime: datetime,
+    // The errorId of the execution requests.
+    ErrorId: string,
+    // Specifies whether ingesting the data is billable. When _IsBillable is `false` ingestion isn't billed to your Azure account
+    _IsBillable: string,
+    // The location type of the execution requests.
+    LocationType: string,
+    // The logical server name of the SQL DW.
+    LogicalServerName: string,
+    // The operation associated with log record.
+    OperationName: string,
+    // The operation type of the execution requests.
+    OperationType: string,
+    // The requestId of the execution requests.
+    RequestId: string,
+    // The azure resourceGroup of the SQL DW.
+    ResourceGroup: string,
+    // A unique identifier for the resource that the record is associated with
+    _ResourceId: string,
+    // The row count of the execution requests.
+    RowCount: int,
+    // The type of agent the event was collected by. For example, `OpsManager` for Windows agent, either direct connect or Operations Manager, `Linux` for all Linux agents, or `Azure` for Azure Diagnostics
+    SourceSystem: string,
+    // The startTime (UTC) of the execution requests.
+    StartTime: datetime,
+    // The status of the execution requests.
+    Status: string,
+    // The step index of the execution requests.
+    StepIndex: int,
+    // A unique identifier for the subscription that the record is associated with
+    _SubscriptionId: string,
+    // The Log Analytics workspace ID
+    TenantId: string,
+    // The timestamp (UTC) of when the log was generated.
+    TimeGenerated: datetime,
+    // The name of the table
+    Type: string
+)

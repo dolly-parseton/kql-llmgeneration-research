@@ -1,0 +1,66 @@
+// Schema for LLMActivity
+//
+// Description:
+//   Audit logs for Copilot and other AI workloads. Extensible for future AI audit types.
+//
+// Table Attributes:
+//   resource_types: -
+//   categories: Security, Audit
+//   solutions: SecurityInsights
+//   basic_log: true
+//   ingestion_time_transformation: false
+//   sample_queries: true
+//
+// Generated from Microsoft Learn documentation
+// Generated at: 2025-11-24T13:31:40.633413Z
+
+.create-merge table LLMActivity (
+    // User principal name or email address.
+    ActorName: string,
+    // Internal user key or GUID.
+    ActorUserId: string,
+    // Type of user (e.g., Regular, Admin, System).
+    ActorUserType: string,
+    // The version number or version ID of the agent involved.
+    AgentId: string,
+    // A friendly readable name of the agent.
+    AgentName: string,
+    // Name of the AI model used (for extensibility).
+    AIModelName: string,
+    // Version of the AI model used.
+    AIModelVersion: string,
+    // Application that hosts copilot.
+    AppHost: string,
+    // Identity of the application hosting the copilot interaction.
+    AppIdentity: string,
+    // The record size in bytes
+    _BilledSize: real,
+    // Region of the client.
+    ClientRegion: string,
+    // Specifies whether ingesting the data is billable. When _IsBillable is `false` ingestion isn't billed to your Azure account
+    _IsBillable: string,
+    // Parsed LLM event data (for copilot different RecordTypes).
+    LLMEventData: dynamic,
+    // Version of the LLM log format.
+    LogVersion: string,
+    // Organization GUID.
+    OrganizationId: string,
+    // Unique identifier for the audit record.
+    RecordId: string,
+    // Normalized record type name (e.g., CopilotInteraction, UpdateCopilotSettings).
+    RecordType: string,
+    // The type of agent the event was collected by. For example, `OpsManager` for Windows agent, either direct connect or Operations Manager, `Linux` for all Linux agents, or `Azure` for Azure Diagnostics
+    SourceSystem: string,
+    // IP address of the client.
+    SrcIpAddr: string,
+    // The Log Analytics workspace ID
+    TenantId: string,
+    // Timestamp of the audit event.
+    TimeGenerated: datetime,
+    // The name of the table
+    Type: string,
+    // Version of the audit schema or event.
+    Version: string,
+    // The workload or product (e.g., Copilot, AzureOpenAI).
+    Workload: string
+)

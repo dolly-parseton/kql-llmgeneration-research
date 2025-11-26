@@ -1,0 +1,28 @@
+{
+  "name": "count",
+  "category": "tabular_operator",
+  "description": "Calculates the number of records in the input record set.",
+  "syntax": {
+    "pattern": "*T | count",
+    "input_type": "table",
+    "output_type": "table"
+  },
+  "parameters": [
+    {
+      "name": "T",
+      "type": "string",
+      "required": true,
+      "description": "The tabular input whose records are to be counted."
+    }
+  ],
+  "related_entities": [
+    "count() (aggregation function)"
+  ],
+  "common_patterns": [],
+  "examples": [
+    {
+      "code": "StormEvents | count"
+    }
+  ],
+  "source_file": "count-operator.md"
+}

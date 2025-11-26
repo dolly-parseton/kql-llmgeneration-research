@@ -1,0 +1,58 @@
+// Schema for ACSCallAutomationMediaSummary
+//
+// Description:
+//   Communication Services summary logs of Call Automation Media operations. Every entry corresponds to the result of a call to the Call Automation Media APIs. (e.g. Play, Recognize).
+//
+// Table Attributes:
+//   resource_types: microsoft.communication/communicationservices
+//   categories: Azure Resources
+//   solutions: LogManagement
+//   basic_log: true
+//   ingestion_time_transformation: true
+//   sample_queries: true
+//
+// Generated from Microsoft Learn documentation
+// Generated at: 2025-11-24T13:31:40.525509Z
+
+.create-merge table ACSCallAutomationMediaSummary (
+    // The record size in bytes
+    _BilledSize: real,
+    // The ID for correlated events. Can be used to identify correlated events between multiple tables.
+    CorrelationId: string,
+    // Specifies whether ingesting the data is billable. When _IsBillable is `false` ingestion isn't billed to your Azure account
+    _IsBillable: string,
+    // The severity level of the operation.
+    Level: string,
+    // The ID for media events. Can be used to identify operation events between ACSCallAutomationIncomingOperations table and this.
+    OperationId: string,
+    // The operation associated with log record.
+    OperationName: string,
+    // Describes if the Play was requested to loop.
+    PlayInLoop: bool,
+    // Describes if the play operation was interrupted.
+    PlayInterrupted: bool,
+    // True if Play request was targeted to a single participant, false if it was played to all participants.
+    PlayToParticipant: bool,
+    // Describes the Recognize request's prompt kind, i.e. SSML, Text, File. Only available when Prompt is requested during Recognize operation.
+    RecognizePromptSubOperationName: string,
+    // A unique identifier for the resource that the record is associated with
+    _ResourceId: string,
+    // The HTTP result code for the operation.
+    ResultCode: int,
+    // The result message related to the operation.
+    ResultMessage: string,
+    // The sub status code for the operation.
+    ResultSubcode: int,
+    // The status of the operation.
+    ResultType: string,
+    // The type of agent the event was collected by. For example, `OpsManager` for Windows agent, either direct connect or Operations Manager, `Linux` for all Linux agents, or `Azure` for Azure Diagnostics
+    SourceSystem: string,
+    // A unique identifier for the subscription that the record is associated with
+    _SubscriptionId: string,
+    // The Log Analytics workspace ID
+    TenantId: string,
+    // The timestamp (UTC) of when the log was generated.
+    TimeGenerated: datetime,
+    // The name of the table
+    Type: string
+)

@@ -1,0 +1,39 @@
+{
+  "name": "stored_query_result",
+  "category": "scalar_function",
+  "description": "Retrieves a previously created stored query result.",
+  "syntax": {
+    "pattern": "stored_query_result( *StoredQueryResultName* )",
+    "input_type": "varies",
+    "output_type": "table"
+  },
+  "parameters": [
+    {
+      "name": "StoredQueryResultName",
+      "type": "string",
+      "required": true,
+      "description": "The name of the stored query result."
+    }
+  ],
+  "related_entities": [
+    "stored_query_result",
+    "stored_query_result",
+    "stored_query_result"
+  ],
+  "common_patterns": [
+    "References the stored query result named Numbers",
+    "Retrieves clicks by Ad network and day for the last seven days"
+  ],
+  "examples": [
+    {
+      "code": "stored_query_result(\"Numbers\")"
+    },
+    {
+      "code": ".set stored_query_result DailyClicksByAdNetwork7Days with (previewCount = 100) <|\nEvents\n| where Timestamp > ago(7d)\n| where EventType == 'click'\n| summarize Count=count() by Day=bin(Timestamp, 1d), AdNetwork\n| order by Count desc\n| project Num=row_number(), Day, AdNetwork, Count"
+    },
+    {
+      "code": "stored_query_result(\"DailyClicksByAdNetwork7Days\")\n| where Num between(100 .. 200)"
+    }
+  ],
+  "source_file": "stored-query-result-function.md"
+}

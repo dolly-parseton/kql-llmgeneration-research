@@ -1,0 +1,22 @@
+{
+  "name": "Add a comment in KQL",
+  "category": "other",
+  "description": "Learn how to add comments in Kusto Query Language. Indicates user-provided text that can be inserted on a separate line, nested at the end, or within a KQL query or command. The comment text isn't evaluated.",
+  "syntax": {
+    "pattern": "// comment",
+    "input_type": "",
+    "output_type": ""
+  },
+  "parameters": [],
+  "related_entities": [],
+  "common_patterns": [
+    "Use the two slashes (//) to add comments",
+    "Comments can be inserted on a separate line or at the end of a line"
+  ],
+  "examples": [
+    {
+      "code": "// Return the count of events in the New York state from the StormEvents table\nStormEvents\n| where State == \"NEW YORK\" // Filter the records where the State is \"NEW YORK\"\n| count"
+    }
+  ],
+  "source_file": "comment.md"
+}

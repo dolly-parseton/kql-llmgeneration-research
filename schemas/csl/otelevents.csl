@@ -1,0 +1,100 @@
+// Schema for OTelEvents
+//
+// Description:
+//   Span Events emitted by an OpenTelemetry source.
+//
+// Table Attributes:
+//   resource_types: microsoft.operationalinsights/workspaces
+//   categories: Applications
+//   solutions: LogManagement
+//   basic_log: true
+//   ingestion_time_transformation: true
+//   sample_queries: true
+//
+// Generated from Microsoft Learn documentation
+// Generated at: 2025-11-24T13:31:40.668129Z
+
+.create-merge table OTelEvents (
+    // A collection of key-value pairs representing properties of the event.
+    Attributes: dynamic,
+    // The record size in bytes
+    _BilledSize: real,
+    // Name and version of the web browser used by the client that triggered this span.
+    ClientBrowser: string,
+    // City where the client device is located.
+    ClientCity: string,
+    // Country or region where the client device is located.
+    ClientCountryOrRegion: string,
+    // IP address of the client device.
+    ClientIP: string,
+    // Model of the client device.
+    ClientModel: string,
+    // Operating system of the client device.
+    ClientOS: string,
+    // State or province where the client device is located.
+    ClientStateOrProvince: string,
+    // Type of the client device.
+    ClientType: string,
+    // The number of attributes that were discarded by the data source.
+    DroppedAttributesCount: int,
+    // Persistent string that uniquely represents an authenticated user of the service.
+    EndUserId: string,
+    // If this event is an exception, this is the message associated with the exception.
+    ExceptionMessage: string,
+    // If the event is an exception, this is a summarized identifier for it.
+    ExceptionProblem: string,
+    // If the event is an exception, this is the stack trace associated with it.
+    ExceptionStackTrace: string,
+    // If this event is an exception, this is the type of the exception.
+    ExceptionType: string,
+    // Specifies whether ingesting the data is billable. When _IsBillable is `false` ingestion isn't billed to your Azure account
+    _IsBillable: string,
+    // The number of spans represented by this record. This value is greater than 1 when sampling is in effect.
+    ItemCount: int,
+    // Application-defined measurements associated with this event.
+    Measurements: dynamic,
+    // Human-readable name of the event.
+    Name: string,
+    // Service-defined name of the overall operation.
+    OperationName: string,
+    // This is the item id for the the span that this event is associated with.
+    ReferencedItemId: string,
+    // Resource attributes emitted by an OpenTelemetry source.
+    ResourceAttributes: dynamic,
+    // A unique identifier for the resource that the record is associated with
+    _ResourceId: string,
+    // A human-readable name of the service emitting this span. This is a simplified service identifier combining ServiceNamespace and ServiceName.
+    RoleName: string,
+    // The name and version of the SDK, agent, or other source that emitted this record.
+    SDKVersion: string,
+    // A unique identifier for the instance of the service.
+    ServiceInstanceId: string,
+    // Logical name of the service.
+    ServiceName: string,
+    // A namespace for ServiceName.
+    ServiceNamespace: string,
+    // Version information associated with the service.
+    ServiceVersion: string,
+    // Service-defined session id.
+    SessionId: string,
+    // The type of agent the event was collected by. For example, `OpsManager` for Windows agent, either direct connect or Operations Manager, `Linux` for all Linux agents, or `Azure` for Azure Diagnostics
+    SourceSystem: string,
+    // The identifier of the span this event is about.
+    SpanId: string,
+    // A unique identifier for the subscription that the record is associated with
+    _SubscriptionId: string,
+    // Upstream source of this event if it is well-known to be synthetic (ex. web crawlers).
+    SyntheticSource: string,
+    // The Log Analytics workspace ID
+    TenantId: string,
+    // Date and time when the event's span began.
+    TimeGenerated: datetime,
+    // The identifier of the trace this span belongs to.
+    TraceId: string,
+    // The name of the table
+    Type: string,
+    // Service-defined account associated with the user.
+    UserAccountId: string,
+    // Anonymous ID of a user accessing the service.
+    UserId: string
+)

@@ -1,0 +1,28 @@
+{
+  "name": "punycode_domain_from_string",
+  "category": "scalar_function",
+  "description": "Decodes input string from encoded Internationalized Domain Name in Applications (IDNA) punycode form.",
+  "syntax": {
+    "pattern": "punycode_domain_from_string(`encoded_string`)",
+    "input_type": "string",
+    "output_type": "string"
+  },
+  "parameters": [
+    {
+      "name": "encoded_string",
+      "type": "string",
+      "required": true,
+      "description": "An IDNA string to be decoded from punycode form. The function accepts one string argument."
+    }
+  ],
+  "related_entities": [
+    "punycode_domain_to_string"
+  ],
+  "common_patterns": [],
+  "examples": [
+    {
+      "code": "datatable(encoded:string)\n[\n    \"xn--Ge-mia.Bulg.edu\", \n    \"xn--Lin-8na.Celtchair.org\", \n    \"xn--Ry-lja8c.xn--Jng-uta63a.xn--Bng-9ka.com\", \n] \n| extend domain=punycode_domain_from_string(encoded)"
+    }
+  ],
+  "source_file": "punycode-domain-from-string-function.md"
+}

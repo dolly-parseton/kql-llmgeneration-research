@@ -1,0 +1,42 @@
+// Schema for EGNFailedMqttSubscriptions
+//
+// Description:
+//   Log for failed MQTT subscriptions to an Event Grid namespace.
+//
+// Table Attributes:
+//   resource_types: microsoft.eventgrid/namespaces
+//   categories: Azure Resources
+//   solutions: LogManagement
+//   basic_log: false
+//   ingestion_time_transformation: true
+//   sample_queries: -
+//
+// Generated from Microsoft Learn documentation
+// Generated at: 2025-11-24T13:31:40.612382Z
+
+.create-merge table EGNFailedMqttSubscriptions (
+    // The record size in bytes
+    _BilledSize: real,
+    // Specifies whether ingesting the data is billable. When _IsBillable is `false` ingestion isn't billed to your Azure account
+    _IsBillable: string,
+    // The name of the operation.
+    OperationName: string,
+    // A unique identifier for the resource that the record is associated with
+    _ResourceId: string,
+    // Additional description about the result.
+    ResultDescription: string,
+    // The result of the operation.
+    ResultSignature: string,
+    // The type of agent the event was collected by. For example, `OpsManager` for Windows agent, either direct connect or Operations Manager, `Linux` for all Linux agents, or `Azure` for Azure Diagnostics
+    SourceSystem: string,
+    // A unique identifier for the subscription that the record is associated with
+    _SubscriptionId: string,
+    // The Log Analytics workspace ID
+    TenantId: string,
+    // Timestamp (UTC) when the log was generated.
+    TimeGenerated: datetime,
+    // MQTT Topic Filters that the client subscribed to.
+    TopicFilters: string,
+    // The name of the table
+    Type: string
+)

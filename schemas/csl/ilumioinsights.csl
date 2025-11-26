@@ -1,0 +1,96 @@
+// Schema for IlumioInsights
+//
+// Description:
+//   Ilumio Insights data connector provides the capability to ingest audit and event logs from the Ilumio Insight API into Microsoft Sentinel. The data connector is built on Microsoft Sentinel Codeless Connector Platform and uses the Ilumio Insight API to fetch the events. The connector supports DCR-based [ingestion time transformations](/en-us/azure/azure-monitor/logs/custom-logs-overview) that parses the received security event data into a custom columns so that queries don't need to parse it again, thus resulting in better performance.
+//
+// Table Attributes:
+//   resource_types: -
+//   categories: Security
+//   solutions: SecurityInsights
+//   basic_log: true
+//   ingestion_time_transformation: true
+//   sample_queries: true
+//
+// Generated from Microsoft Learn documentation
+// Generated at: 2025-11-24T13:31:40.629815Z
+
+.create-merge table IlumioInsights (
+    // The Azure resource ID associated with the event.
+    AzureResourceId: string,
+    // The record size in bytes
+    _BilledSize: real,
+    // CVSS (Common Vulnerability Scoring System) severity rating.
+    CvssSeverity: string,
+    // City where the destination IP is geolocated.
+    DestCity: string,
+    // Country where the destination IP is located.
+    DestCountry: string,
+    // IP address of the destination.
+    DestIP: string,
+    // Indicates if the destination is a known/trusted entity.
+    DestIsWellKnown: bool,
+    // Label or tag assigned to the destination entity.
+    DestLabel: string,
+    // Port number on the destination endpoint.
+    DestPort: int,
+    // Threat level associated with the destination IP.
+    DestThreatLevel: string,
+    // Number of flows or sessions detected for this event.
+    FlowCount: int,
+    // Tenant ID assigned by Illumio for multi-tenant environments.
+    IllumioTenantId: string,
+    // URL to view the record or associated details in the Illumio console.
+    IllumioUrl: string,
+    // Specifies whether ingesting the data is billable. When _IsBillable is `false` ingestion isn't billed to your Azure account
+    _IsBillable: string,
+    // The name or type of the insight or event.
+    Name: string,
+    // Source or service port involved in the communication.
+    Port: int,
+    // Protocol used in the communication (e.g., TCP, UDP).
+    Proto: string,
+    // Internal identifier for the monitored resource within Illumio.
+    ResourceInternalId: string,
+    // The Azure region where the resource is deployed.
+    ResourceRegion: string,
+    // Azure subscription ID that contains the resource.
+    ResourceSubId: string,
+    // Azure tenant ID to which the resource belongs.
+    ResourceTenantId: string,
+    // Identifier for the Virtual Network (VNet) associated with the resource.
+    ResourceVnetId: string,
+    // The name of the detected or used service (e.g., HTTP, SSH).
+    Service: string,
+    // The type of agent the event was collected by. For example, `OpsManager` for Windows agent, either direct connect or Operations Manager, `Linux` for all Linux agents, or `Azure` for Azure Diagnostics
+    SourceSystem: string,
+    // City where the source IP is geolocated.
+    SrcCity: string,
+    // Country where the source IP is located.
+    SrcCountry: string,
+    // IP address of the source.
+    SrcIP: string,
+    // Indicates if the source is a known/trusted entity.
+    SrcIsWellKnown: bool,
+    // Label or tag assigned to the source entity.
+    SrcLabel: string,
+    // Port number used by the source entity.
+    SrcPort: int,
+    // Threat level (e.g., Low, Medium, High) associated with the source IP.
+    SrcThreatLevel: string,
+    // Current status of the insight (e.g., Active, Resolved).
+    Status: string,
+    // The Log Analytics workspace ID
+    TenantId: string,
+    // The timestamp when the record or event was logged.
+    TimeGenerated: datetime,
+    // Total number of bytes received during the communication flow.
+    TotalReceivedBytes: int,
+    // Total number of bytes sent during the communication flow.
+    TotalSentBytes: int,
+    // The name of the table
+    Type: string,
+    // A unique identifier for the specific insight or event.
+    UniqueId: string,
+    // Vulnerability exposure score indicating the risk level.
+    VEScore: real
+)

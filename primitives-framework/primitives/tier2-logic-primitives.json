@@ -1,0 +1,451 @@
+{
+  "$comment": "Tier 2 Logic Primitives - Conditional logic and null/empty checking functions",
+  "primitives": [
+
+    {
+      "primitive_id": "extend.conditional.case",
+      "operator": "extend",
+      "description": "Multi-branch conditional logic with case statement",
+      "type_variant": "conditional",
+      "semantic_variant": "case",
+      "complexity": "moderate",
+      "input_requirements": {
+        "required_columns": [],
+        "optional_columns": [
+          {
+            "slot": "condition_col",
+            "types": ["any"],
+            "description": "Column used in case conditions (repeatable)"
+          }
+        ],
+        "required_values": [
+          {
+            "slot": "condition1",
+            "type": "bool_expression",
+            "examples": ["Status == 'Active'", "Level > 5"],
+            "description": "First condition to evaluate"
+          },
+          {
+            "slot": "value1",
+            "type": "any",
+            "examples": ["'High'", "1", "true"],
+            "description": "Value if condition1 is true"
+          },
+          {
+            "slot": "default_value",
+            "type": "any",
+            "examples": ["'Unknown'", "0", "false"],
+            "description": "Default value if no conditions match"
+          }
+        ],
+        "optional_values": [
+          {
+            "slot": "condition2",
+            "type": "bool_expression",
+            "examples": ["Status == 'Pending'"],
+            "description": "Additional conditions (repeatable)"
+          },
+          {
+            "slot": "value2",
+            "type": "any",
+            "examples": ["'Medium'"],
+            "description": "Value for additional condition (repeatable)"
+          }
+        ]
+      },
+      "output_schema": {
+        "new_columns": [
+          {
+            "slot": "result_col",
+            "type": "any",
+            "description": "Result based on first matching condition"
+          }
+        ]
+      },
+      "kql_template": "| extend {result_col} = case(\n    {condition1}, {value1},\n    {condition2}, {value2},\n    {default_value}\n)",
+      "scalar_functions": ["case"],
+      "examples": [
+        {
+          "description": "Categorize event severity based on level",
+          "bound_to_schema": {
+            "table": "SecurityEvent",
+            "columns": {
+              "Level": "int"
+            }
+          },
+          "bindings": {
+            "condition1": "Level == 1 or Level == 2",
+            "value1": "'Critical'",
+            "condition2": "Level == 3",
+            "value2": "'Warning'",
+            "condition3": "Level == 4",
+            "value3": "'Informational'",
+            "default_value": "'Unknown'",
+            "result_col": "Severity"
+          },
+          "kql": "SecurityEvent\n| extend Severity = case(\n    Level == 1 or Level == 2, 'Critical',\n    Level == 3, 'Warning',\n    Level == 4, 'Informational',\n    'Unknown'\n)"
+        },
+        {
+          "description": "Map result codes to descriptive status",
+          "bound_to_schema": {
+            "table": "SigninLogs",
+            "columns": {
+              "ResultType": "int"
+            }
+          },
+          "bindings": {
+            "condition1": "ResultType == 0",
+            "value1": "'Success'",
+            "condition2": "ResultType == 50126",
+            "value2": "'Invalid Credentials'",
+            "condition3": "ResultType == 50053",
+            "value3": "'Account Locked'",
+            "default_value": "'Other Failure'",
+            "result_col": "SignInStatus"
+          },
+          "kql": "SigninLogs\n| extend SignInStatus = case(\n    ResultType == 0, 'Success',\n    ResultType == 50126, 'Invalid Credentials',\n    ResultType == 50053, 'Account Locked',\n    'Other Failure'\n)"
+        }
+      ],
+      "tags": ["conditional", "logic", "multi-branch", "extend"],
+      "usage_frequency": "high",
+      "notes": "Appears in 944 analytics rules (6.6%). Use for complex categorization with 3+ branches. Evaluates conditions in order, returns first match."
+    },
+
+    {
+      "primitive_id": "extend.conditional.coalesce",
+      "operator": "extend",
+      "description": "Return first non-null value from list of expressions",
+      "type_variant": "conditional",
+      "semantic_variant": "coalesce",
+      "complexity": "simple",
+      "input_requirements": {
+        "required_columns": [
+          {
+            "slot": "col1",
+            "types": ["any"],
+            "description": "First column to check"
+          },
+          {
+            "slot": "col2",
+            "types": ["any"],
+            "description": "Second column to check"
+          }
+        ],
+        "optional_columns": [
+          {
+            "slot": "col3",
+            "types": ["any"],
+            "description": "Additional columns to check (repeatable)"
+          }
+        ],
+        "required_values": [],
+        "optional_values": [
+          {
+            "slot": "default_value",
+            "type": "any",
+            "examples": ["'Unknown'", "0", "''"],
+            "description": "Final fallback value if all columns are null"
+          }
+        ]
+      },
+      "output_schema": {
+        "new_columns": [
+          {
+            "slot": "result_col",
+            "type": "any",
+            "description": "First non-null value"
+          }
+        ]
+      },
+      "kql_template": "| extend {result_col} = coalesce({col1}, {col2}, {default_value})",
+      "scalar_functions": ["coalesce"],
+      "examples": [
+        {
+          "description": "Get account name from multiple possible columns",
+          "bound_to_schema": {
+            "table": "SecurityEvent",
+            "columns": {
+              "TargetUserName": "string",
+              "SubjectUserName": "string",
+              "Account": "string"
+            }
+          },
+          "bindings": {
+            "col1": "TargetUserName",
+            "col2": "SubjectUserName",
+            "col3": "Account",
+            "default_value": "'Unknown'",
+            "result_col": "UserName"
+          },
+          "kql": "SecurityEvent\n| extend UserName = coalesce(TargetUserName, SubjectUserName, Account, 'Unknown')"
+        },
+        {
+          "description": "Fallback chain for IP address from different log fields",
+          "bound_to_schema": {
+            "table": "SigninLogs",
+            "columns": {
+              "IPAddress": "string",
+              "ClientIP": "string"
+            }
+          },
+          "bindings": {
+            "col1": "IPAddress",
+            "col2": "ClientIP",
+            "default_value": "'0.0.0.0'",
+            "result_col": "SourceIP"
+          },
+          "kql": "SigninLogs\n| extend SourceIP = coalesce(IPAddress, ClientIP, '0.0.0.0')"
+        }
+      ],
+      "tags": ["conditional", "null-handling", "fallback", "extend"],
+      "usage_frequency": "moderate",
+      "notes": "Appears in 621 analytics rules (4.3%). Essential for handling schema variations where data may be in different columns."
+    },
+
+    {
+      "primitive_id": "where.string.is_not_empty",
+      "operator": "where",
+      "description": "Filter for non-empty strings using isnotempty()",
+      "type_variant": "string",
+      "semantic_variant": "is_not_empty",
+      "complexity": "simple",
+      "input_requirements": {
+        "required_columns": [
+          {
+            "slot": "col",
+            "types": ["string"],
+            "description": "String column to check"
+          }
+        ],
+        "optional_columns": [],
+        "required_values": [],
+        "optional_values": []
+      },
+      "output_schema": {
+        "filtered_rows": "Rows where column is not empty/null"
+      },
+      "kql_template": "| where isnotempty({col})",
+      "scalar_functions": ["isnotempty"],
+      "examples": [
+        {
+          "description": "Filter out events without account information",
+          "bound_to_schema": {
+            "table": "SecurityEvent",
+            "columns": {
+              "Account": "string"
+            }
+          },
+          "bindings": {
+            "col": "Account"
+          },
+          "kql": "SecurityEvent\n| where isnotempty(Account)"
+        },
+        {
+          "description": "Ensure user principal name is populated",
+          "bound_to_schema": {
+            "table": "SigninLogs",
+            "columns": {
+              "UserPrincipalName": "string"
+            }
+          },
+          "bindings": {
+            "col": "UserPrincipalName"
+          },
+          "kql": "SigninLogs\n| where isnotempty(UserPrincipalName)"
+        }
+      ],
+      "tags": ["filter", "string", "null-check", "empty-check", "where"],
+      "usage_frequency": "very_high",
+      "notes": "Appears in 2450 analytics rules (17.1%)! Critical for data quality - filters out both null and empty strings."
+    },
+
+    {
+      "primitive_id": "where.string.is_empty",
+      "operator": "where",
+      "description": "Filter for empty or null strings using isempty()",
+      "type_variant": "string",
+      "semantic_variant": "is_empty",
+      "complexity": "simple",
+      "input_requirements": {
+        "required_columns": [
+          {
+            "slot": "col",
+            "types": ["string"],
+            "description": "String column to check"
+          }
+        ],
+        "optional_columns": [],
+        "required_values": [],
+        "optional_values": []
+      },
+      "output_schema": {
+        "filtered_rows": "Rows where column is empty or null"
+      },
+      "kql_template": "| where isempty({col})",
+      "scalar_functions": ["isempty"],
+      "examples": [
+        {
+          "description": "Find events where process name is missing",
+          "bound_to_schema": {
+            "table": "SecurityEvent",
+            "columns": {
+              "ProcessName": "string"
+            }
+          },
+          "bindings": {
+            "col": "ProcessName"
+          },
+          "kql": "SecurityEvent\n| where isempty(ProcessName)"
+        },
+        {
+          "description": "Identify sign-ins without location data",
+          "bound_to_schema": {
+            "table": "SigninLogs",
+            "columns": {
+              "Location": "string"
+            }
+          },
+          "bindings": {
+            "col": "Location"
+          },
+          "kql": "SigninLogs\n| where isempty(Location)"
+        }
+      ],
+      "tags": ["filter", "string", "null-check", "empty-check", "where"],
+      "usage_frequency": "moderate",
+      "notes": "Appears in 699 analytics rules (4.9%). Used to identify missing data or data quality issues."
+    },
+
+    {
+      "primitive_id": "where.null.is_null",
+      "operator": "where",
+      "description": "Filter for null values using isnull()",
+      "type_variant": "null",
+      "semantic_variant": "is_null",
+      "complexity": "simple",
+      "input_requirements": {
+        "required_columns": [
+          {
+            "slot": "col",
+            "types": ["any"],
+            "description": "Column to check for null"
+          }
+        ],
+        "optional_columns": [],
+        "required_values": [],
+        "optional_values": []
+      },
+      "output_schema": {
+        "filtered_rows": "Rows where column is null"
+      },
+      "kql_template": "| where isnull({col})",
+      "scalar_functions": ["isnull"],
+      "examples": [
+        {
+          "description": "Find events with missing event ID",
+          "bound_to_schema": {
+            "table": "SecurityEvent",
+            "columns": {
+              "EventID": "int"
+            }
+          },
+          "bindings": {
+            "col": "EventID"
+          },
+          "kql": "SecurityEvent\n| where isnull(EventID)"
+        },
+        {
+          "description": "Identify records without timestamps",
+          "bound_to_schema": {
+            "table": "AzureActivity",
+            "columns": {
+              "TimeGenerated": "datetime"
+            }
+          },
+          "bindings": {
+            "col": "TimeGenerated"
+          },
+          "kql": "AzureActivity\n| where isnull(TimeGenerated)"
+        }
+      ],
+      "tags": ["filter", "null-check", "where"],
+      "usage_frequency": "moderate",
+      "notes": "Appears in 405 analytics rules (2.8%). Different from isempty() - only checks for null, not empty strings."
+    },
+
+    {
+      "primitive_id": "where.null.is_not_null",
+      "operator": "where",
+      "description": "Filter for non-null values using isnotnull()",
+      "type_variant": "null",
+      "semantic_variant": "is_not_null",
+      "complexity": "simple",
+      "input_requirements": {
+        "required_columns": [
+          {
+            "slot": "col",
+            "types": ["any"],
+            "description": "Column to check for non-null"
+          }
+        ],
+        "optional_columns": [],
+        "required_values": [],
+        "optional_values": []
+      },
+      "output_schema": {
+        "filtered_rows": "Rows where column is not null"
+      },
+      "kql_template": "| where isnotnull({col})",
+      "scalar_functions": ["isnotnull"],
+      "examples": [
+        {
+          "description": "Ensure result type is populated",
+          "bound_to_schema": {
+            "table": "SigninLogs",
+            "columns": {
+              "ResultType": "int"
+            }
+          },
+          "bindings": {
+            "col": "ResultType"
+          },
+          "kql": "SigninLogs\n| where isnotnull(ResultType)"
+        },
+        {
+          "description": "Filter for events with IP address present",
+          "bound_to_schema": {
+            "table": "SecurityEvent",
+            "columns": {
+              "IpAddress": "string"
+            }
+          },
+          "bindings": {
+            "col": "IpAddress"
+          },
+          "kql": "SecurityEvent\n| where isnotnull(IpAddress)"
+        }
+      ],
+      "tags": ["filter", "null-check", "where"],
+      "usage_frequency": "low",
+      "notes": "Appears in 92 analytics rules (0.6%). Less common than isnotempty() for string columns."
+    }
+
+  ],
+  "metadata": {
+    "version": "1.0.0",
+    "tier": "tier2",
+    "category": "logic_conditionals",
+    "description": "Tier 2 logic and conditional primitives - multi-branch logic, null handling, and empty checking",
+    "total_primitives": 6,
+    "based_on_analysis": "Function usage from 14,291 analytics rules",
+    "coverage_contribution": "Logic functions are essential for data quality filtering and conditional value derivation. isnotempty() appears in 17.1% of rules!",
+    "usage_range": "92-2450 rules (0.6%-17.1%)",
+    "key_findings": [
+      "isnotempty() is one of the most critical primitives (2450 rules, 17.1%)",
+      "case() provides multi-branch logic (944 rules, 6.6%)",
+      "coalesce() handles schema variations (621 rules, 4.3%)",
+      "String empty checks more common than null checks"
+    ],
+    "cumulative_coverage": "Combined with Tier 1 and string primitives, targeting 65-75% reconstruction coverage"
+  }
+}

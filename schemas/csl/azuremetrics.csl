@@ -1,0 +1,94 @@
+// Schema for AzureMetrics
+//
+// Description:
+//   Metric data emitted by Azure services that measure their health and performance.
+//
+// Table Attributes:
+//   resource_types: microsoft.operationalinsights/workspaces,
+//
+// Generated from Microsoft Learn documentation
+// Generated at: 2025-11-24T13:31:40.577714Z
+
+.create-merge table AzureMetrics (
+    Average: real,
+    // The record size in bytes
+    _BilledSize: real,
+    // Deprecated
+    CallerIpAddress: string,
+    // Deprecated
+    Category: string,
+    // Deprecated
+    Confidence: string,
+    // Deprecated
+    CorrelationId: string,
+    // Number of samples collected during the time range. Can be used to determine the number of values that contributed to the average value.
+    Count: real,
+    // Deprecated
+    Description: string,
+    // Deprecated
+    DurationMs: long,
+    // Deprecated
+    FirstReportedDateTime: string,
+    // Deprecated
+    IndicatorThreatType: string,
+    // Deprecated
+    IsActive: string,
+    // Specifies whether ingesting the data is billable. When _IsBillable is `false` ingestion isn't billed to your Azure account
+    _IsBillable: string,
+    // Deprecated
+    LastReportedDateTime: string,
+    // Deprecated
+    MaliciousIP: string,
+    // Maximum value collected during in the time range.
+    Maximum: real,
+    // Display name of the metric.
+    MetricName: string,
+    // Minimum value collected during in the time range.
+    Minimum: real,
+    // Deprecated
+    OperationName: string,
+    // Deprecated
+    OperationVersion: string,
+    // Deprecated
+    RemoteIPCountry: string,
+    // Deprecated
+    RemoteIPLatitude: real,
+    // Deprecated
+    RemoteIPLongitude: real,
+    // Resource name of the Azure resource reporting the metric.
+    Resource: string,
+    // Resource group name of the Azure resource reporting the metric.
+    ResourceGroup: string,
+    // Resource ID of the Azure resource reporting the metric. Same as _ResourceId present for backward compatibility reasons. _ResourceId should be used
+    ResourceId: string,
+    // A unique identifier for the resource that the record is associated with
+    _ResourceId: string,
+    // Resource provider of the Azure resource reporting the metric.
+    ResourceProvider: string,
+    // Deprecated
+    ResultDescription: string,
+    // Deprecated
+    ResultSignature: string,
+    // Reduces the set of data collected. The syntax allowed depends on the operation. See the operation's description for details.
+    ResultType: string,
+    // Deprecated
+    Severity: int,
+    // The type of agent the event was collected by. For example, `OpsManager` for Windows agent, either direct connect or Operations Manager, `Linux` for all Linux agents, or `Azure` for Azure Diagnostics
+    SourceSystem: string,
+    // Subscription id of the Azure resource reporting the metric.
+    SubscriptionId: string,
+    // A unique identifier for the subscription that the record is associated with
+    _SubscriptionId: string,
+    // Date and time the record was created.
+    TimeGenerated: datetime,
+    // Time grain of the metric e.g. PT1M
+    TimeGrain: string,
+    // Deprecated
+    TLPLevel: string,
+    // Sum of all of the values in the time range.
+    Total: real,
+    // The name of the table
+    Type: string,
+    // Unit of the metric. Examples include Seconds Percent Bytes.
+    UnitName: string
+)

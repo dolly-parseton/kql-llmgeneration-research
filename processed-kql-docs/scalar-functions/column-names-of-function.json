@@ -1,0 +1,32 @@
+{
+  "name": "column_names_of",
+  "category": "scalar_function",
+  "description": "Returns the column names of a tabular expression.",
+  "syntax": {
+    "pattern": "column_names_of(`expression`)",
+    "input_type": "varies",
+    "output_type": "dynamic"
+  },
+  "parameters": [
+    {
+      "name": "expression",
+      "type": "expression",
+      "required": true,
+      "description": "The tabular expression to evaluate."
+    }
+  ],
+  "related_entities": [],
+  "common_patterns": [],
+  "examples": [
+    {
+      "code": "let T = datatable(A:string, B:int) [];\nprint Columns=column_names_of(T)"
+    },
+    {
+      "code": "let MyFunction1 = () { print A=\"\", B=1 };\nprint Columns=column_names_of(MyFunction1())"
+    },
+    {
+      "code": "let MyFunction1 = (param1:int) { print A=\"\", B=1 };\nprint Columns=column_names_of(MyFunction1(1))"
+    }
+  ],
+  "source_file": "column-names-of-function.md"
+}

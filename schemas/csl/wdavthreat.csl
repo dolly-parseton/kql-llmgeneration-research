@@ -1,0 +1,43 @@
+// Schema for WDAVThreat
+//
+// Description:
+//   Attribute | Value
+//
+// Table Attributes:
+//   resource_types: -
+//   categories: Desktop Analytics
+//   solutions: WaaSUpdateInsights
+//   basic_log: false
+//   ingestion_time_transformation: false
+//   sample_queries: -
+//
+// Generated from Microsoft Learn documentation
+// Generated at: 2025-11-24T13:31:40.698887Z
+
+.create-merge table WDAVThreat (
+    // The record size in bytes
+    _BilledSize: real,
+    Computer: string,
+    ComputerID: string,
+    // Specifies whether ingesting the data is billable. When _IsBillable is `false` ingestion isn't billed to your Azure account
+    _IsBillable: string,
+    IsCloudSignature: bool,
+    LastScan: datetime,
+    MoreInformation: string,
+    RemediationAction: string,
+    // The type of agent the event was collected by. For example, `OpsManager` for Windows agent, either direct connect or Operations Manager, `Linux` for all Linux agents, or `Azure` for Azure Diagnostics
+    SourceSystem: string,
+    ThreatAction: string,
+    ThreatAlertLevel: string,
+    ThreatCategory: string,
+    ThreatEncyclopediaLink: string,
+    ThreatError: string,
+    ThreatFamily: string,
+    ThreatId: int,
+    ThreatName: string,
+    ThreatReportId: string,
+    ThreatStatus: string,
+    TimeGenerated: datetime,
+    // The name of the table
+    Type: string
+)

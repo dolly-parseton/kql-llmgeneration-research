@@ -1,0 +1,35 @@
+{
+  "name": "tobool()",
+  "category": "scalar_function",
+  "description": "Converts an input value to a boolean representation.",
+  "syntax": {
+    "pattern": "tobool(`value`)",
+    "input_type": "string",
+    "output_type": "bool"
+  },
+  "parameters": [
+    {
+      "name": "value",
+      "type": "string",
+      "required": true,
+      "description": "The value to convert to boolean."
+    }
+  ],
+  "related_entities": [
+    "bool literals",
+    "scalar function types at a glance",
+    "The bool data type",
+    "todatetime()",
+    "tostring()"
+  ],
+  "common_patterns": [
+    "Converts string representations to boolean values",
+    "Returns null for unsuccessful conversions"
+  ],
+  "examples": [
+    {
+      "code": "tobool(\"true\") == true\ntobool(\"false\") == false\ntobool(1) == true\ntobool(123) == true"
+    }
+  ],
+  "source_file": "tobool-function.md"
+}

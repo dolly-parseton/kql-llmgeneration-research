@@ -1,0 +1,132 @@
+// Schema for IdentityInfo
+//
+// Description:
+//   This table is populated by Azure Sentinel UEBA with all your users identities information. It can be used to correlate user information and insights with analytics or hunting queries.
+//
+// Table Attributes:
+//   resource_types: -
+//   categories: -
+//   solutions: BehaviorAnalyticsInsights
+//   basic_log: false
+//   ingestion_time_transformation: true
+//   sample_queries: -
+//
+// Generated from Microsoft Learn documentation
+// Generated at: 2025-11-24T13:31:40.629153Z
+
+.create-merge table IdentityInfo (
+    // The Azure AD security identifier of the account
+    AccountCloudSID: string,
+    // The date the user account was created (UTC)
+    AccountCreationTime: datetime,
+    // The user account display name
+    AccountDisplayName: string,
+    // Domain name of the user account
+    AccountDomain: string,
+    // User name of the account
+    AccountName: string,
+    // The Azure Active Directory object ID for the account
+    AccountObjectId: string,
+    // The on premises security identifier of the account
+    AccountSID: string,
+    // The Azure Active Directory Tenant ID of the account
+    AccountTenantId: string,
+    // User principal name of the account
+    AccountUPN: string,
+    // Additional email addresses of the user
+    AdditionalMailAddresses: dynamic,
+    // All known applications this user account accessed
+    Applications: string,
+    // AAD roles the user account is assigned to
+    AssignedRoles: dynamic,
+    // The record size in bytes
+    _BilledSize: real,
+    // The potential impact of the user account in the org (low/medium/high)
+    BlastRadius: string,
+    // The source of the latest change of the entity
+    ChangeSource: string,
+    // The city of the user account as defined in AAD
+    City: string,
+    // The name for the company in which the user works.
+    CompanyName: string,
+    // The country of the user account as defined in AAD
+    Country: string,
+    // The date and time the user was deleted
+    DeletedDateTime: datetime,
+    // The user account department as defined in AAD
+    Department: string,
+    // The employee identifier assigned to the user by the organization
+    EmployeeId: string,
+    // The risk score of the entity as part of the UEBA scoring process
+    EntityRiskScore: dynamic,
+    // ExtensionProperty fields from Azure AD
+    ExtensionProperty: dynamic,
+    // The user account given name
+    GivenName: string,
+    // Azure AD Groups the user account is a member
+    GroupMembership: dynamic,
+    // The Investigation Priority score of the account
+    InvestigationPriority: int,
+    // The account score compared to the organization
+    InvestigationPriorityPercentile: int,
+    // Indication if the account is enabled in AAD or not
+    IsAccountEnabled: bool,
+    // Specifies whether ingesting the data is billable. When _IsBillable is `false` ingestion isn't billed to your Azure account
+    _IsBillable: string,
+    // Indication if MFA is registered for this user account or not
+    IsMFARegistered: bool,
+    // The account is a service account.
+    IsServiceAccount: bool,
+    // The user account job title as defined in AAD
+    JobTitle: string,
+    // Date of the last activity observed in this account
+    LastSeenDate: datetime,
+    // The user account primary email address
+    MailAddress: string,
+    // The user accounts manager alias
+    Manager: string,
+    // Active Directory distinguished name (DN). A DN is a sequence of relative distinguished names (RDN) connected by commas.
+    OnPremisesDistinguishedName: string,
+    // OnPremisesExtensionAttributes field from Azure AD
+    OnPremisesExtensionAttributes: string,
+    // The phone number of the user account as defined in AAD
+    Phone: string,
+    // Various accounts that correlate to a certain user
+    RelatedAccounts: dynamic,
+    // The AAD risk level (Low/Medium/High) of the user account
+    RiskLevel: string,
+    // Details regarding the AAD risk level
+    RiskLevelDetails: string,
+    // Indication if the account is at risk now or if the risk was remediated
+    RiskState: string,
+    // The SAM account name of the account.
+    SAMAccountName: string,
+    // Azure AD service principals that are owned by the user
+    ServicePrincipals: dynamic,
+    // The type of agent the event was collected by. For example, `OpsManager` for Windows agent, either direct connect or Operations Manager, `Linux` for all Linux agents, or `Azure` for Azure Diagnostics
+    SourceSystem: string,
+    // The geographical state of the user account as defined in AAD
+    State: string,
+    // The office street address of the user account as defined in AAD
+    StreetAddress: string,
+    // The user account surname
+    Surname: string,
+    // Relevant information on the user account which is important for investigation: Sensitive\ VIP\ Administrator
+    Tags: string,
+    // The Log Analytics workspace ID
+    TenantId: string,
+    // Time when the event was generated (UTC)
+    TimeGenerated: datetime,
+    // The name of the table
+    Type: string,
+    // User Access control flags from AD & AAD
+    UACFlags: string,
+    // Security attributes of the user account in the AD domain
+    UserAccountControl: dynamic,
+    // The current state in AAD of the account (Active/Disabled/Dormant/Lockout)
+    UserState: string,
+    // Date of the last time the account state was changed (UTC)
+    UserStateChangedOn: datetime,
+    // The user type as appears in Azure AD
+    UserType: string
+)

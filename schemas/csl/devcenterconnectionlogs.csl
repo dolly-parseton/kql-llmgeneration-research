@@ -1,0 +1,60 @@
+// Schema for DevCenterConnectionLogs
+//
+// Description:
+//   Connection events which include information around when a dev box was connected to, if the connection was successful and what client was used in connecting.
+//
+// Table Attributes:
+//   resource_types: microsoft.devcenter/devcenters
+//   categories: Audit, Azure Resources
+//   solutions: LogManagement
+//   basic_log: true
+//   ingestion_time_transformation: false
+//   sample_queries: -
+//
+// Generated from Microsoft Learn documentation
+// Generated at: 2025-11-24T13:31:40.600651Z
+
+.create-merge table DevCenterConnectionLogs (
+    // The activity ID of the event.
+    ActivityId: string,
+    // The record size in bytes
+    _BilledSize: real,
+    // The type of the client that is connecting (if available).
+    ClientType: string,
+    // The version of the OS of the client.
+    ClientVersion: string,
+    // The cloud pc id of the dev box.
+    CloudPcId: string,
+    // The chosen display name for the dev box.
+    DevBoxName: string,
+    // Specifies whether ingesting the data is billable. When _IsBillable is `false` ingestion isn't billed to your Azure account
+    _IsBillable: string,
+    // The NIC resource ID for the dev box.
+    NicResourceId: string,
+    // The name of the operation
+    OperationName: string,
+    // A unique identifier for the resource that the record is associated with
+    _ResourceId: string,
+    // Name of underlying Virtual Machine
+    SessionHostName: string,
+    // The type of session host pool - either SharedDesktop or PersonalDesktop.
+    SessionHostPoolType: string,
+    // The ARM path of the session host
+    SessionHostResourceId: string,
+    // The type of agent the event was collected by. For example, `OpsManager` for Windows agent, either direct connect or Operations Manager, `Linux` for all Linux agents, or `Azure` for Azure Diagnostics
+    SourceSystem: string,
+    // The state of the connection attempt
+    State: string,
+    // The subnet resource id for the network of the dev box.
+    SubnetResourceId: string,
+    // A unique identifier for the subscription that the record is associated with
+    _SubscriptionId: string,
+    // The Log Analytics workspace ID
+    TenantId: string,
+    // Date and time when the report was generated (UTC)
+    TimeGenerated: datetime,
+    // The name of the table
+    Type: string,
+    // The type of transport used by the RDP connection.
+    UdpType: string
+)

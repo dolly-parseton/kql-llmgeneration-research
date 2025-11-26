@@ -1,0 +1,49 @@
+// Schema for PerfInsightsFindings
+//
+// Description:
+//   This table contains information about individual PerfInsights findings.
+//
+// Table Attributes:
+//   resource_types: microsoft.azuremonitordiagnosticsagents/datacollection,
+//
+// Generated from Microsoft Learn documentation
+// Generated at: 2025-11-24T13:31:40.669505Z
+
+.create-merge table PerfInsightsFindings (
+    // The record size in bytes
+    _BilledSize: real,
+    // The identifier of the Data Set run for which this data was collected.
+    DataSetRunId: string,
+    // The detailed description of the finding.
+    Finding: string,
+    // Unique identifier for the finding.
+    FindingId: string,
+    // Partitionkey to access the finding.
+    FindingPartitionKey: string,
+    // Impact level of the finding (High, Medium, Low).
+    ImpactLevel: string,
+    // Specifies whether ingesting the data is billable. When _IsBillable is `false` ingestion isn't billed to your Azure account
+    _IsBillable: string,
+    // Recommended action to address the finding.
+    Recommendation: string,
+    // List of reference URLs.
+    ReferenceLinks: dynamic,
+    // Reference to the parent report ID.
+    ReportId: string,
+    // A unique identifier for the resource that the record is associated with
+    _ResourceId: string,
+    // Category of the finding.
+    RuleCategory: string,
+    // Name of the rule that generated the finding.
+    RuleFriendlyName: string,
+    // The type of agent the event was collected by. For example, `OpsManager` for Windows agent, either direct connect or Operations Manager, `Linux` for all Linux agents, or `Azure` for Azure Diagnostics
+    SourceSystem: string,
+    // A unique identifier for the subscription that the record is associated with
+    _SubscriptionId: string,
+    // The Log Analytics workspace ID
+    TenantId: string,
+    // Date and time (UTC) when the log was generated. This column can be used to construct a time series or to filter data to a specific time window. Example: 2014-05-25T08:20:03.123456Z.
+    TimeGenerated: datetime,
+    // The name of the table
+    Type: string
+)

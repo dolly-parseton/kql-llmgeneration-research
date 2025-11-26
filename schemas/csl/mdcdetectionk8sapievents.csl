@@ -1,0 +1,86 @@
+// Schema for MDCDetectionK8SApiEvents
+//
+// Description:
+//   Events from this table are collected by the detection team in MDC.
+//
+// Table Attributes:
+//   resource_types: -
+//   categories: Security
+//   solutions: LogManagement
+//   basic_log: true
+//   ingestion_time_transformation: true
+//   sample_queries: -
+//
+// Generated from Microsoft Learn documentation
+// Generated at: 2025-11-24T13:31:40.640201Z
+
+.create-merge table MDCDetectionK8SApiEvents (
+    // Metadata related to the event.
+    AdditionalMetadata: dynamic,
+    // A list of well-known authentication mechanisms that were detected, e.g., Authorization header or API keys.
+    AuthenticationTypes: dynamic,
+    // The unique identifier for the Azure resource.
+    AzureResourceId: string,
+    // The record size in bytes
+    _BilledSize: real,
+    // The index of the payload chunk. Starts from zero. If the full payload is broken into chunks, this value represents which chunk is in this event.
+    ChunkNum: int,
+    // A list of client IPs extracted from the X-Forwarded-For header in the request.
+    ClientIPs: dynamic,
+    // Whether a well-known authentication mechanism was detected. True if any authentication mechanism was detected, false otherwise.
+    ContainsAuthentication: bool,
+    // Whether one of the IPs extracted from the X-Forwarded-For header in the request is a public IP.
+    ContainsPublicIp: bool,
+    // Metadata related to the data processing pipeline.
+    DataPipelineMetadata: dynamic,
+    // The time in milliseconds that have elapsed between the request and the response events.
+    Elapsed: real,
+    // Specifies whether ingesting the data is billable. When _IsBillable is `false` ingestion isn't billed to your Azure account
+    _IsBillable: string,
+    // Whether the payload chunk in this event is the last one or not. True if this is the last chunk; false otherwise.
+    IsLastChunk: bool,
+    // Whether this event is for the request or the response. True if this event is for the request. False if this event is for the response.
+    IsRequest: bool,
+    // The name of the K8S cluster containing the pod from where this event was captured.
+    K8SClusterName: string,
+    // The name of the daemonset containing the pod from where this event was captured.
+    K8SDaemonsetName: string,
+    // The name of the deployment containing the pod from where this event was captured.
+    K8SDeploymentName: string,
+    // The namespace containing the pod from where this event was captured.
+    K8SNamespaceName: string,
+    // The name of the node that has the pod from where this event was captured.
+    K8SNodeName: string,
+    // The name of the pod from where this event was captured.
+    K8SPodName: string,
+    // The name of the stateful set containing the pod from where this event was captured.
+    K8SStatefulsetName: string,
+    // The HTTP verb for this request.
+    Method: string,
+    // A chunk of payload for the request or the response in this event. The full payload for the request and/or the response may be split into multiple chunks.
+    Payload: string,
+    // The value of the Content-Encoding header, if present.
+    PayloadEncoding: string,
+    // The length of the payload chunk in this event. If there is no payload, this value will be zero.
+    PayloadLength: int,
+    // The value of the Content-Type header, if present.
+    PayloadType: string,
+    // The Azure region where the resource is located.
+    Region: string,
+    // A unique identifier that identifies the request and response events for one specific request-response pair.
+    RequestId: string,
+    // The type of agent the event was collected by. For example, `OpsManager` for Windows agent, either direct connect or Operations Manager, `Linux` for all Linux agents, or `Azure` for Azure Diagnostics
+    SourceSystem: string,
+    // The HTTP response code of the response for this request.
+    StatusCode: int,
+    // The Log Analytics workspace ID
+    TenantId: string,
+    // The time (UTC) when the monitored entity was created, renamed, modified or deleted.
+    TimeGenerated: datetime,
+    // The time at which this event was captured.
+    Timestamp: datetime,
+    // The name of the table
+    Type: string,
+    // The full url for this request. This will contain the scheme, host, port (if applicable), path, and query string.
+    Url: string
+)

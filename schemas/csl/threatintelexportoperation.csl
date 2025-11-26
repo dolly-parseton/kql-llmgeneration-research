@@ -1,0 +1,56 @@
+// Schema for ThreatIntelExportOperation
+//
+// Description:
+//   Threat Intelligence Export Operation Logs.
+//
+// Table Attributes:
+//   resource_types: microsoft.securityinsights/threatintelligence
+//   categories: Security
+//   solutions: SecurityInsights
+//   basic_log: false
+//   ingestion_time_transformation: false
+//   sample_queries: -
+//
+// Generated from Microsoft Learn documentation
+// Generated at: 2025-11-24T13:31:40.689625Z
+
+.create-merge table ThreatIntelExportOperation (
+    // The record size in bytes
+    _BilledSize: real,
+    // Additional information about the export destination depending on ExportType.
+    DestinationInfo: dynamic,
+    // Additional information when Status is 'Failure' / 'Timeout'.
+    ErrorDetails: string,
+    // The total time, in milliseconds, taken to complete the export operation.
+    ExportDuration: int,
+    // The user who initiated the export operation (email address).
+    ExportedBy: string,
+    // A value that uniquely identifies the Export operation.
+    ExportId: string,
+    // Represents the export destination type. e.g. TAXII
+    ExportType: string,
+    // The unique identifier of the exported object.
+    ExternallyExportedId: string,
+    // A Sentinel internal unique identifier that identifies a STIX object and can be used with Sentinel APIs.
+    Id: string,
+    // Specifies whether ingesting the data is billable. When _IsBillable is `false` ingestion isn't billed to your Azure account
+    _IsBillable: string,
+    // A unique identifier for the resource that the record is associated with
+    _ResourceId: string,
+    // The type of agent the event was collected by. For example, `OpsManager` for Windows agent, either direct connect or Operations Manager, `Linux` for all Linux agents, or `Azure` for Azure Diagnostics
+    SourceSystem: string,
+    // Status of the export operation, possible values: 'Success', 'Failure', 'Timeout'.
+    Status: string,
+    // A globally unique identifier that identifies a STIX object.
+    StixId: string,
+    // A unique identifier for the subscription that the record is associated with
+    _SubscriptionId: string,
+    // The Log Analytics workspace ID
+    TenantId: string,
+    // The time of export to destination (UTC).
+    TimeExported: datetime,
+    // The timestamp of when the log entry was generated (UTC).
+    TimeGenerated: datetime,
+    // The name of the table
+    Type: string
+)

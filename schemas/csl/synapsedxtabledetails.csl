@@ -1,0 +1,68 @@
+// Schema for SynapseDXTableDetails
+//
+// Description:
+//   Azure Data Explorer Synpase table details
+//
+// Table Attributes:
+//   resource_types: microsoft.synapse/workspaces
+//   categories: Azure Resources
+//   solutions: LogManagement
+//   basic_log: false
+//   ingestion_time_transformation: false
+//   sample_queries: -
+//
+// Generated from Microsoft Learn documentation
+// Generated at: 2025-11-24T13:31:40.686777Z
+
+.create-merge table SynapseDXTableDetails (
+    // The record size in bytes
+    _BilledSize: real,
+    // Table's effective entity caching policy, serialized as JSON
+    CachingPolicy: dynamic,
+    // Caching policy origin entity (Table/Database/Cluster)
+    CachingPolicyOrigin: string,
+    // The client request ID
+    CorrelationId: string,
+    // Name of the database
+    DatabaseName: string,
+    // Total number of extents in the table, stored in the hot cache
+    HotExtentCount: long,
+    // Total size of extents (compressed size + index size) in the table, stored in the hot cache (in bytes)
+    HotExtentSize: real,
+    // Total original size of data in the table, stored in the hot cache (in bytes)
+    HotOriginalSize: long,
+    // Total number of rows in the table, stored in the hot cache
+    HotRowCount: long,
+    // Specifies whether ingesting the data is billable. When _IsBillable is `false` ingestion isn't billed to your Azure account
+    _IsBillable: string,
+    // Maximum creation time of an extent in the table (or null, if there are no extents)
+    MaxExtentsCreationTime: datetime,
+    // Minimum creation time of an extent in the table (or null, if there are no extents)
+    MinExtentsCreationTime: datetime,
+    // A unique identifier for the resource that the record is associated with
+    _ResourceId: string,
+    // Table's effective entity retention policy, serialized as JSON
+    RetentionPolicy: dynamic,
+    // Retention policy origin entity (Table/Database/Cluster)
+    RetentionPolicyOrigin: string,
+    // The type of agent the event was collected by. For example, `OpsManager` for Windows agent, either direct connect or Operations Manager, `Linux` for all Linux agents, or `Azure` for Azure Diagnostics
+    SourceSystem: string,
+    // A unique identifier for the subscription that the record is associated with
+    _SubscriptionId: string,
+    // Name of the table
+    TableName: string,
+    // The Log Analytics workspace ID
+    TenantId: string,
+    // The time (UTC) this event was generated
+    TimeGenerated: datetime,
+    // Total number of extents in the table
+    TotalExtentCount: long,
+    // Total size of extents (compressed size + index size) in the table (in bytes)
+    TotalExtentSize: real,
+    // The total original data size in the table (in bytes)
+    TotalOriginalSize: real,
+    // Total number of rows in the table
+    TotalRowCount: long,
+    // The name of the table
+    Type: string
+)

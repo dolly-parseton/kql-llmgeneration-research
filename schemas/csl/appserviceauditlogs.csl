@@ -1,0 +1,46 @@
+// Schema for AppServiceAuditLogs
+//
+// Description:
+//   Logs generated when publishing users successfully log on via one of the App Service publishing protocols.
+//
+// Table Attributes:
+//   resource_types: microsoft.web/sites
+//   categories: Azure Resources
+//   solutions: LogManagement
+//   basic_log: false
+//   ingestion_time_transformation: true
+//   sample_queries: true
+//
+// Generated from Microsoft Learn documentation
+// Generated at: 2025-11-24T13:31:40.557094Z
+
+.create-merge table AppServiceAuditLogs (
+    // The record size in bytes
+    _BilledSize: real,
+    // Log category name
+    Category: string,
+    // Specifies whether ingesting the data is billable. When _IsBillable is `false` ingestion isn't billed to your Azure account
+    _IsBillable: string,
+    // Name of the operation
+    OperationName: string,
+    // Authentication protocol
+    Protocol: string,
+    // A unique identifier for the resource that the record is associated with
+    _ResourceId: string,
+    // The type of agent the event was collected by. For example, `OpsManager` for Windows agent, either direct connect or Operations Manager, `Linux` for all Linux agents, or `Azure` for Azure Diagnostics
+    SourceSystem: string,
+    // A unique identifier for the subscription that the record is associated with
+    _SubscriptionId: string,
+    // The Log Analytics workspace ID
+    TenantId: string,
+    // Time when event is generated
+    TimeGenerated: datetime,
+    // The name of the table
+    Type: string,
+    // Username used for publishing access
+    User: string,
+    // Client IP addres of the publishing user
+    UserAddress: string,
+    // Email address of a user in case publishing was authorized via AAD authentication
+    UserDisplayName: string
+)

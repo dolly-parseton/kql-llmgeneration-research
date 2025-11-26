@@ -1,0 +1,34 @@
+{
+  "name": "Named expressions",
+  "category": "other",
+  "description": "Learn how to optimally use named expressions in Kusto Query Language. This article discusses how to optimize repeat use of named expressions in a query, covering materialization strategies for tabular and scalar functions.",
+  "syntax": {
+    "pattern": "",
+    "input_type": "",
+    "output_type": ""
+  },
+  "parameters": [],
+  "related_entities": [
+    "let statement",
+    "as operator",
+    "materialize function",
+    "toscalar function"
+  ],
+  "common_patterns": [
+    "Using materialize() function for tabular functions",
+    "Setting hint.materialized to true for as operator",
+    "Using toscalar() for non-deterministic scalar functions"
+  ],
+  "examples": [
+    {
+      "code": "range x from 1 to 100 step 1\n| sample 1\n| as T\n| union T"
+    },
+    {
+      "code": "range x from 1 to 100 step 1\n| sample 1\n| as hint.materialized=true T\n| union T"
+    },
+    {
+      "code": "let x = () {rand(1000)};\nlet y = () {toscalar(rand(1000))};\nprint x, x, y, y"
+    }
+  ],
+  "source_file": "named-expressions.md"
+}

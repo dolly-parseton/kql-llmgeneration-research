@@ -1,0 +1,424 @@
+{
+  "$comment": "Tier 1 Platform Primitives - Cross-platform compatibility patterns",
+  "$comment2": "These primitives handle platform-specific differences (XDR vs Log Analytics, dynamic field extraction)",
+
+  "primitives": [
+
+    {
+      "primitive_id": "extend.platform.timestamp_normalize",
+      "operator": "extend",
+      "description": "Normalize timestamp column for cross-platform compatibility using coalesce",
+      "rationale": "Defender XDR uses 'Timestamp' while Log Analytics uses 'TimeGenerated'. This primitive creates a unified timestamp column that works in both environments.",
+      "input_requirements": {
+        "required_columns": [],
+        "required_values": []
+      },
+      "output_columns": [
+        {
+          "name": "TimeGenerated",
+          "type": "datetime",
+          "description": "Unified timestamp column (uses TimeGenerated if exists, otherwise Timestamp)"
+        }
+      ],
+      "kql_template": "| extend TimeGenerated = coalesce(TimeGenerated, Timestamp)",
+      "scalar_functions": ["coalesce"],
+      "examples": [
+        {
+          "description": "Normalize DeviceProcessEvents for Log Analytics",
+          "bound_to_schema": {
+            "table": "DeviceProcessEvents",
+            "columns": {}
+          },
+          "slot_bindings": {},
+          "kql": "DeviceProcessEvents\n| extend TimeGenerated = coalesce(TimeGenerated, Timestamp)"
+        },
+        {
+          "description": "Normalize CloudAppEvents for Log Analytics",
+          "bound_to_schema": {
+            "table": "CloudAppEvents",
+            "columns": {}
+          },
+          "slot_bindings": {},
+          "kql": "CloudAppEvents\n| extend TimeGenerated = coalesce(TimeGenerated, Timestamp)"
+        },
+        {
+          "description": "Normalize DeviceEvents before temporal filtering",
+          "bound_to_schema": {
+            "table": "DeviceEvents",
+            "columns": {}
+          },
+          "slot_bindings": {},
+          "kql": "DeviceEvents\n| extend TimeGenerated = coalesce(TimeGenerated, Timestamp)\n| where TimeGenerated >= ago(7d)"
+        }
+      ],
+      "tags": ["platform", "normalization", "timestamp", "defender-xdr", "log-analytics", "compatibility"],
+      "complexity": "simple",
+      "notes": "Apply as first operator for tables where semantic schema has temporal.normalization_required=true"
+    },
+
+    {
+      "primitive_id": "extend.platform.safe_column",
+      "operator": "extend",
+      "description": "Safely access a column that may not exist across platform variants",
+      "rationale": "Some columns exist only in certain platforms or schema versions. This primitive provides safe access with a default value using column_ifexists().",
+      "input_requirements": {
+        "required_columns": [],
+        "required_values": [
+          {
+            "slot": "source_col",
+            "type": "string",
+            "description": "Name of the column to access (as string literal)"
+          },
+          {
+            "slot": "result_col",
+            "type": "identifier",
+            "description": "Name for the result column"
+          },
+          {
+            "slot": "default_value",
+            "type": "string",
+            "description": "Default value if column doesn't exist",
+            "examples": ["\"\"", "0", "datetime(null)", "dynamic(null)"]
+          }
+        ]
+      },
+      "kql_template": "| extend {result_col} = column_ifexists(\"{source_col}\", {default_value})",
+      "scalar_functions": ["column_ifexists"],
+      "examples": [
+        {
+          "description": "Safely access Timestamp column with datetime null default",
+          "bound_to_schema": {
+            "table": "DeviceEvents",
+            "columns": {}
+          },
+          "slot_bindings": {
+            "source_col": "Timestamp",
+            "result_col": "SafeTimestamp",
+            "default_value": "datetime(null)"
+          },
+          "kql": "DeviceEvents\n| extend SafeTimestamp = column_ifexists(\"Timestamp\", datetime(null))"
+        },
+        {
+          "description": "Safely access ThreatType with empty string default",
+          "bound_to_schema": {
+            "table": "DeviceEvents",
+            "columns": {}
+          },
+          "slot_bindings": {
+            "source_col": "ThreatType",
+            "result_col": "ThreatType",
+            "default_value": "\"\""
+          },
+          "kql": "DeviceEvents\n| extend ThreatType = column_ifexists(\"ThreatType\", \"\")"
+        }
+      ],
+      "tags": ["platform", "column-safety", "compatibility", "defensive"],
+      "complexity": "simple"
+    },
+
+    {
+      "primitive_id": "extend.platform.parse_additional_fields",
+      "operator": "extend",
+      "description": "Parse AdditionalFields JSON column common in Defender tables",
+      "rationale": "Many Defender XDR tables store extended data in AdditionalFields as JSON. This primitive safely parses it for field extraction.",
+      "input_requirements": {
+        "required_columns": [
+          {
+            "slot": "json_col",
+            "types": ["dynamic", "string"],
+            "description": "The AdditionalFields or similar JSON column"
+          }
+        ],
+        "required_values": [
+          {
+            "slot": "result_col",
+            "type": "identifier",
+            "description": "Name for the parsed dynamic result"
+          }
+        ]
+      },
+      "kql_template": "| extend {result_col} = parse_json({json_col})",
+      "scalar_functions": ["parse_json"],
+      "examples": [
+        {
+          "description": "Parse AdditionalFields in DeviceEvents",
+          "bound_to_schema": {
+            "table": "DeviceEvents",
+            "columns": {"json_col": "AdditionalFields"}
+          },
+          "slot_bindings": {
+            "json_col": "AdditionalFields",
+            "result_col": "ParsedFields"
+          },
+          "kql": "DeviceEvents\n| extend ParsedFields = parse_json(AdditionalFields)"
+        }
+      ],
+      "tags": ["platform", "json", "dynamic", "parsing"],
+      "complexity": "simple"
+    },
+
+    {
+      "primitive_id": "extend.platform.extract_json_field",
+      "operator": "extend",
+      "description": "Extract a specific field from a parsed JSON/dynamic column",
+      "rationale": "After parsing JSON, extract specific fields with type coercion for filtering and aggregation.",
+      "input_requirements": {
+        "required_columns": [
+          {
+            "slot": "dynamic_col",
+            "types": ["dynamic"],
+            "description": "The dynamic/JSON column to extract from"
+          }
+        ],
+        "required_values": [
+          {
+            "slot": "field_path",
+            "type": "string",
+            "description": "Dot-notation path to the field (e.g., 'ThreatName' or 'nested.field')"
+          },
+          {
+            "slot": "result_col",
+            "type": "identifier",
+            "description": "Name for the extracted field"
+          }
+        ]
+      },
+      "kql_template": "| extend {result_col} = tostring({dynamic_col}.{field_path})",
+      "scalar_functions": ["tostring"],
+      "examples": [
+        {
+          "description": "Extract ThreatName from parsed AdditionalFields",
+          "bound_to_schema": {
+            "table": "DeviceEvents",
+            "columns": {"dynamic_col": "ParsedFields"}
+          },
+          "slot_bindings": {
+            "dynamic_col": "ParsedFields",
+            "field_path": "ThreatName",
+            "result_col": "ThreatName"
+          },
+          "kql": "DeviceEvents\n| extend ParsedFields = parse_json(AdditionalFields)\n| extend ThreatName = tostring(ParsedFields.ThreatName)"
+        },
+        {
+          "description": "Extract IsAudit flag from AdditionalFields",
+          "bound_to_schema": {
+            "table": "DeviceEvents",
+            "columns": {"dynamic_col": "ParsedFields"}
+          },
+          "slot_bindings": {
+            "dynamic_col": "ParsedFields",
+            "field_path": "IsAudit",
+            "result_col": "IsAuditMode"
+          },
+          "kql": "DeviceEvents\n| extend ParsedFields = parse_json(AdditionalFields)\n| extend IsAuditMode = tostring(ParsedFields.IsAudit)"
+        }
+      ],
+      "tags": ["platform", "json", "dynamic", "extraction"],
+      "complexity": "simple"
+    },
+
+    {
+      "primitive_id": "extend.platform.extract_target_resource",
+      "operator": "extend",
+      "description": "Extract fields from TargetResources array in Azure AD AuditLogs",
+      "rationale": "AuditLogs stores modified resources in TargetResources dynamic array. This primitive extracts common fields from the first resource.",
+      "input_requirements": {
+        "required_columns": [
+          {
+            "slot": "target_resources_col",
+            "types": ["dynamic"],
+            "description": "The TargetResources column (array of objects)"
+          }
+        ],
+        "required_values": [
+          {
+            "slot": "field_name",
+            "type": "string",
+            "description": "Field to extract (e.g., 'displayName', 'id', 'type', 'userPrincipalName')"
+          },
+          {
+            "slot": "result_col",
+            "type": "identifier",
+            "description": "Name for the extracted field"
+          }
+        ]
+      },
+      "kql_template": "| extend {result_col} = tostring({target_resources_col}[0].{field_name})",
+      "scalar_functions": ["tostring"],
+      "examples": [
+        {
+          "description": "Extract target resource display name",
+          "bound_to_schema": {
+            "table": "AuditLogs",
+            "columns": {"target_resources_col": "TargetResources"}
+          },
+          "slot_bindings": {
+            "target_resources_col": "TargetResources",
+            "field_name": "displayName",
+            "result_col": "TargetDisplayName"
+          },
+          "kql": "AuditLogs\n| extend TargetDisplayName = tostring(TargetResources[0].displayName)"
+        },
+        {
+          "description": "Extract target resource type",
+          "bound_to_schema": {
+            "table": "AuditLogs",
+            "columns": {"target_resources_col": "TargetResources"}
+          },
+          "slot_bindings": {
+            "target_resources_col": "TargetResources",
+            "field_name": "type",
+            "result_col": "TargetType"
+          },
+          "kql": "AuditLogs\n| extend TargetType = tostring(TargetResources[0].type)"
+        },
+        {
+          "description": "Extract modified UPN from target resources",
+          "bound_to_schema": {
+            "table": "AuditLogs",
+            "columns": {"target_resources_col": "TargetResources"}
+          },
+          "slot_bindings": {
+            "target_resources_col": "TargetResources",
+            "field_name": "userPrincipalName",
+            "result_col": "TargetUPN"
+          },
+          "kql": "AuditLogs\n| extend TargetUPN = tostring(TargetResources[0].userPrincipalName)"
+        }
+      ],
+      "tags": ["platform", "azure-ad", "auditlogs", "dynamic", "extraction"],
+      "complexity": "simple",
+      "notes": "TargetResources is an array; this extracts from index 0. For multi-target operations, use mv-expand first."
+    },
+
+    {
+      "primitive_id": "extend.platform.extract_modified_properties",
+      "operator": "extend",
+      "description": "Extract modified property values from TargetResources in AuditLogs",
+      "rationale": "AuditLogs tracks property changes in TargetResources[].modifiedProperties array. This extracts old/new values for change tracking.",
+      "input_requirements": {
+        "required_columns": [
+          {
+            "slot": "target_resources_col",
+            "types": ["dynamic"],
+            "description": "The TargetResources column"
+          }
+        ],
+        "required_values": [
+          {
+            "slot": "result_col",
+            "type": "identifier",
+            "description": "Name for the modified properties array"
+          }
+        ]
+      },
+      "kql_template": "| extend {result_col} = {target_resources_col}[0].modifiedProperties",
+      "scalar_functions": [],
+      "examples": [
+        {
+          "description": "Extract modified properties array",
+          "bound_to_schema": {
+            "table": "AuditLogs",
+            "columns": {"target_resources_col": "TargetResources"}
+          },
+          "slot_bindings": {
+            "target_resources_col": "TargetResources",
+            "result_col": "ModifiedProps"
+          },
+          "kql": "AuditLogs\n| extend ModifiedProps = TargetResources[0].modifiedProperties"
+        }
+      ],
+      "tags": ["platform", "azure-ad", "auditlogs", "change-tracking", "dynamic"],
+      "complexity": "simple",
+      "notes": "Result is an array of {displayName, oldValue, newValue} objects. Use mv-expand to analyze individual changes."
+    },
+
+    {
+      "primitive_id": "extend.platform.extract_device_detail",
+      "operator": "extend",
+      "description": "Extract device information from DeviceDetail dynamic column in SigninLogs",
+      "rationale": "SigninLogs stores device context in DeviceDetail JSON. This extracts common device fields for analysis.",
+      "input_requirements": {
+        "required_columns": [
+          {
+            "slot": "device_detail_col",
+            "types": ["dynamic"],
+            "description": "The DeviceDetail column"
+          }
+        ],
+        "required_values": [
+          {
+            "slot": "field_name",
+            "type": "string",
+            "description": "Field to extract (e.g., 'browser', 'operatingSystem', 'deviceId', 'isCompliant', 'isManaged')"
+          },
+          {
+            "slot": "result_col",
+            "type": "identifier",
+            "description": "Name for the extracted field"
+          }
+        ]
+      },
+      "kql_template": "| extend {result_col} = tostring({device_detail_col}.{field_name})",
+      "scalar_functions": ["tostring"],
+      "examples": [
+        {
+          "description": "Extract browser from DeviceDetail",
+          "bound_to_schema": {
+            "table": "SigninLogs",
+            "columns": {"device_detail_col": "DeviceDetail"}
+          },
+          "slot_bindings": {
+            "device_detail_col": "DeviceDetail",
+            "field_name": "browser",
+            "result_col": "Browser"
+          },
+          "kql": "SigninLogs\n| extend Browser = tostring(DeviceDetail.browser)"
+        },
+        {
+          "description": "Extract operating system from DeviceDetail",
+          "bound_to_schema": {
+            "table": "SigninLogs",
+            "columns": {"device_detail_col": "DeviceDetail"}
+          },
+          "slot_bindings": {
+            "device_detail_col": "DeviceDetail",
+            "field_name": "operatingSystem",
+            "result_col": "OS"
+          },
+          "kql": "SigninLogs\n| extend OS = tostring(DeviceDetail.operatingSystem)"
+        },
+        {
+          "description": "Extract device compliance status",
+          "bound_to_schema": {
+            "table": "SigninLogs",
+            "columns": {"device_detail_col": "DeviceDetail"}
+          },
+          "slot_bindings": {
+            "device_detail_col": "DeviceDetail",
+            "field_name": "isCompliant",
+            "result_col": "IsCompliant"
+          },
+          "kql": "SigninLogs\n| extend IsCompliant = tostring(DeviceDetail.isCompliant)"
+        }
+      ],
+      "tags": ["platform", "azure-ad", "signinlogs", "device", "dynamic", "extraction"],
+      "complexity": "simple"
+    }
+
+  ],
+
+  "metadata": {
+    "version": "1.0.0",
+    "tier": 1,
+    "description": "Platform-specific primitives for cross-platform compatibility and dynamic field extraction",
+    "total_primitives": 7,
+    "categories": {
+      "timestamp_normalization": 1,
+      "column_safety": 1,
+      "json_parsing": 2,
+      "azure_ad_extraction": 3
+    },
+    "notes": "These primitives encode platform-specific knowledge required to work with data across Defender XDR and Log Analytics environments, and to extract fields from common dynamic columns."
+  }
+}

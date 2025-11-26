@@ -1,0 +1,28 @@
+{
+  "name": "cursor_after()",
+  "category": "scalar_function",
+  "description": "A predicate that runs over the records of a table to compare their ingestion time against a database cursor. This function can only be invoked on records of a table that has the IngestionTime policy enabled.",
+  "syntax": {
+    "pattern": "cursor_after(`RHS`)",
+    "input_type": "table",
+    "output_type": "bool"
+  },
+  "parameters": [
+    {
+      "name": "RHS",
+      "type": "string",
+      "required": true,
+      "description": "Either an empty string literal or a valid database cursor value."
+    }
+  ],
+  "related_entities": [
+    "database cursors"
+  ],
+  "common_patterns": [],
+  "examples": [
+    {
+      "code": "MyTable\n| where cursor_after('2024-08-01T00:00:00Z')"
+    }
+  ],
+  "source_file": "cursor-after-function.md"
+}

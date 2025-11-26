@@ -1,0 +1,47 @@
+{
+  "name": "hash_many()",
+  "category": "scalar_function",
+  "description": "Returns a combined hash value of multiple values.",
+  "syntax": {
+    "pattern": "hash_many(`s1`, `s2` [, `s3` ...])",
+    "input_type": "varies",
+    "output_type": "long"
+  },
+  "parameters": [
+    {
+      "name": "s1",
+      "type": "scalar",
+      "required": true,
+      "description": "The values to hash together."
+    },
+    {
+      "name": "s2",
+      "type": "scalar",
+      "required": true,
+      "description": "The values to hash together."
+    },
+    {
+      "name": "s3",
+      "type": "scalar",
+      "required": false,
+      "description": "The values to hash together."
+    }
+  ],
+  "related_entities": [
+    "hash()",
+    "hash_sha256()",
+    "hash_sha1()",
+    "hash_md5()",
+    "bitwise operator"
+  ],
+  "common_patterns": [
+    "The function uses the xxhash64 algorithm to calculate the hash for each scalar",
+    "The function combines multiple hash values into a single hash"
+  ],
+  "examples": [
+    {
+      "code": "print value1 = \"Hello\", value2 = \"World\"\n| extend combined = hash_many(value1, value2)"
+    }
+  ],
+  "source_file": "hash-many-function.md"
+}

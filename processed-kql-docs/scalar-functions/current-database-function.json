@@ -1,0 +1,22 @@
+{
+  "name": "current_database()",
+  "category": "scalar_function",
+  "description": "Returns the name of the database in scope as a string type value.",
+  "syntax": {
+    "pattern": "current_database()",
+    "input_type": "varies",
+    "output_type": "string"
+  },
+  "parameters": [],
+  "related_entities": [],
+  "common_patterns": [
+    "Provides the name of the database in scope",
+    "Database that all query entities are resolved against if no other database is specified"
+  ],
+  "examples": [
+    {
+      "code": "print strcat(\"Database in scope: \", current_database())"
+    }
+  ],
+  "source_file": "current-database-function.md"
+}

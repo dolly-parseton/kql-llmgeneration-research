@@ -1,0 +1,55 @@
+{
+  "name": "as operator",
+  "category": "tabular_operator",
+  "description": "Binds a name to the operator's input tabular expression. This operator allows the query to reference the value of the tabular expression multiple times without breaking the query and binding a name through the let statement.",
+  "syntax": {
+    "pattern": "*T* | as [`hint.materialized` = *Materialized*] *Name*",
+    "input_type": "table",
+    "output_type": "table"
+  },
+  "parameters": [
+    {
+      "name": "T",
+      "type": "string",
+      "required": true,
+      "description": "The tabular expression to rename."
+    },
+    {
+      "name": "Name",
+      "type": "string",
+      "required": true,
+      "description": "The temporary name for the tabular expression."
+    },
+    {
+      "name": "hint.materialized",
+      "type": "bool",
+      "required": false,
+      "description": "If *Materialized* is set to true, the value of the tabular expression output is wrapped by a materialize() function call. Otherwise, the value is recalculated on every reference."
+    }
+  ],
+  "related_entities": [
+    "let statement",
+    "union operator",
+    "find operator",
+    "search operator",
+    "join operator",
+    "materialize function"
+  ],
+  "common_patterns": [
+    "Using 'as' to bind names to tabular expressions for reuse",
+    "Using 'as' with hint.materialized to control materialization behavior",
+    "Referencing named tabular expressions in union, find, and search operations"
+  ],
+  "examples": [
+    {
+      "code": "range x from 1 to 5 step 1 \n| as T1 \n| union withsource=TableName (range x from 1 to 5 step 1 | as T2)"
+    },
+    {
+      "code": "union withsource=TableName (range x from 1 to 5 step 1 | as T1), (range x from 1 to 5 step 1 | as T2)"
+    },
+    {
+      "code": "MyLogTable  \n| where type == \"Event\"\n| as T\n| where Name == \"Start\"\n| join (\n    T\n    | where Name == \"Stop\"\n) on ActivityId"
+    }
+  ],
+  "source_file": "as-operator.md"
+}

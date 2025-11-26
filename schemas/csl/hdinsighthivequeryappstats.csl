@@ -1,0 +1,82 @@
+// Schema for HDInsightHiveQueryAppStats
+//
+// Description:
+//   Hive Query Metrics emitted from the YARN Timeline Server.
+//
+// Table Attributes:
+//   resource_types: microsoft.hdinsight/clusters
+//   categories: Azure Resources
+//   solutions: LogManagement
+//   basic_log: false
+//   ingestion_time_transformation: false
+//   sample_queries: -
+//
+// Generated from Microsoft Learn documentation
+// Generated at: 2025-11-24T13:31:40.623738Z
+
+.create-merge table HDInsightHiveQueryAppStats (
+    // The record size in bytes
+    _BilledSize: real,
+    // The query client's IP address.
+    ClientIpAddress: string,
+    // Name of cluster.
+    ClusterName: string,
+    // Type of cluster (e.g. LLAP or Hadoop).
+    ClusterType: string,
+    // The ID for correlated events. Can be used to identify correlated events between multiple tables.
+    CorrelationId: string,
+    // The domain associated with the query.
+    Domain: string,
+    // Name of the query's entity.
+    Entity: string,
+    // The type of the query's entity.
+    EntityType: string,
+    // The execution mode of the query.
+    ExecutionMode: string,
+    // The type of hive instance running the query.
+    HiveInstanceType: string,
+    // Name of host where log was emitted.
+    HostName: string,
+    // Specifies whether ingesting the data is billable. When _IsBillable is `false` ingestion isn't billed to your Azure account
+    _IsBillable: string,
+    // True if the query is a MapReduce query.
+    IsMapReduce: bool,
+    // True if the query is a Tez query.
+    IsTez: bool,
+    // Name of the metric for the record (e.g. AppsCompleted, AppsKilled, AppsFailed , etc).
+    MetricName: string,
+    // Value of metric in the record.
+    MetricValue: real,
+    // The operation associated with log record.
+    OperationName: string,
+    // Time that query was completed.
+    QueryCompletionTime: long,
+    // Time that query was submitted.
+    QuerySubmissionTime: long,
+    // The queue the query was served from.
+    Queue: string,
+    // The client user that submitted the request.
+    RequestUser: string,
+    // A unique identifier for the resource that the record is associated with
+    _ResourceId: string,
+    // The session ID of the query.
+    SessionId: string,
+    // The type of agent the event was collected by. For example, `OpsManager` for Windows agent, either direct connect or Operations Manager, `Linux` for all Linux agents, or `Azure` for Azure Diagnostics
+    SourceSystem: string,
+    // A unique identifier for the subscription that the record is associated with
+    _SubscriptionId: string,
+    // The tables read by the query.
+    TablesRead: string,
+    // Information about the record. For example a record may be tagged with 'yarn' if it is in the yarn context.
+    Tags: dynamic,
+    // The Log Analytics workspace ID
+    TenantId: string,
+    // The name of the thread running the query.
+    ThreadName: string,
+    // The timestamp (UTC) of when the log was generated.
+    TimeGenerated: datetime,
+    // The name of the table
+    Type: string,
+    // The user of the Hive instance executing the query.
+    User: string
+)

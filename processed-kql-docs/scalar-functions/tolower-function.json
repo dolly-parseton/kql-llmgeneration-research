@@ -1,0 +1,30 @@
+{
+  "name": "tolower()",
+  "category": "scalar_function",
+  "description": "Converts the input string to lower case.",
+  "syntax": {
+    "pattern": "tolower(`value`)",
+    "input_type": "string",
+    "output_type": "string"
+  },
+  "parameters": [
+    {
+      "name": "value",
+      "type": "string",
+      "required": true,
+      "description": "The value to convert to a lowercase string."
+    }
+  ],
+  "related_entities": [
+    "scalar-functions",
+    "tostring-function",
+    "toupper-function"
+  ],
+  "common_patterns": [],
+  "examples": [
+    {
+      "code": "tolower(\"Hello\") == \"hello\""
+    }
+  ],
+  "source_file": "tolower-function.md"
+}

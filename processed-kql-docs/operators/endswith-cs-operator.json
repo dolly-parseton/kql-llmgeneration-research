@@ -1,0 +1,43 @@
+{
+  "name": "endswith_cs operator",
+  "category": "tabular_operator",
+  "description": "Filters a record set for data with a case-sensitive ending string.",
+  "syntax": {
+    "pattern": "{T} | where {col} endswith_cs ({expression})",
+    "input_type": "table",
+    "output_type": "table"
+  },
+  "parameters": [
+    {
+      "name": "T",
+      "type": "string",
+      "required": true,
+      "description": "The tabular input whose records are to be filtered."
+    },
+    {
+      "name": "col",
+      "type": "string",
+      "required": true,
+      "description": "The column to filter."
+    },
+    {
+      "name": "expression",
+      "type": "string",
+      "required": true,
+      "description": "The expression used to filter."
+    }
+  ],
+  "related_entities": [
+    "endswith operator"
+  ],
+  "common_patterns": [
+    "case-sensitive string ending filter",
+    "table filtering by string suffix"
+  ],
+  "examples": [
+    {
+      "code": "StormEvents\n| summarize Events = count() by State\n| where State endswith_cs \"NA\""
+    }
+  ],
+  "source_file": "endswith-cs-operator.md"
+}

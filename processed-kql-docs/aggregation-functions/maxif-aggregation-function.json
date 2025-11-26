@@ -1,0 +1,40 @@
+{
+  "name": "maxif()",
+  "category": "aggregation_function",
+  "description": "Calculates the maximum value of *expr* in records for which *predicate* evaluates to `true`.",
+  "syntax": {
+    "pattern": "maxif(`expr`, `predicate`)",
+    "input_type": "table",
+    "output_type": "varies"
+  },
+  "parameters": [
+    {
+      "name": "expr",
+      "type": "string",
+      "required": true,
+      "description": "The expression used for the aggregation calculation."
+    },
+    {
+      "name": "predicate",
+      "type": "string",
+      "required": true,
+      "description": "The expression used to filter rows."
+    }
+  ],
+  "related_entities": [
+    "max()",
+    "minif()",
+    "max_of()",
+    "arg_max()"
+  ],
+  "common_patterns": [
+    "Used within summarize operator to calculate maximum value based on a condition",
+    "Returns the maximum value across the group where predicate is true"
+  ],
+  "examples": [
+    {
+      "code": "StormEvents\n| extend Damage=DamageCrops + DamageProperty, Deaths=DeathsDirect + DeathsIndirect\n| summarize MaxDamageNoCasualties=maxif(Damage, Deaths == 0) by State"
+    }
+  ],
+  "source_file": "maxif-aggregation-function.md"
+}

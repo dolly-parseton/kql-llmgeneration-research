@@ -1,0 +1,42 @@
+// Schema for InsightsMetrics
+//
+// Description:
+//   Table that stores metrics. 'Perf' table also stores many metrics and over time they all will converge to InsightsMetrics for Azure Monitor Solutions
+//
+// Table Attributes:
+//   resource_types: microsoft.containerservice/managedclusters,
+//
+// Generated from Microsoft Learn documentation
+// Generated at: 2025-11-24T13:31:40.629994Z
+
+.create-merge table InsightsMetrics (
+    // Unique ID of the agent that sourced the metric instance
+    AgentId: string,
+    // The record size in bytes
+    _BilledSize: real,
+    // Computer name/Node name that sourced the metric instance
+    Computer: string,
+    // Specifies whether ingesting the data is billable. When _IsBillable is `false` ingestion isn't billed to your Azure account
+    _IsBillable: string,
+    // Name of the metric
+    Name: string,
+    // Name space/Category of the metric. Ex;- 'container.azm.ms/disk'
+    Namespace: string,
+    // Source of the metric. Ex;- 'container.azm.ms/telegraf'
+    Origin: string,
+    // A unique identifier for the resource that the record is associated with
+    _ResourceId: string,
+    // The type of agent the event was collected by. For example, `OpsManager` for Windows agent, either direct connect or Operations Manager, `Linux` for all Linux agents, or `Azure` for Azure Diagnostics
+    SourceSystem: string,
+    // A unique identifier for the subscription that the record is associated with
+    _SubscriptionId: string,
+    // Dimensions of the metric in json
+    Tags: string,
+    // Date and time the record was created.
+    TimeGenerated: datetime,
+    // The name of the table
+    Type: string,
+    // Value of the metric
+    Val: real,
+    Value: string
+)

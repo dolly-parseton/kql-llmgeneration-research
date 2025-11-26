@@ -1,0 +1,35 @@
+{
+  "name": "binary_xor()",
+  "category": "scalar_function",
+  "description": "Performs a bitwise XOR operation on two values.",
+  "syntax": {
+    "pattern": "binary_xor(`value1`, `value2`)",
+    "input_type": "int",
+    "output_type": "int"
+  },
+  "parameters": [
+    {
+      "name": "value1",
+      "type": "int",
+      "required": true,
+      "description": "The left-side value of the XOR operation."
+    },
+    {
+      "name": "value2",
+      "type": "int",
+      "required": true,
+      "description": "The right-side value of the XOR operation."
+    }
+  ],
+  "related_entities": [],
+  "common_patterns": [],
+  "examples": [
+    {
+      "code": "binary_xor(1,1)"
+    },
+    {
+      "code": "binary_xor(1,2)"
+    }
+  ],
+  "source_file": "binary-xor-function.md"
+}

@@ -1,0 +1,30 @@
+{
+  "name": "Graph Visualization with Kusto Explorer",
+  "category": "visualization",
+  "description": "Learn how to visualize graphs in Kusto Explorer, including interactive features and schema visualization capabilities.",
+  "syntax": {
+    "pattern": "",
+    "input_type": "",
+    "output_type": ""
+  },
+  "parameters": [],
+  "related_entities": [
+    "make-graph",
+    "graph"
+  ],
+  "common_patterns": [
+    "Kusto Explorer automatically detects and visualizes graph data when queries end with the make-graph operator or use the graph() function",
+    "Interactive graph features include expand, hide others, hide node, reduce graph, and zoom on me actions for nodes",
+    "Edge actions include hide edges and zoom on me for edges",
+    "Graph styling options include style selection, graph layers, find, layout, nodes, edges, timeline, and properties"
+  ],
+  "examples": [
+    {
+      "code": "// Create a temporal graph with node/edge lifetimes and labels\nlet nodes = datatable(nodeId:string, nodeType:string, name:string, from:datetime, to:datetime)[\n    \"1\", \"Person\", \"Alice\", datetime(2023-01-01), datetime(2024-12-31),\n    \"2\", \"Person\", \"Bob\", datetime(2023-03-15), datetime(2024-12-31),\n    \"3\", \"Person\", \"Carol\", datetime(2023-06-01), datetime(2024-12-31),\n    \"4\", \"Person\", \"David\", datetime(2023-09-01), datetime(2024-03-31),\n    \"5\", \"Company\", \"TechCorp\", datetime(2022-01-01), datetime(2025-12-31),\n    \"6\", \"Project\", \"WebApp\", datetime(2023-03-01), datetime(2024-08-31),\n    \"7\", \"Project\", \"MobileApp\", datetime(2023-07-01), datetime(2024-12-31),\n    \"8\", \"Department\", \"Engineering\", datetime(2022-01-01), datetime(2025-12-31)\n];\nlet edges = datatable(sourceId:string, targetId:string, label:string, from:datetime, to:datetime)[\n    \"1\", \"5\", \"employed by\", datetime(2023-02-01), datetime(2024-06-30),\n    \"2\", \"5\", \"manages at\", datetime(2023-04-01), datetime(2024-12-31),\n    \"3\", \"5\", \"employed by\", datetime(2023-06-15), datetime(2024-12-31),\n    \"4\", \"5\", \"intern at\", datetime(2023-09-15), datetime(2024-03-15),\n    \"1\", \"8\", \"member of\", datetime(2023-02-01), datetime(2024-06-30),\n    \"2\", \"8\", \"leads\", datetime(2023-04-01), datetime(2024-12-31),\n    \"3\", \"8\", \"member of\", datetime(2023-06-15), datetime(2024-12-31),\n    \"1\", \"6\", \"works on\", datetime(2023-03-15), datetime(2024-06-30),\n    \"3\", \"6\", \"develops\", datetime(2023-07-01), datetime(2024-08-31),\n    \"4\", \"6\", \"assists with\", datetime(2023-10-01), datetime(2024-03-15),\n    \"2\", \"7\", \"oversees\", datetime(2023-08-01), datetime(2024-12-31),\n    \"3\", \"7\", \"lead developer\", datetime(2023-08-15), datetime(2024-12-31)\n];\nedges\n| make-graph sourceId --> targetId with nodes on nodeId"
+    },
+    {
+      "code": "// Query using the graph function\ngraph(\"BloodHound_AD\")"
+    }
+  ],
+  "source_file": "graph-visualization-kusto-explorer.md"
+}

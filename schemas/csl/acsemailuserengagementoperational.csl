@@ -1,0 +1,54 @@
+// Schema for ACSEmailUserEngagementOperational
+//
+// Description:
+//   Email Communication Services logs for message and recipient delivery status update operations.
+//
+// Table Attributes:
+//   resource_types: microsoft.communication/communicationservices
+//   categories: Azure Resources
+//   solutions: LogManagement
+//   basic_log: false
+//   ingestion_time_transformation: true
+//   sample_queries: -
+//
+// Generated from Microsoft Learn documentation
+// Generated at: 2025-11-24T13:31:40.529051Z
+
+.create-merge table ACSEmailUserEngagementOperational (
+    // The record size in bytes
+    _BilledSize: real,
+    // The log category of the event. Logs with the same log category and resource type will have the same properties fields.
+    Category: string,
+    // The ID for correlated events. This value is populated with the MessageID returned by Email send requests and can be used to identify correlated events between Email Operational tables.
+    CorrelationId: string,
+    // The context of the user interaction.
+    EngagementContext: string,
+    // The type of user engagement.
+    EngagementType: string,
+    // The field corresponds to the Message-ID property of the email based on the RFC2822. It's a unique message identifier that refers to a particular version of a particular message.
+    InternetMessageId: string,
+    // Specifies whether ingesting the data is billable. When _IsBillable is `false` ingestion isn't billed to your Azure account
+    _IsBillable: string,
+    // The location the request was processed.
+    Location: string,
+    // The operation associated with log record.
+    OperationName: string,
+    // The API-version associated with the operation or version of the operation (if there is no API version).
+    OperationVersion: string,
+    // The count of unique recipients on the To line.
+    RecipientId: string,
+    // A unique identifier for the resource that the record is associated with
+    _ResourceId: string,
+    // The type of agent the event was collected by. For example, `OpsManager` for Windows agent, either direct connect or Operations Manager, `Linux` for all Linux agents, or `Azure` for Azure Diagnostics
+    SourceSystem: string,
+    // A unique identifier for the subscription that the record is associated with
+    _SubscriptionId: string,
+    // The Log Analytics workspace ID
+    TenantId: string,
+    // The timestamp (UTC) of when the log was generated.
+    TimeGenerated: datetime,
+    // The name of the table
+    Type: string,
+    // The user agent string of the client application.
+    UserAgent: string
+)

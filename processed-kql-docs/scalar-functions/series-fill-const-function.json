@@ -1,0 +1,50 @@
+{
+  "name": "series_fill_const()",
+  "category": "scalar_function",
+  "description": "Replaces missing values in a series with a specified constant value. Takes an expression containing dynamic numerical array as input, replaces all instances of missing_value_placeholder with the specified constant_value and returns the resulting array.",
+  "syntax": {
+    "pattern": "series_fill_const(`*series*`, `*constant_value*`, [ `*missing_value_placeholder*` ])",
+    "input_type": "dynamic",
+    "output_type": "dynamic"
+  },
+  "parameters": [
+    {
+      "name": "series",
+      "type": "dynamic",
+      "required": true,
+      "description": "An array of numeric values."
+    },
+    {
+      "name": "constant_value",
+      "type": "scalar",
+      "required": true,
+      "description": "The value used to replace the missing values."
+    },
+    {
+      "name": "missing_value_placeholder",
+      "type": "scalar",
+      "required": false,
+      "description": "Specifies a placeholder for missing values. The default value is `double(`*null*`)`. The value can be of any type that is converted to actual element types. `double`(*null*), `long`(*null*), and `int`(*null*) have the same meaning.",
+      "constraints": {
+        "default": "double(null)"
+      }
+    }
+  ],
+  "related_entities": [
+    "make-series",
+    "series_fill_forward",
+    "series_fill_backward",
+    "series_fill_linear",
+    "series_outliers"
+  ],
+  "common_patterns": [
+    "Use double(null) as default value when creating series with make-series to enable interpolation",
+    "Replace null values in arrays with constant values"
+  ],
+  "examples": [
+    {
+      "code": "let data = datatable(arr: dynamic)\n    [\n    dynamic([111, null, 36, 41, 23, null, 16, 61, 33, null, null])   \n];\ndata \n| project\n    arr, \n    fill_const1 = series_fill_const(arr, 0.0),\n    fill_const2 = series_fill_const(arr, -1)  "
+    }
+  ],
+  "source_file": "series-fill-const-function.md"
+}

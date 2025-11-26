@@ -1,0 +1,62 @@
+{
+  "name": "graph function",
+  "category": "other",
+  "description": "The `graph` function is an intrinsic function that enables querying of a persisted graph entity, similar to the `cluster()`, `database()`, `external_table()`, and `table()` functions. It supports retrieving either the most recent snapshot of the graph, a specific snapshot, or creating a transient graph from the model.",
+  "syntax": {
+    "pattern": "graph(GraphName) | graph(GraphName, SnapshotName) | graph(GraphName, snapshot=SnapshotName) | graph(GraphName, Transient)",
+    "input_type": "varies",
+    "output_type": "graph"
+  },
+  "parameters": [
+    {
+      "name": "GraphName",
+      "type": "string",
+      "required": true,
+      "description": "The name of the [graph model](../management/graph/graph-model-overview.md) to query."
+    },
+    {
+      "name": "SnapshotName",
+      "type": "string",
+      "required": false,
+      "description": "The name of a specific snapshot to retrieve. If not specified, the most recent snapshot is used."
+    },
+    {
+      "name": "Transient",
+      "type": "bool",
+      "required": false,
+      "description": "If `true`, creates a transient graph from the model (no snapshot is used). If `false`, uses the latest snapshot (same as omitting this parameter)."
+    }
+  ],
+  "related_entities": [
+    "Graph semantics overview",
+    "Persistent graphs overview",
+    "Graph model overview",
+    "Graph snapshots overview",
+    "Graph operators"
+  ],
+  "common_patterns": [
+    "Query the latest snapshot",
+    "Query a specific snapshot",
+    "Query with named parameter syntax",
+    "Create a transient graph from the model",
+    "Use false to specify latest snapshot"
+  ],
+  "examples": [
+    {
+      "code": "graph(\"SecurityGraph\")\n| graph-match (user)-[permission]->(resource)\n  where user.type == \"User\" and resource.type == \"Database\"\n  project UserName = user.name, ResourceName = resource.name, Permission = permission.type"
+    },
+    {
+      "code": "graph(\"SecurityGraph\", \"Snapshot_2025_05_01\")\n| graph-match (attacker)-[attacks]->(target)-[connects]->(system)\n  where attacker.name == \"MaliciousActor\"\n  project Attacker = attacker.name, Target = target.name, System = system.name"
+    },
+    {
+      "code": "graph(\"SecurityGraph\", snapshot=\"Snapshot_2025_05_01\")\n| graph-shortest-paths (start)-[e*1..20]->(end)\n  where start.name == \"Alice\" and end.name == \"Database\"\n  project PathLength = array_length(e), Path = e"
+    },
+    {
+      "code": "graph(\"SecurityGraph\", true)\n| graph-match (user)-[permission]->(resource)\n  where user.type == \"User\" and resource.type == \"Database\"\n  project UserName = user.name, ResourceName = resource.name, Permission = permission.type"
+    },
+    {
+      "code": "graph(\"SecurityGraph\", false)\n| graph-match (user)-[permission]->(resource)\n  where user.type == \"User\" and resource.type == \"Database\"\n  project UserName = user.name, ResourceName = resource.name, Permission = permission.type"
+    }
+  ],
+  "source_file": "graph-function.md"
+}

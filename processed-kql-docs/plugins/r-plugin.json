@@ -1,0 +1,87 @@
+{
+  "name": "R plugin (preview)",
+  "category": "plugin",
+  "description": "The R plugin runs a user-defined function (UDF) using an R script. The script gets tabular data as its input, and produces tabular output.",
+  "syntax": {
+    "pattern": "*T* | evaluate [hint.distribution = (single | per_node)] r(*output_schema*, *script* [, *script_parameters*] [, *external_artifacts*])",
+    "input_type": "table",
+    "output_type": "table"
+  },
+  "parameters": [
+    {
+      "name": "output_schema",
+      "type": "string",
+      "required": true,
+      "description": "A type literal that defines the output schema of the tabular data, returned by the R code. The format is: typeof(*ColumnName*: *ColumnType*[, ...]). For example: typeof(col1:string, col2:long). To extend the input schema, use the following syntax: typeof(*, col1:string, col2:long)."
+    },
+    {
+      "name": "script",
+      "type": "string",
+      "required": true,
+      "description": "The valid R script to be executed."
+    },
+    {
+      "name": "script_parameters",
+      "type": "dynamic",
+      "required": false,
+      "description": "A property bag of name and value pairs to be passed to the R script as the reserved kargs dictionary. For more information, see Reserved R variables."
+    },
+    {
+      "name": "hint.distribution",
+      "type": "string",
+      "required": false,
+      "description": "Hint for the plugin's execution to be distributed across multiple cluster nodes. The default value is single. single means that a single instance of the script will run over the entire query data. per_node means that if the query before the R block is distributed, an instance of the script will run on each node over the data that it contains.",
+      "constraints": {
+        "allowed_values": [
+          "single",
+          "per_node"
+        ],
+        "default": "single"
+      }
+    },
+    {
+      "name": "external_artifacts",
+      "type": "dynamic",
+      "required": false,
+      "description": "A property bag of name and URL pairs for artifacts that are accessible from cloud storage. They can be made available for the script to use at runtime. URLs referenced in this property bag are required to be included in the cluster's callout policy and in a publicly available location, or contain the necessary credentials, as explained in storage connection strings. The artifacts are made available for the script to consume from a local temporary directory, .\\Temp. The names provided in the property bag are used as the local file names. See Example. For more information, see Install packages for the R plugin."
+    }
+  ],
+  "related_entities": [
+    "partition-operator",
+    "externaldata-operator"
+  ],
+  "common_patterns": [
+    "Reduce the plugin's input dataset to the minimum amount required (columns/rows)",
+    "Use filters on the source dataset using the Kusto Query Language, when possible",
+    "To make a calculation on a subset of the source columns, project only those columns before invoking the plugin",
+    "Use hint.distribution = per_node whenever the logic in your script is distributable",
+    "Whenever possible, use the Kusto Query Language to implement the logic of your R script"
+  ],
+  "examples": [
+    {
+      "code": "range x from 1 to 360 step 1\n| evaluate r(\n//\ntypeof(*, fx:double),               //  Output schema: append a new fx column to original table \n//\n'result <- df\\n'                    //  The R decorated script\n'n <- nrow(df)\\n'\n'g <- kargs$gain\\n'\n'f <- kargs$cycles\\n'\n'result$fx <- g * sin(df$x / n * 2 * pi * f)'\n//\n, bag_pack('gain', 100, 'cycles', 4)    //  dictionary of parameters\n)\n| render linechart "
+    },
+    {
+      "code": "    .show operations\n    | where StartedOn > ago(1d) // Filtering out irrelevant records before invoking the plugin\n    | project d_seconds = Duration / 1s // Projecting only a subset of the necessary columns\n    | evaluate hint.distribution = per_node r( // Using per_node distribution, as the script's logic allows it\n        typeof(*, d2:double),\n        'result <- df\\n'\n        'result$d2 <- df$d_seconds\\n' // Negative example: this logic should have been written using Kusto's query language\n      )\n    | summarize avg = avg(d2)\n    "
+    },
+    {
+      "code": "    let script = \n        externaldata(script:string)\n        [h'https://kustoscriptsamples.blob.core.windows.net/samples/R/sample_script.r']\n        with(format = raw);\n    range x from 1 to 360 step 1\n    | evaluate r(\n        typeof(*, fx:double),\n        toscalar(script), \n        bag_pack('gain', 100, 'cycles', 4))\n    | render linechart \n    "
+    },
+    {
+      "code": "        .alter-merge cluster policy callout @'[ { \"CalloutType\": \"sandbox_artifacts\", \"CalloutUriRegex\": \"artifactswestus\\\\.blob\\\\.core\\\\.windows\\\\.net/r/\",\"CanCall\": true } ]'\n        "
+    },
+    {
+      "code": "    > R.Version()[\"version.string\"]\n\n    $version.string\n    [1] \"R version 3.4.4 (2018-03-15)\"\n    "
+    },
+    {
+      "code": "    > .libPaths(\"C://brglm2\")\n    "
+    },
+    {
+      "code": "    > .libPaths()\n    \n    [1] \"C:/brglm2\"    \"C:/Program Files/R/R-3.4.4/library\"\n    \n    "
+    },
+    {
+      "code": "    > install.packages(\"brglm2\")\n    "
+    }
+  ],
+  "source_file": "r-plugin.md"
+}

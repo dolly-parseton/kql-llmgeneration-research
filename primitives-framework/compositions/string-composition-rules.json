@@ -1,0 +1,505 @@
+{
+  "$comment": "String composition rules - String manipulation and filtering patterns",
+  "compositions": [
+
+    {
+      "composition_id": "extract_transform_filter",
+      "description": "Extract pattern, transform result, then filter - common text processing pipeline",
+      "pattern_type": "sequential",
+      "primitives_used": [
+        {
+          "primitive_type": "where.*",
+          "order": 1,
+          "cardinality": "zero_or_more",
+          "optional": true
+        },
+        {
+          "primitive_type": "extend.string.extract",
+          "order": 2,
+          "cardinality": "one"
+        },
+        {
+          "primitive_type": "extend.string.*",
+          "order": 3,
+          "cardinality": "one_or_more"
+        },
+        {
+          "primitive_type": "where.*",
+          "order": 4,
+          "cardinality": "one_or_more"
+        }
+      ],
+      "constraints": {
+        "ordering_rules": [
+          {
+            "before": "extract",
+            "after": "transform (tolower/replace)",
+            "reason": "Extract first, then normalize"
+          },
+          {
+            "before": "transform",
+            "after": "where",
+            "reason": "Filter on normalized values"
+          }
+        ],
+        "shared_bindings": {
+          "columns": ["Extracted column used in subsequent transforms and filters"]
+        }
+      },
+      "template": "{table}\n| where {initial_filters}\n| extend {extracted_col} = extract(@'{pattern}', {group}, {source_col})\n| extend {transformed_col} = tolower({extracted_col})\n| where {filters_on_transformed}",
+      "examples": [
+        {
+          "description": "Extract IP addresses, normalize, and filter",
+          "bound_to_schema": {
+            "table": "Syslog"
+          },
+          "primitives_applied": [
+            {
+              "primitive_id": "where.temporal.relative_past",
+              "bindings": {
+                "time_col": "TimeGenerated",
+                "duration": "1h"
+              }
+            },
+            {
+              "primitive_id": "extend.string.extract",
+              "bindings": {
+                "source_col": "SyslogMessage",
+                "pattern": "@'IP: ([0-9.]+)'",
+                "group": 1,
+                "result_col": "ExtractedIP"
+              }
+            },
+            {
+              "primitive_id": "where.string.is_not_empty",
+              "bindings": {
+                "col": "ExtractedIP"
+              }
+            }
+          ],
+          "kql": "Syslog\n| where TimeGenerated >= ago(1h)\n| extend ExtractedIP = extract(@'IP: ([0-9.]+)', 1, SyslogMessage)\n| where isnotempty(ExtractedIP)"
+        },
+        {
+          "description": "Extract domain from email, normalize to lowercase, filter",
+          "bound_to_schema": {
+            "table": "SigninLogs"
+          },
+          "primitives_applied": [
+            {
+              "primitive_id": "extend.string.extract",
+              "bindings": {
+                "source_col": "UserPrincipalName",
+                "pattern": "@'@(.+)$'",
+                "group": 1,
+                "result_col": "Domain"
+              }
+            },
+            {
+              "primitive_id": "extend.string.tolower",
+              "bindings": {
+                "source_col": "Domain",
+                "result_col": "NormalizedDomain"
+              }
+            },
+            {
+              "primitive_id": "where.string.contains",
+              "bindings": {
+                "col": "NormalizedDomain",
+                "substring": "contoso"
+              }
+            }
+          ],
+          "kql": "SigninLogs\n| extend Domain = extract(@'@(.+)$', 1, UserPrincipalName)\n| extend NormalizedDomain = tolower(Domain)\n| where NormalizedDomain contains \"contoso\""
+        }
+      ],
+      "complexity": "moderate",
+      "frequency": "common",
+      "tags": ["string", "extract", "transform", "normalize", "filter"],
+      "notes": "Common pattern for extracting and normalizing text data before filtering"
+    },
+
+    {
+      "composition_id": "parse_json_extend",
+      "description": "Parse JSON field, extend to extract properties, then filter on values",
+      "pattern_type": "sequential",
+      "primitives_used": [
+        {
+          "primitive_type": "where.*",
+          "order": 1,
+          "cardinality": "zero_or_more",
+          "optional": true
+        },
+        {
+          "primitive_type": "extend.string.parse_json",
+          "order": 2,
+          "cardinality": "one"
+        },
+        {
+          "primitive_type": "extend.*",
+          "order": 3,
+          "cardinality": "one_or_more"
+        },
+        {
+          "primitive_type": "where.*",
+          "order": 4,
+          "cardinality": "one_or_more"
+        }
+      ],
+      "constraints": {
+        "ordering_rules": [
+          {
+            "before": "parse_json",
+            "after": "extend (property extraction)",
+            "reason": "Parse JSON before accessing properties"
+          },
+          {
+            "before": "extend",
+            "after": "where",
+            "reason": "Filter on extracted properties"
+          }
+        ],
+        "shared_bindings": {
+          "columns": ["Parsed JSON object used in subsequent extends"]
+        }
+      },
+      "template": "{table}\n| where {initial_filters}\n| extend {parsed_col} = parse_json({json_col})\n| extend {property1} = {parsed_col}.{path1}\n| extend {property2} = {parsed_col}.{path2}\n| where {filters_on_properties}",
+      "examples": [
+        {
+          "description": "Parse properties JSON and extract specific fields",
+          "bound_to_schema": {
+            "table": "AzureActivity"
+          },
+          "primitives_applied": [
+            {
+              "primitive_id": "where.temporal.relative_past",
+              "bindings": {
+                "time_col": "TimeGenerated",
+                "duration": "24h"
+              }
+            },
+            {
+              "primitive_id": "extend.string.parse_json",
+              "bindings": {
+                "source_col": "Properties",
+                "result_col": "Props"
+              }
+            }
+          ],
+          "kql": "AzureActivity\n| where TimeGenerated >= ago(24h)\n| extend Props = parse_json(Properties)\n| extend StatusCode = tostring(Props.statusCode)\n| extend Message = tostring(Props.message)\n| where StatusCode != \"200\""
+        },
+        {
+          "description": "Parse authentication context and filter",
+          "bound_to_schema": {
+            "table": "SigninLogs"
+          },
+          "primitives_applied": [
+            {
+              "primitive_id": "extend.string.parse_json",
+              "bindings": {
+                "source_col": "AuthenticationDetails",
+                "result_col": "AuthDetails"
+              }
+            }
+          ],
+          "kql": "SigninLogs\n| extend AuthDetails = parse_json(AuthenticationDetails)\n| extend AuthMethod = tostring(AuthDetails.authenticationMethod)\n| extend Succeeded = tobool(AuthDetails.succeeded)\n| where isnotempty(AuthMethod)\n| where Succeeded == false"
+        }
+      ],
+      "complexity": "moderate",
+      "frequency": "common",
+      "tags": ["string", "json", "parse", "extend", "filter"],
+      "notes": "parse_json() appears in 7.2% of rules. Common for Azure logs with JSON properties."
+    },
+
+    {
+      "composition_id": "multiple_string_filters",
+      "description": "Combine multiple string operators for complex text filtering - has + regex + isnotempty",
+      "pattern_type": "multi_operation",
+      "primitives_used": [
+        {
+          "primitive_type": "where.temporal.*",
+          "order": 1,
+          "cardinality": "zero_or_more",
+          "optional": true
+        },
+        {
+          "primitive_type": "where.string.*",
+          "order": 2,
+          "cardinality": "one_or_more"
+        }
+      ],
+      "constraints": {
+        "ordering_rules": [
+          {
+            "before": "most selective filter",
+            "after": "less selective filters",
+            "reason": "Optimize query performance"
+          }
+        ]
+      },
+      "template": "{table}\n| where {time_filter}\n| where {col} has \"{keyword}\"\n| where {col} =~ @'{regex_pattern}'\n| where isnotempty({col})",
+      "examples": [
+        {
+          "description": "Filter logs with keyword, regex pattern, and non-empty check",
+          "bound_to_schema": {
+            "table": "Syslog"
+          },
+          "primitives_applied": [
+            {
+              "primitive_id": "where.temporal.relative_past",
+              "bindings": {
+                "time_col": "TimeGenerated",
+                "duration": "1h"
+              }
+            },
+            {
+              "primitive_id": "where.string.has",
+              "bindings": {
+                "col": "SyslogMessage",
+                "term": "error"
+              }
+            },
+            {
+              "primitive_id": "where.string.regex_match",
+              "bindings": {
+                "col": "SyslogMessage",
+                "pattern": "@'\\d{3}-\\d{3}'"
+              }
+            },
+            {
+              "primitive_id": "where.string.is_not_empty",
+              "bindings": {
+                "col": "ProcessName"
+              }
+            }
+          ],
+          "kql": "Syslog\n| where TimeGenerated >= ago(1h)\n| where SyslogMessage has \"error\"\n| where SyslogMessage =~ @'\\d{3}-\\d{3}'\n| where isnotempty(ProcessName)"
+        },
+        {
+          "description": "Filter sign-ins with complex string conditions",
+          "bound_to_schema": {
+            "table": "SigninLogs"
+          },
+          "primitives_applied": [
+            {
+              "primitive_id": "where.string.has",
+              "bindings": {
+                "col": "UserAgent",
+                "term": "Mobile"
+              }
+            },
+            {
+              "primitive_id": "where.string.startswith",
+              "bindings": {
+                "col": "UserPrincipalName",
+                "prefix": "admin"
+              }
+            },
+            {
+              "primitive_id": "where.string.is_not_empty",
+              "bindings": {
+                "col": "IPAddress"
+              }
+            }
+          ],
+          "kql": "SigninLogs\n| where UserAgent has \"Mobile\"\n| where UserPrincipalName startswith \"admin\"\n| where isnotempty(IPAddress)"
+        }
+      ],
+      "complexity": "simple",
+      "frequency": "very_common",
+      "tags": ["string", "multiple-filters", "has", "regex", "isnotempty"],
+      "notes": "has (19.0%), =~ (11.0%), isnotempty (17.1%) - extremely common combination"
+    },
+
+    {
+      "composition_id": "split_array_filter",
+      "description": "Split string into array, extract elements, then filter - common for Azure resource IDs",
+      "pattern_type": "sequential",
+      "primitives_used": [
+        {
+          "primitive_type": "where.*",
+          "order": 1,
+          "cardinality": "zero_or_more",
+          "optional": true
+        },
+        {
+          "primitive_type": "extend.string.split",
+          "order": 2,
+          "cardinality": "one"
+        },
+        {
+          "primitive_type": "extend.*",
+          "order": 3,
+          "cardinality": "one_or_more"
+        },
+        {
+          "primitive_type": "where.*",
+          "order": 4,
+          "cardinality": "one_or_more"
+        }
+      ],
+      "constraints": {
+        "ordering_rules": [
+          {
+            "before": "split",
+            "after": "extend (array access)",
+            "reason": "Split string before accessing array elements"
+          },
+          {
+            "before": "extend",
+            "after": "where",
+            "reason": "Filter on extracted array elements"
+          }
+        ],
+        "shared_bindings": {
+          "columns": ["Array from split used in subsequent extends"]
+        }
+      },
+      "template": "{table}\n| where {initial_filters}\n| extend {array_col} = split({source_col}, \"{delimiter}\")\n| extend {element1} = tostring({array_col}[{index1}])\n| extend {element2} = tostring({array_col}[{index2}])\n| where {filters_on_elements}",
+      "examples": [
+        {
+          "description": "Parse Azure resource ID to extract subscription and resource group",
+          "bound_to_schema": {
+            "table": "AzureActivity"
+          },
+          "primitives_applied": [
+            {
+              "primitive_id": "where.temporal.relative_past",
+              "bindings": {
+                "time_col": "TimeGenerated",
+                "duration": "24h"
+              }
+            },
+            {
+              "primitive_id": "extend.string.split",
+              "bindings": {
+                "source_col": "ResourceId",
+                "delimiter": "/",
+                "result_col": "Parts"
+              }
+            },
+            {
+              "primitive_id": "extend.string.tostring",
+              "bindings": {
+                "source_col": "Parts[2]",
+                "result_col": "SubscriptionId"
+              }
+            },
+            {
+              "primitive_id": "extend.string.tostring",
+              "bindings": {
+                "source_col": "Parts[4]",
+                "result_col": "ResourceGroup"
+              }
+            },
+            {
+              "primitive_id": "where.string.has",
+              "bindings": {
+                "col": "ResourceGroup",
+                "term": "prod"
+              }
+            }
+          ],
+          "kql": "AzureActivity\n| where TimeGenerated >= ago(24h)\n| extend Parts = split(ResourceId, \"/\")\n| extend SubscriptionId = tostring(Parts[2])\n| extend ResourceGroup = tostring(Parts[4])\n| where ResourceGroup has \"prod\""
+        },
+        {
+          "description": "Parse log message parts and filter on specific segment",
+          "bound_to_schema": {
+            "table": "Syslog"
+          },
+          "primitives_applied": [
+            {
+              "primitive_id": "extend.string.split",
+              "bindings": {
+                "source_col": "SyslogMessage",
+                "delimiter": "|",
+                "result_col": "MessageParts"
+              }
+            },
+            {
+              "primitive_id": "extend.string.tostring",
+              "bindings": {
+                "source_col": "MessageParts[0]",
+                "result_col": "Severity"
+              }
+            },
+            {
+              "primitive_id": "where.string.equals",
+              "bindings": {
+                "col": "Severity",
+                "value": "ERROR"
+              }
+            }
+          ],
+          "kql": "Syslog\n| extend MessageParts = split(SyslogMessage, \"|\")\n| extend Severity = tostring(MessageParts[0])\n| extend Component = tostring(MessageParts[1])\n| where Severity == \"ERROR\"\n| where isnotempty(Component)"
+        },
+        {
+          "description": "Extract computer domain from FQDN",
+          "bound_to_schema": {
+            "table": "SecurityEvent"
+          },
+          "primitives_applied": [
+            {
+              "primitive_id": "extend.string.split",
+              "bindings": {
+                "source_col": "Computer",
+                "delimiter": ".",
+                "result_col": "ComputerParts"
+              }
+            },
+            {
+              "primitive_id": "extend.string.tostring",
+              "bindings": {
+                "source_col": "ComputerParts[0]",
+                "result_col": "HostName"
+              }
+            },
+            {
+              "primitive_id": "where.string.startswith",
+              "bindings": {
+                "col": "HostName",
+                "prefix": "DC"
+              }
+            }
+          ],
+          "kql": "SecurityEvent\n| extend ComputerParts = split(Computer, \".\")\n| extend HostName = tostring(ComputerParts[0])\n| extend Domain = tostring(ComputerParts[1])\n| where HostName startswith \"DC\""
+        }
+      ],
+      "complexity": "moderate",
+      "frequency": "common",
+      "tags": ["string", "split", "array", "parse", "azure-resource-id"],
+      "notes": "split() appears in 14.9% of rules. Essential for parsing Azure resource IDs and structured log messages."
+    }
+
+  ],
+  "metadata": {
+    "version": "1.0.0",
+    "description": "String composition rules for text processing and filtering patterns",
+    "total_compositions": 4,
+    "based_on_analysis": "String function usage from 14,291 analytics rules",
+    "string_coverage": {
+      "tostring": "20.7% - Type conversion",
+      "has": "19.0% - Keyword search",
+      "isnotempty": "17.1% - Data quality",
+      "split": "14.9% - Parsing structured strings",
+      "=~": "11.0% - Regex matching",
+      "parse_json": "7.2% - JSON extraction"
+    },
+    "common_patterns": {
+      "extraction": "extract_transform_filter - Extract pattern, normalize, filter",
+      "json_parsing": "parse_json_extend - Parse JSON properties and filter",
+      "complex_filtering": "multiple_string_filters - Combine has/regex/isnotempty",
+      "structured_parsing": "split_array_filter - Parse delimited strings (Azure resource IDs)"
+    },
+    "azure_specific_notes": [
+      "Azure resource IDs follow pattern: /subscriptions/{sub}/resourceGroups/{rg}/providers/{provider}/...",
+      "split(ResourceId, '/') extracts: [2]=subscription, [4]=resourceGroup, [6]=provider",
+      "Common pattern: split → tostring(array[index]) → filter on extracted components"
+    ],
+    "performance_tips": [
+      "Use 'has' before regex for better performance (pre-filter)",
+      "isnotempty() check before string operations prevents null exceptions",
+      "extract() and split() can be expensive - filter data first",
+      "parse_json() caching: use same parsed object for multiple properties"
+    ]
+  }
+}

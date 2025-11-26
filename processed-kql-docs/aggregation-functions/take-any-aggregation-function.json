@@ -1,0 +1,40 @@
+{
+  "name": "take_any()",
+  "category": "aggregation_function",
+  "description": "Returns the value of an arbitrarily selected record. Arbitrarily chooses one record for each group in a summarize operator, and returns the value of one or more expressions over each such record.",
+  "syntax": {
+    "pattern": "take_any(`expr_1` [, `expr_2` ...])",
+    "input_type": "table",
+    "output_type": "varies"
+  },
+  "parameters": [
+    {
+      "name": "expr_N",
+      "type": "string",
+      "required": true,
+      "description": "The expression used for selecting a record. If the wildcard value (`*`) is given in place of an expression, all records will be selected."
+    }
+  ],
+  "related_entities": [
+    "take_anyif function",
+    "arg_max function",
+    "arg_min function"
+  ],
+  "common_patterns": [
+    "Used in summarize operator to select one record per group",
+    "When provided with a single column reference, attempts to return a non-null/non-empty value if such value is present",
+    "Indeterministic nature means multiple uses may select different records"
+  ],
+  "examples": [
+    {
+      "code": "StormEvents\n| summarize take_any(State)"
+    },
+    {
+      "code": "StormEvents\n| project StartTime, EpisodeId, State, EventType\n| summarize take_any(*)"
+    },
+    {
+      "code": "StormEvents\n| where State startswith \"A\"\n| project StartTime, EpisodeId, State, EventType\n| summarize take_any(*) by State"
+    }
+  ],
+  "source_file": "take-any-aggregation-function.md"
+}

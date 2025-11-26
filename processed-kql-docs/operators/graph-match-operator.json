@@ -1,0 +1,76 @@
+{
+  "name": "graph-match operator",
+  "category": "tabular_operator",
+  "description": "The `graph-match` operator searches for all occurrences of a graph pattern in an input graph source.",
+  "syntax": {
+    "pattern": "G | graph-match [cycles = CyclesOption] Pattern [where Constraints] project [ColumnName =] Expression [, ...]",
+    "input_type": "table",
+    "output_type": "table"
+  },
+  "parameters": [
+    {
+      "name": "G",
+      "type": "string",
+      "required": true,
+      "description": "The input graph source."
+    },
+    {
+      "name": "Pattern",
+      "type": "string",
+      "required": true,
+      "description": "One or more comma delimited sequences of graph node elements connected by graph edge elements using graph notations. See Graph pattern notation."
+    },
+    {
+      "name": "Constraints",
+      "type": "string",
+      "required": false,
+      "description": "A Boolean expression composed of properties of named variables in the Pattern. Each graph element (node/edge) has a set of properties that were attached to it during the graph construction. The constraints define which elements (nodes and edges) are matched by the pattern. A property is referenced by the variable name followed by a dot (.) and the property name."
+    },
+    {
+      "name": "Expression",
+      "type": "string",
+      "required": true,
+      "description": "The project clause converts each pattern to a row in a tabular result. The project expressions must be scalar and reference properties of named variables defined in the Pattern. A property is referenced by the variable name followed by a dot (.) and the attribute name."
+    },
+    {
+      "name": "CyclesOption",
+      "type": "string",
+      "required": false,
+      "description": "Controls whether cycles are matched in the Pattern, allowed values: all, none, unique_edges. If all is specified, then all cycles are matched, if none is specified cycles aren't matched, if unique_edges (default) is specified, cycles are matched but only if the cycles don't include the same edge more than once.",
+      "constraints": {
+        "allowed_values": [
+          "all",
+          "none",
+          "unique_edges"
+        ],
+        "default": "unique_edges"
+      }
+    }
+  ],
+  "related_entities": [
+    "make-graph operator",
+    "Graph operators",
+    "all()",
+    "any()",
+    "map()",
+    "inner_nodes()"
+  ],
+  "common_patterns": [
+    "Using graph-match with make-graph operator",
+    "Variable length edges in patterns",
+    "Multiple sequences in patterns",
+    "Constraints on graph elements"
+  ],
+  "examples": [
+    {
+      "code": "let employees = datatable(name:string, age:long) \n[ \n  \"Alice\", 32,  \n  \"Bob\", 31,  \n  \"Eve\", 27,  \n  \"Joe\", 29,  \n  \"Chris\", 45, \n  \"Alex\", 35,\n  \"Ben\", 23,\n  \"Richard\", 39,\n]; \nlet reports = datatable(employee:string, manager:string) \n[ \n  \"Bob\", \"Alice\",  \n  \"Chris\", \"Alice\",  \n  \"Eve\", \"Bob\",\n  \"Ben\", \"Chris\",\n  \"Joe\", \"Alice\", \n  \"Richard\", \"Bob\"\n]; \nreports \n| make-graph employee --> manager with employees on name \n| graph-match (alice)<-[reports*1..5]-(employee)\n  where alice.name == \"Alice\" and employee.age < 30\n  project employee = employee.name, age = employee.age, reportingPath = map(reports, manager)"
+    },
+    {
+      "code": "let Entities = datatable(name:string, type:string, age:long) \n[ \n  \"Alice\", \"Person\", 23,  \n  \"Bob\", \"Person\", 31,  \n  \"Eve\", \"Person\", 17,  \n  \"Mallory\", \"Person\", 29,  \n  \"Apollo\", \"System\", 99 \n]; \nlet Actions = datatable(source:string, destination:string, action_type:string) \n[ \n  \"Alice\", \"Bob\", \"communicatesWith\",  \n  \"Alice\", \"Apollo\", \"trusts\",  \n  \"Bob\", \"Apollo\", \"hasPermission\",  \n  \"Eve\", \"Alice\", \"attacks\",  \n  \"Mallory\", \"Alice\", \"attacks\",  \n  \"Mallory\", \"Bob\", \"attacks\"  \n]; \nActions \n| make-graph source --> destination with Entities on name \n| graph-match (mallory)-[attacks]->(compromised)-[hasPermission]->(apollo) \n  where mallory.name == \"Mallory\" and apollo.name == \"Apollo\" and attacks.action_type == \"attacks\" and hasPermission.action_type == \"hasPermission\" \n  project Attacker = mallory.name, Compromised = compromised.name, System = apollo.name"
+    },
+    {
+      "code": "let Entities = datatable(name:string, type:string, age:long) \n[ \n  \"Alice\", \"Person\", 23,  \n  \"Bob\", \"Person\", 31,  \n  \"Eve\", \"Person\", 17,  \n  \"Mallory\", \"Person\", 29,  \n  \"Apollo\", \"System\", 99 \n]; \nlet Actions = datatable(source:string, destination:string, action_type:string) \n[ \n  \"Alice\", \"Bob\", \"communicatesWith\",  \n  \"Alice\", \"Apollo\", \"trusts\",  \n  \"Bob\", \"Apollo\", \"hasPermission\",  \n  \"Eve\", \"Alice\", \"attacks\",  \n  \"Mallory\", \"Alice\", \"attacks\",  \n  \"Mallory\", \"Bob\", \"attacks\"  \n]; \nActions \n| make-graph source --> destination with Entities on name \n| graph-match (mallory)-[attacks]->(compromised)-[hasPermission]->(apollo), (compromised)-[communicates]-(alice) \n  where mallory.name == \"Mallory\" and apollo.name == \"Apollo\" and attacks.action_type == \"attacks\" and hasPermission.action_type == \"hasPermission\" and alice.name == \"Alice\"\n  project Attacker = mallory.name, Compromised = compromised.name, System = apollo.name"
+    }
+  ],
+  "source_file": "graph-match-operator.md"
+}

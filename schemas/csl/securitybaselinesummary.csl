@@ -1,0 +1,44 @@
+// Schema for SecurityBaselineSummary
+//
+// Description:
+//   Attribute | Value
+//
+// Table Attributes:
+//   resource_types: microsoft.compute/virtualmachines,
+//
+// Generated from Microsoft Learn documentation
+// Generated at: 2025-11-24T13:31:40.676811Z
+
+.create-merge table SecurityBaselineSummary (
+    AssessmentId: string,
+    BaselineType: string,
+    // The record size in bytes
+    _BilledSize: real,
+    Computer: string,
+    ComputerEnvironment: string,
+    CriticalFailedRules: int,
+    InformationalFailedRules: int,
+    // Specifies whether ingesting the data is billable. When _IsBillable is `false` ingestion isn't billed to your Azure account
+    _IsBillable: string,
+    ManagementGroupName: string,
+    OSName: string,
+    PercentageOfPassedRules: int,
+    Resource: string,
+    ResourceGroup: string,
+    ResourceId: string,
+    // A unique identifier for the resource that the record is associated with
+    _ResourceId: string,
+    ResourceProvider: string,
+    ResourceType: string,
+    SourceComputerId: string,
+    // The type of agent the event was collected by. For example, `OpsManager` for Windows agent, either direct connect or Operations Manager, `Linux` for all Linux agents, or `Azure` for Azure Diagnostics
+    SourceSystem: string,
+    SubscriptionId: string,
+    // A unique identifier for the subscription that the record is associated with
+    _SubscriptionId: string,
+    TimeGenerated: datetime,
+    TotalAssessedRules: int,
+    // The name of the table
+    Type: string,
+    WarningFailedRules: int
+)

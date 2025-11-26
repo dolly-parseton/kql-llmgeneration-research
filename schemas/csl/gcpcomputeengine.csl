@@ -1,0 +1,46 @@
+// Schema for GCPComputeEngine
+//
+// Description:
+//   The Google Cloud Platform Compute Engine data connector provides the capability to ingest Compute Engine Audit logs into Microsoft Sentinel using the Google Cloud Compute Engine API. Refer to [Cloud Compute Engine API](https://cloud.google.com/compute/docs/reference/rest/v1) documentation for more information.
+//
+// Table Attributes:
+//   resource_types: -
+//   categories: Security
+//   solutions: SecurityInsights
+//   basic_log: true
+//   ingestion_time_transformation: true
+//   sample_queries: -
+//
+// Generated from Microsoft Learn documentation
+// Generated at: 2025-11-24T13:31:40.617201Z
+
+.create-merge table GCPComputeEngine (
+    // The record size in bytes
+    _BilledSize: real,
+    // Information about the monitored resource associated with the log entry, such as VM instance, database, etc.
+    GCPResource: dynamic,
+    // A unique identifier for the log entry used to prevent duplication.
+    InsertId: string,
+    // Specifies whether ingesting the data is billable. When _IsBillable is `false` ingestion isn't billed to your Azure account
+    _IsBillable: string,
+    // A set of key-value pairs that provide additional metadata about the log entry.
+    Labels: dynamic,
+    // The full resource name of the log to which this log entry belongs.
+    LogName: string,
+    // Information about an operation associated with the log entry, such as an audit trail or trace context.
+    Operation: dynamic,
+    // The structured payload of the log entry, typically in protocol buffer format; contains detailed event data.
+    ProtoPayload: dynamic,
+    // The time the log entry was received by the logging system.
+    ReceiveTimestamp: datetime,
+    // The severity level of the log entry (e.g., DEBUG, INFO, WARNING, ERROR, CRITICAL).
+    Severity: string,
+    // The type of agent the event was collected by. For example, `OpsManager` for Windows agent, either direct connect or Operations Manager, `Linux` for all Linux agents, or `Azure` for Azure Diagnostics
+    SourceSystem: string,
+    // The Log Analytics workspace ID
+    TenantId: string,
+    // The actual time the event described by the log entry occurred.
+    TimeGenerated: datetime,
+    // The name of the table
+    Type: string
+)

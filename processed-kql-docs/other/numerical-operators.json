@@ -1,0 +1,28 @@
+{
+  "name": "Numerical operators",
+  "category": "other",
+  "description": "Learn how to use numerical operators to calculate the value from two or more numbers.",
+  "syntax": {
+    "pattern": "",
+    "input_type": "varies",
+    "output_type": "varies"
+  },
+  "parameters": [],
+  "related_entities": [
+    "tolong-function",
+    "toint-function",
+    "toreal-function"
+  ],
+  "common_patterns": [
+    "Arithmetic operations with int, long, and real types",
+    "Type rules for arithmetic operations where real type results in real output",
+    "Integer division truncation and use of toreal() to avoid it",
+    "Modulo operator returns non-negative result"
+  ],
+  "examples": [
+    {
+      "code": "print plusPlus = 14 % 12, minusPlus = -14 % 12, plusMinus = 14 % -12, minusMinus = -14 % -12"
+    }
+  ],
+  "source_file": "numerical-operators.md"
+}

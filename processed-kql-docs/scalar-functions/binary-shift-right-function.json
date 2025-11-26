@@ -1,0 +1,32 @@
+{
+  "name": "binary_shift_right()",
+  "category": "scalar_function",
+  "description": "Performs a binary shift right operation on a pair of numbers.",
+  "syntax": {
+    "pattern": "binary_shift_right(`value`,`shift`)",
+    "input_type": "varies",
+    "output_type": "int"
+  },
+  "parameters": [
+    {
+      "name": "value",
+      "type": "int",
+      "required": true,
+      "description": "The value to shift right."
+    },
+    {
+      "name": "shift",
+      "type": "int",
+      "required": true,
+      "description": "The number of bits to shift right."
+    }
+  ],
+  "related_entities": [],
+  "common_patterns": [],
+  "examples": [
+    {
+      "code": "binary_shift_right(1,2)"
+    }
+  ],
+  "source_file": "binary-shift-right-function.md"
+}

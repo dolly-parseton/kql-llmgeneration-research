@@ -1,0 +1,37 @@
+{
+  "name": "Geospatial grid system",
+  "category": "other",
+  "description": "Learn how to use geospatial grid systems to cluster geospatial data. Geospatial data can be analyzed efficiently using grid systems to create geospatial clusters.",
+  "syntax": {
+    "pattern": "",
+    "input_type": "",
+    "output_type": ""
+  },
+  "parameters": [],
+  "related_entities": [
+    "geo_point_to_geohash()",
+    "geo_geohash_to_central_point()",
+    "geo_geohash_neighbors()",
+    "geo_geohash_to_polygon()",
+    "geo_point_to_s2cell()",
+    "geo_s2cell_to_central_point()",
+    "geo_s2cell_neighbors()",
+    "geo_s2cell_to_polygon()",
+    "geo_polygon_to_s2cells()",
+    "geo_point_to_h3cell()",
+    "geo_h3cell_to_central_point()",
+    "geo_h3cell_neighbors()",
+    "geo_h3cell_to_polygon()",
+    "geo_h3cell_parent()",
+    "geo_h3cell_children()",
+    "geo_h3cell_rings()"
+  ],
+  "common_patterns": [
+    "Geospatial data can be analyzed efficiently using grid systems to create geospatial clusters",
+    "Calculate hash/index/cell token of geospatial coordinate",
+    "Calculate center point of hash/index/cell token",
+    "Calculate cell polygon"
+  ],
+  "examples": [],
+  "source_file": "geospatial-grid-systems.md"
+}

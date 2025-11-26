@@ -1,0 +1,83 @@
+{
+  "name": "sliding_window_counts",
+  "category": "plugin",
+  "description": "Calculates counts and distinct count of values in a sliding window over a lookback period, using the technique described in the Perform aggregations over a sliding window example. The plugin is invoked with the evaluate operator.",
+  "syntax": {
+    "pattern": "*T* | evaluate sliding_window_counts(*IdColumn*, *TimelineColumn*, *Start*, *End*, *LookbackWindow*, *Bin*, [*dim1*, *dim2*, ...])",
+    "input_type": "table",
+    "output_type": "table"
+  },
+  "parameters": [
+    {
+      "name": "T",
+      "type": "string",
+      "required": true,
+      "description": "The input tabular expression."
+    },
+    {
+      "name": "IdColumn",
+      "type": "string",
+      "required": true,
+      "description": "The name of the column with ID values that represent user activity."
+    },
+    {
+      "name": "TimelineColumn",
+      "type": "string",
+      "required": true,
+      "description": "The name of the column representing the timeline."
+    },
+    {
+      "name": "Start",
+      "type": "int, long, real, datetime, or timespan",
+      "required": true,
+      "description": "The analysis start period."
+    },
+    {
+      "name": "End",
+      "type": "int, long, real, datetime, or timespan",
+      "required": true,
+      "description": "The analysis end period."
+    },
+    {
+      "name": "LookbackWindow",
+      "type": "int, long, real, datetime, or timespan",
+      "required": true,
+      "description": "The lookback period. This value should be a multiple of the *Bin* value, otherwise the *LookbackWindow* will be rounded down to a multiple of the *Bin* value. For example, for `dcount` users in past `7d`: *LookbackWindow* = `7d`."
+    },
+    {
+      "name": "Bin",
+      "type": "int, long, real, datetime, timespan, or string",
+      "required": true,
+      "description": "The analysis step period. The possible string values are `week`, `month`, and `year` for which all periods will be startofweek, startofmonth, startofyear respectively."
+    },
+    {
+      "name": "dim1",
+      "type": "string",
+      "required": false,
+      "description": "A list of the dimensions columns that slice the activity metrics calculation."
+    },
+    {
+      "name": "dim2",
+      "type": "string",
+      "required": false,
+      "description": "A list of the dimensions columns that slice the activity metrics calculation."
+    }
+  ],
+  "related_entities": [
+    "evaluate",
+    "startofweek-function",
+    "startofmonth-function",
+    "startofyear-function"
+  ],
+  "common_patterns": [
+    "Used with evaluate operator to calculate counts and distinct counts over sliding windows",
+    "Supports datetime, timespan, and string bin values (week, month, year)",
+    "Lookback window must be multiple of bin size"
+  ],
+  "examples": [
+    {
+      "code": "let start = datetime(2017 - 08 - 01);\nlet end = datetime(2017 - 08 - 07); \nlet lookbackWindow = 3d;  \nlet bin = 1d;\nlet T = datatable(UserId: string, Timestamp: datetime)\n    [\n    'Bob', datetime(2017 - 08 - 01), \n    'David', datetime(2017 - 08 - 01), \n    'David', datetime(2017 - 08 - 01), \n    'John', datetime(2017 - 08 - 01), \n    'Bob', datetime(2017 - 08 - 01), \n    'Ananda', datetime(2017 - 08 - 02),  \n    'Atul', datetime(2017 - 08 - 02), \n    'John', datetime(2017 - 08 - 02), \n    'Ananda', datetime(2017 - 08 - 03), \n    'Atul', datetime(2017 - 08 - 03), \n    'Atul', datetime(2017 - 08 - 03), \n    'John', datetime(2017 - 08 - 03), \n    'Bob', datetime(2017 - 08 - 03), \n    'Betsy', datetime(2017 - 08 - 04), \n    'Bob', datetime(2017 - 08 - 05), \n];\nT\n| evaluate sliding_window_counts(UserId, Timestamp, start, end, lookbackWindow, bin)"
+    }
+  ],
+  "source_file": "sliding-window-counts-plugin.md"
+}

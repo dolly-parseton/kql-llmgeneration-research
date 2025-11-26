@@ -1,0 +1,72 @@
+// Schema for ADXTableDetails
+//
+// Description:
+//   Azure Data Explorer table details.
+//
+// Table Attributes:
+//   resource_types: microsoft.kusto/clusters
+//   categories: Azure Resources
+//   solutions: LogManagement
+//   basic_log: false
+//   ingestion_time_transformation: true
+//   sample_queries: -
+//
+// Generated from Microsoft Learn documentation
+// Generated at: 2025-11-24T13:31:40.537407Z
+
+.create-merge table ADXTableDetails (
+    // The record size in bytes
+    _BilledSize: real,
+    // The table's effective entity caching policy, serialized as JSON
+    CachingPolicy: dynamic,
+    // Caching policy origin entity (Table/Database/Cluster)
+    CachingPolicyOrigin: string,
+    // The client request ID
+    CorrelationId: string,
+    // The name of the database
+    DatabaseName: string,
+    // The type of the table. Can be Table or MaterializedView
+    EntityType: string,
+    // The total number of extents in the table, stored in the hot cache
+    HotExtentCount: long,
+    // The total size of extents (compressed size + index size) in the table, stored in the hot cache (in bytes)
+    HotExtentSize: real,
+    // The total original size of data in the table, stored in the hot cache (in bytes)
+    HotOriginalSize: long,
+    // The total number of rows in the table, stored in the hot cache
+    HotRowCount: long,
+    // Specifies whether ingesting the data is billable. When _IsBillable is `false` ingestion isn't billed to your Azure account
+    _IsBillable: string,
+    // The maximum creation time of an extent in the table (or null, if there are no extents)
+    MaxExtentsCreationTime: datetime,
+    // The minimum creation time of an extent in the table (or null, if there are no extents)
+    MinExtentsCreationTime: datetime,
+    // The name of this operation
+    OperationName: string,
+    // A unique identifier for the resource that the record is associated with
+    _ResourceId: string,
+    // The table's effective entity retention policy, serialized as JSON
+    RetentionPolicy: dynamic,
+    // Retention policy origin entity (Table/Database/Cluster)
+    RetentionPolicyOrigin: string,
+    // The type of agent the event was collected by. For example, `OpsManager` for Windows agent, either direct connect or Operations Manager, `Linux` for all Linux agents, or `Azure` for Azure Diagnostics
+    SourceSystem: string,
+    // A unique identifier for the subscription that the record is associated with
+    _SubscriptionId: string,
+    // The name of the table
+    TableName: string,
+    // The Log Analytics workspace ID
+    TenantId: string,
+    // The time (UTC) at which this event was generated.
+    TimeGenerated: datetime,
+    // The total number of extents in the table
+    TotalExtentCount: long,
+    // The total size of extents (compressed size + index size) in the table (in bytes)
+    TotalExtentSize: real,
+    // The total original size of data in the table (in bytes)
+    TotalOriginalSize: real,
+    // The total number of rows in the table
+    TotalRowCount: long,
+    // The name of the table
+    Type: string
+)

@@ -1,0 +1,90 @@
+// Schema for ContainerNetworkLogs
+//
+// Description:
+//   Network flow logs for Azure Container Networking Services.
+//
+// Table Attributes:
+//   resource_types: microsoft.containerservice/managedclusters
+//   categories: Containers
+//   solutions: LogManagement
+//   basic_log: true
+//   ingestion_time_transformation: false
+//   sample_queries: true
+//
+// Generated from Microsoft Learn documentation
+// Generated at: 2025-11-24T13:31:40.586566Z
+
+.create-merge table ContainerNetworkLogs (
+    // Additional flow data.
+    AdditionalFlowData: dynamic,
+    // The record size in bytes
+    _BilledSize: real,
+    // The name of the destination cluster (flow.destination.cluster_name).
+    DestinationClusterName: string,
+    // Security identity number for the destination (flow.destination.identity).
+    DestinationIdentity: int,
+    // The namespace of the destination (flow.destination.namespace).
+    DestinationNamespace: string,
+    // The name of the destination pod (flow.destination.pod_name).
+    DestinationPodName: string,
+    // Array of workloads associated with the destination, including name and kind (flow.destination.workloads).
+    DestinationWorkloads: dynamic,
+    // The description of the drop reason if the verdict is DROPPED. (flow.drop_reason_desc).
+    DropReason: string,
+    // Number of packets sent from the destination to the source since the last update.
+    EgressFlowCount: int,
+    // Event type details (flow.event_type).
+    EventType: dynamic,
+    // Type of the flow (e.g., L3_L4, L7 SOCK) (flow.Type).
+    FlowType: string,
+    // Number of packets sent from the source to the destination since the last update.
+    IngressFlowCount: int,
+    // The IP values of the flow. Including ip source, ip destination, ip is encrypted and ip version.
+    IP: dynamic,
+    // Specifies whether ingesting the data is billable. When _IsBillable is `false` ingestion isn't billed to your Azure account
+    _IsBillable: string,
+    // The layer 4 information of the flow such as the protocol, source port, destination port, and TCP flags.
+    Layer4: dynamic,
+    // L7 flow type if Flow_Type is L7 (e.g., DNS, HTTP, Kafka) (flow.l7.type).
+    Layer7: dynamic,
+    // Name of the node where the flow was captured (flow.node_name).
+    NodeName: string,
+    // Combined entry for all policies that allowed or denied ingress/egress (flow.egress_allowed_by, flow.ingress_allowed_by, flow.egress_denied_by, flow.ingress_denied_by).
+    Policies: dynamic,
+    // Indicates if the flow is a reply (flow.is_reply.value).
+    Reply: bool,
+    // A unique identifier for the resource that the record is associated with
+    _ResourceId: string,
+    // Service details of the flow.
+    Service: dynamic,
+    // The name of the source cluster (flow.source.cluster_name).
+    SourceClusterName: string,
+    // The security identity number for the source (flow.source.identity).
+    SourceIdentity: int,
+    // The namespace of the source (flow.source.namespace).
+    SourceNamespace: string,
+    // The name of the source pod (flow.source.pod_name).
+    SourcePodName: string,
+    // The type of agent the event was collected by. For example, `OpsManager` for Windows agent, either direct connect or Operations Manager, `Linux` for all Linux agents, or `Azure` for Azure Diagnostics
+    SourceSystem: string,
+    // Array of workloads associated with the source, including name and kind (flow.source.workloads).
+    SourceWorkloads: dynamic,
+    // A unique identifier for the subscription that the record is associated with
+    _SubscriptionId: string,
+    // The Log Analytics workspace ID
+    TenantId: string,
+    // The date and time the flow was recorded (flow.time).
+    TimeGenerated: datetime,
+    // Point of observation in the trace (e.g., TO_ENDPOINT) (flow.trace_observation_point).
+    TraceObservationPoint: string,
+    // Direction of the traffic (e.g., INGRESS, EGRESS) (flow.traffic_direction).
+    TrafficDirection: string,
+    // The name of the table
+    Type: string,
+    // Number of unknown flows since the last update.
+    UnknownDirectionFlowCount: int,
+    // The UUID of the flow (flow.uuid).
+    UUID: string,
+    // The verdict of the flow (e.g., FORWARDED, DROPPED) (flow.verdict).
+    Verdict: string
+)

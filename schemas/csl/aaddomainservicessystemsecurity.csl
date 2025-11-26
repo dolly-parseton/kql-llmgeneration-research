@@ -1,0 +1,39 @@
+// Schema for AADDomainServicesSystemSecurity
+//
+// Description:
+//   Attribute | Value
+//
+// Table Attributes:
+//   resource_types: microsoft.aad/domainservices
+//   categories: Azure Resources, Security
+//   solutions: LogManagement
+//   basic_log: false
+//   ingestion_time_transformation: false
+//   sample_queries: true
+//
+// Generated from Microsoft Learn documentation
+// Generated at: 2025-11-24T13:31:40.519718Z
+
+.create-merge table AADDomainServicesSystemSecurity (
+    AuditsDiscarded: int,
+    // The record size in bytes
+    _BilledSize: real,
+    Category: string,
+    CorrelationId: string,
+    // Specifies whether ingesting the data is billable. When _IsBillable is `false` ingestion isn't billed to your Azure account
+    _IsBillable: string,
+    OperationName: string,
+    RecordId: string,
+    ResourceId: string,
+    // A unique identifier for the resource that the record is associated with
+    _ResourceId: string,
+    ResultDescription: string,
+    ResultType: string,
+    // The type of agent the event was collected by. For example, `OpsManager` for Windows agent, either direct connect or Operations Manager, `Linux` for all Linux agents, or `Azure` for Azure Diagnostics
+    SourceSystem: string,
+    // A unique identifier for the subscription that the record is associated with
+    _SubscriptionId: string,
+    TimeGenerated: datetime,
+    // The name of the table
+    Type: string
+)

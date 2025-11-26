@@ -1,0 +1,41 @@
+{
+  "name": "convert_force",
+  "category": "scalar_function",
+  "description": "Converts a force value from one unit to another.",
+  "syntax": {
+    "pattern": "convert_force(`value`,`from`,`to`)",
+    "input_type": "varies",
+    "output_type": "real"
+  },
+  "parameters": [
+    {
+      "name": "value",
+      "type": "real",
+      "required": true,
+      "description": "The value to be converted."
+    },
+    {
+      "name": "from",
+      "type": "string",
+      "required": true,
+      "description": "The unit to convert from. For possible values, see Conversion units."
+    },
+    {
+      "name": "to",
+      "type": "string",
+      "required": true,
+      "description": "The unit to convert to. For possible values, see Conversion units."
+    }
+  ],
+  "related_entities": [],
+  "common_patterns": [
+    "Converts force values between different units",
+    "Invalid units return null"
+  ],
+  "examples": [
+    {
+      "code": "print result = convert_force(1.2, 'Newton', 'Decanewton')"
+    }
+  ],
+  "source_file": "convert-force-function.md"
+}

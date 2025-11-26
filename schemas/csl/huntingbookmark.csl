@@ -1,0 +1,65 @@
+// Schema for HuntingBookmark
+//
+// Description:
+//   Azure sentinel hunting bookmarks audit table
+//
+// Table Attributes:
+//   resource_types: -
+//   categories: Security
+//   solutions: SecurityInsights
+//   basic_log: false
+//   ingestion_time_transformation: true
+//   sample_queries: -
+//
+// Generated from Microsoft Learn documentation
+// Generated at: 2025-11-24T13:31:40.628698Z
+
+.create-merge table HuntingBookmark (
+    // The record size in bytes
+    _BilledSize: real,
+    // Guid - the bookmark ARM resource name
+    BookmarkId: string,
+    // Bookmark name given by the user
+    BookmarkName: string,
+    // Can be used to mark bookmark origin - currently not used
+    BookmarkType: string,
+    // JSON object with the user who created the bookmark, including: ObjectID, email and name
+    CreatedBy: string,
+    // The timestamp of bookmark first creation time
+    CreatedTime: datetime,
+    // A serialized JSON of entities mapped by this bookmark
+    Entities: string,
+    // The timestamp of the original event that is bookmarked
+    EventTime: datetime,
+    // Specifies whether ingesting the data is billable. When _IsBillable is `false` ingestion isn't billed to your Azure account
+    _IsBillable: string,
+    // The timestamp of bookmark last update time
+    LastUpdatedTime: datetime,
+    // Notes provided by user
+    Notes: string,
+    // Query time range end time
+    QueryEndTime: datetime,
+    // JSON object with a single result row of the query
+    QueryResultRow: string,
+    // Query time range start time
+    QueryStartTime: datetime,
+    // Original log analytics query text
+    QueryText: string,
+    // A unique identifier for the resource that the record is associated with
+    _ResourceId: string,
+    // Was the bookmark deleted by user
+    SoftDeleted: bool,
+    // The type of agent the event was collected by. For example, `OpsManager` for Windows agent, either direct connect or Operations Manager, `Linux` for all Linux agents, or `Azure` for Azure Diagnostics
+    SourceSystem: string,
+    // A unique identifier for the subscription that the record is associated with
+    _SubscriptionId: string,
+    // Comma seperated list of tags provided by user
+    Tags: string,
+    // The Log Analytics workspace ID
+    TenantId: string,
+    // The timestamp (UTC) of the log
+    TimeGenerated: datetime,
+    Type: string,
+    // JSON object with the user who last updated the bookmark, including: ObjectID, email and name
+    UpdatedBy: string
+)

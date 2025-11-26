@@ -1,0 +1,36 @@
+// Schema for GoogleCloudSCC
+//
+// Description:
+//   Security Command Center is a comprehensive security and risk management platform for Google Cloud. It offers features such as asset inventory and discovery, vulnerability and threat detection, and risk mitigation and remediation to help you gain insight into your organization's security and data attack surface. This integration enables you to perform tasks related to findings and assets more effectively.
+//
+// Table Attributes:
+//   resource_types: -
+//   categories: Security
+//   solutions: SecurityInsights
+//   basic_log: true
+//   ingestion_time_transformation: true
+//   sample_queries: -
+//
+// Generated from Microsoft Learn documentation
+// Generated at: 2025-11-24T13:31:40.621472Z
+
+.create-merge table GoogleCloudSCC (
+    // The record size in bytes
+    _BilledSize: real,
+    // A Dynamic array of all the findings associated with the resource.
+    Findings: dynamic,
+    // A Dynamic array of the resource that was affected by the security finding.
+    FindingsResource: dynamic,
+    // Specifies whether ingesting the data is billable. When _IsBillable is `false` ingestion isn't billed to your Azure account
+    _IsBillable: string,
+    // A map of additional properties about the source of the security finding.
+    SourceProperties: dynamic,
+    // The type of agent the event was collected by. For example, `OpsManager` for Windows agent, either direct connect or Operations Manager, `Linux` for all Linux agents, or `Azure` for Azure Diagnostics
+    SourceSystem: string,
+    // The Log Analytics workspace ID
+    TenantId: string,
+    // The time at which the security finding was first detected.
+    TimeGenerated: datetime,
+    // The name of the table
+    Type: string
+)

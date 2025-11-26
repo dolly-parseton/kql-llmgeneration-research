@@ -1,0 +1,45 @@
+// Schema for DnsEvents
+//
+// Description:
+//   Attribute | Value
+//
+// Table Attributes:
+//   resource_types: microsoft.compute/virtualmachines,
+//
+// Generated from Microsoft Learn documentation
+// Generated at: 2025-11-24T13:31:40.609986Z
+
+.create-merge table DnsEvents (
+    // The record size in bytes
+    _BilledSize: real,
+    ClientIP: string,
+    Computer: string,
+    Confidence: string,
+    Description: string,
+    EventId: int,
+    IndicatorThreatType: string,
+    IPAddresses: string,
+    // Specifies whether ingesting the data is billable. When _IsBillable is `false` ingestion isn't billed to your Azure account
+    _IsBillable: string,
+    MaliciousIP: string,
+    Message: string,
+    Name: string,
+    QueryType: string,
+    RemoteIPCountry: string,
+    RemoteIPLatitude: real,
+    RemoteIPLongitude: real,
+    // A unique identifier for the resource that the record is associated with
+    _ResourceId: string,
+    Result: string,
+    ResultCode: int,
+    Severity: int,
+    // The type of agent the event was collected by. For example, `OpsManager` for Windows agent, either direct connect or Operations Manager, `Linux` for all Linux agents, or `Azure` for Azure Diagnostics
+    SourceSystem: string,
+    // A unique identifier for the subscription that the record is associated with
+    _SubscriptionId: string,
+    SubType: string,
+    TaskCategory: string,
+    TimeGenerated: datetime,
+    // The name of the table
+    Type: string
+)

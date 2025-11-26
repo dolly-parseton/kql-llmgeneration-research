@@ -1,0 +1,47 @@
+{
+  "name": "Alias statement",
+  "category": "other",
+  "description": "The alias statement allows you to define an alias for a database, which can be used in the same query. It serves as a shorthand name for a database to reference it using that alias in the same query.",
+  "syntax": {
+    "pattern": "alias database *DatabaseAliasName* = cluster(\"QueryURI\").database(\"*DatabaseName*\")",
+    "input_type": "varies",
+    "output_type": "varies"
+  },
+  "parameters": [
+    {
+      "name": "DatabaseAliasName",
+      "type": "string",
+      "required": true,
+      "description": "An existing name or new database alias name. You can escape the name with brackets. For example, [\"Name with spaces\"]."
+    },
+    {
+      "name": "QueryURI",
+      "type": "string",
+      "required": true,
+      "description": "The URI that can be used to run queries or management commands."
+    },
+    {
+      "name": "DatabaseName",
+      "type": "string",
+      "required": true,
+      "description": "The name of the database to give an alias."
+    }
+  ],
+  "related_entities": [],
+  "common_patterns": [
+    "Alias statements allow defining shorthand names for databases",
+    "The mapped Query and the mapped database-name must appear inside double-quotes(\"), or single-quotes(')"
+  ],
+  "examples": [
+    {
+      "code": "StormEvents\n| count"
+    },
+    {
+      "code": "alias database samplesAlias = cluster(\"https://help.kusto.windows.net\").database(\"Samples\");\ndatabase(\"samplesAlias\").StormEvents | count"
+    },
+    {
+      "code": "alias database [\"Samples Database Alias\"] = cluster(\"https://help.kusto.windows.net\").database(\"Samples\");\ndatabase(\"Samples Database Alias\").StormEvents | count"
+    }
+  ],
+  "source_file": "alias-statement.md"
+}

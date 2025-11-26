@@ -1,0 +1,92 @@
+// Schema for UCServiceUpdateStatus
+//
+// Description:
+//   Update Compliance - Update Event that comes directly from the service-side, and only tells the "service-side" of the story, for one device (client), and one update, in one deployment. As such, this event is stripped of certain fields in favor of being able to show data in near real-time.
+//
+// Table Attributes:
+//   resource_types: -
+//   categories: -
+//   solutions: LogManagement, WaaSUpdateInsights
+//   basic_log: false
+//   ingestion_time_transformation: true
+//   sample_queries: -
+//
+// Generated from Microsoft Learn documentation
+// Generated at: 2025-11-24T13:31:40.694226Z
+
+.create-merge table UCServiceUpdateStatus (
+    // A GUID corresponding to the AAD Tenant to which the device belongs.
+    AzureADDeviceId: string,
+    // A GUID corresponding to this device's AAD Device ID
+    AzureADTenantId: string,
+    // The record size in bytes
+    _BilledSize: real,
+    // Catalog ID for update.
+    CatalogId: string,
+    // The datetime of when the update deployment was approved.
+    DeploymentApprovedTime: datetime,
+    // The identifier of the Deployment that is targeting this update to this device, else empty.
+    DeploymentId: string,
+    // Whether this content is being expedited by WUfB DS.
+    DeploymentIsExpedited: bool,
+    // Friendly name of the created deployment.
+    DeploymentName: string,
+    // The datetime of when the update deployment was Revoked.
+    DeploymentRevokeTime: datetime,
+    // Microsoft internal Global Device Identifier
+    GlobalDeviceId: string,
+    // Specifies whether ingesting the data is billable. When _IsBillable is `false` ingestion isn't billed to your Azure account
+    _IsBillable: string,
+    // DateTime of OfferReady transition. If empty, not yet been Offered.
+    OfferReadyTime: datetime,
+    // The datetime of when the policy was created.
+    PolicyCreatedTime: datetime,
+    // The policy identifier targeting the update to this device.
+    PolicyId: string,
+    // Friendly name of the created update policy.
+    PolicyName: string,
+    // Projected time update will be Offered to device. If empty, unknown.
+    ProjectedOfferReadyTime: datetime,
+    // High-level state of update's status relative to device, service-side.
+    ServiceState: string,
+    // Last-known state of this update relative to the device, from the client (the device's WDD).
+    ServiceSubstate: string,
+    // Ranking of Substates for sequential ordering in funnel-type views. The rankings between ServiceSubstate and ClientSubstate can be used together.
+    ServiceSubstateRank: int,
+    // DateTime of last ServiceSubstate transition.
+    ServiceSubstateTime: datetime,
+    // The type of agent the event was collected by. For example, `OpsManager` for Windows agent, either direct connect or Operations Manager, `Linux` for all Linux agents, or `Azure` for Azure Diagnostics
+    SourceSystem: string,
+    // The full build of the content this DeviceUpdateEvent is tracking. For Windows 10 updates, this would correspond to the full build (10.0.14393.385).
+    TargetBuild: string,
+    // The target OS Version - eg, 1909.
+    TargetVersion: string,
+    // The Log Analytics workspace ID
+    TenantId: string,
+    // Time at which this event is generated.
+    TimeGenerated: datetime,
+    // The name of the table
+    Type: string,
+    // Signifies if update is a system manifest.
+    UdpateIsSystemManifest: bool,
+    // The type of content this DeviceUpdateEvent is tracking.
+    UpdateCategory: string,
+    // Whether this content is an Upgrade (FU), Security (QU), NonSecurity (QU).
+    UpdateClassification: string,
+    // The long-form display name for the given update. Varies on content type (FU/QU).
+    UpdateDisplayName: string,
+    // Update ID of the targeted update.
+    UpdateId: string,
+    // Manufacturer of update. Microsoft for WU FU/QU, for D&F name of driver manufacturer e.g. NVIDIA.
+    UpdateManufacturer: string,
+    // Update provider of drivers and firmware, eg. Microsoft.
+    UpdateProvider: string,
+    // The datetime of when the update was recomemnded to the device.
+    UpdateRecommendedTime: datetime,
+    // DateTime of update's release date.
+    UpdateReleaseTime: datetime,
+    // Update version of drivers and firmware.
+    UpdateVersion: string,
+    // Update version time of drivers and firmware.
+    UpdateVersionTime: datetime
+)

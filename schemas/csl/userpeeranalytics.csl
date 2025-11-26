@@ -1,0 +1,50 @@
+// Schema for UserPeerAnalytics
+//
+// Description:
+//   This analytics table, for a given user, provides a ranked list of peers. For example, if the user is Jane Smith, Peer Analytics calculates all of Jane's peers based on her mailing list, security groups, etc and provides the top 20 of her peers.
+//
+// Table Attributes:
+//   resource_types: -
+//   categories: Security
+//   solutions: BehaviorAnalyticsInsights
+//   basic_log: false
+//   ingestion_time_transformation: false
+//   sample_queries: -
+//
+// Generated from Microsoft Learn documentation
+// Generated at: 2025-11-24T13:31:40.695790Z
+
+.create-merge table UserPeerAnalytics (
+    // Unique identifier of the Azure Tenant
+    AADTenantId: string,
+    // The record size in bytes
+    _BilledSize: real,
+    // Specifies whether ingesting the data is billable. When _IsBillable is `false` ingestion isn't billed to your Azure account
+    _IsBillable: string,
+    // Unique identifier of the peer of the primary user
+    PeerUserId: string,
+    // User name of the peer of the primary user
+    PeerUserName: string,
+    // User principal name of the peer of the primary user
+    PeerUserPrincipalName: string,
+    // Rank of the peer with respect to the primary user
+    Rank: int,
+    // A unique identifier for the resource that the record is associated with
+    _ResourceId: string,
+    // The type of agent the event was collected by. For example, `OpsManager` for Windows agent, either direct connect or Operations Manager, `Linux` for all Linux agents, or `Azure` for Azure Diagnostics
+    SourceSystem: string,
+    // A unique identifier for the subscription that the record is associated with
+    _SubscriptionId: string,
+    // The Log Analytics workspace ID
+    TenantId: string,
+    // Timestamp when the peer analytics is calculated
+    TimeGenerated: datetime,
+    // The name of the table
+    Type: string,
+    // Unique identifier of the primary user
+    UserId: string,
+    // User name of the primary user
+    UserName: string,
+    // User principal name of the primary user
+    UserPrincipalName: string
+)

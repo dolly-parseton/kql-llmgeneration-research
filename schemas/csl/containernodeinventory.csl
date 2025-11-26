@@ -1,0 +1,33 @@
+// Schema for ContainerNodeInventory
+//
+// Description:
+//   Table that stores Container host/node information
+//
+// Table Attributes:
+//   resource_types: microsoft.containerservice/managedclusters,
+//
+// Generated from Microsoft Learn documentation
+// Generated at: 2025-11-24T13:31:40.586751Z
+
+.create-merge table ContainerNodeInventory (
+    // The record size in bytes
+    _BilledSize: real,
+    // Computer/node name in the cluster for which the event applies. If not, computer/node name of sourcing computer
+    Computer: string,
+    // Container runtime version
+    DockerVersion: string,
+    // Specifies whether ingesting the data is billable. When _IsBillable is `false` ingestion isn't billed to your Azure account
+    _IsBillable: string,
+    // Nodes host OS Image
+    OperatingSystem: string,
+    // A unique identifier for the resource that the record is associated with
+    _ResourceId: string,
+    // The type of agent the event was collected by. For example, `OpsManager` for Windows agent, either direct connect or Operations Manager, `Linux` for all Linux agents, or `Azure` for Azure Diagnostics
+    SourceSystem: string,
+    // A unique identifier for the subscription that the record is associated with
+    _SubscriptionId: string,
+    // Date and time the record was created.
+    TimeGenerated: datetime,
+    // The name of the table
+    Type: string
+)

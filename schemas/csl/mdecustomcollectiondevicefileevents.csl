@@ -1,0 +1,136 @@
+// Schema for MDECustomCollectionDeviceFileEvents
+//
+// Description:
+//   This table is part of Microsoft Defender for Endpoints for the Custom Collection scenario. This table contains file creation, modification, and other file system events for anything explicitly requested by the customer for collection.
+//
+// Table Attributes:
+//   resource_types: -
+//   categories: Security
+//   solutions: LogManagement
+//   basic_log: true
+//   ingestion_time_transformation: true
+//   sample_queries: -
+//
+// Generated from Microsoft Learn documentation
+// Generated at: 2025-11-24T13:31:40.641036Z
+
+.create-merge table MDECustomCollectionDeviceFileEvents (
+    // Type of activity that triggered the event.
+    ActionType: string,
+    // Additional information about the entity or event.
+    AdditionalFields: dynamic,
+    // Identifier for the virtualized container used by Application Guard to isolate browser activity.
+    AppGuardContainerId: string,
+    // The record size in bytes
+    _BilledSize: real,
+    // Unique identifier for the device in the service.
+    DeviceId: string,
+    // Fully qualified domain name (FQDN) of the device.
+    DeviceName: string,
+    // Name of the file that the recorded action was applied to.
+    FileName: string,
+    // IP address where the file was downloaded from.
+    FileOriginIP: string,
+    // URL of the web page that links to the downloaded file.
+    FileOriginReferrerUrl: string,
+    // URL where the file was downloaded from.
+    FileOriginUrl: string,
+    // Size of the file in bytes.
+    FileSize: long,
+    // Folder containing the file that the recorded action was applied to.
+    FolderPath: string,
+    // Domain of the account that ran the process responsible for the event.
+    InitProcessAccountDomain: string,
+    // User name of the account that ran the process responsible for the event.
+    InitProcessAccountName: string,
+    // Azure AD object ID of the user account that ran the process responsible for the event.
+    InitProcessAccountObjectId: string,
+    // Security Identifier (SID) of the account that ran the process responsible for the event.
+    InitProcessAccountSid: string,
+    // User principal name (UPN) of the account that ran the process responsible for the event.
+    InitProcessAccountUpn: string,
+    // Command line used to run the process that initiated the event.
+    InitProcessCommandLine: string,
+    // Date and time when the process that initiated the event was started.
+    InitProcessCreationTime: datetime,
+    // Name of the process that initiated the event.
+    InitProcessFileName: string,
+    // Size in bytes of the process (image file) that initiated the event.
+    InitProcessFileSize: long,
+    // Folder containing the process (image file) that initiated the event.
+    InitProcessFolderPath: string,
+    // Process ID (PID) of the process that initiated the event.
+    InitProcessId: long,
+    // Integrity level of the process that initiated the event. Windows assigns integrity levels to processes based on certain characteristics, such as if they were launched from an internet download. These integrity levels influence permissions to resources.
+    InitProcessIntegrityLevel: string,
+    // MD5 hash of the process (image file) that initiated the event.
+    InitProcessMD5: string,
+    // Date and time when the parent of the process responsible for the event was started.
+    InitProcessParentCreationTime: datetime,
+    // Name of the parent process that spawned the process responsible for the event.
+    InitProcessParentFileName: string,
+    // Process ID (PID) of the parent process that spawned the process responsible for the event.
+    InitProcessParentId: long,
+    // SHA-1 hash of the process (image file) that initiated the event.
+    InitProcessSHA1: string,
+    // SHA-256 hash of the process (image file) that initiated the event. This field is usually not populated - use the SHA1 column when available.
+    InitProcessSHA256: string,
+    // Token type indicating the presence or absence of User Access Control (UAC) privilege elevation applied to the process that initiated the event.
+    InitProcessTokenElevation: string,
+    // Company name from the version information of the process (image file) responsible for the event.
+    InitProcessVersionInfoCompanyName: string,
+    // Description from the version information of the process (image file) responsible for the event.
+    InitProcessVersionInfoFileDescription: string,
+    // Internal file name from the version information of the process (image file) responsible for the event.
+    InitProcessVersionInfoInternalFileName: string,
+    // Original file name from the version information of the process (image file) responsible for the event.
+    InitProcessVersionInfoOriginalFileName: string,
+    // Product name from the version information of the process (image file) responsible for the event.
+    InitProcessVersionInfoProductName: string,
+    // Product version from the version information of the process (image file) responsible for the event.
+    InitProcessVersionInfoProductVersion: string,
+    // Indicates whether the file is encrypted by Azure Information Protection.
+    IsAzureInfoProtectionApplied: bool,
+    // Specifies whether ingesting the data is billable. When _IsBillable is `false` ingestion isn't billed to your Azure account
+    _IsBillable: string,
+    // Machine group of the machine. This group is used by role-based access control to determine access to the machine.
+    MachineGroup: string,
+    // MD5 hash of the file that the recorded action was applied to.
+    MD5: string,
+    // Original name of the file that was renamed as a result of the action.
+    PreviousFileName: string,
+    // Original folder containing the file before the recorded action was applied.
+    PreviousFolderPath: string,
+    // Event identifier based on a repeating counter. To identify unique events, this column must be used in conjunction with the ComputerName and EventTime columns.
+    ReportId: long,
+    // Domain of the account used to remotely initiate the activity.
+    RequestAccountDomain: string,
+    // User name of account used to remotely initiate the activity.
+    RequestAccountName: string,
+    // Security Identifier (SID) of the account used to remotely initiate the activity.
+    RequestAccountSid: string,
+    // Network protocol, if applicable, used to initiate the activity: Unknown, Local, SMB, or NFS.
+    RequestProtocol: string,
+    // IPv4 or IPv6 address of the remote device that initiated the activity.
+    RequestSourceIP: string,
+    // Source port on the remote device that initiated the activity.
+    RequestSourcePort: int,
+    // Label applied to an email, file, or other content to classify it for information protection.
+    SensitivityLabel: string,
+    // Sublabel applied to an email, file, or other content to classify it for information protection; sensitivity sublabels are grouped under sensitivity labels but are treated independently.
+    SensitivitySubLabel: string,
+    // SHA-1 hash of the file that the recorded action was applied to.
+    SHA1: string,
+    // SHA-256 of the file that the recorded action was applied to.
+    SHA256: string,
+    // Name of shared folder containing the file.
+    ShareName: string,
+    // The type of agent the event was collected by. For example, `OpsManager` for Windows agent, either direct connect or Operations Manager, `Linux` for all Linux agents, or `Azure` for Azure Diagnostics
+    SourceSystem: string,
+    // The Log Analytics workspace ID
+    TenantId: string,
+    // Date and time the event was recorded by the MDE agent on the endpoint.
+    TimeGenerated: datetime,
+    // The name of the table
+    Type: string
+)

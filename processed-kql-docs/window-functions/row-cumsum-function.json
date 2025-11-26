@@ -1,0 +1,35 @@
+{
+  "name": "row_cumsum()",
+  "category": "window_function",
+  "description": "Calculates the cumulative sum of a column in a serialized row set.",
+  "syntax": {
+    "pattern": "row_cumsum(` term` [`,` `restart`] `)",
+    "input_type": "varies",
+    "output_type": "varies"
+  },
+  "parameters": [
+    {
+      "name": "term",
+      "type": "real",
+      "required": true,
+      "description": "The expression indicating the value to be summed."
+    },
+    {
+      "name": "restart",
+      "type": "bool",
+      "required": false,
+      "description": "Indicates when the accumulation operation should be restarted, or set back to 0. It can be used to indicate partitions in the data."
+    }
+  ],
+  "related_entities": [],
+  "common_patterns": [],
+  "examples": [
+    {
+      "code": "datatable (a:long) [\n    1, 2, 3, 4, 5, 6, 7, 8, 9, 10\n]\n| where a%2==0\n| serialize cs=row_cumsum(a)"
+    },
+    {
+      "code": "datatable (name:string, month:int, salary:long)\n[\n    \"Alice\", 1, 1000,\n    \"Bob\",   1, 1000,\n    \"Alice\", 2, 2000,\n    \"Bob\",   2, 1950,\n    \"Alice\", 3, 1400,\n    \"Bob\",   3, 1450,\n]\n| order by name asc, month asc\n| extend total=row_cumsum(salary, name != prev(name))"
+    }
+  ],
+  "source_file": "row-cumsum-function.md"
+}

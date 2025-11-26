@@ -1,0 +1,60 @@
+// Schema for ACSCallRecordingSummary
+//
+// Description:
+//   Call recording summary logs provide an overview about a recording maed through ACS. There is one log for every recording done, and logs contain information about the duration of the recording, the content (e.g. Audio-Video, Unmixed, Transcription, etc.) and format (e.g. WAV, MP4, etc) types used for the recording, as well as the end reason of recording.
+//
+// Table Attributes:
+//   resource_types: microsoft.communication/communicationservices
+//   categories: Azure Resources
+//   solutions: LogManagement
+//   basic_log: true
+//   ingestion_time_transformation: true
+//   sample_queries: true
+//
+// Generated from Microsoft Learn documentation
+// Generated at: 2025-11-24T13:31:40.527581Z
+
+.create-merge table ACSCallRecordingSummary (
+    // Total number of audio channels in the recording.
+    AudioChannelsCount: int,
+    // The record size in bytes
+    _BilledSize: real,
+    // The recording's channel type, i.e. mixed, unmixed.
+    ChannelType: string,
+    // The total number of chunks created fot the recording.
+    ChunkCount: int,
+    // The recording's content, i.e. Audio Only, Audio - Video, Transcription, etc.
+    ContentType: string,
+    // The ID for correlated events. Can be used to identify correlated events between multiple tables.
+    CorrelationId: string,
+    // The recording's file format.
+    FormatType: string,
+    // Specifies whether ingesting the data is billable. When _IsBillable is `false` ingestion isn't billed to your Azure account
+    _IsBillable: string,
+    // The severity level of the operation.
+    Level: string,
+    // The operation associated with log record.
+    OperationName: string,
+    // The reason why the recording ended.
+    RecordingEndReason: string,
+    // The ID given to the recording this log refers to.
+    RecordingId: string,
+    // Duration of the recording in seconds.
+    RecordingLength: real,
+    // The time that the recording started.
+    RecordingStartTime: datetime,
+    // A unique identifier for the resource that the record is associated with
+    _ResourceId: string,
+    // The status of the operation.
+    ResultType: string,
+    // The type of agent the event was collected by. For example, `OpsManager` for Windows agent, either direct connect or Operations Manager, `Linux` for all Linux agents, or `Azure` for Azure Diagnostics
+    SourceSystem: string,
+    // A unique identifier for the subscription that the record is associated with
+    _SubscriptionId: string,
+    // The Log Analytics workspace ID
+    TenantId: string,
+    // The timestamp (UTC) of when the log was generated.
+    TimeGenerated: datetime,
+    // The name of the table
+    Type: string
+)

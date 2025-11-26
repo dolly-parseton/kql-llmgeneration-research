@@ -1,0 +1,561 @@
+{
+  "$comment": "Core composition rules - Common patterns from analytics rules",
+  "compositions": [
+
+    {
+      "composition_id": "filter_aggregate_order",
+      "description": "Filter data, aggregate metrics, sort by results - most common pattern",
+      "pattern_type": "sequential",
+      "primitives_used": [
+        {
+          "primitive_type": "where.*",
+          "order": 1,
+          "cardinality": "one_or_more"
+        },
+        {
+          "primitive_type": "summarize.*",
+          "order": 2,
+          "cardinality": "one_or_more"
+        },
+        {
+          "primitive_type": "sort|top",
+          "order": 3,
+          "cardinality": "one"
+        }
+      ],
+      "constraints": {
+        "ordering_rules": [
+          {
+            "before": "where",
+            "after": "summarize",
+            "reason": "Filter before aggregation for efficiency"
+          },
+          {
+            "before": "summarize",
+            "after": "sort",
+            "reason": "Sort aggregated results"
+          }
+        ]
+      },
+      "template": "{table}\n| where {filters}\n| summarize {aggregations} by {dimensions}\n| sort by {sort_col} desc",
+      "examples": [
+        {
+          "description": "Find users with most failed sign-ins in last hour",
+          "bound_to_schema": {
+            "table": "SigninLogs"
+          },
+          "primitives_applied": [
+            {
+              "primitive_id": "where.temporal.relative_past",
+              "bindings": {
+                "time_col": "TimeGenerated",
+                "duration": "1h"
+              }
+            },
+            {
+              "primitive_id": "where.numeric.not_equals",
+              "bindings": {
+                "col": "ResultType",
+                "value": 0
+              }
+            },
+            {
+              "primitive_id": "summarize.count",
+              "bindings": {
+                "result_col": "FailedAttempts",
+                "group_col": "UserPrincipalName"
+              }
+            }
+          ],
+          "kql": "SigninLogs\n| where TimeGenerated >= ago(1h)\n| where ResultType != 0\n| summarize FailedAttempts = count() by UserPrincipalName\n| sort by FailedAttempts desc"
+        }
+      ],
+      "complexity": "simple",
+      "frequency": "very_common",
+      "tags": ["filter", "aggregate", "sort", "common-pattern"],
+      "notes": "Appears in ~30% of analytics rules"
+    },
+
+    {
+      "composition_id": "filter_extend_filter",
+      "description": "Filter, derive new column, filter on derived column",
+      "pattern_type": "sequential",
+      "primitives_used": [
+        {
+          "primitive_type": "where.*",
+          "order": 1,
+          "cardinality": "one_or_more"
+        },
+        {
+          "primitive_type": "extend.*",
+          "order": 2,
+          "cardinality": "one_or_more"
+        },
+        {
+          "primitive_type": "where.*",
+          "order": 3,
+          "cardinality": "one_or_more"
+        }
+      ],
+      "constraints": {
+        "ordering_rules": [
+          {
+            "before": "where (first)",
+            "after": "extend",
+            "reason": "Filter before computation"
+          },
+          {
+            "before": "extend",
+            "after": "where (second)",
+            "reason": "Filter on computed columns"
+          }
+        ],
+        "shared_bindings": {
+          "columns": ["Computed column from extend used in second where"]
+        }
+      },
+      "template": "{table}\n| where {initial_filters}\n| extend {derived_columns}\n| where {derived_filters}",
+      "examples": [
+        {
+          "description": "Find long-running sessions from last 24 hours",
+          "bound_to_schema": {
+            "table": "UserSessions"
+          },
+          "primitives_applied": [
+            {
+              "primitive_id": "where.temporal.relative_past",
+              "bindings": {
+                "time_col": "StartTime",
+                "duration": "24h"
+              }
+            },
+            {
+              "primitive_id": "extend.temporal.duration",
+              "bindings": {
+                "end_time_col": "EndTime",
+                "start_time_col": "StartTime",
+                "result_col": "Duration"
+              }
+            },
+            {
+              "primitive_id": "where.numeric.threshold_above",
+              "bindings": {
+                "measure_col": "Duration",
+                "threshold": "1h"
+              }
+            }
+          ],
+          "kql": "UserSessions\n| where StartTime >= ago(24h)\n| extend Duration = EndTime - StartTime\n| where Duration > 1h"
+        }
+      ],
+      "complexity": "moderate",
+      "frequency": "common",
+      "tags": ["filter", "derive", "computed-filter"]
+    },
+
+    {
+      "composition_id": "multi_aggregation",
+      "description": "Calculate multiple metrics per group in single summarize statement",
+      "pattern_type": "multi_aggregation",
+      "primitives_used": [
+        {
+          "primitive_type": "where.*",
+          "order": 1,
+          "cardinality": "zero_or_more",
+          "optional": true
+        },
+        {
+          "primitive_type": "summarize.*",
+          "order": 2,
+          "cardinality": "one_or_more"
+        }
+      ],
+      "constraints": {
+        "shared_bindings": {
+          "values": ["All aggregations share same 'by' clause"]
+        }
+      },
+      "template": "{table}\n| where {filters}\n| summarize\n    {agg1},\n    {agg2},\n    {agg3}\n  by {dimensions}",
+      "examples": [
+        {
+          "description": "Calculate comprehensive metrics per computer",
+          "bound_to_schema": {
+            "table": "SecurityEvent"
+          },
+          "primitives_applied": [
+            {
+              "primitive_id": "where.temporal.relative_past",
+              "bindings": {
+                "time_col": "TimeGenerated",
+                "duration": "24h"
+              }
+            },
+            {
+              "primitive_id": "summarize.count",
+              "bindings": {
+                "result_col": "TotalEvents"
+              }
+            },
+            {
+              "primitive_id": "summarize.dcount",
+              "bindings": {
+                "measure_col": "Account",
+                "result_col": "UniqueAccounts"
+              }
+            },
+            {
+              "primitive_id": "summarize.max",
+              "bindings": {
+                "measure_col": "TimeGenerated",
+                "result_col": "LatestEvent"
+              }
+            }
+          ],
+          "kql": "SecurityEvent\n| where TimeGenerated >= ago(24h)\n| summarize\n    TotalEvents = count(),\n    UniqueAccounts = dcount(Account),\n    LatestEvent = max(TimeGenerated)\n  by Computer"
+        }
+      ],
+      "complexity": "moderate",
+      "frequency": "common",
+      "tags": ["aggregate", "multi-metric"],
+      "notes": "~15% of analytics rules use multiple aggregations"
+    },
+
+    {
+      "composition_id": "temporal_binning",
+      "description": "Aggregate metrics into time buckets for time-series analysis",
+      "pattern_type": "temporal_binning",
+      "primitives_used": [
+        {
+          "primitive_type": "where.temporal.*",
+          "order": 1,
+          "cardinality": "one"
+        },
+        {
+          "primitive_type": "summarize.*",
+          "order": 2,
+          "cardinality": "one_or_more"
+        }
+      ],
+      "constraints": {
+        "shared_bindings": {
+          "columns": ["Datetime column used in where and bin()"]
+        }
+      },
+      "template": "{table}\n| where {time_col} >= ago({duration})\n| summarize {aggregations} by bin({time_col}, {bin_size}){, additional_dims}",
+      "examples": [
+        {
+          "description": "Count API requests per hour over last 7 days",
+          "bound_to_schema": {
+            "table": "ApiLogs"
+          },
+          "primitives_applied": [
+            {
+              "primitive_id": "where.temporal.relative_past",
+              "bindings": {
+                "time_col": "Timestamp",
+                "duration": "7d"
+              }
+            },
+            {
+              "primitive_id": "summarize.count",
+              "bindings": {
+                "result_col": "RequestCount"
+              }
+            }
+          ],
+          "kql": "ApiLogs\n| where Timestamp >= ago(7d)\n| summarize RequestCount = count() by bin(Timestamp, 1h)"
+        },
+        {
+          "description": "Multiple metrics per hour per endpoint",
+          "bound_to_schema": {
+            "table": "ApiLogs"
+          },
+          "primitives_applied": [
+            {
+              "primitive_id": "where.temporal.relative_past",
+              "bindings": {
+                "time_col": "Timestamp",
+                "duration": "7d"
+              }
+            },
+            {
+              "primitive_id": "summarize.count",
+              "bindings": {
+                "result_col": "Requests"
+              }
+            },
+            {
+              "primitive_id": "summarize.avg",
+              "bindings": {
+                "measure_col": "Duration",
+                "result_col": "AvgDuration"
+              }
+            }
+          ],
+          "kql": "ApiLogs\n| where Timestamp >= ago(7d)\n| summarize\n    Requests = count(),\n    AvgDuration = avg(Duration)\n  by bin(Timestamp, 1h), Endpoint"
+        }
+      ],
+      "complexity": "moderate",
+      "frequency": "common",
+      "tags": ["temporal", "time-series", "binning"],
+      "notes": "~10% of analytics rules use time binning"
+    },
+
+    {
+      "composition_id": "multiple_where_and",
+      "description": "Multiple where clauses with AND logic - filter progressively",
+      "pattern_type": "multi_operation",
+      "primitives_used": [
+        {
+          "primitive_type": "where.*",
+          "order": 1,
+          "cardinality": "one_or_more"
+        }
+      ],
+      "constraints": {
+        "ordering_rules": [
+          {
+            "before": "most selective filter",
+            "after": "less selective filters",
+            "reason": "Optimize query performance"
+          }
+        ]
+      },
+      "template": "{table}\n| where {filter1}\n| where {filter2}\n| where {filter3}",
+      "examples": [
+        {
+          "description": "Filter domain controllers with failed authentication",
+          "bound_to_schema": {
+            "table": "SecurityEvent"
+          },
+          "primitives_applied": [
+            {
+              "primitive_id": "where.temporal.relative_past",
+              "bindings": {
+                "time_col": "TimeGenerated",
+                "duration": "1h"
+              }
+            },
+            {
+              "primitive_id": "where.categorical.in_list",
+              "bindings": {
+                "col": "EventID",
+                "values": [4625, 4771]
+              }
+            },
+            {
+              "primitive_id": "where.string.startswith",
+              "bindings": {
+                "col": "Computer",
+                "prefix": "DC"
+              }
+            }
+          ],
+          "kql": "SecurityEvent\n| where TimeGenerated >= ago(1h)\n| where EventID in (4625, 4771)\n| where Computer startswith \"DC\""
+        }
+      ],
+      "complexity": "simple",
+      "frequency": "very_common",
+      "tags": ["filter", "multiple-conditions", "and-logic"]
+    },
+
+    {
+      "composition_id": "filter_project_aggregate",
+      "description": "Filter, select relevant columns, then aggregate",
+      "pattern_type": "sequential",
+      "primitives_used": [
+        {
+          "primitive_type": "where.*",
+          "order": 1,
+          "cardinality": "one_or_more"
+        },
+        {
+          "primitive_type": "project.*",
+          "order": 2,
+          "cardinality": "one"
+        },
+        {
+          "primitive_type": "summarize.*",
+          "order": 3,
+          "cardinality": "one_or_more"
+        }
+      ],
+      "constraints": {
+        "shared_bindings": {
+          "columns": ["Columns in project must include group-by and measure columns for summarize"]
+        }
+      },
+      "template": "{table}\n| where {filters}\n| project {columns}\n| summarize {aggregations} by {dimensions}",
+      "examples": [
+        {
+          "description": "Count events per computer, selecting only needed columns",
+          "bound_to_schema": {
+            "table": "SecurityEvent"
+          },
+          "primitives_applied": [
+            {
+              "primitive_id": "where.temporal.relative_past",
+              "bindings": {
+                "time_col": "TimeGenerated",
+                "duration": "1h"
+              }
+            },
+            {
+              "primitive_id": "project.select.explicit",
+              "bindings": {
+                "col_list": ["Computer", "EventID", "Account"]
+              }
+            },
+            {
+              "primitive_id": "summarize.count",
+              "bindings": {
+                "result_col": "EventCount"
+              }
+            }
+          ],
+          "kql": "SecurityEvent\n| where TimeGenerated >= ago(1h)\n| project Computer, EventID, Account\n| summarize EventCount = count() by Computer"
+        }
+      ],
+      "complexity": "simple",
+      "frequency": "moderate",
+      "tags": ["filter", "project", "aggregate"],
+      "notes": "Often project is redundant but appears in real queries"
+    },
+
+    {
+      "composition_id": "aggregate_filter_results",
+      "description": "Aggregate then filter aggregated results (HAVING-like)",
+      "pattern_type": "sequential",
+      "primitives_used": [
+        {
+          "primitive_type": "where.*",
+          "order": 1,
+          "cardinality": "zero_or_more",
+          "optional": true
+        },
+        {
+          "primitive_type": "summarize.*",
+          "order": 2,
+          "cardinality": "one_or_more"
+        },
+        {
+          "primitive_type": "where.*",
+          "order": 3,
+          "cardinality": "one_or_more"
+        }
+      ],
+      "constraints": {
+        "shared_bindings": {
+          "columns": ["Where clause after summarize filters on aggregation result columns"]
+        }
+      },
+      "template": "{table}\n| where {initial_filters}\n| summarize {aggregations} by {dimensions}\n| where {aggregate_filters}",
+      "examples": [
+        {
+          "description": "Find users with more than 5 failed sign-ins",
+          "bound_to_schema": {
+            "table": "SigninLogs"
+          },
+          "primitives_applied": [
+            {
+              "primitive_id": "where.temporal.relative_past",
+              "bindings": {
+                "time_col": "TimeGenerated",
+                "duration": "1h"
+              }
+            },
+            {
+              "primitive_id": "where.numeric.not_equals",
+              "bindings": {
+                "col": "ResultType",
+                "value": 0
+              }
+            },
+            {
+              "primitive_id": "summarize.count",
+              "bindings": {
+                "result_col": "FailedAttempts"
+              }
+            },
+            {
+              "primitive_id": "where.numeric.threshold_above",
+              "bindings": {
+                "measure_col": "FailedAttempts",
+                "threshold": 5
+              }
+            }
+          ],
+          "kql": "SigninLogs\n| where TimeGenerated >= ago(1h)\n| where ResultType != 0\n| summarize FailedAttempts = count() by UserPrincipalName\n| where FailedAttempts > 5"
+        }
+      ],
+      "complexity": "moderate",
+      "frequency": "common",
+      "tags": ["aggregate", "filter-results", "having"],
+      "notes": "Equivalent to SQL HAVING clause"
+    },
+
+    {
+      "composition_id": "extend_multiple_columns",
+      "description": "Derive multiple columns in sequence",
+      "pattern_type": "multi_operation",
+      "primitives_used": [
+        {
+          "primitive_type": "where.*",
+          "order": 1,
+          "cardinality": "zero_or_more",
+          "optional": true
+        },
+        {
+          "primitive_type": "extend.*",
+          "order": 2,
+          "cardinality": "one_or_more"
+        }
+      ],
+      "constraints": {
+        "shared_bindings": {
+          "columns": ["Later extend can reference columns from earlier extend"]
+        }
+      },
+      "template": "{table}\n| where {filters}\n| extend {col1} = {expr1}\n| extend {col2} = {expr2}\n| extend {col3} = {expr3}",
+      "examples": [
+        {
+          "description": "Calculate duration and success status",
+          "bound_to_schema": {
+            "table": "RequestLogs"
+          },
+          "primitives_applied": [
+            {
+              "primitive_id": "extend.temporal.duration",
+              "bindings": {
+                "end_time_col": "EndTime",
+                "start_time_col": "StartTime",
+                "result_col": "Duration"
+              }
+            },
+            {
+              "primitive_id": "extend.conditional.binary",
+              "bindings": {
+                "condition": "StatusCode == 200",
+                "true_value": "Success",
+                "false_value": "Failure",
+                "result_col": "Status"
+              }
+            }
+          ],
+          "kql": "RequestLogs\n| extend Duration = EndTime - StartTime\n| extend Status = iff(StatusCode == 200, \"Success\", \"Failure\")"
+        }
+      ],
+      "complexity": "simple",
+      "frequency": "common",
+      "tags": ["derive", "multiple-columns"]
+    }
+
+  ],
+  "metadata": {
+    "version": "1.0.0",
+    "description": "Core composition rules for common KQL query patterns",
+    "total_compositions": 8,
+    "based_on_analysis": "Pattern frequency from 14,291 analytics rules",
+    "coverage": "These patterns cover ~60-70% of common query structures"
+  }
+}

@@ -1,0 +1,39 @@
+{
+  "name": "dcount",
+  "category": "aggregation_function",
+  "description": "Calculates an estimate of the number of distinct values that are taken by a scalar expression in the summary group.",
+  "syntax": {
+    "pattern": "dcount (expr[, accuracy])",
+    "input_type": "table",
+    "output_type": "long"
+  },
+  "parameters": [
+    {
+      "name": "expr",
+      "type": "string",
+      "required": true,
+      "description": "The input whose distinct values are to be counted."
+    },
+    {
+      "name": "accuracy",
+      "type": "int",
+      "required": false,
+      "description": "The value that defines the requested estimation accuracy. The default value is `1`. See Estimation accuracy for supported values."
+    }
+  ],
+  "related_entities": [
+    "dcountif",
+    "count",
+    "count_distinct"
+  ],
+  "common_patterns": [
+    "Used in summarize operations to estimate distinct counts",
+    "Uses estimation accuracy parameter for performance control"
+  ],
+  "examples": [
+    {
+      "code": "StormEvents\n| summarize DifferentEvents=dcount(EventType) by State\n| order by DifferentEvents"
+    }
+  ],
+  "source_file": "dcount-aggregation-function.md"
+}

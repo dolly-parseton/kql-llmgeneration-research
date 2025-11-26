@@ -1,0 +1,26 @@
+{
+  "name": "bag_keys()",
+  "category": "scalar_function",
+  "description": "Enumerates all the root keys in a dynamic property bag object.",
+  "syntax": {
+    "pattern": "bag_keys(`object`)",
+    "input_type": "dynamic",
+    "output_type": "array"
+  },
+  "parameters": [
+    {
+      "name": "object",
+      "type": "dynamic",
+      "required": true,
+      "description": "The property bag object for which to enumerate keys."
+    }
+  ],
+  "related_entities": [],
+  "common_patterns": [],
+  "examples": [
+    {
+      "code": "datatable(index:long, d:dynamic) [\n    1, dynamic({'a':'b', 'c':123}), \n    2, dynamic({'a':'b', 'c':{'d':123}}),\n    3, dynamic({'a':'b', 'c':[{'d':123}]}),\n    4, dynamic(null),\n    5, dynamic({}),\n    6, dynamic('a'),\n    7, dynamic([])\n]\n| extend keys = bag_keys(d)"
+    }
+  ],
+  "source_file": "bag-keys-function.md"
+}

@@ -1,0 +1,39 @@
+{
+  "name": "geo_line_length()",
+  "category": "aggregation_function",
+  "description": "Calculates the total length of a line or a multiline on Earth.",
+  "syntax": {
+    "pattern": "geo_line_length(`lineString`)",
+    "input_type": "dynamic",
+    "output_type": "real"
+  },
+  "parameters": [
+    {
+      "name": "lineString",
+      "type": "dynamic",
+      "required": true,
+      "description": "A LineString or MultiLineString in the GeoJSON format."
+    }
+  ],
+  "related_entities": [
+    "geo_line_densify()"
+  ],
+  "common_patterns": [
+    "Input line edges are interpreted as WGS-84 coordinates",
+    "Geodetic datum used to measure distance on Earth is a sphere",
+    "Line edges are geodesics on the sphere",
+    "If input line edges are straight cartesian lines, consider using geo_line_densify() to convert planar edges to geodesics"
+  ],
+  "examples": [
+    {
+      "code": "let line = dynamic({\"type\":\"LineString\",\"coordinates\":[[-73.95807266235352,40.800426144169315],[-73.94966125488281,40.79691751000055],[-73.97317886352539,40.764486356930334]]});\nprint length = geo_line_length(line)"
+    },
+    {
+      "code": "let line = dynamic({\"type\":\"MultiLineString\",\"coordinates\":[[[-73.95798683166502,40.800556090021466],[-73.98193359375,40.76819171855746]],[[-73.94940376281738,40.79691751000055],[-73.97317886352539,40.76435634049001]]]});\nprint length = geo_line_length(line)"
+    },
+    {
+      "code": "print is_bad_line = isnull(geo_line_length(dynamic({\"type\":\"LineString\",\"coordinates\":[[1, 1]]})))"
+    }
+  ],
+  "source_file": "geo-line-length-function.md"
+}

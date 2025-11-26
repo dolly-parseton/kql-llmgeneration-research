@@ -1,0 +1,24 @@
+{
+  "name": "acos()",
+  "category": "scalar_function",
+  "description": "Calculates the angle whose cosine is the specified number. Inverse operation of cos().",
+  "syntax": {
+    "pattern": "acos(`x`)",
+    "input_type": "real",
+    "output_type": "real"
+  },
+  "parameters": [
+    {
+      "name": "x",
+      "type": "real",
+      "required": true,
+      "description": "The value used to calculate the arc cosine."
+    }
+  ],
+  "related_entities": [
+    "cos()"
+  ],
+  "common_patterns": [],
+  "examples": [],
+  "source_file": "acos-function.md"
+}

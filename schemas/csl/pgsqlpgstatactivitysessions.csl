@@ -1,0 +1,74 @@
+// Schema for PGSQLPgStatActivitySessions
+//
+// Description:
+//   Session's data collected from PostgreSQL pg_stat_activity system view of an Azure Database for PostgreSQL Flexible Server. Contains one row per connection referred here as a backend and the data is collected at an interval of 5-minutes.
+//
+// Table Attributes:
+//   resource_types: microsoft.dbforpostgresql/flexibleservers
+//   categories: Audit, Azure Resources
+//   solutions: LogManagement
+//   basic_log: true
+//   ingestion_time_transformation: true
+//   sample_queries: true
+//
+// Generated from Microsoft Learn documentation
+// Generated at: 2025-11-24T13:31:40.670836Z
+
+.create-merge table PGSQLPgStatActivitySessions (
+    // Name of the application that is connected to this backend.
+    ApplicationName: string,
+    // Time when this process was started. For client backends, this is the time the client connected to the server.
+    BackendStartTime: datetime,
+    // Type of current backend.
+    BackendType: string,
+    // The record size in bytes
+    _BilledSize: real,
+    // IP address of the client connected to this backend. If this field is empty, it indicates either that the client is connected via a Unix socket on the server machine or that this is an internal process such as autovacuum. The last octet of the IP is obfuscated.
+    ClientIpAddress: string,
+    // The collection time indicating the time when the information was collected.
+    CollectionTime: datetime,
+    // ID (OID) of the database this backend is connected to.
+    DatabaseId: int,
+    // Name of the database this backend is connected to.
+    DatabaseName: string,
+    // Specifies whether ingesting the data is billable. When _IsBillable is `false` ingestion isn't billed to your Azure account
+    _IsBillable: string,
+    // Location of Azure Database for PostgreSQL Flexible server.
+    Location: string,
+    // Logical name of the instance.
+    LogicalServerName: string,
+    // The oldest transaction ID that a backend is currently seeing.
+    OldestTransactionId: long,
+    // Process ID (PID) of this backend.
+    ProcessId: int,
+    // Time when the currently active query was started, or if state is not active, when the last query was started.
+    QueryStartTime: datetime,
+    // Replica role example. Primary or secondary.
+    ReplicaRole: string,
+    // A unique identifier for the resource that the record is associated with
+    _ResourceId: string,
+    // The type of agent the event was collected by. For example, `OpsManager` for Windows agent, either direct connect or Operations Manager, `Linux` for all Linux agents, or `Azure` for Azure Diagnostics
+    SourceSystem: string,
+    // State of this backend at the collection time.
+    State: string,
+    // Time when the state was last changed.
+    StateChangeTime: datetime,
+    // A unique identifier for the subscription that the record is associated with
+    _SubscriptionId: string,
+    // The Log Analytics workspace ID
+    TenantId: string,
+    // The timestamp (UTC) of when the log was generated.
+    TimeGenerated: datetime,
+    // Top-level transaction identifier of this backend, if any.
+    TransactionId: long,
+    // Time when this process' current transaction was started, or empty if no transaction is active.
+    TransactionStartTime: datetime,
+    // The name of the table
+    Type: string,
+    // ID (OID) of the user logged into this backend.
+    UserId: int,
+    // Wait event name if backend is currently waiting, otherwise empty string.
+    WaitEvent: string,
+    // The type of event for which the backend is waiting, if any, otherwise empty string.
+    WaitEventType: string
+)

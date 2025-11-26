@@ -1,0 +1,132 @@
+// Schema for GCPNATAudit
+//
+// Description:
+//   The Google Cloud Platform NAT data connector provides the capability to ingest Cloud NAT Audit logs and Cloud NAT Traffic logs into Microsoft Sentinel using the Compute Engine API. Refer the [Product overview](https://cloud.google.com/nat/docs/overview) document for more details.
+//
+// Table Attributes:
+//   resource_types: -
+//   categories: Security
+//   solutions: SecurityInsights
+//   basic_log: true
+//   ingestion_time_transformation: true
+//   sample_queries: -
+//
+// Generated from Microsoft Learn documentation
+// Generated at: 2025-11-24T13:31:40.619331Z
+
+.create-merge table GCPNATAudit (
+    // Details about the authorization.
+    AuthorizationInfo: string,
+    // The record size in bytes
+    _BilledSize: real,
+    // IP address of the caller.
+    CallerIp: string,
+    // Whether the router uses encrypted interconnect.
+    EncryptedInterconnectRouter: bool,
+    // Name of the resource affected.
+    GCPResourceName: string,
+    // Type of the GCP resource.
+    GCPResourceType: string,
+    // A unique ID for the log entry.
+    InsertId: string,
+    // Specifies whether ingesting the data is billable. When _IsBillable is `false` ingestion isn't billed to your Azure account
+    _IsBillable: string,
+    // The name of the log stream.
+    LogName: string,
+    // API method invoked.
+    MethodName: string,
+    // Indicates if this is the first operation in the series.
+    OperationFirst: bool,
+    // Identifier of the operation.
+    OperationId: string,
+    // Indicates if this is the last operation in the series.
+    OperationLast: bool,
+    // Producer of the operation.
+    OperationProducer: string,
+    // NATs request payload.
+    PayloadRequestNats: string,
+    // Type of payload in the log.
+    PayloadType: string,
+    // Email of the principal initiating the request.
+    PrincipalEmail: string,
+    // Subject or identity of the principal.
+    PrincipalSubject: string,
+    // GCP Project ID where the event occurred.
+    ProjectId: string,
+    // Time when the log was received.
+    ReceiveTimestamp: datetime,
+    // Authorization details of the request.
+    RequestAttributeAuth: string,
+    // Destination details of the request.
+    RequestAttributeDestination: string,
+    // Timestamp of the request attribute.
+    RequestAttributeTime: datetime,
+    // Unique ID of the request.
+    RequestId: string,
+    // Name of the request.
+    RequestName: string,
+    // Network where the request was made.
+    RequestNetwork: string,
+    // Region where the request originated.
+    RequestRegion: string,
+    // SelfLink URL of the request resource.
+    RequestSelfLink: string,
+    // Type of the request.
+    RequestType: string,
+    // Geographic location of the resource.
+    ResourceLocation: string,
+    // Region of the GCP resource.
+    ResourceRegion: string,
+    // Error code if any error occurred.
+    ResponseErrorCode: string,
+    // Error message returned, if any.
+    ResponseErrorMessage: string,
+    // Details of any errors returned.
+    ResponseErrors: string,
+    // Identifier of the response.
+    ResponseId: string,
+    // Insert time of the response.
+    ResponseInsertTime: datetime,
+    // Name of the response.
+    ResponseName: string,
+    // Type of operation performed.
+    ResponseOperationType: string,
+    // Progress status of the response.
+    ResponseProgress: string,
+    // Region associated with the response.
+    ResponseRegion: string,
+    // SelfLink URL of the response.
+    ResponseSelfLink: string,
+    // SelfLink URL with ID in the response.
+    ResponseSelfLinkWithId: string,
+    // Start time of the response.
+    ResponseStartTime: datetime,
+    // Status of the response.
+    ResponseStatus: string,
+    // Target ID in the response.
+    ResponseTargetId: string,
+    // Target link in the response.
+    ResponseTargetLink: string,
+    // Type of the response returned.
+    ResponseType: string,
+    // User returned in the response.
+    ResponseUser: string,
+    // Root trigger ID of the operation.
+    RootTriggerId: string,
+    // Identifier of the Cloud Router.
+    RouterId: string,
+    // Name of the GCP service.
+    ServiceName: string,
+    // Severity level of the event.
+    Severity: string,
+    // The type of agent the event was collected by. For example, `OpsManager` for Windows agent, either direct connect or Operations Manager, `Linux` for all Linux agents, or `Azure` for Azure Diagnostics
+    SourceSystem: string,
+    // The Log Analytics workspace ID
+    TenantId: string,
+    // The time at which the log was generated.
+    TimeGenerated: datetime,
+    // The name of the table
+    Type: string,
+    // User agent string of the caller.
+    UserAgent: string
+)

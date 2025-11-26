@@ -1,0 +1,41 @@
+{
+  "name": "serialize operator",
+  "category": "tabular_operator",
+  "description": "Marks that the order of the input row set is safe to use for window functions. The operator has a declarative meaning and marks the input row set as serialized (ordered), so that window functions can be applied to it.",
+  "syntax": {
+    "pattern": "serialize [*Name1* = *Expr1* [, *Name2* = *Expr2*]...]",
+    "input_type": "table",
+    "output_type": "table"
+  },
+  "parameters": [
+    {
+      "name": "Name",
+      "type": "string",
+      "required": false,
+      "description": "The name of the column to add or update. If omitted, the output column name is automatically generated."
+    },
+    {
+      "name": "Expr",
+      "type": "string",
+      "required": true,
+      "description": "The calculation to perform over the input."
+    }
+  ],
+  "related_entities": [
+    "window functions",
+    "row_number() function"
+  ],
+  "common_patterns": [
+    "Used to mark input as serialized for window function usage",
+    "Can add row numbers using row_number() function"
+  ],
+  "examples": [
+    {
+      "code": "TraceLogs\n| where ClientRequestId == \"5a848f70-9996-eb17-15ed-21b8eb94bf0e\"\n| serialize"
+    },
+    {
+      "code": "TraceLogs\n| where ClientRequestId == \"5a848f70-9996-eb17-15ed-21b8eb94bf0e\"\n| serialize rn = row_number()"
+    }
+  ],
+  "source_file": "serialize-operator.md"
+}

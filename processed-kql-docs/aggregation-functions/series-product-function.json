@@ -1,0 +1,26 @@
+{
+  "name": "series_product()",
+  "category": "aggregation_function",
+  "description": "Calculates the product of series elements.",
+  "syntax": {
+    "pattern": "series_product(`series`)",
+    "input_type": "dynamic",
+    "output_type": "real"
+  },
+  "parameters": [
+    {
+      "name": "series",
+      "type": "dynamic",
+      "required": true,
+      "description": "Array of numeric values."
+    }
+  ],
+  "related_entities": [],
+  "common_patterns": [],
+  "examples": [
+    {
+      "code": "print arr=dynamic([1,2,3,4]) \n| extend series_product=series_product(arr)"
+    }
+  ],
+  "source_file": "series-product-function.md"
+}

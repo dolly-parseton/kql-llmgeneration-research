@@ -1,0 +1,220 @@
+// Schema for ASimDhcpEventLogs
+//
+// Description:
+//   The ASIM DHCP schema represents DHCP server activity, including serving requests for DHCP IP address leased from client systems and updating a DNS server with the leases granted.
+//
+// Table Attributes:
+//   resource_types: microsoft.securityinsights/asimtables
+//   categories: Security
+//   solutions: SecurityInsights
+//   basic_log: true
+//   ingestion_time_transformation: true
+//   sample_queries: -
+//
+// Generated from Microsoft Learn documentation
+// Generated at: 2025-11-24T13:31:40.561119Z
+
+.create-merge table ASimDhcpEventLogs (
+    // Additional information, represented using key/value pairs provided by the source which do not map to ASim.
+    AdditionalFields: dynamic,
+    // The record size in bytes
+    _BilledSize: real,
+    // The DHCP circuit ID, as defined by RFC3046.
+    DhcpCircuitId: string,
+    // The length of the lease granted to a client, in seconds.
+    DhcpLeaseDuration: int,
+    // The amount of time, in milliseconds, for the completion of the DHCP session.
+    DhcpSessionDuration: int,
+    // The session identifier as reported by the reporting device. For the Windows DHCP server, set this to the TransactionID field.
+    DhcpSessionId: string,
+    // The DHCP client ID, as defined by RFC4701.
+    DhcpSrcDHCId: string,
+    // The DHCP subscriber ID, as defined by RFC3993.
+    DhcpSubscriberId: string,
+    // The DHCP User Class, as defined by RFC3004.
+    DhcpUserClass: string,
+    // The DHCP User Class Id, as defined by RFC3004.
+    DhcpUserClassId: string,
+    // The DHCP Vendor Class, as defined by RFC3925.
+    DhcpVendorClass: string,
+    // The DHCP Vendor Class Id, as defined by RFC3925.
+    DhcpVendorClassId: string,
+    // For reporting security systems, the action taken by the system, if applicable.
+    DvcAction: string,
+    // A descriptive text associated with the device.
+    DvcDescription: string,
+    // The domain of the device on which the event occurred or which reported the event, depending on the schema
+    DvcDomain: string,
+    // The type of DvcDomain.
+    DvcDomainType: string,
+    // The hostname of the device on which the event occurred or which reported the event, depending on the schema.
+    DvcFQDN: string,
+    // The hostname of the device on which the event occurred or which reported the event, depending on the schema.
+    DvcHostname: string,
+    // The unique ID of the device on which the event occurred or which reported the event, depending on the schema.
+    DvcId: string,
+    // The type of DvcId.
+    DvcIdType: string,
+    // The network interface on which data was captured. This field is typically relevant to network related activity which is captured by an intermediate or tap device.
+    DvcInterface: string,
+    // The IP address of the device on which the event occurred or which reported the event, depending on the schema.
+    DvcIpAddr: string,
+    // The MAC address of the device on which the event occurred or which reported the event.
+    DvcMacAddr: string,
+    // The original DvcAction as provided by the reporting device.
+    DvcOriginalAction: string,
+    // The operating system running on the device on which the event occurred or which reported the event.
+    DvcOs: string,
+    // The version of the operating system on the device on which the event occurred or which reported the event.
+    DvcOsVersion: string,
+    // The cloud platform scope the device belongs to. DvcScope map to a subscription name on Azure and to an account ID on AWS.
+    DvcScope: string,
+    // The cloud platform scope ID the device belongs to. DvcScopeId map to a subscription ID on Azure and to an account ID on AWS.
+    DvcScopeId: string,
+    // The network on which the event occurred or which reported the event, depending on the schema. The zone is defined by the reporting device.
+    DvcZone: string,
+    // The number of events described by the record. This value is used when the source supports aggregation, and a single record might represent multiple events.
+    EventCount: int,
+    // The time in which the event ended. If the source supports aggregation and the record represents multiple events, the time when the last event was generated. If not provided by the source record, this field aliases the TimeGenerated field.
+    EventEndTime: datetime,
+    // A general message or description, either included in or generated from the record.
+    EventMessage: string,
+    // The original result details provided by the source. This value is used to derive EventResultDetails, which should have only one of the values documented for each schema.
+    EventOriginalResultDetails: string,
+    // The original severity as provided by the reporting device. This value is used to derive EventSeverity.
+    EventOriginalSeverity: string,
+    // The original event subtype or ID, if provided by the source.
+    EventOriginalSubType: string,
+    // The original event type or ID, if provided by the source.
+    EventOriginalType: string,
+    // A unique ID of the original record, if provided by the source.
+    EventOriginalUid: string,
+    // The owner of the event, which is usually the department or subsidiary in which it was generated.
+    EventOwner: string,
+    // The product generating the event. The value should be one of the values listed in Vendors and Products.
+    EventProduct: string,
+    // The version of the product generating the event.
+    EventProductVersion: string,
+    // A URL provided in the event for a resource that provides more information about the event.
+    EventReportUrl: string,
+    // The outcome of the event, represented by one of the following values: Success, Partial, Failure, NA (Not Applicable).
+    EventResult: string,
+    // Reason or details for the result reported in the EventResult field.
+    EventResultDetails: string,
+    // The schema the event is normalized to. Each schema documents its schema name.
+    EventSchema: string,
+    // The version of the schema. Each schema documents its current version.
+    EventSchemaVersion: string,
+    // The severity of the event.
+    EventSeverity: string,
+    // The time in which the event started. If the source supports aggregation and the record represents multiple events, the time when the first event was generated. If not provided by the source record, this field aliases the TimeGenerated field.
+    EventStartTime: datetime,
+    // Describes a subdivision of the operation reported in the EventType field.
+    EventSubType: string,
+    // Describes the operation reported by the record.
+    EventType: string,
+    // The vendor of the product generating the event. The value should be one of the values listed in Vendors and Products.
+    EventVendor: string,
+    // Specifies whether ingesting the data is billable. When _IsBillable is `false` ingestion isn't billed to your Azure account
+    _IsBillable: string,
+    // The IP address requested by the DHCP client, when available.
+    RequestedIpAddr: string,
+    // A unique identifier for the resource that the record is associated with
+    _ResourceId: string,
+    // The name or ID of the rule by associated with the inspection results.
+    RuleName: string,
+    // The number of the rule associated with the inspection results.
+    RuleNumber: int,
+    // The type of agent the event was collected by. For example, `OpsManager` for Windows agent, either direct connect or Operations Manager, `Linux` for all Linux agents, or `Azure` for Azure Diagnostics
+    SourceSystem: string,
+    // A descriptive text associated with the device.
+    SrcDescription: string,
+    // The type of the device.
+    SrcDeviceType: string,
+    // The domain of the device.
+    SrcDomain: string,
+    // The type of the domain.
+    SrcDomainType: string,
+    // The ID of the device.
+    SrcDvcId: string,
+    // The type of the DvcId.
+    SrcDvcIdType: string,
+    // The cloud platform scope the device belongs to.
+    SrcDvcScope: string,
+    // The cloud platform scope ID the device belongs to.
+    SrcDvcScopeId: string,
+    // The device hostname, including domain information when available.
+    SrcFQDN: string,
+    // The city associated with the source IP address.
+    SrcGeoCity: string,
+    // The country associated with the source IP address.
+    SrcGeoCountry: string,
+    // The latitude of the geographical coordinate associated with the source IP address.
+    SrcGeoLatitude: real,
+    // The longitude of the geographical coordinate associated with the source IP address.
+    SrcGeoLongitude: real,
+    // The region within a country associated with the source IP address..
+    SrcGeoRegion: string,
+    // The device hostname, excluding domain information.
+    SrcHostname: string,
+    // The IP address of the source device.
+    SrcIpAddr: string,
+    // The MAC address of the network interface from which the connection or session originated.
+    SrcMacAddr: string,
+    // The risk level associaeted with the identified Source as reported by the reporting device.
+    SrcOriginalRiskLevel: string,
+    // The original source user type, if provided by the source.
+    SrcOriginalUserType: string,
+    // The IP port on which the device communicated, if applicable.
+    SrcPortNumber: int,
+    // The risk level associated with the identified Source.
+    SrcRiskLevel: int,
+    // A machine-readable, alphanumeric, unique representation of the user.
+    SrcUserId: string,
+    // The type of SrcUserId.
+    SrcUserIdType: string,
+    // The user's username, including domain information when available.
+    SrcUsername: string,
+    // The type of username.
+    SrcUsernameType: string,
+    // The type of username.
+    SrcUserScope: string,
+    // The scope ID, such as Azure AD tenant ID, in which UserId and Username are defined.
+    SrcUserScopeId: string,
+    // The unique ID of the sign-in session of the user.
+    SrcUserSessionId: string,
+    // The type of user
+    SrcUserType: string,
+    // The Unix or Linux user ID of the user.
+    SrcUserUid: string,
+    // A unique identifier for the subscription that the record is associated with
+    _SubscriptionId: string,
+    // The Log Analytics workspace ID
+    TenantId: string,
+    // The category of the threat or malware identified in activity.
+    ThreatCategory: string,
+    // The confidence level of the threat identified, normalized to a value between 0 and a 100.
+    ThreatConfidence: int,
+    // The field for which a threat was identified.
+    ThreatField: string,
+    // The first time the IP address or domain were identified as a threat.
+    ThreatFirstReportedTime: datetime,
+    // The ID of the threat or malware identified in the activity.
+    ThreatId: string,
+    // True ID the threat identified is considered an active threat.
+    ThreatIsActive: bool,
+    // The last time the IP address or domain were identified as a threat.
+    ThreatLastReportedTime: datetime,
+    // The name of the threat or malware identified in the activity.
+    ThreatName: string,
+    // The original confidence level of the threat identified, as reported by the reporting device.
+    ThreatOriginalConfidence: string,
+    // The risk level as reported by the reporting device.
+    ThreatOriginalRiskLevel: string,
+    // The risk level associated with the identified threat. The level should be a number between 0 and 100.
+    ThreatRiskLevel: int,
+    // The timestamp (UTC) reflecting the time in which the event was generated.
+    TimeGenerated: datetime,
+    // The name of the table
+    Type: string
+)

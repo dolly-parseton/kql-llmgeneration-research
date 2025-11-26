@@ -1,0 +1,31 @@
+{
+  "name": "zlib_decompress_from_base64_string",
+  "category": "scalar_function",
+  "description": "Decodes the input string from base64 and performs zlib decompression. The only supported window size is 15.",
+  "syntax": {
+    "pattern": "zlib_decompress_from_base64_string(`string`)",
+    "input_type": "string",
+    "output_type": "string"
+  },
+  "parameters": [
+    {
+      "name": "string",
+      "type": "string",
+      "required": true,
+      "description": "The string to decode. The string should have been compressed with zlib and then base64-encoded."
+    }
+  ],
+  "related_entities": [
+    "zlib_compress_to_base64_string"
+  ],
+  "common_patterns": [],
+  "examples": [
+    {
+      "code": "print zcomp = zlib_decompress_from_base64_string(\"eJwLSS0uUSguKcrMS1cwNDIGACxqBQ4=\")"
+    },
+    {
+      "code": "print zcomp = zlib_decompress_from_base64_string(\"x0x0x0\")"
+    }
+  ],
+  "source_file": "zlib-base64-decompress-function.md"
+}

@@ -1,0 +1,32 @@
+{
+  "name": "Database cursors",
+  "category": "other",
+  "description": "A database cursor is a database-level object that lets you query a database multiple times, providing consistent results even during parallel data-append or data-retention operations. It enables repeating the same query multiple times to get the same results and supports exactly-once query execution.",
+  "syntax": {
+    "pattern": "",
+    "input_type": "",
+    "output_type": ""
+  },
+  "parameters": [],
+  "related_entities": [
+    "cursor_current()",
+    "cursor_after(rhs:string)",
+    "cursor_before_or_at(rhs:string)",
+    "IngestionTime policy"
+  ],
+  "common_patterns": [
+    "Database cursors are represented as string values",
+    "Special functions cursor_after and cursor_before_or_at return boolean values",
+    "Functions can be used with tables that have IngestionTime policy enabled",
+    "Current cursor value is emitted to @ExtendedProperties result set"
+  ],
+  "examples": [
+    {
+      "code": "{\"Cursor\" : \"636040929866477946\"}"
+    },
+    {
+      "code": "// [Once] Enable the IngestionTime policy on table Employees\n.set table Employees policy ingestiontime true\n\n// [Once] Get all the data that the Employees table currently holds \nEmployees | where cursor_after('')\n\n// The query above will return the database cursor value in\n// the @ExtendedProperties result set. Lets assume that it returns\n// the value '636040929866477946'\n\n// [Many] Get all the data that was added to the Employees table\n// since the previous query was run using the previously-returned\n// database cursor \nEmployees | where cursor_after('636040929866477946') // -> 636040929866477950\n\nEmployees | where cursor_after('636040929866477950') // -> 636040929866479999\n\nEmployees | where cursor_after('636040929866479999') // -> 636040939866479000"
+    }
+  ],
+  "source_file": "database-cursor.md"
+}

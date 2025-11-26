@@ -1,0 +1,81 @@
+{
+  "name": "Graph sample datasets and examples",
+  "category": "other",
+  "description": "Graph examples with detailed descriptions, use cases, and visualizations. This page lists existing graphs on our help cluster at https://help.kusto.windows.net in the Samples database and shows how to query them using the Kusto Query Language (KQL).",
+  "syntax": {
+    "pattern": "graph(\"{dataset_name}\")",
+    "input_type": "string",
+    "output_type": "table"
+  },
+  "parameters": [],
+  "related_entities": [
+    "Graph exploration basics",
+    "Graph semantics overview",
+    "Graph operators",
+    "Graph best practices",
+    "Persistent graph overview"
+  ],
+  "common_patterns": [
+    "Querying prebuilt graph models",
+    "Learning graph query fundamentals",
+    "Testing graph algorithms",
+    "Understanding relationship patterns",
+    "Social network analysis and recommendation systems",
+    "Community detection algorithms",
+    "Influence propagation studies",
+    "Content recommendation based on social connections",
+    "Friend-of-friend discovery",
+    "Social graph mining research",
+    "Financial fraud detection",
+    "Anti-money laundering (AML) analysis",
+    "Transaction pattern analysis",
+    "Risk assessment and credit scoring",
+    "Suspicious activity monitoring",
+    "Financial network analysis",
+    "Entra ID security assessments",
+    "Privilege escalation path discovery",
+    "Attack path visualization",
+    "Identity governance analysis",
+    "Risk-based security controls",
+    "Compliance auditing for cloud environments",
+    "Active Directory security assessments",
+    "Attack path analysis and penetration testing",
+    "Domain privilege mapping",
+    "Group policy security analysis",
+    "Kerberoasting and ASREPRoasting target identification",
+    "Security control gap analysis"
+  ],
+  "examples": [
+    {
+      "code": "graph(\"Simple\")\n| graph-match (person)-[works_at]->(company)\n    where company.name == \"TechCorp\"\n    project employee_name = person.name, employee_age = person.properties.age"
+    },
+    {
+      "code": "graph(\"Simple\")\n| graph-match (person1)-->(company)<--(person2)\n    where person1.id != person2.id and labels(company) has \"Company\"\n    project colleague1 = person1.name, colleague2 = person2.name, company = company.name\n| take 1"
+    },
+    {
+      "code": "graph(\"LDBC_SNB_Interactive\")\n| graph-match (person1)-[knows]->(person2)\n    where labels(person1) has \"PERSON\" and labels(person2) has \"PERSON\" and \n        labels(knows) has \"KNOWS\"and abs(person1.birthday - person2.birthday) < 30d\n    project person_name = person1.firstName, friend_name = person2.firstName\n| count "
+    },
+    {
+      "code": "graph(\"LDBC_SNB_Interactive\")\n| graph-match (person)-[likes]->(post)-[has_creator]->(creator)\n    where labels(person) has \"Person\" and labels( post) has \"POST\" and labels(has_creator) has \"HAS_CREATOR\" and isnotempty(creator.lastName)\n    project personId = person.id, postId = post.id, creator = creator.lastName\n| summarize Likes = dcount(personId), posts = dcount(postId) by creator\n| top 3 by Likes desc"
+    },
+    {
+      "code": "graph(\"LDBC_Financial\")\n| graph-match (account1)-[t1]->(account2)-[t2*1..3]->(account1)\n    where labels(t1) has \"TRANSFER\" and t1.amount > 10000  // Large initial transfer\n    project suspicious_account = account1.node_id,\n            amount = t1.amount,\n            transfer_chain_length = array_length(t2) + 1\n| take 10"
+    },
+    {
+      "code": "graph(\"LDBC_Financial\")\n| graph-match (guarantor)-[guarantee]->(borrower)-[apply]->(loan)\n    where labels(guarantee) has \"GUARANTEE\" and labels(apply) has \"APPLY\"\n    project guarantor_id = guarantor.node_id,\n            borrower_id = borrower.node_id,\n            loan_amount = loan.loanAmount\n| summarize total_guaranteed = sum(loan_amount), loan_count = count() by guarantor_id\n| where total_guaranteed > 100000\n| top 5 by total_guaranteed desc"
+    },
+    {
+      "code": "graph(\"BloodHound_Entra\")\n| graph-match (user)-[path*1..3]->(admingroup)\n    where labels(user) has_any (\"User\", \"AZUser\") \n          and labels(admingroup) has_any (\"Group\", \"AZGroup\")\n          and (admingroup.name contains \"ADMIN\" or admingroup.displayname contains \"ADMIN\")\n    project source_user = user.name,\n             path_length = array_length(path),\n             admin_group = coalesce(admingroup.displayname, admingroup.name)\n| take 10"
+    },
+    {
+      "code": "graph(\"BloodHound_Entra\")\n| graph-match (asset)\n    where asset.properties.system_tags contains \"admin_tier_0\"\n    project asset_name = asset.name,\n             asset_type = tostring(labels(asset)[1]),  // Get primary type (AZUser, AZServicePrincipal, etc.)\n             system_tags = asset.properties.system_tags\n| take 10"
+    },
+    {
+      "code": "graph(\"BloodHound_AD\")\n| graph-match cycles=none (user)-[memberof*0..10]->(group)-[permission]->(target)\n    where labels(user) has \"User\" \n          and labels(group) has \"Group\"\n          and all(memberof, labels() has \"MemberOf\")\n          and user.properties.admincount == false\n          and (labels(permission) has_any (\"GenericAll\", \"WriteDacl\", \"WriteOwner\", \"ForceChangePassword\"))\n          and (labels(target) has \"User\" and target.properties.admincount == true)\n    project  attack_user = user.name\n| summarize ['Potential attackers'] = dcount(attack_user)"
+    },
+    {
+      "code": "graph(\"BloodHound_AD\")\n| graph-match (attacker)-[goldencert]->(target)\n    where labels(goldencert) has \"GoldenCert\"\n    project \n        Attacker = attacker.name,\n        AttackerType = case(\n            attacker.name has \"DC\", \"Domain Controller\",\n            attacker.name has \"CA\", \"Certificate Authority\", \n            attacker.name has \"SRV\", \"Server\",\n            \"Unknown System\"\n        ),\n        Target = target.name,\n        RiskLevel = \"CRITICAL\",\n        AttackCapability = case(\n            attacker.name has \"DC\", \"Primary domain controller with certificate services\",\n            attacker.name has \"EXTCA\", \"External Certificate Authority with root access\",\n            attacker.name has \"SRV\", \"Compromised server with certificate generation rights\",\n            \"System with certificate forging capabilities\"\n        )"
+    }
+  ],
+  "source_file": "graph-sample-data.md"
+}

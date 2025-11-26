@@ -1,0 +1,46 @@
+{
+  "name": "beta_inv()",
+  "category": "scalar_function",
+  "description": "Returns the inverse of the beta cumulative probability density function. If probability = beta_cdf(x,...), then beta_inv(probability,...) = x.",
+  "syntax": {
+    "pattern": "beta_inv(`probability`,`alpha`,`beta`)",
+    "input_type": "varies",
+    "output_type": "real"
+  },
+  "parameters": [
+    {
+      "name": "probability",
+      "type": "real",
+      "required": true,
+      "description": "A probability associated with the beta distribution."
+    },
+    {
+      "name": "alpha",
+      "type": "real",
+      "required": true,
+      "description": "A parameter of the distribution."
+    },
+    {
+      "name": "beta",
+      "type": "real",
+      "required": true,
+      "description": "A parameter of the distribution."
+    }
+  ],
+  "related_entities": [
+    "beta_cdf()",
+    "beta_pdf()"
+  ],
+  "common_patterns": [
+    "The function returns null when any argument is nonnumeric",
+    "The function returns null when alpha ≤ 0 or beta ≤ 0",
+    "The function returns NaN when probability ≤ 0 or probability > 1",
+    "Given a value for probability, beta_inv() seeks that value x such that beta_cdf(x, alpha, beta) = probability"
+  ],
+  "examples": [
+    {
+      "code": "datatable(p:double, alpha:double, beta:double, comment:string)\n[\n    0.1, 10.0, 20.0, \"Valid input\",\n    1.5, 10.0, 20.0, \"p > 1, yields null\",\n    0.1, double(-1.0), 20.0, \"alpha is < 0, yields NaN\"\n]\n| extend b = beta_inv(p, alpha, beta)"
+    }
+  ],
+  "source_file": "beta-inv-function.md"
+}

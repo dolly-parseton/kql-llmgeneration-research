@@ -1,0 +1,38 @@
+{
+  "name": "covarianceif()",
+  "category": "aggregation_function",
+  "description": "Calculates the sample covariance of two random variables expr1 and expr2 in records for which predicate evaluates to true.",
+  "syntax": {
+    "pattern": "covarianceif(`expr1`, expr2, predicate)",
+    "input_type": "varies",
+    "output_type": "real"
+  },
+  "parameters": [
+    {
+      "name": "expr1",
+      "type": "real",
+      "required": true,
+      "description": "First random variable expression."
+    },
+    {
+      "name": "expr2",
+      "type": "real",
+      "required": true,
+      "description": "Second random variable expression."
+    },
+    {
+      "name": "predicate",
+      "type": "string",
+      "required": true,
+      "description": "If predicate evaluates to true, values of expr1 and expr2 will be added to the covariance."
+    }
+  ],
+  "related_entities": [],
+  "common_patterns": [],
+  "examples": [
+    {
+      "code": "range x from 1 to 100 step 1\n| extend y = iff(x % 2 == 0, x * 2, x * 3)\n| summarize covarianceif(x, y, x % 3 == 0)"
+    }
+  ],
+  "source_file": "covarianceif-aggregation-function.md"
+}

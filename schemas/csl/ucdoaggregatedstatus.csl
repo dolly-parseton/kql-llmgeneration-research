@@ -1,0 +1,50 @@
+// Schema for UCDOAggregatedStatus
+//
+// Description:
+//   Update Compliance - aggregates all individual UCDOStatus records across the tenant and summarizes bandwidth savings across all devices enrolled to delivery.
+//
+// Table Attributes:
+//   resource_types: -
+//   categories: Desktop Analytics
+//   solutions: LogManagement, WaaSUpdateInsights
+//   basic_log: false
+//   ingestion_time_transformation: true
+//   sample_queries: true
+//
+// Generated from Microsoft Learn documentation
+// Generated at: 2025-11-24T13:31:40.693790Z
+
+.create-merge table UCDOAggregatedStatus (
+    // A GUID corresponding to the AAD tenant to which the device belongs.
+    AzureADDeviceId: string,
+    // A GUID corresponding to this device's AAD device ID.
+    AzureADTenantId: string,
+    // The record size in bytes
+    _BilledSize: real,
+    // Bandwidth optimization (as a percentage of savings of total bandwidth otherwise incurred) as a result of using delivery optimization for this device, computed on a rolling 28-day basis.
+    BWOptPercent28Days: real,
+    // Total number of bytes downloaded from cache.
+    BytesFromCache: long,
+    // Total number of bytes downloaded from a CDN versus a peer. This counts against bandwidth optimization.
+    BytesFromCDN: long,
+    // Total number of bytes downloaded from group peers.
+    BytesFromGroupPeers: long,
+    // Total number of bytes downloaded from internet peers.
+    BytesFromIntPeers: long,
+    // Total number of bytes downloaded from peers.
+    BytesFromPeers: long,
+    // The type of content being downloaded.
+    ContentType: string,
+    // Total count of devices.
+    DeviceCount: long,
+    // Specifies whether ingesting the data is billable. When _IsBillable is `false` ingestion isn't billed to your Azure account
+    _IsBillable: string,
+    // The type of agent the event was collected by. For example, `OpsManager` for Windows agent, either direct connect or Operations Manager, `Linux` for all Linux agents, or `Azure` for Azure Diagnostics
+    SourceSystem: string,
+    // The Log Analytics workspace ID
+    TenantId: string,
+    // Time at which this event was generated.
+    TimeGenerated: datetime,
+    // The name of the table
+    Type: string
+)

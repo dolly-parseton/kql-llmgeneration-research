@@ -1,0 +1,221 @@
+// Schema for GoogleWorkspaceReports
+//
+// Description:
+//   The [Google Workspace](https://workspace.google.com/) Activities data connector provides the capability to ingest Activity Events from [Google Workspace API](https://developers.google.com/admin-sdk/reports/reference/rest/v1/activities/list) into Microsoft Sentinel.
+//
+// Table Attributes:
+//   resource_types: -
+//   categories: Security
+//   solutions: SecurityInsights
+//   basic_log: true
+//   ingestion_time_transformation: true
+//   sample_queries: -
+//
+// Generated from Microsoft Learn documentation
+// Generated at: 2025-11-24T13:31:40.621876Z
+
+.create-merge table GoogleWorkspaceReports (
+    // Parameter to indicate the account state on the device.
+    AccountState: string,
+    ActorApplicationInfoApplicationName: string,
+    ActorApplicationInfoImpersonation: bool,
+    ActorApplicationInfoOauthClientId: string,
+    ActorCallerType: string,
+    ActorEmail: string,
+    // Indicates whether the actor is a collaborator account.
+    ActorIsCollaboratorAccount: bool,
+    ActorKey: string,
+    ActorProfileId: string,
+    // The kind of API request made.
+    ApiKind: string,
+    // The Google Workspace edition.
+    ApplicationEdition: string,
+    ApplicationName: string,
+    AppName: string,
+    // Whether this activity is billable.
+    Billable: bool,
+    // The record size in bytes
+    _BilledSize: real,
+    BrowserVersion: string,
+    // Calendar Id of the relevant calendar in context of this action (for example the calendar that an event is on, or a calendar being subscribed to). Usually takes the form of the user's email address.
+    CalendarId: string,
+    ChromeOrgUnitId: string,
+    // Client ID to which access has been granted / revoked.
+    ClientId: string,
+    ClientType: string,
+    ContentHash: string,
+    ContentName: string,
+    ContentRiskLevel: string,
+    ContentSize: string,
+    ContentTransferMethod: string,
+    ContentType: string,
+    // The unique identifier of the destination folder.
+    DestinationFolderId: string,
+    // The title of the destination folder.
+    DestinationFolderTitle: string,
+    DestUserUpn: string,
+    DeviceId: string,
+    DeviceName: string,
+    DevicePlatform: string,
+    DeviceType: string,
+    DeviceUser: string,
+    // The unique identifier of the document.
+    DocId: string,
+    // The title of the document.
+    DocTitle: string,
+    // The type of the document.
+    DocType: string,
+    DstUserUpn: string,
+    // The unique identifier of the device used.
+    DvcGuid: string,
+    // The unique identifier of the device interface.
+    DvcInterfaceGuid: string,
+    // The model name of the device used.
+    DvcModelName: string,
+    // The model number of the device used.
+    DvcModelNumber: string,
+    // The type of the device used.
+    DvcType: string,
+    Etag: string,
+    // The end time of the event.
+    EventEndTime: string,
+    // The email address of the event guest.
+    EventGuest: string,
+    // The unique identifier of the event.
+    EventId: string,
+    // The name of the event.
+    EventMessage: string,
+    EventName: string,
+    // An array representing a chain of events, where each element is a sub-event.
+    EventOriginalMessage: string,
+    // The product associated with the event.
+    EventProduct: string,
+    EventResourceId: string,
+    EventResourceName: string,
+    // The response status of the event.
+    EventResponseStatus: string,
+    EventResult: string,
+    // The start time of the event.
+    EventStartTime: string,
+    // The title of the event.
+    EventTitle: string,
+    EventType: string,
+    // The unique identifier of the event.
+    EventUid: string,
+    // The vendor of the event.
+    EventVendor: string,
+    // The organizational unit (OU) name (path).
+    GroupDomain: string,
+    GroupEmail: string,
+    IdApplicationName: string,
+    IdCustomerId: string,
+    IdTime: string,
+    IdUniqueQualifier: string,
+    // The vendor ID for iOS devices.
+    IosVendorId: string,
+    // The vendor UID for iOS devices.
+    IosVendorUID: string,
+    // Specifies whether ingesting the data is billable. When _IsBillable is `false` ingestion isn't billed to your Azure account
+    _IsBillable: string,
+    // Indicates if the event involves a second-factor authentication attempt.
+    IsSecondFactor: bool,
+    // Indicates if the event is considered suspicious.
+    IsSuspicious: bool,
+    Kind: string,
+    // The date of the last synchronization audit.
+    LastSyncAuditDate: string,
+    // The method used for the login challenge.
+    LoginChallengeMethod: string,
+    // The status of the login challenge.
+    LoginChallengeStatus: string,
+    // The type of credentials used to attempt login.
+    LoginType: string,
+    // The new license for this product name.
+    ModuleName: string,
+    NetworkInfoRegionCode: string,
+    NetworkInfoSubdivisionCode: string,
+    NetworkIpAsn: dynamic,
+    NewValue: string,
+    // The notification message Id.
+    NotificationMessageId: string,
+    // The method used for the notification.
+    NotificationMethod: string,
+    // The type of notification.
+    NotificationType: string,
+    // If the title of a calendar event has been changed, this is the previous title of the event.
+    OldEventTitle: string,
+    OldValue: string,
+    // Old Visibility of Target File.
+    OldVisibility: string,
+    // Calendar Id of this Event's organizer.
+    OrganizerCalendarId: string,
+    OrgUnitName: string,
+    // The Google Cloud Project ID of the application that performed the action.
+    OriginatingAppId: string,
+    // Operating System properties.
+    OsProperty: string,
+    // The owner of the resource involved in the event.
+    Owner: string,
+    OwnerDomain: string,
+    OwnerEmail: string,
+    // Indicates if the owner is a shared drive.
+    OwnerIsSharedDrive: bool,
+    // Indicates if the owner is a team drive.
+    OwnerIsTeamDrive: bool,
+    // Indicates if the event is the primary event in a chain of events.
+    PrimaryEvent: bool,
+    // The unique name (ID) of the setting that was changed.
+    ProcessName: string,
+    ProfileUserName: string,
+    // Device Policy app's privilege on the user's device.
+    RegisterPrivelege: string,
+    // The unique resource Id of the device.
+    Resource_Id: string,
+    ResourceDetails: dynamic,
+    // The unique name (ID) of the role assigned to the user.
+    RoleName: string,
+    RuleName: string,
+    ScanId: string,
+    // The scope of the access request.
+    Scope: string,
+    // Additional data related to the scope.
+    ScopeData: string,
+    // The serial number of the device.
+    SerialNumber: string,
+    SharedDriveId: string,
+    // The ID of the source folder if the document is located in a shared drive.
+    SourceFolderId: string,
+    // The title of the source folder if the document is located in a shared drive.
+    SourceFolderTitle: string,
+    // The type of agent the event was collected by. For example, `OpsManager` for Windows agent, either direct connect or Operations Manager, `Linux` for all Linux agents, or `Azure` for Azure Diagnostics
+    SourceSystem: string,
+    SrcIpAddr: string,
+    // The ID of the calendar targeted by the event.
+    TargetCalendarId: string,
+    TargetDomain: string,
+    // The domain targeted by the event.
+    TargetUserDomain: string,
+    // The user targeted by the event.
+    TargetUserName: string,
+    TeamDriveId: string,
+    // The Log Analytics workspace ID
+    TenantId: string,
+    TimeGenerated: datetime,
+    Timestamp: string,
+    TriggerDestination: string,
+    TriggerSource: string,
+    TriggerType: string,
+    // The name of the table
+    Type: string,
+    Url: string,
+    // This ID helps correlate events and activities to the correct Google Workspace tenant.
+    UserAadid: string,
+    UserAgent: string,
+    // The user agent from the request that triggered this action.
+    UserAgentOriginal: string,
+    UserEmail: string,
+    Value: string,
+    VirtualDeviceId: string,
+    Visibility: string,
+    VisibilityChange: string
+)

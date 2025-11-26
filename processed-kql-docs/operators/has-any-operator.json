@@ -1,0 +1,59 @@
+{
+  "name": "has_any operator",
+  "category": "tabular_operator",
+  "description": "Filters a record set for data with any set of case-insensitive strings. `has_any` searches for indexed terms, where an indexed term is three or more characters.",
+  "syntax": {
+    "pattern": "{T} | where {col} has_any ({expression}, ...)",
+    "input_type": "table",
+    "output_type": "table"
+  },
+  "parameters": [
+    {
+      "name": "T",
+      "type": "string",
+      "required": true,
+      "description": "The tabular input to filter."
+    },
+    {
+      "name": "col",
+      "type": "string",
+      "required": true,
+      "description": "The column by which to filter."
+    },
+    {
+      "name": "expression",
+      "type": "scalar or tabular",
+      "required": true,
+      "description": "An expression that specifies the values for which to search. Each expression can be a scalar value or a tabular expression that produces a set of values. If a tabular expression has multiple columns, the first column is used. The search will consider up to 10,000 distinct values."
+    }
+  ],
+  "related_entities": [
+    "scalar-data-types/index.md",
+    "tabular-expression-statements.md",
+    "let-statement.md"
+  ],
+  "common_patterns": [
+    "has_any with comma-separated list of scalar values",
+    "has_any with dynamic array",
+    "has_any with inline tabular expression",
+    "has_any with let statement"
+  ],
+  "examples": [
+    {
+      "code": "StormEvents \n| where State has_any (\"CAROLINA\", \"DAKOTA\", \"NEW\") \n| summarize count() by State"
+    },
+    {
+      "code": "StormEvents \n| where State has_any (dynamic(['south', 'north']))\n| summarize count() by State"
+    },
+    {
+      "code": "let areas = dynamic(['south', 'north']);\nStormEvents \n| where State has_any (areas)\n| summarize count() by State"
+    },
+    {
+      "code": "StormEvents \n| where State has_any ((PopulationData | where Population > 5000000 | project State))\n| summarize count() by State"
+    },
+    {
+      "code": "let large_states = PopulationData | where Population > 5000000 | project State;\nStormEvents \n| where State has_any (large_states)\n| summarize count() by State"
+    }
+  ],
+  "source_file": "has-any-operator.md"
+}

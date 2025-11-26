@@ -1,0 +1,62 @@
+// Schema for ACSAuthIncomingOperations
+//
+// Description:
+//   Communication Services logs of incoming requests to auth operations.
+//
+// Table Attributes:
+//   resource_types: microsoft.communication/communicationservices
+//   categories: Azure Resources
+//   solutions: LogManagement
+//   basic_log: false
+//   ingestion_time_transformation: true
+//   sample_queries: true
+//
+// Generated from Microsoft Learn documentation
+// Generated at: 2025-11-24T13:31:40.524936Z
+
+.create-merge table ACSAuthIncomingOperations (
+    // The record size in bytes
+    _BilledSize: real,
+    // The log category of the event. Logs with the same log category and resource type will have the same properties fields.
+    Category: string,
+    // The ID for correlated events. Can be used to identify correlated events between multiple tables.
+    CorrelationId: string,
+    // The duration of the operation in milliseconds.
+    DurationMs: int,
+    // The request sender's identity
+    Identity: string,
+    // Specifies whether ingesting the data is billable. When _IsBillable is `false` ingestion isn't billed to your Azure account
+    _IsBillable: string,
+    // The severity level of the operation.
+    Level: string,
+    // The operation associated with log record.
+    OperationName: string,
+    // The API-version associated with the operation or version of the operation (if there is no API version).
+    OperationVersion: string,
+    // The platform type being used in the request.
+    PlatformType: string,
+    // A unique identifier for the resource that the record is associated with
+    _ResourceId: string,
+    // The static text description of this operation.
+    ResultDescription: string,
+    // The sub status of the operation. If this operation corresponds to a REST API call, this field is the HTTP status code of the corresponding REST call.
+    ResultSignature: string,
+    // The status of the operation.
+    ResultType: string,
+    // Scopes for the auth request (e.g. Chat, SMS, etc.)
+    Scopes: dynamic,
+    // The SDK type being used in the request.
+    SdkType: string,
+    // The type of agent the event was collected by. For example, `OpsManager` for Windows agent, either direct connect or Operations Manager, `Linux` for all Linux agents, or `Azure` for Azure Diagnostics
+    SourceSystem: string,
+    // A unique identifier for the subscription that the record is associated with
+    _SubscriptionId: string,
+    // The Log Analytics workspace ID
+    TenantId: string,
+    // The timestamp (UTC) of when the log was generated.
+    TimeGenerated: datetime,
+    // The name of the table
+    Type: string,
+    // The URI of the request
+    URI: string
+)

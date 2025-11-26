@@ -1,0 +1,44 @@
+{
+  "name": "contains operator",
+  "category": "tabular_operator",
+  "description": "Filters a record set for data containing a case-insensitive string. 'contains' searches for arbitrary sub-strings rather than terms.",
+  "syntax": {
+    "pattern": "{T} | where {col} contains_cs ({string})",
+    "input_type": "table",
+    "output_type": "table"
+  },
+  "parameters": [
+    {
+      "name": "T",
+      "type": "string",
+      "required": true,
+      "description": "The tabular input whose records are to be filtered."
+    },
+    {
+      "name": "col",
+      "type": "string",
+      "required": true,
+      "description": "The name of the column to check for string."
+    },
+    {
+      "name": "string",
+      "type": "string",
+      "required": true,
+      "description": "The case-sensitive string by which to filter the data."
+    }
+  ],
+  "related_entities": [
+    "contains_cs",
+    "has"
+  ],
+  "common_patterns": [
+    "Use contains_cs for case-sensitive filtering",
+    "Use has for term-based searching"
+  ],
+  "examples": [
+    {
+      "code": "StormEvents\n| summarize event_count=count() by State\n| where State contains \"enn\"\n| where event_count > 10\n| project State, event_count\n| render table"
+    }
+  ],
+  "source_file": "contains-operator.md"
+}

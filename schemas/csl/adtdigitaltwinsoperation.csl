@@ -1,0 +1,70 @@
+// Schema for ADTDigitalTwinsOperation
+//
+// Description:
+//   Schema for Azure Digital Twins' Digital Twin operations. The Digital Twins Operation category tracks all customer requests to manage a digital twin, including CRUD on Twins and Relationships.
+//
+// Table Attributes:
+//   resource_types: microsoft.digitaltwins/digitaltwinsinstances
+//   categories: Azure Resources
+//   solutions: LogManagement
+//   basic_log: false
+//   ingestion_time_transformation: true
+//   sample_queries: true
+//
+// Generated from Microsoft Learn documentation
+// Generated at: 2025-11-24T13:31:40.535427Z
+
+.create-merge table ADTDigitalTwinsOperation (
+    // Application ID used in bearer authorization
+    ApplicationId: string,
+    // The record size in bytes
+    _BilledSize: real,
+    // A masked source IP address for the event
+    CallerIpAddress: string,
+    // The type of resource being emitted
+    Category: string,
+    // Customer provided unique identifier for the event
+    CorrelationId: string,
+    // How long it took to perform the event in milliseconds
+    DurationMs: string,
+    // Specifies whether ingesting the data is billable. When _IsBillable is `false` ingestion isn't billed to your Azure account
+    _IsBillable: string,
+    // The logging severity of the event
+    Level: string,
+    // Azure region in which the Digital Twins instance is located
+    Location: string,
+    // The type of action being performed during the event
+    OperationName: string,
+    // The API Version utilized during the event
+    OperationVersion: string,
+    // ParentId as part of W3C's Trace Context. A request without a parent id is the root of the trace
+    ParentId: string,
+    // The endpoint utilized during the event
+    RequestUri: string,
+    // A unique identifier for the resource that the record is associated with
+    _ResourceId: string,
+    // Additional details about the event
+    ResultDescription: string,
+    // Http status code of the event (if applicable)
+    ResultSignature: string,
+    // Outcome of the event
+    ResultType: string,
+    // The type of agent the event was collected by. For example, `OpsManager` for Windows agent, either direct connect or Operations Manager, `Linux` for all Linux agents, or `Azure` for Azure Diagnostics
+    SourceSystem: string,
+    // SpanId as part of W3C's Trace Context. The ID of this request in the trace
+    SpanId: string,
+    // A unique identifier for the subscription that the record is associated with
+    _SubscriptionId: string,
+    // The Log Analytics workspace ID
+    TenantId: string,
+    // The date and time that this event occurred, in UTC
+    TimeGenerated: datetime,
+    // TraceFlags as part of W3C's Trace Context. Controls tracing flags such as sampling, trace level, etc.
+    TraceFlags: string,
+    // TraceId as part of W3C's Trace Context. The ID of the whole trace used to uniquely identify a distributed trace across systems
+    TraceId: string,
+    // TraceState as part of W3C's Trace Context. Additional vendor-specific trace identification information to span across different distributed tracing systems
+    TraceState: string,
+    // The name of the table
+    Type: string
+)

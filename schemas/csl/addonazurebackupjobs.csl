@@ -1,0 +1,71 @@
+// Schema for AddonAzureBackupJobs
+//
+// Description:
+//   Attribute | Value
+//
+// Table Attributes:
+//   resource_types: microsoft.recoveryservices/vaults
+//   categories: IT & Management Tools, Azure Resources
+//   solutions: LogManagement
+//   basic_log: false
+//   ingestion_time_transformation: true
+//   sample_queries: true
+//
+// Generated from Microsoft Learn documentation
+// Generated at: 2025-11-24T13:31:40.530442Z
+
+.create-merge table AddonAzureBackupJobs (
+    AdHocOrScheduledJob: string,
+    ArchiveTierStorageReplicationType: string,
+    AzureDataCenter: string,
+    BackupItemFriendlyName: string,
+    BackupItemId: string,
+    BackupItemUniqueId: string,
+    BackupManagementServerUniqueId: string,
+    BackupManagementType: string,
+    // The record size in bytes
+    _BilledSize: real,
+    Category: string,
+    DatasourceFriendlyName: string,
+    DatasourceResourceId: string,
+    DatasourceSetFriendlyName: string,
+    DatasourceSetResourceId: string,
+    DatasourceSetType: string,
+    DatasourceType: string,
+    DataTransferredInMB: real,
+    ExtendedProperties: dynamic,
+    // Specifies whether ingesting the data is billable. When _IsBillable is `false` ingestion isn't billed to your Azure account
+    _IsBillable: string,
+    JobDurationInSecs: real,
+    JobFailureCode: string,
+    JobOperation: string,
+    JobOperationSubType: string,
+    JobStartDateTime: datetime,
+    JobStatus: string,
+    JobUniqueId: string,
+    OperationName: string,
+    ProtectedContainerUniqueId: string,
+    RecoveryJobDestination: string,
+    RecoveryJobRPDateTime: datetime,
+    RecoveryJobRPLocation: string,
+    RecoveryLocationType: string,
+    ResourceGroupName: string,
+    ResourceId: string,
+    // A unique identifier for the resource that the record is associated with
+    _ResourceId: string,
+    SchemaVersion: string,
+    // The type of agent the event was collected by. For example, `OpsManager` for Windows agent, either direct connect or Operations Manager, `Linux` for all Linux agents, or `Azure` for Azure Diagnostics
+    SourceSystem: string,
+    State: string,
+    StorageReplicationType: string,
+    SubscriptionId: string,
+    // A unique identifier for the subscription that the record is associated with
+    _SubscriptionId: string,
+    TimeGenerated: datetime,
+    // The name of the table
+    Type: string,
+    VaultName: string,
+    VaultTags: string,
+    VaultType: string,
+    VaultUniqueId: string
+)

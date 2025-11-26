@@ -1,0 +1,218 @@
+// Schema for DnsAuditEvents
+//
+// Description:
+//   DNS server audit events enable change tracking on the DNS server. An audit event is logged each time server, zone, or resource record settings are changed. This includes operational events such as zone transfers, and DNSSEC zone signing and unsigning. This table captures audit events that are not from dynamic updates.
+//
+// Table Attributes:
+//   resource_types: microsoft.securityinsights/securityinsights
+//   categories: Security
+//   solutions: SecurityInsights
+//   basic_log: true
+//   ingestion_time_transformation: true
+//   sample_queries: -
+//
+// Generated from Microsoft Learn documentation
+// Generated at: 2025-11-24T13:31:40.609740Z
+
+.create-merge table DnsAuditEvents (
+    // If a query meets the criteria of a policy, the action is the response that the policy requires.
+    Action: string,
+    // Signing key of the KSK's active key.
+    ActiveKey: string,
+    // Additional information not already scoped into its own dedicated field.
+    AdditionalData: dynamic,
+    // Key data.
+    Base64Data: string,
+    // The record size in bytes
+    _BilledSize: real,
+    // Size of the buffer used for logging the event data.(in bytes)
+    BufferSize: int,
+    // Name of a child zone.
+    ChildZone: string,
+    // The list of IPv4 and IPv6 of the client subnet.
+    ClientSubnetList: string,
+    // Then name of the client subnet.
+    ClientSubnetRecord: string,
+    // Specific circumstances or requirements that trigger certain actions or policies.
+    Condition: string,
+    // Criteria or conditions that triggered the event.
+    Criteria: string,
+    // The cryptographic algorithm used for securing DNS-related operations.
+    CryptoAlgorithm: string,
+    // The state of the key rollover process from one key to another.
+    CurrentRolloverStatus: string,
+    // The current status of a DNS key or zone.
+    CurrentState: string,
+    // The method used to prove that a certain DNS record does not exist.
+    DenialOfExistence: string,
+    // A secure fingerprint, allowing DNS resolvers to validate the authenticity of the trust anchor information.
+    Digest: string,
+    // Specifies the type of cryptographic hash algorithm used for generating the digest (hash) value.
+    DigestType: string,
+    // Relates to the distribution of a trust anchor for DNSSEC, which is a secure public key that helps in the validation of DNS data.
+    DistributeTrustAnchor: string,
+    // The time-to-live (TTL) value assigned to DNSKEY records when signing a DNS zone. This value determines how long a DNSKEY record will be considered valid before it needs to be refreshed.
+    DnsKeyRecordSetTtl: int,
+    // The duration in seconds that a DNSKEY record's signature is considered valid.
+    DnsKeySignatureValidityPeriod: int,
+    // The domain that needs to be resolved.
+    DnsQuery: string,
+    // The DNS resource record type codes as defined by the Internet Assigned Numbers Authority (IANA).
+    DnsQueryType: int,
+    // The algorithm used to generate the Delegation Signer (DS) record from the DNSKEY record.
+    DSRecordGenerationAlgorithm: string,
+    // The time-to-live (TTL) value for the DS (Delegation Signer) record set.
+    DSRecordSetTtl: int,
+    // The period in seconds that a DS (Delegation Signer) record's signature is considered valid.
+    DSSignatureValidityPeriod: int,
+    // The process of automating the update and rollover of DNSSEC keys in accordance with RFC 5011 standards.
+    EnableRfc5011KeyRollover: string,
+    // Unique identifier for the specific event.
+    EventGuid: string,
+    // Identifier for the underlying Windows event.
+    EventId: string,
+    // Human-readable description of the event.
+    EventString: string,
+    // Type of DNS event (e.g., zone transfer, dynamic update, DNSSEC signing).
+    EventType: string,
+    // The location of a file or directory that the DNS server is interacting with.
+    FilePath: string,
+    // DNS forwarders used by the server.
+    Forwarders: string,
+    // The initial time delay (in seconds) before the first rollover action is triggered for a DNSSEC key.
+    InitialRolloverOffset: int,
+    // Specifies whether ingesting the data is billable. When _IsBillable is `false` ingestion isn't billed to your Azure account
+    _IsBillable: string,
+    // This parameter indicates whether the policy or exception list is currently active.
+    IsEnabled: string,
+    // Whether the DNS server is the primary key for a DNSSEC-signed zone.
+    IsKeyMasterServer: string,
+    // The unique identifier of a DNSSEC signing key.
+    KeyId: string,
+    // The length of the cryptographic key used in DNSSEC signing operations.
+    KeyLength: int,
+    // The DNS server that is responsible for generating and managing the DNSSEC keys for a zone.
+    KeyMasterServer: string,
+    // The signing key used for authentication and data integrity in a specific DNS zone.
+    KeyOrZone: string,
+    // Protocol used for DNSSEC key management (e.g., DNSKEY, DS).
+    KeyProtocol: string,
+    // The system or service that is responsible for securely storing the DNSSEC keys.
+    KeyStorageProvider: string,
+    // A numeric identifier for the cryptographic key used by the DS record.
+    KeyTag: int,
+    // The type of DNSSEC signing key being used.
+    KeyType: string,
+    // The type of signing key used in a specific DNS zone.
+    KskOrZsk: string,
+    // The last time a rollover process took place.
+    LastRolloverTime: datetime,
+    // IP addresses on which the DNS server listens.
+    ListenAddresses: string,
+    // Type of DNS lookup (e.g., recursive, iterative).
+    LookupValue: string,
+    // The primary DNS server from which a secondary DNS server obtains zone data.
+    MasterServer: string,
+    // Specifies the domain name or hostname associated with a specific record.
+    Name: string,
+    // Name server responsible for the DNS event.
+    NameServer: string,
+    // The set of properties after they were updated for a specific policy or exception list in the DNS server or zone.
+    NewPropertyValues: string,
+    // The updated value assigned to a specific property key within the DNS zone.
+    NewValue: string,
+    // The upcoming key that will be used in the DNS zone signing process after the current active and standby keys.
+    NextKey: string,
+    // The rollover action performed.
+    NextRolloverAction: string,
+    // The next time a rollover process should happen.
+    NextRolloverTime: datetime,
+    // The node name within the DNS zone.
+    NodeName: string,
+    // The cryptographic hash algorithm used in the NSEC3 protocol for DNSSEC.
+    NSec3HashAlgorithm: int,
+    // The number of additional hashing iterations a DNSSEC-enabled DNS server uses.
+    NSec3Iterations: int,
+    // Indicates if the DNSSEC NSEC3 protocol is configured to allow unsigned delegations.
+    NSec3OptOut: string,
+    // The length of the random salt value used in the NSEC3 protocol for DNSSEC.
+    NSec3RandomSaltLength: int,
+    // The user-defined salt value used in the NSEC3 protocol for DNSSEC.
+    NSec3UserSalt: string,
+    // The set of properties before they were updated for a specific policy or exception list in the DNS server or zone.
+    OldPropertyValues: string,
+    // Whether the parent zone has a secure delegation to the child zone.
+    ParentHasSecureDelegation: string,
+    // Defines rules or guidelines for managing specific aspects of DNS behavior.
+    Policy: string,
+    // Determines the sequence in which policies are applied.
+    ProcessingOrder: int,
+    // Time taken for the event information to propagate. Duration (e.g., milliseconds) or 'Immediate' if no delay.
+    PropagationTime: int,
+    // Specific property or setting affected by the event.
+    PropertyKey: string,
+    // Represents the data of the resource record that was created, deleted, or scavenged in the DNS zone.
+    RDATA: string,
+    // A specific area or set of conditions under which DNS recursion is allowed or applied on a DNS server.
+    RecursionScope: string,
+    // Scope of DNS replication (e.g., forest-wide, domain-specific).
+    ReplicationScope: string,
+    // A unique identifier for the resource that the record is associated with
+    _ResourceId: string,
+    // Time interval for log rollover (e.g., daily, weekly).
+    RolloverPeriod: int,
+    // Type of rollover (e.g., overwrite, append).
+    RolloverType: string,
+    // Servers involved in DNS scavenging (aging and cleanup of stale records).
+    ScavengeServers: string,
+    // The scope of the event (e.g., server-wide, zone-specific).
+    Scope: string,
+    // DNS scopes impacted by the event (e.g., global, local).
+    Scopes: string,
+    // Interval for polling secure delegation information. Numeric value (e.g., minutes) or 'Disabled' if not applicable.
+    SecureDelegationPollingPeriod: int,
+    // Refers to the action taken, either a seizure (when control is forcibly transferred) or a voluntary transfer of the key master role.
+    SeizedOrTransferred: string,
+    // Represents the DNS server where the policy or exception list is being configured.
+    ServerName: string,
+    // Specific DNS configuration setting modified by the event.
+    Setting: string,
+    // Offset time for DNSSEC signature inception. Duration (e.g., seconds) or 'Immediate' if no delay.
+    SignatureInceptionOffset: int,
+    // Source of the DNS event (e.g., server, client).
+    Source: string,
+    // The type of agent the event was collected by. For example, `OpsManager` for Windows agent, either direct connect or Operations Manager, `Linux` for all Linux agents, or `Azure` for Azure Diagnostics
+    SourceSystem: string,
+    // the backup key that will be used if the current active key is compromised or needs to be replaced in the DNS zone signing process.
+    StandbyKey: string,
+    // Specifies whether the keys are stored in Active Directory Domain Services (AD DS). This setting applies only to Active Directory-integrated zones when the vendor of KeyStorageProvider is Microsoft.
+    StoreKeysInAD: string,
+    // A unique identifier for the subscription that the record is associated with
+    _SubscriptionId: string,
+    // Mechanism that affects the aging (expiration) of DNS records within a specific subtree or branch of a DNS zone.
+    SubTreeAging: string,
+    // The Log Analytics workspace ID
+    TenantId: string,
+    // The timestamp (UTC) of when the event was generated.
+    TimeGenerated: datetime,
+    // The time-to-live for the DNS record, indicating how long the record should be cached before it is discarded or refreshed.
+    TTL: int,
+    // The name of the table
+    Type: string,
+    // A unique key to manage and coordinate activities within the virtualized environment.
+    VirtualizationID: string,
+    // Indicates whether new DNSSEC keys were generated.
+    WithNewKeys: string,
+    // Whether key signing key (KSK) metadata is included or excluded when exporting DNSSEC settings for a specific zone.
+    WithWithout: string,
+    // The zone related to the activity.
+    Zone: string,
+    // The name of the zone file.
+    ZoneFile: string,
+    // The name of a DNS zone on which the zone which the event relates to.
+    ZoneName: string,
+    // A list of scopes and weights for the zone.
+    ZoneScope: string,
+    // The amount of time that signatures that cover all other record sets are valid.
+    ZoneSignatureValidityPeriod: int
+)

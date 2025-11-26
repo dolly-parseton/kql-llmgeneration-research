@@ -1,0 +1,48 @@
+{
+  "name": "series_iir()",
+  "category": "aggregation_function",
+  "description": "Applies an Infinite Impulse Response filter on a series. The function takes an expression containing dynamic numerical array as input, and applies an Infinite Impulse Response filter. By specifying the filter coefficients, you can use the function to calculate the cumulative sum of the series, apply smoothing operations, and apply various high-pass, band-pass, and low-pass filters.",
+  "syntax": {
+    "pattern": "series_iir(`series`, `numerators`, `denominators`)",
+    "input_type": "dynamic",
+    "output_type": "dynamic"
+  },
+  "parameters": [
+    {
+      "name": "series",
+      "type": "dynamic",
+      "required": true,
+      "description": "An array of numeric values, typically the resulting output of make-series or make_list operators."
+    },
+    {
+      "name": "numerators",
+      "type": "dynamic",
+      "required": true,
+      "description": "An array of numeric values, containing the numerator coefficients of the filter."
+    },
+    {
+      "name": "denominators",
+      "type": "dynamic",
+      "required": true,
+      "description": "An array of numeric values, containing the denominator coefficients of the filter."
+    }
+  ],
+  "related_entities": [
+    "make-series",
+    "make-list"
+  ],
+  "common_patterns": [
+    "Calculate cumulative sum using coefficients denominators=[1,-1] and numerators=[1]",
+    "Apply smoothing operations",
+    "Apply high-pass, band-pass, and low-pass filters"
+  ],
+  "examples": [
+    {
+      "code": "let x = range(1.0, 10, 1);\nprint x=x, y = series_iir(x, dynamic([1]), dynamic([1,-1]))\n| mv-expand x, y"
+    },
+    {
+      "code": "let vector_sum=(x: dynamic) {\n    let y=array_length(x) - 1;\n    todouble(series_iir(x, dynamic([1]), dynamic([1, -1]))[y])\n};\nprint d=dynamic([0, 1, 2, 3, 4])\n| extend dd=vector_sum(d)"
+    }
+  ],
+  "source_file": "series-iir-function.md"
+}

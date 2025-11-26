@@ -1,0 +1,55 @@
+{
+  "name": "series_periods_detect()",
+  "category": "aggregation_function",
+  "description": "Finds the most significant periods within a time series. The function is useful for detecting periodic patterns in data, such as daily, weekly, or monthly cycles.",
+  "syntax": {
+    "pattern": "series_periods_detect(`series`, `min_period`, `max_period`, `num_periods`)",
+    "input_type": "dynamic",
+    "output_type": "table"
+  },
+  "parameters": [
+    {
+      "name": "series",
+      "type": "dynamic",
+      "required": true,
+      "description": "An array of numeric values, typically the resulting output of the make-series or make_list operators."
+    },
+    {
+      "name": "min_period",
+      "type": "real",
+      "required": true,
+      "description": "The minimal period length for which to search."
+    },
+    {
+      "name": "max_period",
+      "type": "real",
+      "required": true,
+      "description": "The maximal period length for which to search."
+    },
+    {
+      "name": "num_periods",
+      "type": "long",
+      "required": true,
+      "description": "The maximum number of periods to return. This number is the length of the output dynamic arrays."
+    }
+  ],
+  "related_entities": [
+    "make-series",
+    "make-list",
+    "series_periods_validate"
+  ],
+  "common_patterns": [
+    "The algorithm can detect periods containing at least 4 points and at most half of the series length",
+    "Set the min_period a little below and max_period a little above the periods you expect to find in the time series",
+    "The input time series must be regular"
+  ],
+  "examples": [
+    {
+      "code": "print y=dynamic([80, 139, 87, 110, 68, 54, 50, 51, 53, 133, 86, 141, 97, 156, 94, 149, 95, 140, 77, 61, 50, 54, 47, 133, 72, 152, 94, 148, 105, 162, 101, 160, 87, 63, 53, 55, 54, 151, 103, 189, 108, 183, 113, 175, 113, 178, 90, 71, 62, 62, 65, 165, 109, 181, 115, 182, 121, 178, 114, 170])\n| project x=range(1, array_length(y), 1), y  \n| render linechart"
+    },
+    {
+      "code": "print y=dynamic([80, 139, 87, 110, 68, 54, 50, 51, 53, 133, 86, 141, 97, 156, 94, 149, 95, 140, 77, 61, 50, 54, 47, 133, 72, 152, 94, 148, 105, 162, 101, 160, 87, 63, 53, 55, 54, 151, 103, 189, 108, 183, 113, 175, 113, 178, 90, 71, 62, 62, 65, 165, 109, 181, 115, 182, 121, 178, 114, 170])\n| project x=range(1, array_length(y), 1), y  \n| project series_periods_detect(y, 0.0, 50.0, 2)"
+    }
+  ],
+  "source_file": "series-periods-detect-function.md"
+}

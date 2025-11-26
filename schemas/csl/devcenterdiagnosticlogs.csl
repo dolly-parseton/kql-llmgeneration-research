@@ -1,0 +1,46 @@
+// Schema for DevCenterDiagnosticLogs
+//
+// Description:
+//   Data plane audit logs related to your dev center resources. Will display information concerning stop/start/deletes on dev boxes and environments.
+//
+// Table Attributes:
+//   resource_types: microsoft.devcenter/devcenters
+//   categories: Audit, Azure Resources
+//   solutions: LogManagement
+//   basic_log: true
+//   ingestion_time_transformation: true
+//   sample_queries: true
+//
+// Generated from Microsoft Learn documentation
+// Generated at: 2025-11-24T13:31:40.600830Z
+
+.create-merge table DevCenterDiagnosticLogs (
+    // The record size in bytes
+    _BilledSize: real,
+    // User ID that created the request.
+    CallerIdentity: string,
+    // ID which groups operation logs for ease of debugging.
+    CorrelationId: string,
+    // Specifies whether ingesting the data is billable. When _IsBillable is `false` ingestion isn't billed to your Azure account
+    _IsBillable: string,
+    // The operation stage of the service from which the log entry was generated.
+    OperationName: string,
+    // Displays whether operation was successful or unsuccessful.
+    OperationResult: string,
+    // A unique identifier for the resource that the record is associated with
+    _ResourceId: string,
+    // HTTP status code of the completed operation.
+    ResponseCode: string,
+    // The type of agent the event was collected by. For example, `OpsManager` for Windows agent, either direct connect or Operations Manager, `Linux` for all Linux agents, or `Azure` for Azure Diagnostics
+    SourceSystem: string,
+    // A unique identifier for the subscription that the record is associated with
+    _SubscriptionId: string,
+    // Dataplane ID of the affected resource.
+    TargetResourceId: string,
+    // The Log Analytics workspace ID
+    TenantId: string,
+    // Time (UTC) when the log was created.
+    TimeGenerated: datetime,
+    // The name of the table
+    Type: string
+)

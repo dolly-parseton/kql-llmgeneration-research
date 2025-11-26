@@ -1,0 +1,98 @@
+// Schema for CDBDataPlaneRequests5M
+//
+// Description:
+//   The CDBDataPlaneRequests5M table consolidates logs for data-plane requests every five minutes. These logs are aggregated based on the columns in the CDBDataPlaneRequests table. For detailed information about the log context, please refer to the CDBDataPlaneRequests table.
+//
+// Table Attributes:
+//   resource_types: microsoft.documentdb/databaseaccounts
+//   categories: Azure Resources, Audit
+//   solutions: LogManagement
+//   basic_log: true
+//   ingestion_time_transformation: false
+//   sample_queries: -
+//
+// Generated from Microsoft Learn documentation
+// Generated at: 2025-11-24T13:31:40.580997Z
+
+.create-merge table CDBDataPlaneRequests5M (
+    // The ID of the applied role assignment for the caller issuing the data plane requests in this interval.
+    AadAppliedRoleAssignmentId: string,
+    // The AAD Principal ID of the caller issuing the data plane requests in this interval.
+    AadPrincipalId: string,
+    // The name of the Cosmos DB account.
+    AccountName: string,
+    // The authorization type (System Read/Write key) for this request set by the Cosmos DB Gateway service when running in Gateway mode or using the REST API.
+    AuthTokenType: string,
+    // The average server-side execution times (in milliseconds) for the requests in this interval.
+    AvgDurationMs: real,
+    // The average RUs (Request Units) consumed by an operation in this interval.
+    AvgRequestCharge: real,
+    // The average payload size (in bytes) for the requests in this interval.
+    AvgRequestLength: real,
+    // The average payload size (in bytes) of the server response in this interval.
+    AvgResponseLength: real,
+    // The record size in bytes
+    _BilledSize: real,
+    // The IP address of the client VM issuing the requests in the interval.
+    ClientIpAddress: string,
+    // The Cosmos DB container against which the requests in this interval were issued.
+    CollectionName: string,
+    // The connection mode used by the client issuing the requests in the interval - (Direct or Gateway mode).
+    ConnectionMode: string,
+    // The Cosmos DB database against which the requests in this interval were issued.
+    DatabaseName: string,
+    // Specifies whether ingesting the data is billable. When _IsBillable is `false` ingestion isn't billed to your Azure account
+    _IsBillable: string,
+    // The authorization type (Primary/Secondary Read/Write key) for this request set when running in Direct mode.
+    KeyType: string,
+    // The highest server-side execution time (in milliseconds) of a request in this interval.
+    MaxDurationMs: real,
+    // The maximum number of RUs (Request Units) consumed by an operation in this interval.
+    MaxRequestCharge: real,
+    // The highest payload size (in bytes) for a request in this interval.
+    MaxRequestLength: real,
+    // The highest payload size (in bytes) of the server response in this aggregation.
+    MaxResponseLength: real,
+    // The specific data plane operation executed against the account.
+    OperationName: string,
+    // The physical partition ID for the Cosmos DB container against which the requests in this interval were issued.
+    PartitionId: string,
+    // The Azure region to which the requests in this interval were issued.
+    RegionName: string,
+    // The number of requests aggregated in this interval.
+    RequestCount: real,
+    // The ID of the specific Cosmos DB resource within the account against which the data plane requests in the interval were executed.
+    RequestResourceId: string,
+    // The Cosmos DB resource type within the account against which the data plane requests in the interval were executed, can be one of Database, Collection, Document, Attachment, User, Permission, StoredProcedure, Trigger, UserDefinedFunction, Offer.
+    RequestResourceType: string,
+    // A unique identifier for the resource that the record is associated with
+    _ResourceId: string,
+    // The ID of the resource token associated with the resource accessed by the requests in this interval.
+    ResourceTokenPermissionId: string,
+    // The permission mode of the resource token associated with the resource accessed by this requests in this interval.
+    ResourceTokenPermissionMode: string,
+    // The user ID associated with the resource token for the resource accessed by the requests in this interval.
+    ResourceTokenUserRid: string,
+    // The type of agent the event was collected by. For example, `OpsManager` for Windows agent, either direct connect or Operations Manager, `Linux` for all Linux agents, or `Azure` for Azure Diagnostics
+    SourceSystem: string,
+    // The HTTP status code response for the data plane request, highlighting details of the success/failure of the request.
+    StatusCode: int,
+    // A unique identifier for the subscription that the record is associated with
+    _SubscriptionId: string,
+    // The Log Analytics workspace ID
+    TenantId: string,
+    // Timestamp (in UTC) of the 5 minute interval for the aggregation.
+    TimeGenerated: datetime,
+    // The sum of the server-side execution times (in milliseconds) for the requests in this interval.
+    TotalDurationMs: real,
+    // The total RUs (Request Units) consumed by all operations in this interval.
+    TotalRequestCharge: real,
+    // The total payload size (in bytes) for the all requests in this interval.
+    TotalRequestLength: real,
+    // The total payload size (in bytes) of the server response in this interval.
+    TotalResponseLength: real,
+    // The name of the table
+    Type: string,
+    // The name of the user specified user agent suffix (as specified when initializing the Cosmos DB client) when running in Direct mode.
+    UserAgent: string
+)

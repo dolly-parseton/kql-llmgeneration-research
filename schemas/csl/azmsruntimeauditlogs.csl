@@ -1,0 +1,51 @@
+// Schema for AZMSRunTimeAuditLogs
+//
+// Description:
+//   Captures aggregated diagnostic information for various data plane access operations (such as send or receive messages) in Azure Event Hubs and Azure Service Bus. Runtime audit logs are currently available only in premium tier.
+//
+// Table Attributes:
+//   resource_types: microsoft.servicebus/namespaces,
+//
+// Generated from Microsoft Learn documentation
+// Generated at: 2025-11-24T13:31:40.575702Z
+
+.create-merge table AZMSRunTimeAuditLogs (
+    // A randomly generated UUID that ensures uniqueness for the audit activity.
+    ActivityId: string,
+    // Runtime operation name.
+    ActivityName: string,
+    // Azure Active Directory application ID or SAS policy name that's used to authenticate to a resource.
+    AuthKey: string,
+    // Type of authentication (Azure Active Directory or SAS Policy).
+    AuthType: string,
+    // The record size in bytes
+    _BilledSize: real,
+    // IP address of the client application.
+    ClientIp: string,
+    // Total number of operations performed during the aggregated period of 1 minute.
+    Count: int,
+    // Specifies whether ingesting the data is billable. When _IsBillable is `false` ingestion isn't billed to your Azure account
+    _IsBillable: string,
+    // Type of the network access: Public or Private.
+    NetworkType: string,
+    // Metadata that are specific to the data plane operation.
+    Properties: dynamic,
+    // Type of the protocol associated with the operation.
+    Protocol: string,
+    // Event provider name. Possible values: eventhub, relay, and servicebus.
+    Provider: string,
+    // A unique identifier for the resource that the record is associated with
+    _ResourceId: string,
+    // The type of agent the event was collected by. For example, `OpsManager` for Windows agent, either direct connect or Operations Manager, `Linux` for all Linux agents, or `Azure` for Azure Diagnostics
+    SourceSystem: string,
+    // Status of the activity (success or failure).
+    Status: string,
+    // A unique identifier for the subscription that the record is associated with
+    _SubscriptionId: string,
+    // The Log Analytics workspace ID
+    TenantId: string,
+    // The event generation time (UTC).
+    TimeGenerated: datetime,
+    // The name of the table
+    Type: string
+)

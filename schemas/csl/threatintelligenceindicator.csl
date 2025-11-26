@@ -1,0 +1,146 @@
+// Schema for ThreatIntelligenceIndicator
+//
+// Description:
+//   Threat Intelligence Indicator
+//
+// Table Attributes:
+//   resource_types: -
+//   categories: Security
+//   solutions: SecurityInsights
+//   basic_log: false
+//   ingestion_time_transformation: true
+//   sample_queries: -
+//
+// Generated from Microsoft Learn documentation
+// Generated at: 2025-11-24T13:31:40.690086Z
+
+.create-merge table ThreatIntelligenceIndicator (
+    // Action to take on indicator match.
+    Action: string,
+    // Indicates whether indicator is active.
+    Active: bool,
+    // Activity groups associated with indicator.
+    ActivityGroupNames: string,
+    // Free text additional information for indicator.
+    AdditionalInformation: string,
+    // The record size in bytes
+    _BilledSize: real,
+    // Confidence rating of the indicator, from 0 to 100.
+    ConfidenceScore: real,
+    // Description of the indicator.
+    Description: string,
+    // Diamond model value for the indicator, one of adversary, capability, infrastructure or victim.
+    DiamondModel: string,
+    // The domain name observable.
+    DomainName: string,
+    // The email encoding observable.
+    EmailEncoding: string,
+    // The email language observable.
+    EmailLanguage: string,
+    // The email recipient observable.
+    EmailRecipient: string,
+    // The email sender address observable.
+    EmailSenderAddress: string,
+    // The email sender name observable.
+    EmailSenderName: string,
+    // The email source domain observable.
+    EmailSourceDomain: string,
+    // The email source IP address observable.
+    EmailSourceIpAddress: string,
+    // The email subject observable.
+    EmailSubject: string,
+    // The email X-Mailer observable.
+    EmailXMailer: string,
+    // Time of indicator expiration.
+    ExpirationDateTime: datetime,
+    // Identifier for indicator from submitting system.
+    ExternalIndicatorId: string,
+    // The file compilation time observable.
+    FileCompileDateTime: datetime,
+    // The file creation time observable.
+    FileCreatedDateTime: datetime,
+    // The file hash type observable.
+    FileHashType: string,
+    // The file hash value observable.
+    FileHashValue: string,
+    // The file mutex name observable.
+    FileMutexName: string,
+    // The file name observable.
+    FileName: string,
+    // The file packer observable.
+    FilePacker: string,
+    // The file path observable.
+    FilePath: string,
+    // The file size observable.
+    FileSize: int,
+    // The file type observable.
+    FileType: string,
+    // Unique identifier for indicator, calculated by receiving system.
+    IndicatorId: string,
+    // The name of the entity that provided the indicator.
+    IndicatorProvider: string,
+    // Specifies whether ingesting the data is billable. When _IsBillable is `false` ingestion isn't billed to your Azure account
+    _IsBillable: string,
+    // Indicates whether kill chain value 'actions' is set.
+    KillChainActions: bool,
+    // Indicates whether kill chain value 'C2' is set.
+    KillChainC2: bool,
+    // Indicates whether kill chain value 'delivery' is set.
+    KillChainDelivery: bool,
+    // Indicates whether kill chain value 'exploitation' is set.
+    KillChainExploitation: bool,
+    // Indicates whether kill chain value 'reconniassance' is set.
+    KillChainReconnaissance: bool,
+    // Indicates whether kill chain value 'weaponization' is set.
+    KillChainWeaponization: bool,
+    // Text describing situations where indicator may cause false positives.
+    KnownFalsePositives: string,
+    // List of malware names associated with indicator
+    MalwareNames: string,
+    // The network CIDR block observable.
+    NetworkCidrBlock: string,
+    // The network destination autonomous system number observable.
+    NetworkDestinationAsn: int,
+    // The network destination CIDR block observable.
+    NetworkDestinationCidrBlock: string,
+    // The network destination IP address.
+    NetworkDestinationIP: string,
+    // The network destination port observable.
+    NetworkDestinationPort: int,
+    // The network IP address observable.
+    NetworkIP: string,
+    // The network port observable.
+    NetworkPort: int,
+    // The network protocol observable.
+    NetworkProtocol: int,
+    // The network source autonomous system number observable.
+    NetworkSourceAsn: int,
+    // The network source CIDR block observable.
+    NetworkSourceCidrBlock: string,
+    // The network source IP address observable.
+    NetworkSourceIP: string,
+    // The network source port observable.
+    NetworkSourcePort: int,
+    // Indicates whether the indicator should trigger an event that is visible to a user.
+    PassiveOnly: bool,
+    // The type of agent the event was collected by. For example, `OpsManager` for Windows agent, either direct connect or Operations Manager, `Linux` for all Linux agents, or `Azure` for Azure Diagnostics
+    SourceSystem: string,
+    // Free form tags.
+    Tags: string,
+    // The Log Analytics workspace ID
+    TenantId: string,
+    // Indicator severity rating from 0 to 5. Higher value indicates greater severity.
+    ThreatSeverity: int,
+    // Threat type of indicator.
+    ThreatType: string,
+    // Time of indicator ingestion.
+    TimeGenerated: datetime,
+    // Industry standard traffic light protocol level, one of white, green, amber or red.
+    TrafficLightProtocolLevel: string,
+    // The name of the table
+    Type: string,
+    // The url observable.
+    Url: string,
+    // The user agent observable.
+    UserAgent: string
+)

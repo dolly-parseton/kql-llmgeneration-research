@@ -1,0 +1,40 @@
+{
+  "name": "format_bytes()",
+  "category": "scalar_function",
+  "description": "Formats a number as a string representing data size in bytes.",
+  "syntax": {
+    "pattern": "format_bytes(`size` [, `precision` [, `units`]]))",
+    "input_type": "real",
+    "output_type": "string"
+  },
+  "parameters": [
+    {
+      "name": "size",
+      "type": "real",
+      "required": true,
+      "description": "The value to be formatted as data size in bytes."
+    },
+    {
+      "name": "precision",
+      "type": "int",
+      "required": false,
+      "description": "The number of digits the value will be rounded to after the decimal point. The default is 0."
+    },
+    {
+      "name": "units",
+      "type": "string",
+      "required": false,
+      "description": "The units of the target data size: `Bytes`, `KB`, `MB`, `GB`, `TB`, `PB`, or `EB`. If this parameter is empty, the units will be auto-selected based on input value."
+    }
+  ],
+  "related_entities": [
+    "estimate table size"
+  ],
+  "common_patterns": [],
+  "examples": [
+    {
+      "code": "print \nv1 = format_bytes(564),\nv2 = format_bytes(10332, 1),\nv3 = format_bytes(20010332),\nv4 = format_bytes(20010332, 2),\nv5 = format_bytes(20010332, 0, \"KB\")"
+    }
+  ],
+  "source_file": "format-bytes-function.md"
+}

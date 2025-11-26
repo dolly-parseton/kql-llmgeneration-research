@@ -1,0 +1,103 @@
+{
+  "name": "geo_line_lookup plugin",
+  "category": "plugin",
+  "description": "The geo_line_lookup plugin looks up a Line value in a lookup table and returns rows with matched values. The plugin is invoked with the evaluate operator.",
+  "syntax": {
+    "pattern": "{T} | evaluate geo_line_lookup({LookupTable}, {LookupLineKey}, {SourceLongitude}, {SourceLatitude}, {Radius}, [{return_unmatched}], [{lookup_area_radius}], [{return_lookup_key}])",
+    "input_type": "table",
+    "output_type": "table"
+  },
+  "parameters": [
+    {
+      "name": "T",
+      "type": "string",
+      "required": true,
+      "description": "The tabular input whose columns SourceLongitude and SourceLatitude are used for line matching."
+    },
+    {
+      "name": "LookupTable",
+      "type": "string",
+      "required": true,
+      "description": "Table or tabular expression with lines lookup data, whose column LookupLineKey is used for line matching."
+    },
+    {
+      "name": "LookupLineKey",
+      "type": "dynamic",
+      "required": true,
+      "description": "The column of LookupTable with line or multiline in the GeoJSON format and of dynamic type that is matched against each SourceLongitude, SourceLatitudes values."
+    },
+    {
+      "name": "SourceLongitude",
+      "type": "real",
+      "required": true,
+      "description": "The column of T with longitude value to be looked up in LookupTable. Longitude value in degrees. Valid value is a real number and in the range [-180, +180].",
+      "constraints": {
+        "min": -180,
+        "max": 180
+      }
+    },
+    {
+      "name": "SourceLatitude",
+      "type": "real",
+      "required": true,
+      "description": "The column of T with latitude value to be looked up in LookupTable. Latitude value in degrees. Valid value is a real number and in the range [-90, +90].",
+      "constraints": {
+        "min": -90,
+        "max": 90
+      }
+    },
+    {
+      "name": "Radius",
+      "type": "real",
+      "required": true,
+      "description": "Length from the line where the source location is considered a match."
+    },
+    {
+      "name": "return_unmatched",
+      "type": "bool",
+      "required": false,
+      "description": "An optional boolean flag that defines if the result should include all or only matching rows (default: false - only matching rows returned)."
+    },
+    {
+      "name": "lookup_area_radius",
+      "type": "real",
+      "required": false,
+      "description": "An optional lookup area radius distance in meters value that might help in matching locations to their respective lines."
+    },
+    {
+      "name": "return_lookup_key",
+      "type": "bool",
+      "required": false,
+      "description": "An optional boolean flag that defines if the result should include column LookupLineKey (default: false)."
+    }
+  ],
+  "related_entities": [
+    "geo_distance_point_to_line()",
+    "geo_line_to_s2cells()"
+  ],
+  "common_patterns": [
+    "The plugin is invoked with the evaluate operator",
+    "Location distance from a line is tested via geo_distance_point_to_line()",
+    "If the return_unmatched argument is set to true, the resulting table includes both matched and unmatched rows (filled with nulls)",
+    "If the return_unmatched argument is set to false, or omitted (the default value of false is used), the resulting table has as many records as matching results",
+    "Setting lookup_area_radius length overrides internal matching mechanism and might improve or worsen run time and/or memory consumption",
+    "The performance of the plugin depends on the sizes of the lookup and data source tables, the number of columns, and number of matching records",
+    "The geospatial coordinates are interpreted as represented by the WGS-84 coordinate reference system",
+    "The geodetic datum used to measure distance on Earth is a sphere. Line edges are geodesics on the sphere"
+  ],
+  "examples": [
+    {
+      "code": "let roads = datatable(road_name:string, road:dynamic)\n[\n    \"5th Avenue NY\", dynamic({\"type\":\"LineString\",\"coordinates\":[[-73.97291864770574,40.76428551254824],[-73.99708638113894,40.73145135821781]]}),\n    \"Palace Ave\", dynamic({\"type\":\"LineString\",\"coordinates\":[[-0.18756982045002246,51.50245944666557],[-0.18908519740253382,51.50544952706903]]}),\n];\nlet locations = datatable(location_name:string, longitude:real, latitude:real)\n[\n    \"Empire State Building\", -73.98567337898565, 40.74842629977377,\n    \"Grand Central Terminal\", -73.97713140725149, 40.752730320824895,\n    \"Statue of Liberty\",  -74.04462223203123, 40.689195627512674,\n    \"Kensington Palace\", -0.1885272501232862,  51.504906159672316\n];\nlocations\n| evaluate geo_line_lookup(roads, road, longitude, latitude, 100, return_lookup_key = true)"
+    },
+    {
+      "code": "let roads = datatable(road_name:string, road:dynamic)\n[\n    \"5th Avenue NY\", dynamic({\"type\":\"LineString\",\"coordinates\":[[-73.97291864770574,40.76428551254824],[-73.99708638113894,40.73145135821781]]}),\n    \"Palace Ave\", dynamic({\"type\":\"LineString\",\"coordinates\":[[-0.18756982045002246,51.50245944666557],[-0.18908519740253382,51.50544952706903]]}),\n];\nlet locations = datatable(location_name:string, longitude:real, latitude:real)\n[\n    \"Empire State Building\", -73.98567337898565, 40.74842629977377,\n    \"Grand Central Terminal\", -73.97713140725149, 40.752730320824895,\n    \"Statue of Liberty\",  -74.04462223203123, 40.689195627512674,\n    \"Kensington Palace\", -0.1885272501232862,  51.504906159672316\n];\nlocations\n| evaluate geo_line_lookup(roads, road, longitude, latitude, 100, return_unmatched = true, return_lookup_key = true)"
+    },
+    {
+      "code": "let roads = datatable(road_name:string, road:dynamic)\n[\n    \"5th Avenue NY\", dynamic({\"type\":\"LineString\",\"coordinates\":[[-73.97291864770574,40.76428551254824],[-73.99708638113894,40.73145135821781]]}),\n    \"Palace Ave\", dynamic({\"type\":\"LineString\",\"coordinates\":[[-0.18756982045002246,51.50245944666557],[-0.18908519740253382,51.50544952706903]]}),\n];\nlet locations = datatable(location_name:string, longitude:real, latitude:real)\n[\n    \"Empire State Building\", -73.98567337898565, 40.74842629977377,\n    \"Grand Central Terminal\", -73.97713140725149, 40.752730320824895,\n    \"Statue of Liberty\",  -74.04462223203123, 40.689195627512674,\n    \"Kensington Palace\", -0.1885272501232862,  51.504906159672316\n];\nlocations\n| evaluate geo_line_lookup(roads, road, longitude, latitude, 350, return_unmatched = true, return_lookup_key = true)"
+    },
+    {
+      "code": "let roads = datatable(road_name:string, road:dynamic)\n[\n    \"5th Avenue NY\", dynamic({\"type\":\"LineString\",\"coordinates\":[[-73.97291864770574,40.76428551254824],[-73.99708638113894,40.73145135821781]]}),\n    \"Palace Ave\", dynamic({\"type\":\"LineString\",\"coordinates\":[[-0.18756982045002246,51.50245944666557],[-0.18908519740253382,51.50544952706903]]}),\n];\nlet locations = datatable(location_name:string, longitude:real, latitude:real)\n[\n    \"Empire State Building\", -73.98567337898565, 40.74842629977377,\n    \"Grand Central Terminal\", -73.97713140725149, 40.752730320824895,\n    \"Statue of Liberty\",  -74.04462223203123, 40.689195627512674,\n    \"Kensington Palace\", -0.1885272501232862,  51.504906159672316\n];\nlocations\n| evaluate geo_line_lookup(roads, road, longitude, latitude, 350)\n| summarize count() by road_name "
+    }
+  ],
+  "source_file": "geo-line-lookup-plugin.md"
+}

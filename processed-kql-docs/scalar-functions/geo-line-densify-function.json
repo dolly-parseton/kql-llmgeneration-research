@@ -1,0 +1,59 @@
+{
+  "name": "geo_line_densify()",
+  "category": "scalar_function",
+  "description": "Converts planar lines or multiline edges to geodesics by adding intermediate points.",
+  "syntax": {
+    "pattern": "geo_line_densify(`lineString`, `tolerance`, [ `preserve_crossing` ])",
+    "input_type": "dynamic",
+    "output_type": "dynamic"
+  },
+  "parameters": [
+    {
+      "name": "lineString",
+      "type": "dynamic",
+      "required": true,
+      "description": "A LineString or MultiLineString in the GeoJSON format."
+    },
+    {
+      "name": "tolerance",
+      "type": "int, long, or real",
+      "required": false,
+      "description": "Defines maximum distance in meters between the original planar edge and the converted geodesic edge chain. Supported values are in the range [0.1, 10000]. If unspecified, the default value `10` is used.",
+      "constraints": {
+        "min": 0.1,
+        "max": 10000,
+        "default": 10
+      }
+    },
+    {
+      "name": "preserve_crossing",
+      "type": "bool",
+      "required": false,
+      "description": "If `true`, preserves edge crossing over antimeridian. If unspecified, the default value `false` is used.",
+      "constraints": {
+        "default": false
+      }
+    }
+  ],
+  "related_entities": [],
+  "common_patterns": [
+    "The function converts planar edges to geodesic edges using the WGS-84 coordinate reference system",
+    "The tolerance parameter controls the maximum distance between original and geodesic edges in meters",
+    "The preserve_crossing parameter affects handling of antimeridian crossings"
+  ],
+  "examples": [
+    {
+      "code": "print densified_line = tostring(geo_line_densify(dynamic({\"type\":\"LineString\",\"coordinates\":[[-73.949247, 40.796860],[-73.973017, 40.764323]]})))"
+    },
+    {
+      "code": "print densified_line = tostring(geo_line_densify(dynamic({\"type\":\"LineString\",\"coordinates\":[[50, 50], [51, 51]]})))"
+    },
+    {
+      "code": "print densified_line = geo_line_densify(dynamic({\"type\":\"LineString\",\"coordinates\":[[300,1],[1,1]]}))"
+    },
+    {
+      "code": "print densified_line = geo_line_densify(dynamic({\"type\":\"LineString\",\"coordinates\":[[1,1],[2,2]]}), 0)"
+    }
+  ],
+  "source_file": "geo-line-densify-function.md"
+}

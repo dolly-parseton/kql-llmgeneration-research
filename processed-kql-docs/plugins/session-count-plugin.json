@@ -1,0 +1,85 @@
+{
+  "name": "session_count plugin",
+  "category": "plugin",
+  "description": "Calculates the session count based on the ID column over a timeline. The plugin is invoked with the [`evaluate`](evaluate-operator.md) operator.",
+  "syntax": {
+    "pattern": "*TabularExpression* | evaluate session_count(*IdColumn*, *TimelineColumn*, *Start*, *End*, *Bin*, *LookBackWindow* [, *dim1*, *dim2*, ...])",
+    "input_type": "table",
+    "output_type": "table"
+  },
+  "parameters": [
+    {
+      "name": "TabularExpression",
+      "type": "string",
+      "required": true,
+      "description": "The tabular expression that serves as input."
+    },
+    {
+      "name": "IdColumn",
+      "type": "string",
+      "required": true,
+      "description": "The name of the column with ID values that represents user activity."
+    },
+    {
+      "name": "TimelineColumn",
+      "type": "string",
+      "required": true,
+      "description": "The name of the column that represents the timeline."
+    },
+    {
+      "name": "Start",
+      "type": "scalar",
+      "required": true,
+      "description": "The start of the analysis period."
+    },
+    {
+      "name": "End",
+      "type": "scalar",
+      "required": true,
+      "description": "The end of the analysis period."
+    },
+    {
+      "name": "Bin",
+      "type": "scalar",
+      "required": true,
+      "description": "The session's analysis step period."
+    },
+    {
+      "name": "LookBackWindow",
+      "type": "scalar",
+      "required": true,
+      "description": "The session lookback period. If the ID from `IdColumn` appears in a time window within `LookBackWindow`, the session is considered to be an existing one. If the ID doesn't appear, then the session is considered to be new."
+    },
+    {
+      "name": "dim1",
+      "type": "string",
+      "required": false,
+      "description": "A list of the dimensions columns that slice the session count calculation."
+    },
+    {
+      "name": "dim2",
+      "type": "string",
+      "required": false,
+      "description": "A list of the dimensions columns that slice the session count calculation."
+    },
+    {
+      "name": "dim_n",
+      "type": "string",
+      "required": false,
+      "description": "A list of the dimensions columns that slice the session count calculation."
+    }
+  ],
+  "related_entities": [
+    "evaluate"
+  ],
+  "common_patterns": [],
+  "examples": [
+    {
+      "code": "let _data = range Timeline from 1 to 10000 step 1\n    | extend __key = 1\n    | join kind=inner (range Id from 1 to 50 step 1 | extend __key=1) on __key\n    | where Timeline % Id == 0\n    | project Timeline, Id;\n// Look on few lines of the data\n_data\n| order by Timeline asc, Id asc\n| take 20"
+    },
+    {
+      "code": "let _data = range Timeline from 1 to 9999 step 1\n    | extend __key = 1\n    | join kind=inner (range Id from 1 to 50 step 1 | extend __key=1) on __key\n    | where Timeline % Id == 0\n    | project Timeline, Id;\n// End of data definition\n_data\n| evaluate session_count(Id, Timeline, 1, 10000, 100, 41)\n| render linechart "
+    }
+  ],
+  "source_file": "session-count-plugin.md"
+}

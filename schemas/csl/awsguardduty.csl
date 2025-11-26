@@ -1,0 +1,56 @@
+// Schema for AWSGuardDuty
+//
+// Description:
+//   Guard Duty Findings, which ingested from Sentinel's connector, represents a potential security issue detected within your network. GuardDuty generates a finding whenever it detects unexpected and potentially malicious activity in your AWS environment.
+//
+// Table Attributes:
+//   resource_types: -
+//   categories: Security
+//   solutions: SecurityInsights
+//   basic_log: true
+//   ingestion_time_transformation: true
+//   sample_queries: true
+//
+// Generated from Microsoft Learn documentation
+// Generated at: 2025-11-24T13:31:40.569685Z
+
+.create-merge table AWSGuardDuty (
+    // The AWS account ID of the owner of the source network interface for which traffic is recorded. If the network interface is created by an AWS service, for example when creating a VPC endpoint or Network Load Balancer, the record may display unknown for this field.
+    AccountId: string,
+    // A formatted string representing the type of activity that triggered the finding.
+    ActivityType: string,
+    // Amazon resource name of the finding.
+    Arn: string,
+    // The record size in bytes
+    _BilledSize: real,
+    // Description of the primary purpose of the threat or attack related to the finding.
+    Description: string,
+    // A unique Finding ID for this finding type and set of parameters. New occurrences of activity matching this pattern will be aggregated to the same ID.
+    Id: string,
+    // Specifies whether ingesting the data is billable. When _IsBillable is `false` ingestion isn't billed to your Azure account
+    _IsBillable: string,
+    // The AWS partition in which the finding was generated.
+    Partition: string,
+    // The AWS region in which the finding was generated.
+    Region: string,
+    // Gives details on the AWS resource that was targeted by the trigger activity. The information available varies based on resource type and action typ.
+    ResourceDetails: dynamic,
+    // The Guard Duty finding version.
+    SchemaVersion: string,
+    // Gives details on the AWS service that was related to the finding, including Action, Actor/Target, Evidence, Anomalous behavior and Additional information.
+    ServiceDetails: dynamic,
+    // A finding's assigned severity level of either High, Medium, or Low.
+    Severity: int,
+    // The type of agent the event was collected by. For example, `OpsManager` for Windows agent, either direct connect or Operations Manager, `Linux` for all Linux agents, or `Azure` for Azure Diagnostics
+    SourceSystem: string,
+    // The Log Analytics workspace ID
+    TenantId: string,
+    // The time and date when this finding was first created. If this value differs from Updated at (TimeGenerated), it indicates that the activity has occurred multiple times and is an ongoing issue.
+    TimeCreated: datetime,
+    // The timestamp (UTC) of when the event was generated, The last time this finding was updated with new activity matching the pattern that prompted GuardDuty to generate this finding.
+    TimeGenerated: datetime,
+    // Summary of the primary purpose of the threat or attack related to the finding.
+    Title: string,
+    // The name of the table
+    Type: string
+)

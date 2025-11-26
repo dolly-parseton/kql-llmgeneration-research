@@ -1,0 +1,68 @@
+// Schema for AgriFoodInsightLogs
+//
+// Description:
+//   Logs for read operations on FarmBeats resources such as inisghts and inisight-attachments.
+//
+// Table Attributes:
+//   resource_types: microsoft.agfoodplatform/farmbeats
+//   categories: Azure Resources
+//   solutions: LogManagement
+//   basic_log: false
+//   ingestion_time_transformation: true
+//   sample_queries: -
+//
+// Generated from Microsoft Learn documentation
+// Generated at: 2025-11-24T13:31:40.540963Z
+
+.create-merge table AgriFoodInsightLogs (
+    // ApplicationId in identity claims.
+    ApplicationId: string,
+    // The record size in bytes
+    _BilledSize: real,
+    // IP address of the client that made the request.
+    CallerIpAddress: string,
+    // Logs generated as a result of operations executed using FarmBeats APIs are grouped into categories. Categories in FarmBeats are logical groupings based on either the data source the underlying APIs fetch data from or on the basis of hierarchy of entities in FarmBeats.
+    Category: string,
+    // TenantId in identity claims.
+    ClientTenantId: string,
+    // Unique identifier to be used to correlate logs, when available.
+    CorrelationId: string,
+    // ID that uniquely identifies a FarmBeats resource such as a Farm, Farmer, Boundary etc.
+    DataPlaneResourceId: string,
+    // Time it took to service the REST API request, in milliseconds.
+    DurationMs: real,
+    // Farmer ID associated with the request, wherever applicable.
+    FarmerId: string,
+    // Specifies whether ingesting the data is billable. When _IsBillable is `false` ingestion isn't billed to your Azure account
+    _IsBillable: string,
+    // The severity level of the event, will be one of Informational, Warning, Error, or Critical.
+    Level: string,
+    // The region of the resource emitting the event.
+    Location: string,
+    // ObjectId in identity claims.
+    ObjectId: string,
+    // The operation name for which the log entry was created.
+    OperationName: string,
+    // Request body of the API calls.
+    RequestBody: dynamic,
+    // URI of the API request.
+    RequestUri: string,
+    // A unique identifier for the resource that the record is associated with
+    _ResourceId: string,
+    // Additional details about the result, when available.
+    ResultDescription: string,
+    // HTTP status of API request.
+    ResultSignature: int,
+    // Result of the REST API request.
+    ResultType: string,
+    // The type of agent the event was collected by. For example, `OpsManager` for Windows agent, either direct connect or Operations Manager, `Linux` for all Linux agents, or `Azure` for Azure Diagnostics
+    SourceSystem: string,
+    // A unique identifier for the subscription that the record is associated with
+    _SubscriptionId: string,
+    // The Log Analytics workspace ID
+    TenantId: string,
+    // Timestamp (in UTC) when the log was created.
+    TimeGenerated: datetime,
+    // The name of the table
+    Type: string
+)

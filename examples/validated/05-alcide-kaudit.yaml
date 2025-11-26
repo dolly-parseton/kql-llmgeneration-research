@@ -1,0 +1,26 @@
+source: ./sources/analytics_rules/Azure-Sentinel/DataConnectors/alcide_kaudit.json
+type: ANALYTICS_RULE
+query: |-
+  alcide_kaudit_activity_1_CL
+  | where resource_type_s  == "secrets"
+  | summarize count() by resource_namespace_s
+metadata:
+  field_path: .sampleQueries[1].query
+validation:
+  is_valid: false
+  diagnostics:
+  - message: The name 'alcide_kaudit_activity_1_CL' does not refer to any known table, tabular variable or function.
+    severity: Error
+    start: 0
+    length: 27
+    code: KS204
+    canBeIgnored: false
+  syntax_nodes_count: 29
+  has_syntax_errors: false
+  has_semantic_errors: true
+  with_semantics: true
+  tables: []
+  columns: []
+  functions:
+  - count
+  timestamp_references: []

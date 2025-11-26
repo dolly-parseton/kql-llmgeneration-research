@@ -1,0 +1,47 @@
+{
+  "name": "parse_user_agent()",
+  "category": "scalar_function",
+  "description": "Interprets a user-agent string, which identifies the user's browser and provides certain system details to servers hosting the websites the user visits. The result is returned as a dynamic object.",
+  "syntax": {
+    "pattern": "parse_user_agent(`user-agent-string`, `look-for`)",
+    "input_type": "string",
+    "output_type": "dynamic"
+  },
+  "parameters": [
+    {
+      "name": "user-agent-string",
+      "type": "string",
+      "required": true,
+      "description": "The user-agent string to parse."
+    },
+    {
+      "name": "look-for",
+      "type": "string or dynamic",
+      "required": true,
+      "description": "The value to search for in *user-agent-string*. The possible options are \"browser\", \"os\", or \"device\". If only a single parsing target is required, it can be passed a `string` parameter. If two or three targets are required, they can be passed as a `dynamic` array."
+    }
+  ],
+  "related_entities": [
+    "dynamic"
+  ],
+  "common_patterns": [
+    "The function implementation is built on regex checks of the input string against a huge number of predefined patterns",
+    "When the function is used in a query, make sure it runs in a distributed manner on multiple machines",
+    "If queries with this function are frequently used, you may want to pre-create the results via update policy"
+  ],
+  "examples": [
+    {
+      "code": "print useragent = \"Mozilla/5.0 (Windows; U; en-US) AppleWebKit/531.9 (KHTML, like Gecko) AdobeAIR/2.5.1\"\n| extend x = parse_user_agent(useragent, \"browser\") "
+    },
+    {
+      "code": "{\n  \"Browser\": {\n    \"Family\": \"AdobeAIR\",\n    \"MajorVersion\": \"2\",\n    \"MinorVersion\": \"5\",\n    \"Patch\": \"1\"\n  }\n}"
+    },
+    {
+      "code": "print useragent = \"Mozilla/5.0 (SymbianOS/9.2; U; Series60/3.1 NokiaN81-3/10.0.032 Profile/MIDP-2.0 Configuration/CLDC-1.1 ) AppleWebKit/413 (KHTML, like Gecko) Safari/4\"\n| extend x = parse_user_agent(useragent, dynamic([\"browser\",\"os\",\"device\"])) "
+    },
+    {
+      "code": "{\n  \"Browser\": {\n    \"Family\": \"Nokia OSS Browser\",\n    \"MajorVersion\": \"3\",\n    \"MinorVersion\": \"1\",\n    \"Patch\": \"\"\n  },\n  \"OperatingSystem\": {\n    \"Family\": \"Symbian OS\",\n    \"MajorVersion\": \"9\",\n    \"MinorVersion\": \"2\",\n    \"Patch\": \"\",\n    \"PatchMinor\": \"\"\n  },\n  \"Device\": {\n    \"Family\": \"Nokia N81\",\n    \"Brand\": \"Nokia\",\n    \"Model\": \"N81-3\"\n  }\n}"
+    }
+  ],
+  "source_file": "parse-user-agent-function.md"
+}

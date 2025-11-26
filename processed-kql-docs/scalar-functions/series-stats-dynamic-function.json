@@ -1,0 +1,35 @@
+{
+  "name": "series_stats_dynamic()",
+  "category": "scalar_function",
+  "description": "Returns statistics for a series in a dynamic object.",
+  "syntax": {
+    "pattern": "series_stats_dynamic(`*series*` [`,` *ignore_nonfinite* ])",
+    "input_type": "dynamic",
+    "output_type": "dynamic"
+  },
+  "parameters": [
+    {
+      "name": "series",
+      "type": "dynamic",
+      "required": true,
+      "description": "An array of numeric values."
+    },
+    {
+      "name": "ignore_nonfinite",
+      "type": "bool",
+      "required": false,
+      "description": "Indicates whether to calculate the statistics while ignoring non-finite values, such as *null*, *NaN*, *inf*, and so on. The default is `false`, which returns `null` if non-finite values are present in the array."
+    }
+  ],
+  "related_entities": [],
+  "common_patterns": [],
+  "examples": [
+    {
+      "code": "print x=dynamic([23, 46, 23, 87, 4, 8, 3, 75, 2, 56, 13, 75, 32, 16, 29]) \n| project stats=series_stats_dynamic(x)"
+    },
+    {
+      "code": "nyc_taxi\n| make-series Series=avg(fare_amount) on pickup_datetime step 1min\n| project Stats=series_stats_dynamic(Series)"
+    }
+  ],
+  "source_file": "series-stats-dynamic-function.md"
+}

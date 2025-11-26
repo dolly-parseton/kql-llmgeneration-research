@@ -1,0 +1,37 @@
+{
+  "name": "geo_geohash_to_central_point()",
+  "category": "scalar_function",
+  "description": "Calculates the geospatial coordinates that represent the center of a geohash rectangular area.",
+  "syntax": {
+    "pattern": "geo_geohash_to_central_point(`geohash`)",
+    "input_type": "string",
+    "output_type": "dynamic"
+  },
+  "parameters": [
+    {
+      "name": "geohash",
+      "type": "string",
+      "required": true,
+      "description": "A geohash value as it was calculated by geo_point_to_geohash(). The geohash string must be between 1 and 18 characters."
+    }
+  ],
+  "related_entities": [
+    "geo_point_to_geohash()"
+  ],
+  "common_patterns": [
+    "The function returns coordinates in GeoJSON format with longitude first and latitude second",
+    "Invalid geohash input returns null result"
+  ],
+  "examples": [
+    {
+      "code": "print point = geo_geohash_to_central_point(\"sunny\")\n| extend coordinates = point.coordinates\n| extend longitude = coordinates[0], latitude = coordinates[1]"
+    },
+    {
+      "code": "print geohash = geo_geohash_to_central_point(\"a\")"
+    },
+    {
+      "code": "// Use string concatenation to create Bing Map deep-link URL from a geo-point\nlet point_to_map_url = (_point:dynamic, _title:string) \n{\n    strcat('https://www.bing.com/maps?sp=point.', _point.coordinates[1] ,'_', _point.coordinates[0], '_', url_encode(_title)) \n};\n// Convert geohash to center point, and then use 'point_to_map_url' to create Bing Map deep-link\nlet geohash_to_map_url = (_geohash:string, _title:string)\n{\n    point_to_map_url(geo_geohash_to_central_point(_geohash), _title)\n};\nprint geohash = 'sv8wzvy7'\n| extend url = geohash_to_map_url(geohash, \"You are here\")"
+    }
+  ],
+  "source_file": "geo-geohash-to-central-point-function.md"
+}

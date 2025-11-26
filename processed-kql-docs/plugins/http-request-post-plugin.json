@@ -1,0 +1,52 @@
+{
+  "name": "http_request_post",
+  "category": "plugin",
+  "description": "The `http_request_post` plugin sends an HTTP POST request and converts the response into a table.",
+  "syntax": {
+    "pattern": "evaluate http_request_post (Uri [, RequestHeaders [, Options [, Content]]])",
+    "input_type": "varies",
+    "output_type": "table"
+  },
+  "parameters": [
+    {
+      "name": "Uri",
+      "type": "string",
+      "required": true,
+      "description": "The destination URI for the HTTPS request."
+    },
+    {
+      "name": "RequestHeaders",
+      "type": "dynamic",
+      "required": false,
+      "description": "A property bag containing HTTP headers to send with the request."
+    },
+    {
+      "name": "Options",
+      "type": "dynamic",
+      "required": false,
+      "description": "A property bag containing additional properties of the request."
+    },
+    {
+      "name": "Content",
+      "type": "string",
+      "required": false,
+      "description": "The body content to send with the request. The content is encoded in UTF-8 and the media type for the Content-Type attribute is application/json."
+    }
+  ],
+  "related_entities": [
+    "http_request_get",
+    "http_request_put",
+    "http_request_delete"
+  ],
+  "common_patterns": [
+    "Sending HTTP POST requests with custom headers",
+    "Handling JSON responses from web services",
+    "Authentication using Authorization header"
+  ],
+  "examples": [
+    {
+      "code": "let uri='https://example.com/node/js/on/eniac';\nlet headers=dynamic({'x-ms-correlation-vector':'abc.0.1.0', 'authorization':'bearer ...Azure-AD-bearer-token-for-target-endpoint...'});\nevaluate http_request_post(uri, headers)"
+    }
+  ],
+  "source_file": "http-request-post-plugin.md"
+}

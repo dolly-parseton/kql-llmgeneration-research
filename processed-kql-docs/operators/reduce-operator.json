@@ -1,0 +1,62 @@
+{
+  "name": "reduce operator",
+  "category": "tabular_operator",
+  "description": "Groups a set of strings together based on value similarity. For each group, the operator returns a pattern, count, and representative. The pattern best describes the group, in which the * character represents a wildcard.",
+  "syntax": {
+    "pattern": "*T* | reduce [kind = *ReduceKind*] by *Expr* [with [threshold = *Threshold*] [, characters = *Characters*]]",
+    "input_type": "table",
+    "output_type": "table"
+  },
+  "parameters": [
+    {
+      "name": "Expr",
+      "type": "string",
+      "required": true,
+      "description": "The value by which to reduce."
+    },
+    {
+      "name": "Threshold",
+      "type": "real",
+      "required": false,
+      "description": "A value between 0 and 1 that determines the minimum fraction of rows required to match the grouping criteria in order to trigger a reduction operation. The default value is 0.1. The threshold parameter determines the minimum level of similarity required for values to be grouped together. With a smaller threshold value (closer to 0), more similar values are grouped together, resulting in fewer but more similar groups. A larger threshold value (closer to 1) requires less similarity, resulting in more groups that are less similar. We recommend setting a small threshold value for large inputs. See Examples."
+    },
+    {
+      "name": "Characters",
+      "type": "string",
+      "required": false,
+      "description": "A list of characters that separate between terms. The default is every non-ascii numeric character. For examples, see Examples."
+    },
+    {
+      "name": "ReduceKind",
+      "type": "string",
+      "required": false,
+      "description": "The only valid value is source. If source is specified, the operator appends the Pattern column to the existing rows in the table instead of aggregating by Pattern."
+    }
+  ],
+  "related_entities": [
+    "autocluster"
+  ],
+  "common_patterns": [
+    "The reduce operator groups strings based on similarity",
+    "Threshold parameter controls grouping strictness",
+    "Characters parameter defines term separators"
+  ],
+  "examples": [
+    {
+      "code": "range x from 1 to 1000 step 1\n| project MyText = strcat(\"MachineLearningX\", tostring(toint(rand(10))))\n| reduce by MyText  with threshold=0.001 , characters = \"X\" "
+    },
+    {
+      "code": "range x from 1 to 1000 step 1\n| project MyText = strcat(\"MachineLearningX\", tostring(toint(rand(10))))\n| reduce by MyText  with threshold=0.9 , characters = \"X\" "
+    },
+    {
+      "code": "range x from 1 to 10 step 1 | project str = strcat(\"foo\", \"Z\", tostring(x)) | reduce by str"
+    },
+    {
+      "code": "range x from 1 to 10 step 1 | project str = strcat(\"foo\", \"Z\", tostring(x)) | reduce by str with characters=\"Z\""
+    },
+    {
+      "code": "Trace\n| take 10000\n| extend Text = replace(@\"[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}\", \"GUID\", Text)\n| reduce by Text with characters=\"-_\""
+    }
+  ],
+  "source_file": "reduce-operator.md"
+}

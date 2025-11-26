@@ -1,0 +1,46 @@
+{
+  "name": "cluster()",
+  "category": "other",
+  "description": "Changes the reference of the query to a remote cluster or Eventhouse. To access a database within the same cluster or Eventhouse, use the database() function.",
+  "syntax": {
+    "pattern": "cluster(`name`)",
+    "input_type": "varies",
+    "output_type": "varies"
+  },
+  "parameters": [
+    {
+      "name": "name",
+      "type": "string",
+      "required": true,
+      "description": "The name of the cluster or Eventhouse to reference. The value can be specified as a fully qualified domain name, or the name of the cluster/Eventhouse without the suffix. The cluster/Eventhouse name is treated as case-insensitive and the recommendation is to provide it lower-case. The value can't be the result of subquery evaluation.",
+      "constraints": {
+        "allowed_values": [
+          "fully qualified domain name",
+          "cluster/Eventhouse name"
+        ],
+        "default": "lower-case"
+      }
+    }
+  ],
+  "related_entities": [
+    "database()"
+  ],
+  "common_patterns": [
+    "cross-database and cross-cluster queries"
+  ],
+  "examples": [
+    {
+      "code": "cluster('help').database('Samples').StormEvents | count\n\ncluster('help.kusto.windows.net').database('Samples').StormEvents | count"
+    },
+    {
+      "code": "cluster('help').database('Samples').StormEvents | count\n\ncluster('help.kusto.windows.net').database('Samples').StormEvents | count"
+    },
+    {
+      "code": "let foo = (clusterName:string)\n{\n    cluster(clusterName).database('Samples').StormEvents | count\n};\nfoo('help')"
+    },
+    {
+      "code": ".create function foo(clusterName:string)\n{\n    cluster(clusterName).database('Samples').StormEvents | count\n};"
+    }
+  ],
+  "source_file": "cluster-function.md"
+}

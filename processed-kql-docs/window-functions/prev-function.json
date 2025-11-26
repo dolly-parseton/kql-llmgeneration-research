@@ -1,0 +1,57 @@
+{
+  "name": "prev()",
+  "category": "window_function",
+  "description": "Returns the value of a specific column in a specified row. The specified row is at a specified offset from the current row in a serialized row set.",
+  "syntax": {
+    "pattern": "prev(`column`, [ `offset` ], [ `default_value` ])",
+    "input_type": "varies",
+    "output_type": "varies"
+  },
+  "parameters": [
+    {
+      "name": "column",
+      "type": "string",
+      "required": true,
+      "description": "The column from which to get the values."
+    },
+    {
+      "name": "offset",
+      "type": "int",
+      "required": false,
+      "description": "The offset to go back in rows. The default is 1.",
+      "constraints": {
+        "default": 1
+      }
+    },
+    {
+      "name": "default_value",
+      "type": "scalar",
+      "required": false,
+      "description": "The default value to be used when there are no previous rows from which to take the value. The default is `null`.",
+      "constraints": {
+        "default": "null"
+      }
+    }
+  ],
+  "related_entities": [
+    "serialize-operator",
+    "window-functions"
+  ],
+  "common_patterns": [
+    "Filter data based on comparison between adjacent rows",
+    "Perform aggregation based on comparison between adjacent rows",
+    "Extend row with data from the previous row"
+  ],
+  "examples": [
+    {
+      "code": "TransformedSensorsData\n| where SensorName == 'sensor-9'\n| sort by Timestamp asc\n| extend timeDiffInMilliseconds = datetime_diff('millisecond', Timestamp, prev(Timestamp, 1))\n| where timeDiffInMilliseconds > 250"
+    },
+    {
+      "code": "TransformedSensorsData\n| where SensorName == 'sensor-9'\n| sort by Timestamp asc\n| extend timeDiffInMilliseconds = datetime_diff('millisecond', Timestamp, prev(Timestamp, 1))\n| summarize avg(timeDiffInMilliseconds)"
+    },
+    {
+      "code": "ConferenceSessions\n| where conference == 'Build 2019'\n| serialize previous_session_type = prev(session_type)\n| project time_and_duration, session_title, session_type, previous_session_type"
+    }
+  ],
+  "source_file": "prev-function.md"
+}

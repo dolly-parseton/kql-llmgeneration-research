@@ -1,0 +1,41 @@
+{
+  "name": "!endswith_cs operator",
+  "category": "tabular_operator",
+  "description": "Filters a record set for data that doesn't contain a case-insensitive ending string.",
+  "syntax": {
+    "pattern": "*T* | where *col* !endswith_cs (*expression*)",
+    "input_type": "table",
+    "output_type": "table"
+  },
+  "parameters": [
+    {
+      "name": "T",
+      "type": "string",
+      "required": true,
+      "description": "The tabular input whose records are to be filtered."
+    },
+    {
+      "name": "col",
+      "type": "string",
+      "required": true,
+      "description": "The column to filter."
+    },
+    {
+      "name": "expression",
+      "type": "string",
+      "required": true,
+      "description": "The expression used to filter."
+    }
+  ],
+  "related_entities": [],
+  "common_patterns": [
+    "Used to filter records where a string column does not end with a specified suffix",
+    "Case-sensitive string matching operator"
+  ],
+  "examples": [
+    {
+      "code": "StormEvents\n| summarize Events=count() by State\n| where State !endswith_cs \"A\""
+    }
+  ],
+  "source_file": "not-endswith-cs-operator.md"
+}

@@ -1,0 +1,41 @@
+{
+  "name": "Geospatial joins",
+  "category": "other",
+  "description": "Learn about geospatial joins between tables in Kusto Query Language (KQL). KQL provides tools for geospatial joins including converting points to geo hashes, buffer capabilities, polygon/line lookup plugins, and shape covering functions.",
+  "syntax": {
+    "pattern": "",
+    "input_type": "",
+    "output_type": ""
+  },
+  "parameters": [],
+  "related_entities": [
+    "geo-point-to-s2cell-function",
+    "geo-point-to-h3cell-function",
+    "geo-point-to-geohash-function",
+    "geo-point-buffer-function",
+    "geo-polygon-buffer-function",
+    "geo-line-buffer-function",
+    "geo-polygon-lookup-plugin",
+    "geo-line-lookup-plugin",
+    "geo-polygon-to-s2cells-function",
+    "geo-line-to-s2cells-function",
+    "join-operator"
+  ],
+  "common_patterns": [
+    "Join on locations using S2 geo hash",
+    "Join on locations using H3 geo hash with neighbor handling",
+    "Join of locations within proximity distance (300 meters)"
+  ],
+  "examples": [
+    {
+      "code": "let locations1 = datatable(name: string, longitude: real, latitude: real)\n[\n    \"a\", -0.12433080766874127, 51.51115841361647,\n    \"b\", -0.12432651341458723, 51.511160848670585,\n    \"c\", -0.12432466939637266, 51.51115959669167,\n    \"d\", 1,                    1,\n];\nlet locations2 = datatable(id: string, longitude: real, latitude: real)\n[\n    \"1\", -0.12432668105284961, 51.51115938802832\n];\nlet s2_join_level = 22; // More about join levels: https://learn.microsoft.com/en-us/kusto/query/geo-point-to-s2cell-function?view=azure-data-explorer\nlocations1\n| extend hash = geo_point_to_s2cell(longitude, latitude, s2_join_level)\n| join kind = inner (locations2 | extend hash = geo_point_to_s2cell(longitude, latitude, s2_join_level)) on hash\n| project name, id  "
+    },
+    {
+      "code": "let locations1 = datatable(name: string, longitude: real, latitude: real)\n[\n    \"a\", -0.12433080766874127, 51.51115841361647,\n    \"b\", -0.12432651341458723, 51.511160848670585,\n    \"c\", -0.12432466939637266, 51.51115959669167,\n    \"d\", 1,                    1,\n];\nlet locations2 = datatable(id: string, longitude: real, latitude: real)\n[\n    \"1\", -0.12432668105284961, 51.51115938802832\n];\nlet to_hash = (lng: real, lat: real)\n{\n    let h3_hash_level = 14; // More about join levels: https://learn.microsoft.com/en-us/kusto/query/geo-point-to-h3cell-function?view=azure-data-explorer\n    let h3_hash = geo_point_to_h3cell(lng, lat, h3_hash_level);\n    array_concat(pack_array(h3_hash), geo_h3cell_neighbors(h3_hash))\n};\nlocations1\n| extend hash = to_hash(longitude, latitude)\n| mv-expand hash to typeof(string)\n| join kind = inner (\n    locations2\n    | extend hash = to_hash(longitude, latitude)\n    | mv-expand hash to typeof(string))\n    on hash\n| distinct name, id, longitude, latitude"
+    },
+    {
+      "code": "let locations1 = datatable(name: string, longitude: real, latitude: real)\n[\n    \"O2 Entrance\", 0.005889454501716321, 51.50238626916584,\n    \"O2 Entrance\", 0.0009625704125020596,51.50385432770013,\n    \"Greenwich Park\", 0.0009395106042404677, 51.47700456557013,\n];\nlet locations2 = datatable(id: string, longitude: real, latitude: real)\n[\n    \"O2 Arena\", 0.003159306017352037, 51.502929224128394\n]\n| extend buffer = geo_point_buffer(0.003159306017352037, 51.502929224128394, 300, 0.1); // Create a radius of 300 meters from O2 center location\nlocations1\n| evaluate geo_polygon_lookup(locations2, buffer, longitude, latitude)\n| project name, id, longitude, latitude"
+    }
+  ],
+  "source_file": "geospatial-joins.md"
+}

@@ -1,0 +1,28 @@
+{
+  "name": "stdev",
+  "category": "aggregation_function",
+  "description": "Calculates the standard deviation of expr across the group, using Bessel's correction for a small dataset that is considered a sample.",
+  "syntax": {
+    "pattern": "stdev(`expr`)",
+    "input_type": "table",
+    "output_type": "real"
+  },
+  "parameters": [
+    {
+      "name": "expr",
+      "type": "string",
+      "required": true,
+      "description": "The expression used for the standard deviation aggregation calculation."
+    }
+  ],
+  "related_entities": [
+    "stdevp"
+  ],
+  "common_patterns": [],
+  "examples": [
+    {
+      "code": "range x from 1 to 5 step 1\n| summarize make_list(x), stdev(x)"
+    }
+  ],
+  "source_file": "stdev-aggregation-function.md"
+}

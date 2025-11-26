@@ -1,0 +1,64 @@
+// Schema for AppServiceAppLogs
+//
+// Description:
+//   Logs generated through your application.
+//
+// Table Attributes:
+//   resource_types: microsoft.web/sites
+//   categories: Azure Resources
+//   solutions: LogManagement
+//   basic_log: false
+//   ingestion_time_transformation: true
+//   sample_queries: true
+//
+// Generated from Microsoft Learn documentation
+// Generated at: 2025-11-24T13:31:40.556909Z
+
+.create-merge table AppServiceAppLogs (
+    // The record size in bytes
+    _BilledSize: real,
+    // Log category name
+    Category: string,
+    // Application container id
+    ContainerId: string,
+    // Verbosity level of log
+    CustomLevel: string,
+    // Application class from where log message is emitted
+    ExceptionClass: string,
+    // Host where the application is running
+    Host: string,
+    // Specifies whether ingesting the data is billable. When _IsBillable is `false` ingestion isn't billed to your Azure account
+    _IsBillable: string,
+    // Verbosity level of log mapped to standard levels (Informational, Warning, Error, or Critical)
+    Level: string,
+    // Application logger used to emit log message
+    Logger: string,
+    // Log message
+    Message: string,
+    // Application Method from where log message is emitted
+    Method: string,
+    // The name of the operation represented by this event.
+    OperationName: string,
+    // A unique identifier for the resource that the record is associated with
+    _ResourceId: string,
+    // Log message description
+    ResultDescription: string,
+    // Application source from where log message is emitted
+    Source: string,
+    // The type of agent the event was collected by. For example, `OpsManager` for Windows agent, either direct connect or Operations Manager, `Linux` for all Linux agents, or `Azure` for Azure Diagnostics
+    SourceSystem: string,
+    // Complete stack trace of the log message in case of exception
+    Stacktrace: string,
+    // Complete stack trace of the log message in case of exception
+    StackTrace: string,
+    // A unique identifier for the subscription that the record is associated with
+    _SubscriptionId: string,
+    // The Log Analytics workspace ID
+    TenantId: string,
+    // Time when event is generated
+    TimeGenerated: datetime,
+    // The name of the table
+    Type: string,
+    // Instance Id the application running
+    WebSiteInstanceId: string
+)

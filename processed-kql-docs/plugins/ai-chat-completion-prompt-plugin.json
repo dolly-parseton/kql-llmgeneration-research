@@ -1,0 +1,63 @@
+{
+  "name": "ai_chat_completion_prompt plugin (preview)",
+  "category": "plugin",
+  "description": "The ai_chat_completion_prompt plugin enables generating chat completions using language models, supporting AI-related scenarios such as conversational AI and interactive systems. The plugin uses the in Azure OpenAI Service chat endpoint and can be accessed using either a managed identity or the user's identity (impersonation).",
+  "syntax": {
+    "pattern": "evaluate ai_chat_completion_prompt (Prompt, ConnectionString [, Options [, IncludeErrorMessages]])",
+    "input_type": "varies",
+    "output_type": "table"
+  },
+  "parameters": [
+    {
+      "name": "Prompt",
+      "type": "string",
+      "required": true,
+      "description": "The prompt for generating chat completions. The value can be a column reference or a constant scalar."
+    },
+    {
+      "name": "ConnectionString",
+      "type": "string",
+      "required": true,
+      "description": "The connection string for the language model in the format <ModelDeploymentUri>;<AuthenticationMethod>; replace <ModelDeploymentUri> and <AuthenticationMethod> with the AI model deployment URI and the authentication method respectively."
+    },
+    {
+      "name": "Options",
+      "type": "dynamic",
+      "required": false,
+      "description": "The options that control calls to the chat model endpoint. See Options."
+    },
+    {
+      "name": "IncludeErrorMessages",
+      "type": "bool",
+      "required": false,
+      "description": "Indicates whether to output errors in a new column in the output table. Default value: false."
+    }
+  ],
+  "related_entities": [
+    "ai_embeddings()",
+    "ai_chat_completion()"
+  ],
+  "common_patterns": [
+    "The plugin uses the Azure OpenAI Service chat endpoint",
+    "Supports managed identity or impersonation authentication",
+    "Returns chat completion values with optional error columns"
+  ],
+  "examples": [
+    {
+      "code": "[\n  {\n    \"CalloutType\": \"azure_openai\",\n    \"CalloutUriRegex\": \"https://[A-Za-z0-9-]{3,63}\\.(?:openai\\\\.azure\\\\.com|cognitiveservices\\\\.azure\\\\.com|cognitive\\\\.microsoft\\\\.com|services\\\\.ai\\\\.azure\\\\.com)(?:/.*)?\",\n    \"CanCall\": true\n  }\n]"
+    },
+    {
+      "code": "[\n  {\n    \"ObjectId\": \"system\",\n    \"AllowedUsages\": \"AzureAI\"\n  }\n]"
+    },
+    {
+      "code": "let prompt = 'Provide a summary of AI capabilities';\nlet connectionString = 'https://myaccount.openai.azure.com/openai/deployments/gpt4o/chat/completions?api-version=2024-06-01;managed_identity=system';\nevaluate ai_chat_completion_prompt(prompt, connectionString)"
+    },
+    {
+      "code": "let prompt = 'Provide a summary of AI capabilities';\nlet connectionString = 'https://myaccount.openai.azure.com/openai/deployments/gpt4o/chat/completions?api-version=2024-06-01;impersonate';\nevaluate ai_chat_completion_prompt(prompt, connectionString)"
+    },
+    {
+      "code": "let prompt = 'Provide a summary of AI capabilities';\nlet connectionString = 'https://myaccount.openai.azure.com/openai/deployments/gpt4o/chat/completions?api-version=2024-06-01;impersonate';\nevaluate ai_chat_completion_prompt(prompt, connectionString)"
+    }
+  ],
+  "source_file": "ai-chat-completion-prompt-plugin.md"
+}

@@ -1,0 +1,64 @@
+// Schema for CDBTableApiRequests
+//
+// Description:
+//   This table details data plane operations, specifically for Table API accounts.
+//
+// Table Attributes:
+//   resource_types: microsoft.documentdb/databaseaccounts
+//   categories: Azure Resources, Audit
+//   solutions: LogManagement
+//   basic_log: true
+//   ingestion_time_transformation: true
+//   sample_queries: -
+//
+// Generated from Microsoft Learn documentation
+// Generated at: 2025-11-24T13:31:40.582055Z
+
+.create-merge table CDBTableApiRequests (
+    // The name of the Cosmos DB account against which this request was issued.
+    AccountName: string,
+    // The unique identifier (GUID) for this Table API request.
+    ActivityId: string,
+    // The IP address of the client that issued this request.
+    Address: string,
+    // The authorization token used for this request.
+    AuthorizationTokenType: string,
+    // The record size in bytes
+    _BilledSize: real,
+    // The unique client request identifier (GUID) for this Table API request.
+    ClientRequestId: string,
+    // The server side execution time (in ms) for this request.
+    DurationMs: real,
+    // The error code (if applicable) for this request.
+    ErrorCode: string,
+    // Specifies whether ingesting the data is billable. When _IsBillable is `false` ingestion isn't billed to your Azure account
+    _IsBillable: string,
+    // The Table API operation that was executed.
+    OperationName: string,
+    // Full query text with parameters (if opted in) for this request.
+    PIICommandText: string,
+    // The region against which this request was issued.
+    RegionName: string,
+    // The RU (Request Unit) consumption for this request.
+    RequestCharge: real,
+    // The payload size (in bytes) of the request.
+    RequestLength: real,
+    // A unique identifier for the resource that the record is associated with
+    _ResourceId: string,
+    // The payload size (in bytes) of the server response.
+    ResponseLength: real,
+    // The type of agent the event was collected by. For example, `OpsManager` for Windows agent, either direct connect or Operations Manager, `Linux` for all Linux agents, or `Azure` for Azure Diagnostics
+    SourceSystem: string,
+    // A unique identifier for the subscription that the record is associated with
+    _SubscriptionId: string,
+    // The name of the Cosmos DB table against which this request was issued.
+    TableName: string,
+    // The Log Analytics workspace ID
+    TenantId: string,
+    // Timestamp (in UTC) of the Table API data plane request.
+    TimeGenerated: datetime,
+    // The name of the table
+    Type: string,
+    // The user agent suffix of the client issuing the request.
+    UserAgent: string
+)

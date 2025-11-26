@@ -1,0 +1,50 @@
+// Schema for OLPSupplyChainEvents
+//
+// Description:
+//   The events table captures every event that was dispatched from the Open Logistics Platform workspace. Events can be a result of a data plane API call (e.g. Shipment Created, Item Deleted, Notification sent, etc.) or a long running job operation completion (e.g. Data ingestion results in NewDataAvailable event).
+//
+// Table Attributes:
+//   resource_types: microsoft.openlogisticsplatform/workspaces
+//   categories: Azure Resources
+//   solutions: LogManagement
+//   basic_log: false
+//   ingestion_time_transformation: true
+//   sample_queries: -
+//
+// Generated from Microsoft Learn documentation
+// Generated at: 2025-11-24T13:31:40.667476Z
+
+.create-merge table OLPSupplyChainEvents (
+    // The record size in bytes
+    _BilledSize: real,
+    // Unique identifier to be used to correlate logs with OLPSupplyChainEntityOperations.
+    CorrelationId: string,
+    // Time it took to service the REST API request, in milliseconds.
+    DurationMs: real,
+    // The event body.
+    EventBody: dynamic,
+    // Unique identifier for each event.
+    EventId: string,
+    // The type of the event, can be Microsoft.OpenLogisticsPlatform.EntityCreated, Microsoft.OpenLogisticsPlatform.EntityUpdated etc.
+    EventType: string,
+    // Specifies whether ingesting the data is billable. When _IsBillable is `false` ingestion isn't billed to your Azure account
+    _IsBillable: string,
+    // The operation name for which the log entry was created.
+    OperationName: string,
+    // Unique identifier to be used to correlate request logs.
+    RequestId: string,
+    // A unique identifier for the resource that the record is associated with
+    _ResourceId: string,
+    // The type of agent the event was collected by. For example, `OpsManager` for Windows agent, either direct connect or Operations Manager, `Linux` for all Linux agents, or `Azure` for Azure Diagnostics
+    SourceSystem: string,
+    // A unique identifier for the subscription that the record is associated with
+    _SubscriptionId: string,
+    // The type of supplychain resource for which the event is generated, can be Item, Warehouse, WarehouseItem etc.
+    SupplyChainResourceType: string,
+    // The Log Analytics workspace ID
+    TenantId: string,
+    // Timestamp (UTC) when the log was created.
+    TimeGenerated: datetime,
+    // The name of the table
+    Type: string
+)

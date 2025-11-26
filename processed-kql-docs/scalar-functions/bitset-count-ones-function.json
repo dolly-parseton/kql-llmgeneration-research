@@ -1,0 +1,26 @@
+{
+  "name": "bitset_count_ones()",
+  "category": "scalar_function",
+  "description": "Performs a bitwise operation on the binary representation of a number and returns the number of set bits.",
+  "syntax": {
+    "pattern": "bitset_count_ones(`value`)",
+    "input_type": "int",
+    "output_type": "int"
+  },
+  "parameters": [
+    {
+      "name": "value",
+      "type": "int",
+      "required": true,
+      "description": "The value for which to calculate the number of set bits."
+    }
+  ],
+  "related_entities": [],
+  "common_patterns": [],
+  "examples": [
+    {
+      "code": "// 42 = 32+8+2 : b'00101010' == 3 bits set\nprint ones = bitset_count_ones(42) "
+    }
+  ],
+  "source_file": "bitset-count-ones-function.md"
+}

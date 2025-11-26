@@ -1,0 +1,62 @@
+// Schema for HDInsightSparkExecutorEvents
+//
+// Description:
+//   Spark Executor Events.
+//
+// Table Attributes:
+//   resource_types: microsoft.hdinsight/clusters
+//   categories: Azure Resources
+//   solutions: LogManagement
+//   basic_log: false
+//   ingestion_time_transformation: true
+//   sample_queries: -
+//
+// Generated from Microsoft Learn documentation
+// Generated at: 2025-11-24T13:31:40.625922Z
+
+.create-merge table HDInsightSparkExecutorEvents (
+    // The time (UTC) the Executor was added.
+    AddedTime: datetime,
+    // The application ID of the application producing the record.
+    ApplicationId: string,
+    // The record size in bytes
+    _BilledSize: real,
+    // The DNS name of the cluster running the Executor.
+    ClusterDnsName: string,
+    // The tenant ID of the cluster running the Executor.
+    ClusterTenantId: string,
+    // The number of cores the Spark Executor has.
+    ExecutorCores: int,
+    // The host the Executor ran on
+    ExecutorHost: string,
+    // The ID of the Spark Executor.
+    ExecutorId: string,
+    // The FQDN of the host.
+    Host: string,
+    // The IP Address of the node running the Executor.
+    IpAddress: string,
+    // Specifies whether ingesting the data is billable. When _IsBillable is `false` ingestion isn't billed to your Azure account
+    _IsBillable: string,
+    // The region of the cluster running the Executor.
+    Region: string,
+    // The reason the Executor was removed.
+    RemovedReason: string,
+    // The time (UTC) the Executor was removed.
+    RemovedTime: datetime,
+    // A unique identifier for the resource that the record is associated with
+    _ResourceId: string,
+    // The type of node running the Executor.
+    Role: string,
+    // The type of agent the event was collected by. For example, `OpsManager` for Windows agent, either direct connect or Operations Manager, `Linux` for all Linux agents, or `Azure` for Azure Diagnostics
+    SourceSystem: string,
+    // A unique identifier for the subscription that the record is associated with
+    _SubscriptionId: string,
+    // The Log Analytics workspace ID
+    TenantId: string,
+    // The timestamp (UTC) of when the log was generated.
+    TimeGenerated: datetime,
+    // The name of the table
+    Type: string,
+    // The subscription ID of the cluster running the Executor.
+    UserSubscriptionId: string
+)

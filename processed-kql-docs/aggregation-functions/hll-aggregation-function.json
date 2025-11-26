@@ -1,0 +1,41 @@
+{
+  "name": "hll()",
+  "category": "aggregation_function",
+  "description": "The hll() function is a way to estimate the number of unique values in a set of values. It does so by calculating intermediate results for aggregation within the summarize operator for a group of data using the dcount function.",
+  "syntax": {
+    "pattern": "hll (expr [, accuracy])",
+    "input_type": "table",
+    "output_type": "dynamic"
+  },
+  "parameters": [
+    {
+      "name": "expr",
+      "type": "string",
+      "required": true,
+      "description": "The expression used for the aggregation calculation."
+    },
+    {
+      "name": "accuracy",
+      "type": "int",
+      "required": false,
+      "description": "The value that controls the balance between speed and accuracy. If unspecified, the default value is 1. For supported values, see Estimation accuracy."
+    }
+  ],
+  "related_entities": [
+    "dcount",
+    "hll_merge",
+    "dcount_hll",
+    "hll_if"
+  ],
+  "common_patterns": [
+    "Used within summarize operator to calculate intermediate results for distinct count aggregation",
+    "Results can be stored and later retrieved",
+    "Use hll_merge() function to merge results of multiple hll() functions"
+  ],
+  "examples": [
+    {
+      "code": "StormEvents\n| summarize hll(DamageProperty) by bin(StartTime,10m)"
+    }
+  ],
+  "source_file": "hll-aggregation-function.md"
+}

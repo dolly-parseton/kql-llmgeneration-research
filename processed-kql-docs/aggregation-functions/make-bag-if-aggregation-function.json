@@ -1,0 +1,53 @@
+{
+  "name": "make_bag_if()",
+  "category": "aggregation_function",
+  "description": "Creates a dynamic JSON property bag (dictionary) of expr values in records for which predicate evaluates to true.",
+  "syntax": {
+    "pattern": "make_bag_if(`expr`, predicate [, maxSize]`)",
+    "input_type": "table",
+    "output_type": "dynamic"
+  },
+  "parameters": [
+    {
+      "name": "expr",
+      "type": "dynamic",
+      "required": true,
+      "description": "The expression used for the aggregation calculation."
+    },
+    {
+      "name": "predicate",
+      "type": "bool",
+      "required": true,
+      "description": "The predicate that evaluates to true, in order for expr to be added to the result."
+    },
+    {
+      "name": "maxSize",
+      "type": "int",
+      "required": false,
+      "description": "The limit on the maximum number of elements returned. The default and max value is 1048576.",
+      "constraints": {
+        "default": 1048576
+      }
+    }
+  ],
+  "related_entities": [
+    "make_bag",
+    "bag_unpack",
+    "pack",
+    "make_list_if"
+  ],
+  "common_patterns": [
+    "Creates a dynamic JSON property bag from expression values where a predicate is true",
+    "Nondictionary values are skipped",
+    "If a key appears in more than one row, an arbitrary value is selected"
+  ],
+  "examples": [
+    {
+      "code": "let T = datatable(prop:string, value:string, predicate:bool)\n[\n    \"prop01\", \"val_a\", true,\n    \"prop02\", \"val_b\", false,\n    \"prop03\", \"val_c\", true\n];\nT\n| extend p = bag_pack(prop, value)\n| summarize dict=make_bag_if(p, predicate)"
+    },
+    {
+      "code": "let T = datatable(prop:string, value:string, predicate:bool)\n[\n    \"prop01\", \"val_a\", true,\n    \"prop02\", \"val_b\", false,\n    \"prop03\", \"val_c\", true\n];\nT\n| extend p = bag_pack(prop, value)\n| summarize bag=make_bag_if(p, predicate)\n| evaluate bag_unpack(bag)"
+    }
+  ],
+  "source_file": "make-bag-if-aggregation-function.md"
+}

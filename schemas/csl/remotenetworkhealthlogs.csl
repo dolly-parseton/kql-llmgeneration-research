@@ -1,0 +1,50 @@
+// Schema for RemoteNetworkHealthLogs
+//
+// Description:
+//   This table is part of Identity and Network Access, which contains Remote Network Health logs. These logs can be leveraged for knowing the state of your remote networks health state.
+//
+// Table Attributes:
+//   resource_types: -
+//   categories: Security, Network, IT & Management Tools
+//   solutions: LogManagement
+//   basic_log: true
+//   ingestion_time_transformation: true
+//   sample_queries: -
+//
+// Generated from Microsoft Learn documentation
+// Generated at: 2025-11-24T13:31:40.674552Z
+
+.create-merge table RemoteNetworkHealthLogs (
+    // Count of BGP routes advertised through tunnel.
+    BgpRoutesAdvertisedCount: int,
+    // The record size in bytes
+    _BilledSize: real,
+    // The date and time (UTC) that the event was generated.
+    CreatedDateTime: datetime,
+    // Description and summary of the event.
+    Description: string,
+    // The IP address of the destination.
+    DestinationIp: string,
+    // A unique identifier for each remoteNetworkHealthEvent.
+    Id: string,
+    // Specifies whether ingesting the data is billable. When _IsBillable is `false` ingestion isn't billed to your Azure account
+    _IsBillable: string,
+    // The number of bytes sent from the destination to the source.
+    ReceivedBytes: long,
+    // A unique identifier for each remoteNetwork site.
+    RemoteNetworkId: string,
+    // The number of bytes sent from the source to the destination for the connection or session.
+    SentBytes: long,
+    // The public IP address.
+    SourceIp: string,
+    // The type of agent the event was collected by. For example, `OpsManager` for Windows agent, either direct connect or Operations Manager, `Linux` for all Linux agents, or `Azure` for Azure Diagnostics
+    SourceSystem: string,
+    // Remote network status. Possible values are: tunnelDisconnected, tunnelConnected, bgpDisconnected, bgpConnected, remoteNetworkAlive, unknownFutureValue.
+    Status: string,
+    // The Log Analytics workspace ID
+    TenantId: string,
+    // The date and time (UTC) that the event was generated.
+    TimeGenerated: datetime,
+    // The name of the table
+    Type: string
+)

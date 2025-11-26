@@ -1,0 +1,44 @@
+{
+  "name": "sample-distinct operator",
+  "category": "tabular_operator",
+  "description": "Returns a single column that contains up to the specified number of distinct values of the requested column. The operator is optimized for performance rather than fairness; the results may be heavily biased and should not be used for any purpose requiring statistical accuracy.",
+  "syntax": {
+    "pattern": "*T* | sample-distinct *NumberOfValues* of *ColumnName*",
+    "input_type": "table",
+    "output_type": "table"
+  },
+  "parameters": [
+    {
+      "name": "T",
+      "type": "string",
+      "required": true,
+      "description": "The input tabular expression."
+    },
+    {
+      "name": "NumberOfValues",
+      "type": "int, long, or real",
+      "required": true,
+      "description": "The number distinct values of *T* to return. You can specify any numeric expression."
+    },
+    {
+      "name": "ColumnName",
+      "type": "string",
+      "required": true,
+      "description": "The name of the column from which to sample."
+    }
+  ],
+  "related_entities": [
+    "top-hitters operator",
+    "sample operator"
+  ],
+  "common_patterns": [],
+  "examples": [
+    {
+      "code": "StormEvents | sample-distinct 10 of EpisodeId"
+    },
+    {
+      "code": "let sampleEpisodes = StormEvents | sample-distinct 10 of EpisodeId;\nStormEvents \n| where EpisodeId in (sampleEpisodes) \n| summarize totalInjuries=sum(InjuriesDirect) by EpisodeId"
+    }
+  ],
+  "source_file": "sample-distinct-operator.md"
+}

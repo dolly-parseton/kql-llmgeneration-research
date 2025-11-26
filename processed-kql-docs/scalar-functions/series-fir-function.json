@@ -1,0 +1,57 @@
+{
+  "name": "series_fir()",
+  "category": "scalar_function",
+  "description": "Applies a Finite Impulse Response (FIR) filter on a series. The function takes an expression containing a dynamic numerical array as input and applies a Finite Impulse Response filter. By specifying the filter coefficients, it can be used for calculating a moving average, smoothing, change-detection, and many more use cases.",
+  "syntax": {
+    "pattern": "series_fir(`series`, filter [, normalize[, center]])",
+    "input_type": "dynamic",
+    "output_type": "dynamic"
+  },
+  "parameters": [
+    {
+      "name": "series",
+      "type": "dynamic",
+      "required": true,
+      "description": "An array of numeric values."
+    },
+    {
+      "name": "filter",
+      "type": "dynamic",
+      "required": true,
+      "description": "An array of numeric values containing the coefficients of the filter."
+    },
+    {
+      "name": "normalize",
+      "type": "bool",
+      "required": false,
+      "description": "Indicates whether the filter should be normalized. That is, divided by the sum of the coefficients. If filter contains negative values, then normalize must be specified as false, otherwise result will be null. If not specified, then a default value of true is assumed, depending on the presence of negative values in the filter. If filter contains at least one negative value, then normalize is assumed to be false.",
+      "constraints": {
+        "default": "true"
+      }
+    },
+    {
+      "name": "center",
+      "type": "bool",
+      "required": false,
+      "description": "Indicates whether the filter is applied symmetrically on a time window before and after the current point, or on a time window from the current point backwards. By default, center is false, which fits the scenario of streaming data so that we can only apply the filter on the current and older points. However, for ad-hoc processing you can set it to true, keeping it synchronized with the time series. This parameter controls the filter's group delay.",
+      "constraints": {
+        "default": "false"
+      }
+    }
+  ],
+  "related_entities": [],
+  "common_patterns": [
+    "Calculate a moving average of five points by setting filter=[1,1,1,1,1] and normalize=true (default)",
+    "To calculate the difference between a point and its preceding one, set filter=[1,-1]",
+    "Normalization ensures that the sum of the coefficients is 1, preventing amplification or attenuation of the series"
+  ],
+  "examples": [
+    {
+      "code": "range t from bin(now(), 1h) - 23h to bin(now(), 1h) step 1h\n| summarize t=make_list(t)\n| project\n    id='TS',\n    val=dynamic([0, 0, 0, 0, 0, 0, 0, 0, 0, 10, 20, 40, 100, 40, 20, 10, 0, 0, 0, 0, 0, 0, 0, 0]),\n    t\n| extend\n    5h_MovingAvg=series_fir(val, dynamic([1, 1, 1, 1, 1])),\n    5h_MovingAvg_centered=series_fir(val, dynamic([1, 1, 1, 1, 1]), true, true)\n| render timechart"
+    },
+    {
+      "code": "range t from bin(now(), 1h) - 11h to bin(now(), 1h) step 1h\n| summarize t=make_list(t)\n| project id='TS', t, value=dynamic([0, 0, 0, 0, 2, 2, 2, 2, 3, 3, 3, 3])\n| extend diff=series_fir(value, dynamic([1, -1]), false, false)\n| render timechart"
+    }
+  ],
+  "source_file": "series-fir-function.md"
+}

@@ -1,0 +1,31 @@
+{
+  "name": "consume",
+  "category": "tabular_operator",
+  "description": "The consume operator is used for triggering query side-effects without actually returning results back to the caller. It consumes the tabular data stream and can be used for estimating query cost without delivering results to the client.",
+  "syntax": {
+    "pattern": "consume [`decodeblocks` `=` *DecodeBlocks*]",
+    "input_type": "table",
+    "output_type": "table"
+  },
+  "parameters": [
+    {
+      "name": "DecodeBlocks",
+      "type": "bool",
+      "required": false,
+      "description": "If set to true, or if the request property perftrace is set to true, the consume operator won't just enumerate the records at its input, but actually force each value in those records to be decompressed and decoded.",
+      "constraints": {}
+    }
+  ],
+  "related_entities": [],
+  "common_patterns": [
+    "Used for triggering query side-effects",
+    "Used for estimating query cost without delivering results",
+    "Processes data but doesn't return data to client"
+  ],
+  "examples": [
+    {
+      "code": "StormEvents\n| where State == \"TEXAS\"\n| consume"
+    }
+  ],
+  "source_file": "consume-operator.md"
+}

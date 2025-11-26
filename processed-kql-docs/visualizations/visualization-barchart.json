@@ -1,0 +1,56 @@
+{
+  "name": "Bar chart",
+  "category": "visualization",
+  "description": "The bar chart visual needs a minimum of two columns in the query result. By default, the first column is used as the y-axis. This column can contain text, datetime, or numeric data types. The other columns are used as the x-axis and contain numeric data types to be displayed as horizontal lines. Bar charts are used mainly for comparing numeric and nominal discrete values, where the length of each line represents its value.",
+  "syntax": {
+    "pattern": "*T* | render barchart [with ( *propertyName* = *propertyValue* [, ...] )]",
+    "input_type": "table",
+    "output_type": "table"
+  },
+  "parameters": [
+    {
+      "name": "T",
+      "type": "string",
+      "required": true,
+      "description": "Input table name."
+    },
+    {
+      "name": "propertyName",
+      "type": "string",
+      "required": false,
+      "description": "A comma-separated list of key-value property pairs. See supported properties."
+    },
+    {
+      "name": "propertyValue",
+      "type": "string",
+      "required": false,
+      "description": "A comma-separated list of key-value property pairs. See supported properties."
+    }
+  ],
+  "related_entities": [
+    "render operator"
+  ],
+  "common_patterns": [
+    "Used with render operator to visualize data",
+    "Requires minimum of two columns in query result",
+    "First column used as y-axis, other columns as x-axis"
+  ],
+  "examples": [
+    {
+      "code": "StormEvents\n| summarize event_count=count() by State\n| project State, event_count\n| render barchart\n    with (\n    title=\"Storm count by state\",\n    ytitle=\"Storm count\",\n    xtitle=\"State\",\n    legend=hidden\n    )"
+    },
+    {
+      "code": "StormEvents\n| where State in (\"TEXAS\", \"CALIFORNIA\", \"FLORIDA\")\n| summarize EventCount = count() by EventType, State\n| order by EventType asc, State desc\n| render barchart with (kind=stacked)"
+    },
+    {
+      "code": "StormEvents\n| where State in (\"TEXAS\", \"CALIFORNIA\", \"FLORIDA\")\n| summarize EventCount = count() by EventType, State\n| order by EventType asc, State desc\n| render barchart with (kind=stacked100)"
+    },
+    {
+      "code": "StormEvents\n| summarize\n    TotalInjuries = sum(InjuriesDirect) + sum(InjuriesIndirect),\n    TotalDeaths = sum(DeathsDirect) + sum(DeathsIndirect)\n    by bin(StartTime, 1d)\n| project StartTime, TotalInjuries, TotalDeaths\n| render barchart with (ysplit=axes)"
+    },
+    {
+      "code": "StormEvents\n| summarize\n    TotalInjuries = sum(InjuriesDirect) + sum(InjuriesIndirect),\n    TotalDeaths = sum(DeathsDirect) + sum(DeathsIndirect)\n    by bin(StartTime, 1d)\n| project StartTime, TotalInjuries, TotalDeaths\n| render barchart with (ysplit=panels)"
+    }
+  ],
+  "source_file": "visualization-barchart.md"
+}

@@ -1,0 +1,39 @@
+// Schema for PerfInsightsImpactedResources
+//
+// Description:
+//   This table contains information about resources impacted by an individual PerfInsights finding.
+//
+// Table Attributes:
+//   resource_types: microsoft.azuremonitordiagnosticsagents/datacollection,
+//
+// Generated from Microsoft Learn documentation
+// Generated at: 2025-11-24T13:31:40.669662Z
+
+.create-merge table PerfInsightsImpactedResources (
+    // The record size in bytes
+    _BilledSize: real,
+    // The identifier of the Data Set run for which this data was collected.
+    DataSetRunId: string,
+    // JSON string containing relevant details of the impacted resource.
+    Details: dynamic,
+    // Reference to the parent finding ID.
+    FindingId: string,
+    // Name of the impacted resource.
+    ImpactedResourceName: string,
+    // Value of the impacted resource.
+    ImpactedResourceValue: string,
+    // Specifies whether ingesting the data is billable. When _IsBillable is `false` ingestion isn't billed to your Azure account
+    _IsBillable: string,
+    // A unique identifier for the resource that the record is associated with
+    _ResourceId: string,
+    // The type of agent the event was collected by. For example, `OpsManager` for Windows agent, either direct connect or Operations Manager, `Linux` for all Linux agents, or `Azure` for Azure Diagnostics
+    SourceSystem: string,
+    // A unique identifier for the subscription that the record is associated with
+    _SubscriptionId: string,
+    // The Log Analytics workspace ID
+    TenantId: string,
+    // Date and time (UTC) when the log was generated. This column can be used to construct a time series or to filter data to a specific time window. Example: 2014-05-25T08:20:03.123456Z.
+    TimeGenerated: datetime,
+    // The name of the table
+    Type: string
+)

@@ -1,0 +1,32 @@
+{
+  "name": "strcmp()",
+  "category": "scalar_function",
+  "description": "Compares two strings. The function starts comparing the first character of each string. If they're equal to each other, it continues with the following pairs until the characters differ or until the end of shorter string is reached.",
+  "syntax": {
+    "pattern": "strcmp(`*string1*`,` *string2*`)",
+    "input_type": "string",
+    "output_type": "int"
+  },
+  "parameters": [
+    {
+      "name": "string1",
+      "type": "string",
+      "required": true,
+      "description": "The first input string for comparison."
+    },
+    {
+      "name": "string2",
+      "type": "string",
+      "required": true,
+      "description": "The second input string for comparison."
+    }
+  ],
+  "related_entities": [],
+  "common_patterns": [],
+  "examples": [
+    {
+      "code": "datatable(string1:string, string2:string) [\n    \"ABC\",\"ABC\",\n    \"abc\",\"ABC\",\n    \"ABC\",\"abc\",\n    \"abcde\",\"abc\"\n]\n| extend result = strcmp(string1,string2)"
+    }
+  ],
+  "source_file": "strcmp-function.md"
+}

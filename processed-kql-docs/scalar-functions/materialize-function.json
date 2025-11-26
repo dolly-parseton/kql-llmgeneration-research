@@ -1,0 +1,48 @@
+{
+  "name": "materialize()",
+  "category": "scalar_function",
+  "description": "Captures the value of a tabular expression for the duration of the query execution so that it can be referenced multiple times by the query without recalculation.",
+  "syntax": {
+    "pattern": "materialize(`*expression*`)",
+    "input_type": "table",
+    "output_type": "table"
+  },
+  "parameters": [
+    {
+      "name": "expression",
+      "type": "string",
+      "required": true,
+      "description": "The tabular expression to be evaluated and cached during query execution."
+    }
+  ],
+  "related_entities": [
+    "as operator",
+    "partition operator"
+  ],
+  "common_patterns": [
+    "Use materialize with join or union when their operands have mutual subqueries that can be executed once",
+    "Push all possible operators that reduce the materialized dataset and keep the semantics of the query",
+    "Use materialize with let statements to give the cached result a name"
+  ],
+  "examples": [
+    {
+      "code": "let _detailed_data = materialize(StormEvents | summarize Events=count() by State, EventType);\n_detailed_data\n| summarize TotalStateEvents=sum(Events) by State\n| join (_detailed_data) on State\n| extend EventPercentage = Events*100.0 / TotalStateEvents\n| project State, EventType, EventPercentage, Events\n| top 10 by EventPercentage"
+    },
+    {
+      "code": "let randomSet = \n    materialize(\n        range x from 1 to 3000000 step 1\n        | project value = rand(10000000));\nrandomSet | summarize Dcount=dcount(value);\nrandomSet | top 3 by value;\nrandomSet | summarize Sum=sum(value)"
+    },
+    {
+      "code": "    let materializedData = materialize(Table\n    | where Timestamp > ago(1d));\n    union (materializedData\n    | where Text !has \"somestring\"\n    | summarize dcount(Resource1)), (materializedData\n    | where Text !has \"somestring\"\n    | summarize dcount(Resource2))"
+    },
+    {
+      "code": "    let materializedData = materialize(Table\n    | where Timestamp > ago(1d)\n    | where Text !has \"somestring\"\n    | project Timestamp, Resource1, Resource2, Text);\n    union (materializedData\n    | summarize dcount(Resource1)), (materializedData\n    | summarize dcount(Resource2))"
+    },
+    {
+      "code": "    let materializedData = materialize(Table\n    | where Timestamp > ago(1d));\n    union (materializedData\n    | where Text has \"String1\"\n    | summarize dcount(Resource1)), (materializedData\n    | where Text has \"String2\"\n    | summarize dcount(Resource2))\n "
+    },
+    {
+      "code": "    let materializedData = materialize(Table\n    | where Timestamp > ago(1d)\n    | where Text has \"String1\" or Text has \"String2\"\n    | project Timestamp, Resource1, Resource2, Text);\n    union (materializedData\n    | where Text has \"String1\"\n    | summarize dcount(Resource1)), (materializedData\n    | where Text has \"String2\"\n    | summarize dcount(Resource2))"
+    }
+  ],
+  "source_file": "materialize-function.md"
+}

@@ -1,0 +1,76 @@
+{
+  "name": "search",
+  "category": "tabular_operator",
+  "description": "Searches a text pattern in multiple tables and columns.",
+  "syntax": {
+    "pattern": "[*T* `|`] `search` [`kind=` *CaseSensitivity* ] [`in` `(`*TableSources*`)`] *SearchPredicate*",
+    "input_type": "table",
+    "output_type": "table"
+  },
+  "parameters": [
+    {
+      "name": "T",
+      "type": "string",
+      "required": false,
+      "description": "The tabular data source to be searched over, such as a table name, a union operator, or the results of a tabular query. Can't be specified together with *TableSources*."
+    },
+    {
+      "name": "CaseSensitivity",
+      "type": "string",
+      "required": false,
+      "description": "A flag that controls the behavior of all string scalar operators, such as has, with respect to case sensitivity. Valid values are default, case_insensitive, case_sensitive. The options default and case_insensitive are synonymous, since the default behavior is case insensitive.",
+      "constraints": {
+        "allowed_values": [
+          "default",
+          "case_insensitive",
+          "case_sensitive"
+        ]
+      }
+    },
+    {
+      "name": "TableSources",
+      "type": "string",
+      "required": false,
+      "description": "A comma-separated list of \"wildcarded\" table names to take part in the search. The list has the same syntax as the list of the union operator. Can't be specified together with tabular data source (*T*)."
+    },
+    {
+      "name": "SearchPredicate",
+      "type": "string",
+      "required": true,
+      "description": "A boolean expression to be evaluated for every record in the input. If it returns true, the record is outputted. See Search predicate syntax."
+    }
+  ],
+  "related_entities": [
+    "union-operator",
+    "where-operator",
+    "find-operator"
+  ],
+  "common_patterns": [
+    "search for terms across multiple tables and columns",
+    "use case sensitivity flags to control matching behavior",
+    "combine search conditions with boolean operators",
+    "restrict search to specific columns using column:term syntax",
+    "use exact match syntax with column==value"
+  ],
+  "examples": [
+    {
+      "code": " search \"Green\""
+    },
+    {
+      "code": "search \"Green\" and (\"Deluxe\" or \"Proseware\")"
+    },
+    {
+      "code": "search in (Products) \"Green\""
+    },
+    {
+      "code": "search kind=case_sensitive \"blue\""
+    },
+    {
+      "code": "search FirstName:\"Aaron\" or LastName:\"Hughes\""
+    },
+    {
+      "code": "search \"Hughes\" and DateKey > datetime('2009-01-01')"
+    }
+  ],
+  "source_file": "search-operator.md"
+}

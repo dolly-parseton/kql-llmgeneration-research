@@ -1,0 +1,29 @@
+{
+  "name": "parse_ipv4()",
+  "category": "scalar_function",
+  "description": "Converts IPv4 string to a signed 64-bit wide long number representation in big-endian order.",
+  "syntax": {
+    "pattern": "parse_ipv4(`ip`)",
+    "input_type": "string",
+    "output_type": "long"
+  },
+  "parameters": [
+    {
+      "name": "ip",
+      "type": "string",
+      "required": true,
+      "description": "The IPv4 that is converted to long. The value may include net-mask using IP-prefix notation."
+    }
+  ],
+  "related_entities": [],
+  "common_patterns": [
+    "IP-prefix notation support",
+    "big-endian order conversion"
+  ],
+  "examples": [
+    {
+      "code": "datatable(ip_string: string)\n[\n    '192.168.1.1', '192.168.1.1/24', '255.255.255.255/31'\n]\n| extend ip_long = parse_ipv4(ip_string)"
+    }
+  ],
+  "source_file": "parse-ipv4-function.md"
+}

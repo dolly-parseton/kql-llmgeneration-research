@@ -1,0 +1,47 @@
+{
+  "name": "array_slice()",
+  "category": "scalar_function",
+  "description": "Extracts a slice of a dynamic array.",
+  "syntax": {
+    "pattern": "array_slice(array, start, end)",
+    "input_type": "dynamic",
+    "output_type": "dynamic"
+  },
+  "parameters": [
+    {
+      "name": "array",
+      "type": "dynamic",
+      "required": true,
+      "description": "The array from which to extract the slice."
+    },
+    {
+      "name": "start",
+      "type": "int",
+      "required": true,
+      "description": "The start index of the slice (inclusive). Negative values are converted to array_length+start."
+    },
+    {
+      "name": "end",
+      "type": "int",
+      "required": true,
+      "description": "The last index of the slice. (inclusive). Negative values are converted to array_length+end."
+    }
+  ],
+  "related_entities": [],
+  "common_patterns": [
+    "Out of bounds indices are ignored",
+    "Negative values are converted to array_length+start or array_length+end"
+  ],
+  "examples": [
+    {
+      "code": "print arr=dynamic([1,2,3]) \n| extend sliced=array_slice(arr, 1, 2)"
+    },
+    {
+      "code": "print arr=dynamic([1,2,3,4,5]) \n| extend sliced=array_slice(arr, 2, -1)"
+    },
+    {
+      "code": "print arr=dynamic([1,2,3,4,5]) \n| extend sliced=array_slice(arr, -3, -2)"
+    }
+  ],
+  "source_file": "array-slice-function.md"
+}

@@ -1,0 +1,60 @@
+// Schema for HDInsightSparkApplicationEvents
+//
+// Description:
+//   Spark Application Events.
+//
+// Table Attributes:
+//   resource_types: microsoft.hdinsight/clusters
+//   categories: Azure Resources
+//   solutions: LogManagement
+//   basic_log: false
+//   ingestion_time_transformation: true
+//   sample_queries: -
+//
+// Generated from Microsoft Learn documentation
+// Generated at: 2025-11-24T13:31:40.625362Z
+
+.create-merge table HDInsightSparkApplicationEvents (
+    // The application attempt id.
+    AppAttemptId: string,
+    // The application id of the application producing the record.
+    ApplicationId: string,
+    // The application name.
+    AppName: string,
+    // The record size in bytes
+    _BilledSize: real,
+    // The DNS name of the cluster running the application.
+    ClusterDnsName: string,
+    // The tenant ID of the cluster running the application.
+    ClusterTenantId: string,
+    // The time (UTC) the application submission completed.
+    CompletionTime: datetime,
+    // The fqdn the node was run on.
+    Host: string,
+    // The IP Address of the node running the application.
+    IpAddress: string,
+    // Specifies whether ingesting the data is billable. When _IsBillable is `false` ingestion isn't billed to your Azure account
+    _IsBillable: string,
+    // The region of the cluster running the application.
+    Region: string,
+    // A unique identifier for the resource that the record is associated with
+    _ResourceId: string,
+    // The type of node running the application.
+    Role: string,
+    // The type of agent the event was collected by. For example, `OpsManager` for Windows agent, either direct connect or Operations Manager, `Linux` for all Linux agents, or `Azure` for Azure Diagnostics
+    SourceSystem: string,
+    // The Spark User associated with the record.
+    SparkUser: string,
+    // The time (UTC) the application was submitted.
+    SubmissionTime: datetime,
+    // A unique identifier for the subscription that the record is associated with
+    _SubscriptionId: string,
+    // The Log Analytics workspace ID
+    TenantId: string,
+    // The timestamp (UTC) of when the log was generated.
+    TimeGenerated: datetime,
+    // The name of the table
+    Type: string,
+    // The subscription ID of the cluster running the application
+    UserSubscriptionId: string
+)

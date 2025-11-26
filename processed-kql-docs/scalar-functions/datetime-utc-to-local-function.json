@@ -1,0 +1,39 @@
+{
+  "name": "datetime_utc_to_local()",
+  "category": "scalar_function",
+  "description": "Converts UTC datetime to local datetime using a time-zone specification.",
+  "syntax": {
+    "pattern": "datetime_utc_to_local(`*from*`,`*timezone*`)",
+    "input_type": "datetime",
+    "output_type": "datetime"
+  },
+  "parameters": [
+    {
+      "name": "from",
+      "type": "datetime",
+      "required": true,
+      "description": "The UTC datetime to convert."
+    },
+    {
+      "name": "timezone",
+      "type": "string",
+      "required": true,
+      "description": "The timezone to convert to. This value must be one of the supported timezones."
+    }
+  ],
+  "related_entities": [
+    "datetime_local_to_utc()",
+    "timezone",
+    "datetime_list_timezones()",
+    "format_datetime()"
+  ],
+  "common_patterns": [
+    "Converts UTC datetime to local datetime using timezone specification"
+  ],
+  "examples": [
+    {
+      "code": "print dt=now()\n| extend pacific_dt = datetime_utc_to_local(dt, 'US/Pacific'), canberra_dt = datetime_utc_to_local(dt, 'Australia/Canberra')\n| extend diff = pacific_dt - canberra_dt"
+    }
+  ],
+  "source_file": "datetime-utc-to-local-function.md"
+}

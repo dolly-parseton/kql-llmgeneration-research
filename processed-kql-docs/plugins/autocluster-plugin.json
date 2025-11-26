@@ -1,0 +1,74 @@
+{
+  "name": "autocluster plugin",
+  "category": "plugin",
+  "description": "The autocluster plugin finds common patterns of discrete attributes (dimensions) in the data and reduces the results of the original query to a few patterns. It is invoked with the evaluate operator.",
+  "syntax": {
+    "pattern": "*T* | evaluate autocluster (*SizeWeight*, *WeightColumn*, *NumSeeds*, *CustomWildcard*, ...)",
+    "input_type": "table",
+    "output_type": "table"
+  },
+  "parameters": [
+    {
+      "name": "T",
+      "type": "string",
+      "required": true,
+      "description": "The input tabular expression."
+    },
+    {
+      "name": "SizeWeight",
+      "type": "real",
+      "required": false,
+      "description": "A double between 0 and 1 that controls the balance between generic (high coverage) and informative (many shared) values. Increasing this value typically reduces the quantity of patterns while expanding coverage. Conversely, decreasing this value generates more specific patterns characterized by increased shared values and a smaller percentage coverage. The default is 0.5. The formula is a weighted geometric mean with weights SizeWeight and 1-SizeWeight.",
+      "constraints": {
+        "min": 0,
+        "max": 1,
+        "default": 0.5
+      }
+    },
+    {
+      "name": "WeightColumn",
+      "type": "string",
+      "required": false,
+      "description": "Considers each row in the input according to the specified weight. Each row has a default weight of 1. The argument must be a name of a numeric integer column. A common usage of a weight column is to take into account sampling or bucketing or aggregation of the data that is already embedded into each row."
+    },
+    {
+      "name": "NumSeeds",
+      "type": "int",
+      "required": false,
+      "description": "Determines the number of initial local search points. Adjusting the number of seeds impacts result quantity or quality based on data structure. Increasing seeds can enhance results but with a slower query tradeoff. Decreasing below five yields negligible improvements, while increasing above 50 rarely generates more patterns. The default is 25.",
+      "constraints": {
+        "min": 0,
+        "max": 50,
+        "default": 25
+      }
+    },
+    {
+      "name": "CustomWildcard",
+      "type": "string",
+      "required": false,
+      "description": "A type literal that sets the wildcard value for a specific type in the results table, indicating no restriction on this column. The default is null, which represents an empty string. If the default is a good value in the data, a different wildcard value should be used, such as *. You can include multiple custom wildcards by adding them consecutively."
+    }
+  ],
+  "related_entities": [
+    "evaluate",
+    "basket plugin",
+    "reduce operator"
+  ],
+  "common_patterns": [
+    "Use evaluate operator to invoke the autocluster plugin",
+    "Use where and project in the input pipe to reduce the data to just what you're interested in",
+    "When you find an interesting row, drill into it further by adding its specific values to your where filter"
+  ],
+  "examples": [
+    {
+      "code": "T | evaluate autocluster()"
+    },
+    {
+      "code": "StormEvents\n| where monthofyear(StartTime) == 5\n| extend Damage = iff(DamageCrops + DamageProperty > 0 , \"YES\" , \"NO\")\n| project State , EventType , Damage\n| evaluate autocluster(0.6)"
+    },
+    {
+      "code": "StormEvents\n| where monthofyear(StartTime) == 5\n| extend Damage = iff(DamageCrops + DamageProperty > 0 , \"YES\" , \"NO\")\n| project State , EventType , Damage\n| evaluate autocluster(0.2, '~', '~', '*')"
+    }
+  ],
+  "source_file": "autocluster-plugin.md"
+}

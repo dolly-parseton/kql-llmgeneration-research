@@ -1,0 +1,316 @@
+{
+  "$comment": "Example primitive definitions demonstrating the framework",
+  "primitives": [
+    {
+      "primitive_id": "where.numeric.threshold_above",
+      "operator": "where",
+      "description": "Filter rows where numeric column exceeds threshold",
+      "input_requirements": {
+        "required_columns": [
+          {
+            "slot": "measure_col",
+            "types": ["int", "long", "real"]
+          }
+        ],
+        "required_values": [
+          {
+            "slot": "threshold",
+            "type": "numeric"
+          }
+        ]
+      },
+      "kql_template": "| where {measure_col} > {threshold}",
+      "scalar_functions": [],
+      "examples": [
+        {
+          "description": "Filter security events with high risk score",
+          "bound_to_schema": {
+            "table": "SecurityEvent",
+            "columns": {
+              "measure_col": "RiskScore"
+            }
+          },
+          "slot_bindings": {
+            "measure_col": "RiskScore",
+            "threshold": 75
+          },
+          "kql": "SecurityEvent\n| where RiskScore > 75"
+        }
+      ],
+      "tags": ["filter", "numeric", "comparison"],
+      "complexity": "simple"
+    },
+    {
+      "primitive_id": "where.temporal.relative_past",
+      "operator": "where",
+      "description": "Filter rows within time window from now",
+      "input_requirements": {
+        "required_columns": [
+          {
+            "slot": "time_col",
+            "types": ["datetime"]
+          }
+        ],
+        "required_values": [
+          {
+            "slot": "duration",
+            "type": "timespan",
+            "examples": ["1h", "7d", "30d"]
+          }
+        ]
+      },
+      "kql_template": "| where {time_col} >= ago({duration})",
+      "scalar_functions": ["ago"],
+      "examples": [
+        {
+          "description": "Filter sign-in logs from last 24 hours",
+          "bound_to_schema": {
+            "table": "SigninLogs",
+            "columns": {
+              "time_col": "TimeGenerated"
+            }
+          },
+          "slot_bindings": {
+            "time_col": "TimeGenerated",
+            "duration": "24h"
+          },
+          "kql": "SigninLogs\n| where TimeGenerated >= ago(24h)"
+        }
+      ],
+      "tags": ["filter", "temporal", "relative-time"],
+      "complexity": "simple"
+    },
+    {
+      "primitive_id": "extend.arithmetic.ratio",
+      "operator": "extend",
+      "description": "Create column as ratio of two numeric columns",
+      "input_requirements": {
+        "required_columns": [
+          {
+            "slot": "numerator_col",
+            "types": ["int", "long", "real"]
+          },
+          {
+            "slot": "denominator_col",
+            "types": ["int", "long", "real"]
+          }
+        ],
+        "required_values": [
+          {
+            "slot": "result_col",
+            "type": "identifier"
+          }
+        ]
+      },
+      "kql_template": "| extend {result_col} = todouble({numerator_col}) / todouble({denominator_col})",
+      "scalar_functions": ["todouble"],
+      "examples": [
+        {
+          "description": "Calculate success rate from success and total counts",
+          "bound_to_schema": {
+            "table": "ApiMetrics",
+            "columns": {
+              "numerator_col": "SuccessCount",
+              "denominator_col": "TotalRequests"
+            }
+          },
+          "slot_bindings": {
+            "numerator_col": "SuccessCount",
+            "denominator_col": "TotalRequests",
+            "result_col": "SuccessRate"
+          },
+          "kql": "ApiMetrics\n| extend SuccessRate = todouble(SuccessCount) / todouble(TotalRequests)"
+        }
+      ],
+      "tags": ["derive", "arithmetic", "ratio"],
+      "complexity": "simple"
+    },
+    {
+      "primitive_id": "extend.temporal.duration",
+      "operator": "extend",
+      "description": "Create column as duration between two timestamps",
+      "input_requirements": {
+        "required_columns": [
+          {
+            "slot": "end_time_col",
+            "types": ["datetime"]
+          },
+          {
+            "slot": "start_time_col",
+            "types": ["datetime"]
+          }
+        ],
+        "required_values": [
+          {
+            "slot": "result_col",
+            "type": "identifier"
+          }
+        ]
+      },
+      "kql_template": "| extend {result_col} = {end_time_col} - {start_time_col}",
+      "scalar_functions": [],
+      "examples": [
+        {
+          "description": "Calculate query execution duration",
+          "bound_to_schema": {
+            "table": "QueryLogs",
+            "columns": {
+              "end_time_col": "CompletedTime",
+              "start_time_col": "StartTime"
+            }
+          },
+          "slot_bindings": {
+            "end_time_col": "CompletedTime",
+            "start_time_col": "StartTime",
+            "result_col": "Duration"
+          },
+          "kql": "QueryLogs\n| extend Duration = CompletedTime - StartTime"
+        }
+      ],
+      "tags": ["derive", "temporal", "duration"],
+      "complexity": "simple"
+    },
+    {
+      "primitive_id": "project.select.explicit",
+      "operator": "project",
+      "description": "Keep only specified columns in specified order",
+      "input_requirements": {
+        "required_columns": [
+          {
+            "slot": "col_list",
+            "types": ["any"],
+            "cardinality": "multiple"
+          }
+        ]
+      },
+      "kql_template": "| project {col_list}",
+      "scalar_functions": [],
+      "examples": [
+        {
+          "description": "Select core identity fields from sign-in events",
+          "bound_to_schema": {
+            "table": "SigninLogs",
+            "columns": {
+              "col_list": ["TimeGenerated", "UserPrincipalName", "IPAddress", "ResultType"]
+            }
+          },
+          "slot_bindings": {
+            "col_list": ["TimeGenerated", "UserPrincipalName", "IPAddress", "ResultType"]
+          },
+          "kql": "SigninLogs\n| project TimeGenerated, UserPrincipalName, IPAddress, ResultType"
+        }
+      ],
+      "tags": ["select", "columns"],
+      "complexity": "simple"
+    },
+    {
+      "primitive_id": "summarize.count",
+      "operator": "summarize",
+      "description": "Count rows",
+      "input_requirements": {},
+      "kql_fragment": "count()",
+      "aggregation_functions": ["count"],
+      "examples": [
+        {
+          "description": "Count security events by computer",
+          "bound_to_schema": {
+            "table": "SecurityEvent",
+            "columns": {
+              "group_col": "Computer"
+            }
+          },
+          "slot_bindings": {
+            "result_col": "EventCount",
+            "group_col": "Computer"
+          },
+          "kql": "SecurityEvent\n| summarize EventCount = count() by Computer"
+        }
+      ],
+      "tags": ["aggregate", "count"],
+      "complexity": "simple",
+      "notes": "Used with composition rules to build full summarize statements"
+    },
+    {
+      "primitive_id": "summarize.avg",
+      "operator": "summarize",
+      "description": "Average of numeric measure",
+      "input_requirements": {
+        "required_columns": [
+          {
+            "slot": "measure_col",
+            "types": ["int", "long", "real"]
+          }
+        ]
+      },
+      "kql_fragment": "avg({measure_col})",
+      "aggregation_functions": ["avg"],
+      "examples": [
+        {
+          "description": "Average response time per endpoint",
+          "bound_to_schema": {
+            "table": "RequestLogs",
+            "columns": {
+              "measure_col": "ResponseTime",
+              "group_col": "Endpoint"
+            }
+          },
+          "slot_bindings": {
+            "measure_col": "ResponseTime",
+            "result_col": "AvgResponseTime",
+            "group_col": "Endpoint"
+          },
+          "kql": "RequestLogs\n| summarize AvgResponseTime = avg(ResponseTime) by Endpoint"
+        }
+      ],
+      "tags": ["aggregate", "average", "numeric"],
+      "complexity": "simple"
+    },
+    {
+      "primitive_id": "join.inner.single_key",
+      "operator": "join",
+      "description": "Inner join two tables on matching key column",
+      "input_requirements": {
+        "required_tables": [
+          {
+            "slot": "left_table",
+            "type": "table"
+          },
+          {
+            "slot": "right_table",
+            "type": "table"
+          }
+        ],
+        "required_columns": [
+          {
+            "slot": "key_col",
+            "types": ["string", "int", "long", "guid"]
+          }
+        ]
+      },
+      "kql_template": "{left_table}\n| join kind=inner ({right_table}) on {key_col}",
+      "scalar_functions": [],
+      "examples": [
+        {
+          "description": "Enrich security events with user information",
+          "bound_to_schema": {
+            "tables": {
+              "left_table": "SecurityEvent",
+              "right_table": "IdentityInfo"
+            },
+            "columns": {
+              "key_col": "AccountName"
+            }
+          },
+          "slot_bindings": {
+            "left_table": "SecurityEvent",
+            "right_table": "IdentityInfo",
+            "key_col": "AccountName"
+          },
+          "kql": "SecurityEvent\n| join kind=inner (IdentityInfo) on AccountName"
+        }
+      ],
+      "tags": ["join", "inner", "enrichment"],
+      "complexity": "moderate"
+    }
+  ]
+}

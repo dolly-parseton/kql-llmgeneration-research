@@ -1,0 +1,82 @@
+// Schema for DynamicEventCollection
+//
+// Description:
+//   Microsoft Defender for Endpoints (MDE) table for generic windows events. Fields of the raw events are available as part of the AdditionalFields column.
+//
+// Table Attributes:
+//   resource_types: -
+//   categories: Security
+//   solutions: AzureSentinelDSRE
+//   basic_log: true
+//   ingestion_time_transformation: true
+//   sample_queries: -
+//
+// Generated from Microsoft Learn documentation
+// Generated at: 2025-11-24T13:31:40.611284Z
+
+.create-merge table DynamicEventCollection (
+    // Security identifier (SID) of the account.
+    AccountSid: string,
+    // Additional information about the entity or event.
+    AdditionalFields: dynamic,
+    // Identifier for the virtualized container used by Application Guard to isolate browser activity.
+    AppGuardContainerId: string,
+    // The record size in bytes
+    _BilledSize: real,
+    // Unique identifier for the device in the service.
+    DeviceId: string,
+    // Fully qualified domain name (FQDN) of the device.
+    DeviceName: string,
+    // Contains the unique event identifier.
+    EventId: long,
+    // Domain of the account that ran the process responsible for the event.
+    InitiatingProcessAccountDomain: string,
+    // User name of the account that ran the process responsible for the event.
+    InitiatingProcessAccountName: string,
+    // Azure AD object ID of the user account that ran the process responsible for the event.
+    InitiatingProcessAccountObjectId: string,
+    // Security Identifier (SID) of the account that ran the process responsible for the event.
+    InitiatingProcessAccountSid: string,
+    // User principal name (UPN) of the account that ran the process responsible for the event. In Active Directory, a UPN is the name of a system user in an email address format (for example: john.doe@domain.com)
+    InitiatingProcessAccountUpn: string,
+    // Folder containing the process (image file) that initiated the event.
+    InitiatingProcessFolderPath: string,
+    // Process ID (PID) of the process that initiated the event.
+    InitiatingProcessId: long,
+    // Identifier for a logon session of the process that initiated the event. This identifier is unique on the same machine only between restarts.
+    InitiatingProcessLogonId: long,
+    // MD5 hash of the process (image file) that initiated the event.
+    InitiatingProcessMD5: string,
+    // Name of the parent process that spawned the process responsible for the event.
+    InitiatingProcessParentFileName: string,
+    // Process ID (PID) of the parent process that spawned the process responsible for the event.
+    InitiatingProcessParentId: long,
+    // SHA-1 hash of the process (image file) that initiated the event.
+    InitiatingProcessSHA1: string,
+    // Specifies whether ingesting the data is billable. When _IsBillable is `false` ingestion isn't billed to your Azure account
+    _IsBillable: string,
+    // IP address assigned to the local machine used during communication.
+    LocalIP: string,
+    // TCP port on the local machine used during communication.
+    LocalPort: int,
+    // Machine group of the machine. This group is used by role-based access control to determine access to the machine.
+    MachineGroup: string,
+    // Command line used to create the new process.
+    ProcessCommandLine: string,
+    // Name of the device that performed a remote operation on the affected machine. Depending on the event being reported, this name could be a fully-qualified domain name (FQDN), a NetBIOS name, or a host name without domain information..
+    RemoteDeviceName: string,
+    // IP address that was being connected to.
+    RemoteIP: string,
+    // TCP port on the remote device that was being connected to.
+    RemotePort: int,
+    // Unique identifier for the event.
+    ReportId: long,
+    // The type of agent the event was collected by. For example, `OpsManager` for Windows agent, either direct connect or Operations Manager, `Linux` for all Linux agents, or `Azure` for Azure Diagnostics
+    SourceSystem: string,
+    // The Log Analytics workspace ID
+    TenantId: string,
+    // Date and time the event was recorded by the MDE agent on the endpoint.
+    TimeGenerated: datetime,
+    // The name of the table
+    Type: string
+)

@@ -1,0 +1,33 @@
+{
+  "name": "Window functions",
+  "category": "window_function",
+  "description": "Window functions operate on multiple rows (records) in a row set at a time. Unlike aggregation functions, window functions require that the rows in the row set be serialized (have a specific order to them). Window functions may depend on the order to determine the result.",
+  "syntax": {
+    "pattern": "",
+    "input_type": "table",
+    "output_type": "table"
+  },
+  "parameters": [],
+  "related_entities": [
+    "serialize operator",
+    "sort operator",
+    "extend operator",
+    "project operator",
+    "where operator",
+    "top operator",
+    "top-hitters operator",
+    "mv-expand operator",
+    "parse operator",
+    "project-away operator",
+    "project-rename operator",
+    "take operator"
+  ],
+  "common_patterns": [
+    "Window functions require serialized row sets",
+    "Serialization can be achieved through sort operator or serialize operator",
+    "Many tabular operators preserve serialized row set property",
+    "Query parallelism may be prevented by serialization"
+  ],
+  "examples": [],
+  "source_file": "window-functions.md"
+}

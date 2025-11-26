@@ -1,0 +1,28 @@
+{
+  "name": "tdigest_merge()",
+  "category": "aggregation_function",
+  "description": "Merges tdigest results across the group.",
+  "syntax": {
+    "pattern": "tdigest_merge(`expr`)",
+    "input_type": "string",
+    "output_type": "dynamic"
+  },
+  "parameters": [
+    {
+      "name": "expr",
+      "type": "string",
+      "required": true,
+      "description": "The expression used for the aggregation calculation."
+    }
+  ],
+  "related_entities": [
+    "percentile_tdigest()"
+  ],
+  "common_patterns": [],
+  "examples": [
+    {
+      "code": "StormEvents\n| summarize PreAggDamageProperty=tdigest(DamageProperty) by State\n| summarize tdigest_merge(PreAggDamageProperty)"
+    }
+  ],
+  "source_file": "tdigest-merge-aggregation-function.md"
+}

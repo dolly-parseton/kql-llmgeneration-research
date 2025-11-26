@@ -1,0 +1,49 @@
+{
+  "name": "Area chart",
+  "category": "visualization",
+  "description": "The area chart visualization shows a time-series relationship. The first column of the query should be numeric and is used as the x-axis. Other numeric columns are the y-axes. Unlike line charts, area charts also visually represent volume.",
+  "syntax": {
+    "pattern": "*T* | render areachart [with (propertyName = propertyValue [, ...])]",
+    "input_type": "table",
+    "output_type": "table"
+  },
+  "parameters": [
+    {
+      "name": "T",
+      "type": "string",
+      "required": true,
+      "description": "Input table name."
+    },
+    {
+      "name": "propertyName",
+      "type": "string",
+      "required": false,
+      "description": "A comma-separated list of key-value property pairs. See supported properties."
+    },
+    {
+      "name": "propertyValue",
+      "type": "string",
+      "required": false,
+      "description": "A comma-separated list of key-value property pairs. See supported properties."
+    }
+  ],
+  "related_entities": [
+    "render operator"
+  ],
+  "common_patterns": [
+    "Used with render operator to visualize time-series data",
+    "Supports various property configurations for customization"
+  ],
+  "examples": [
+    {
+      "code": "demo_series3\n| render areachart"
+    },
+    {
+      "code": "OccupancyDetection\n| summarize avg_temp= avg(Temperature), avg_humidity= avg(Humidity) by bin(Timestamp, 1h)\n| render areachart\n    with ( \n        kind = unstacked,\n        legend = visible,\n        ytitle =\"Sample value\",\n        ymin = 10,\n        ymax =100,\n        xtitle = \"Time\",    \n        title =\"Humidity and temperature\"\n    )"
+    },
+    {
+      "code": "StormEvents\n| where State in (\"TEXAS\", \"NEBRASKA\", \"KANSAS\") and EventType == \"Hail\"\n| summarize count=count() by State, bin(StartTime, 1d)\n| render areachart\n    with (\n        ysplit= panels,\n        legend = visible,\n        ycolumns=count,\n        yaxis =log,\n        ytitle =\"Count\",\n        ymin = 0,\n        ymax =100,\n        xaxis = linear,\n        xcolumn = StartTime,\n        xtitle = \"Date\",    \n        title =\"Hail events\"\n    )"
+    }
+  ],
+  "source_file": "visualization-areachart.md"
+}

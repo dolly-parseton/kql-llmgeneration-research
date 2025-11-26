@@ -1,0 +1,64 @@
+// Schema for ADReplicationResult
+//
+// Description:
+//   The AD Replication Status solution regularly monitors your Active Directory environment for any replication failures.
+//
+// Table Attributes:
+//   resource_types: microsoft.compute/virtualmachines,
+//
+// Generated from Microsoft Learn documentation
+// Generated at: 2025-11-24T13:31:40.534825Z
+
+.create-merge table ADReplicationResult (
+    // Unique Guid corresponding to each run
+    AssessmentId: string,
+    // The record size in bytes
+    _BilledSize: real,
+    // Computer Name where the solution ran
+    Computer: string,
+    // Number of consecutive replication failures between two Domain Controllers
+    ConsecutiveFailures: int,
+    // AD Replication Destination Server
+    DestinationServer: string,
+    // AD Replication Destination Site Name
+    DestinationSiteName: string,
+    // Help Link for more information
+    HelpLink: string,
+    // Specifies whether ingesting the data is billable. When _IsBillable is `false` ingestion isn't billed to your Azure account
+    _IsBillable: string,
+    // Is Destinationation Global Catalog
+    IsDestinationGC: bool,
+    // Is Source Global Catalog
+    IsSourceGC: bool,
+    // Last Attempted Replication DateTime
+    LastAttemptedSync: datetime,
+    // Last Successful DateTime
+    LastSuccessfulSync: datetime,
+    // Last Replication Sync Message
+    LastSyncMessage: string,
+    // Last Replication Sync Success / Failure Code
+    LastSyncResult: int,
+    // Partition Name
+    PartitionName: string,
+    // Percentage of Tombstone Lifecycle
+    PercentOfTSL: real,
+    ReplicationNeighborOption: string,
+    // A unique identifier for the resource that the record is associated with
+    _ResourceId: string,
+    // Unique Id assigned to a Domain Controller
+    SourceInvocationId: string,
+    // Source Server Name
+    SourceServer: string,
+    // Source Site Name
+    SourceSiteName: string,
+    // The type of agent the event was collected by. For example, `OpsManager` for Windows agent, either direct connect or Operations Manager, `Linux` for all Linux agents, or `Azure` for Azure Diagnostics
+    SourceSystem: string,
+    // A unique identifier for the subscription that the record is associated with
+    _SubscriptionId: string,
+    // Date and time the record was created.
+    TimeGenerated: datetime,
+    // Length of time a deleted object persisted in the database
+    TombstoneLifetime: string,
+    // The name of the table
+    Type: string
+)

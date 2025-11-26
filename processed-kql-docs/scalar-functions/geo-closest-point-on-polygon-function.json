@@ -1,0 +1,53 @@
+{
+  "name": "geo_closest_point_on_polygon()",
+  "category": "scalar_function",
+  "description": "Calculates a point on a polygon or a multipolygon, which is closest to a given point on Earth.",
+  "syntax": {
+    "pattern": "geo_closest_point_on_polygon(`longitude`, `latitude`, `polygon`)",
+    "input_type": "varies",
+    "output_type": "dynamic"
+  },
+  "parameters": [
+    {
+      "name": "longitude",
+      "type": "real",
+      "required": true,
+      "description": "Geospatial coordinate, longitude value in degrees. Valid value is a real number and in the range [-180, +180]."
+    },
+    {
+      "name": "latitude",
+      "type": "real",
+      "required": true,
+      "description": "Geospatial coordinate, latitude value in degrees. Valid value is a real number and in the range [-90, +90]."
+    },
+    {
+      "name": "polygon",
+      "type": "dynamic",
+      "required": true,
+      "description": "Polygon or multipolygon in the GeoJSON format."
+    }
+  ],
+  "related_entities": [
+    "geo_polygon_densify_function",
+    "geo_distance_point_to_polygon_function"
+  ],
+  "common_patterns": [
+    "The geospatial coordinates are interpreted as represented by the WGS-84 coordinate reference system.",
+    "The geodetic datum used for measurements on Earth is a sphere. Polygon edges are geodesics on the sphere.",
+    "If input polygon edges are straight cartesian lines, consider using geo_polygon_densify() to convert planar edges to geodesics.",
+    "In order to calculate a distance between the closest point on a polygon or multipolygon to a given point, use geo_distance_point_to_polygon().",
+    "Using literal polygons may result in better performance."
+  ],
+  "examples": [
+    {
+      "code": "let central_park = dynamic({\"type\":\"Polygon\",\"coordinates\":[[[-73.9495,40.7969],[-73.95807266235352,40.80068603561921],[-73.98201942443848,40.76825672305777],[-73.97317886352539,40.76455136505513],[-73.9495,40.7969]]]});\nprint geo_closest_point_on_polygon(-73.9839, 40.7705, central_park)"
+    },
+    {
+      "code": "print result = isnull(geo_closest_point_on_polygon(500,1,dynamic({\"type\": \"Polygon\",\"coordinates\": [[[0,0],[10,10],[10,1],[0,0]]]})))"
+    },
+    {
+      "code": "print result = isnull(geo_closest_point_on_polygon(1,1,dynamic({\"type\": \"Polygon\",\"coordinates\": [[[0,0],[10,10],[10,10],[0,0]]]})))"
+    }
+  ],
+  "source_file": "geo-closest-point-on-polygon-function.md"
+}

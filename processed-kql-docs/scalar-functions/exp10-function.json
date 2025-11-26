@@ -1,0 +1,33 @@
+{
+  "name": "exp10()",
+  "category": "scalar_function",
+  "description": "Returns the base-10 exponential value of x, which is 10 raised to the power x: 10^x.",
+  "syntax": {
+    "pattern": "exp10(`x`)",
+    "input_type": "real",
+    "output_type": "real"
+  },
+  "parameters": [
+    {
+      "name": "x",
+      "type": "real",
+      "required": true,
+      "description": "The value of the exponent."
+    }
+  ],
+  "related_entities": [
+    "log10()",
+    "exp()",
+    "exp2()"
+  ],
+  "common_patterns": [],
+  "examples": [
+    {
+      "code": "print result = exp10(2)"
+    },
+    {
+      "code": "result\n-------\n100"
+    }
+  ],
+  "source_file": "exp10-function.md"
+}

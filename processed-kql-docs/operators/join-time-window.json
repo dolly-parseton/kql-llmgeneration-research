@@ -1,0 +1,31 @@
+{
+  "name": "Time window join",
+  "category": "tabular_operator",
+  "description": "Performs a time window join operation to match between two large datasets, optimizing performance by using time-based constraints to limit the right-hand-side records that need to match with each left-hand-side record.",
+  "syntax": {
+    "pattern": "join [kind=inner | left | right | full] [time] [with] [timeout=timespan] [left] [right] [on] [where]",
+    "input_type": "table",
+    "output_type": "table"
+  },
+  "parameters": [],
+  "related_entities": [
+    "join operator"
+  ],
+  "common_patterns": [
+    "Joining datasets on high-cardinality keys like SessionId",
+    "Using time window constraints to optimize join performance",
+    "Discretizing datetime values into buckets for equi-join operations"
+  ],
+  "examples": [
+    {
+      "code": "let T = datatable(SessionId:string, EventType:string, Timestamp:datetime)\n[\n    '0', 'A', datetime(2017-10-01 00:00:00),\n    '0', 'B', datetime(2017-10-01 00:01:00),\n    '1', 'B', datetime(2017-10-01 00:02:00),\n    '1', 'A', datetime(2017-10-01 00:03:00),\n    '3', 'A', datetime(2017-10-01 00:04:00),\n    '3', 'B', datetime(2017-10-01 00:10:00),\n];\nT\n| where EventType == 'A'\n| project SessionId, Start=Timestamp\n| join kind=inner\n    (\n    T \n    | where EventType == 'B'\n    | project SessionId, End=Timestamp\n    ) on SessionId\n| where (End - Start) between (0min .. 1min)\n| project SessionId, Start, End "
+    },
+    {
+      "code": "let T = datatable(SessionId:string, EventType:string, Timestamp:datetime)\n[\n    '0', 'A', datetime(2017-10-01 00:00:00),\n    '0', 'B', datetime(2017-10-01 00:01:00),\n    '1', 'B', datetime(2017-10-01 00:02:00),\n    '1', 'A', datetime(2017-10-01 00:03:00),\n    '3', 'A', datetime(2017-10-01 00:04:00),\n    '3', 'B', datetime(2017-10-01 00:10:00),\n];\nlet lookupWindow = 1min;\nlet lookupBin = lookupWindow / 2.0;\nT \n| where EventType == 'A'\n| project SessionId, Start=Timestamp, TimeKey = bin(Timestamp, lookupBin)\n| join kind=inner\n    (\n    T \n    | where EventType == 'B'\n    | project SessionId, End=Timestamp,\n              TimeKey = range(bin(Timestamp-lookupWindow, lookupBin),\n                              bin(Timestamp, lookupBin),\n                              lookupBin)\n    | mv-expand TimeKey to typeof(datetime)\n    ) on SessionId, TimeKey \n| where (End - Start) between (0min .. lookupWindow)\n| project SessionId, Start, End "
+    },
+    {
+      "code": "let T = range x from 1 to 5000000 step 1\n| extend SessionId = rand(1000000), EventType = rand(3), Time=datetime(2017-01-01)+(x * 10ms)\n| extend EventType = case(EventType < 1, \"A\",\n                          EventType < 2, \"B\",\n                          \"C\");\nlet lookupWindow = 1min;\nlet lookupBin = lookupWindow / 2.0;\nT \n| where EventType == 'A'\n| project SessionId, Start=Time, TimeKey = bin(Time, lookupBin)\n| join kind=inner\n    (\n    T \n    | where EventType == 'B'\n    | project SessionId, End=Time, \n              TimeKey = range(bin(Time-lookupWindow, lookupBin), \n                              bin(Time, lookupBin),\n                              lookupBin)\n    | mv-expand TimeKey to typeof(datetime)\n    ) on SessionId, TimeKey \n| where (End - Start) between (0min .. lookupWindow)\n| project SessionId, Start, End \n| count "
+    }
+  ],
+  "source_file": "join-time-window.md"
+}

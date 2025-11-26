@@ -1,0 +1,31 @@
+{
+  "name": "base64_encode_tostring()",
+  "category": "scalar_function",
+  "description": "Encodes a string as base64 string.",
+  "syntax": {
+    "pattern": "base64_encode_tostring(`string`)",
+    "input_type": "string",
+    "output_type": "string"
+  },
+  "parameters": [
+    {
+      "name": "string",
+      "type": "string",
+      "required": true,
+      "description": "The value to encode as a base64 string."
+    }
+  ],
+  "related_entities": [
+    "base64_decode_tostring()",
+    "base64_decode_toarray()"
+  ],
+  "common_patterns": [
+    "Encodes a string into base64 format"
+  ],
+  "examples": [
+    {
+      "code": "print Quine=base64_encode_tostring(\"Kusto\")"
+    }
+  ],
+  "source_file": "base64-encode-tostring-function.md"
+}

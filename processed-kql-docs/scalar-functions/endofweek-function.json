@@ -1,0 +1,46 @@
+{
+  "name": "endofweek()",
+  "category": "scalar_function",
+  "description": "Returns a datetime representing the end of the week for the given date value. Last day of the week is considered to be a Saturday.",
+  "syntax": {
+    "pattern": "endofweek(`date` [, `offset`])",
+    "input_type": "datetime",
+    "output_type": "datetime"
+  },
+  "parameters": [
+    {
+      "name": "date",
+      "type": "datetime",
+      "required": true,
+      "description": "The date used to find the end of the week."
+    },
+    {
+      "name": "offset",
+      "type": "int",
+      "required": false,
+      "description": "The number of offset weeks from date. Default is 0.",
+      "constraints": {
+        "default": 0
+      }
+    }
+  ],
+  "related_entities": [
+    "startofweek function",
+    "endofday function",
+    "endofmonth function",
+    "endofyear function",
+    "dayofweek function",
+    "week_of_year function",
+    "ago function"
+  ],
+  "common_patterns": [],
+  "examples": [
+    {
+      "code": "  range offset from -1 to 1 step 1\n | project weekEnd = endofweek(datetime(2017-01-01 10:10:17), offset)  "
+    },
+    {
+      "code": "let endofweekSunday = (dateArg: datetime) {\n    datetime_add('day', 8, endofweek(datetime_add('day', -8, dateArg)))\n};\nlet data=datatable(Date: datetime, day: string)\n[\ndatetime(2025, 6, 14), \"Saturday\",\ndatetime(2025, 6, 15), \"Sunday\",\ndatetime(2025, 6, 16), \"Monday\",\ndatetime(2025, 6, 17), \"Tuesday\"\n];\ndata \n| extend SundayEndOfWeek=endofweekSunday(Date)"
+    }
+  ],
+  "source_file": "endofweek-function.md"
+}

@@ -1,0 +1,52 @@
+// Schema for MDCDetectionGatingValidationEvents
+//
+// Description:
+//   K8s Gating validation events. This table is collected by the detection team in MDC.
+//
+// Table Attributes:
+//   resource_types: -
+//   categories: Security
+//   solutions: LogManagement
+//   basic_log: true
+//   ingestion_time_transformation: true
+//   sample_queries: true
+//
+// Generated from Microsoft Learn documentation
+// Generated at: 2025-11-24T13:31:40.639998Z
+
+.create-merge table MDCDetectionGatingValidationEvents (
+    // The validation action that was performed.
+    Action: string,
+    // The gating components versions.
+    AdmissionControlVersions: dynamic,
+    // The resource ID of the K8S cluster resource.
+    AzureResourceId: string,
+    // The record size in bytes
+    _BilledSize: real,
+    // The evaluated resource details.
+    EvaluatedResourceDetails: dynamic,
+    // The evaluated K8s resource kind.
+    EvaluatedResourceKind: string,
+    // The evaluated K8s resource name.
+    EvaluatedResourceName: string,
+    // The evaluated K8s resource's parent kind (Controlled By).
+    EvaluatedResourceParentKind: string,
+    // The evaluated K8s resource's parent name (Controlled By).
+    EvaluatedResourceParentName: string,
+    // Specifies whether ingesting the data is billable. When _IsBillable is `false` ingestion isn't billed to your Azure account
+    _IsBillable: string,
+    // The evaluated K8s resource namespace.
+    Namespace: string,
+    // The region where the K8S cluster is deployed.
+    Region: string,
+    // The rule properties that was applied during the validation.
+    RuleProperties: dynamic,
+    // The type of agent the event was collected by. For example, `OpsManager` for Windows agent, either direct connect or Operations Manager, `Linux` for all Linux agents, or `Azure` for Azure Diagnostics
+    SourceSystem: string,
+    // The Log Analytics workspace ID
+    TenantId: string,
+    // The time (UTC) when the monitored entity was created, renamed, modified or deleted.
+    TimeGenerated: datetime,
+    // The name of the table
+    Type: string
+)

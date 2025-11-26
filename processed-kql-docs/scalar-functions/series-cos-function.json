@@ -1,0 +1,26 @@
+{
+  "name": "series_cos()",
+  "category": "scalar_function",
+  "description": "Calculates the element-wise cosine function of the numeric series input.",
+  "syntax": {
+    "pattern": "series_cos(`*series*`)",
+    "input_type": "dynamic",
+    "output_type": "dynamic"
+  },
+  "parameters": [
+    {
+      "name": "series",
+      "type": "dynamic",
+      "required": true,
+      "description": "An array of numeric values over which the cosine function is applied."
+    }
+  ],
+  "related_entities": [],
+  "common_patterns": [],
+  "examples": [
+    {
+      "code": "print arr = dynamic([-1,0,1])\n| extend arr_cos = series_cos(arr)"
+    }
+  ],
+  "source_file": "series-cos-function.md"
+}

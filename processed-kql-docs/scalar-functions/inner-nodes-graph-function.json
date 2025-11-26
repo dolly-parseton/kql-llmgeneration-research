@@ -1,0 +1,38 @@
+{
+  "name": "inner_nodes()",
+  "category": "scalar_function",
+  "description": "The `inner_nodes()` graph function allows access to the inner nodes of a variable length edge. It can only be used as the first parameter of the `all()`, `any()`, and `map()` graph functions.",
+  "syntax": {
+    "pattern": "inner_nodes(`*edge*`)",
+    "input_type": "string",
+    "output_type": "varies"
+  },
+  "parameters": [
+    {
+      "name": "edge",
+      "type": "string",
+      "required": true,
+      "description": "A variable length edge from the graph-match operator or graph-shortest-paths operator pattern. For more information, see Graph pattern notation."
+    }
+  ],
+  "related_entities": [
+    "graph-match operator",
+    "graph-shortest-paths operator",
+    "all()",
+    "any()",
+    "map()"
+  ],
+  "common_patterns": [
+    "Used with graph-match operator",
+    "Used with graph-shortest-paths operator",
+    "Used with all() graph function",
+    "Used with any() graph function",
+    "Used with map() graph function"
+  ],
+  "examples": [
+    {
+      "code": "let employees = datatable(name:string, age:long) \n[ \n  \"Alice\", 32,  \n  \"Bob\", 31,  \n  \"Eve\", 27,  \n  \"Joe\", 29,  \n  \"Chris\", 45, \n  \"Alex\", 35,\n  \"Ben\", 23,\n  \"Richard\", 39,\n]; \nlet reports = datatable(employee:string, manager:string) \n[ \n  \"Bob\", \"Alice\",  \n  \"Chris\", \"Alice\",  \n  \"Eve\", \"Bob\",\n  \"Ben\", \"Chris\",\n  \"Joe\", \"Alice\", \n  \"Richard\", \"Bob\"\n]; \nreports \n| make-graph employee --> manager with employees on name \n| graph-match (manager)<-[reports*1..5]-(employee)\n  where manager.name == \"Alice\" and all(inner_nodes(reports), age < 40)\n  project employee = employee.name, manager = manager.name, reportingPath = map(inner_nodes(reports), name)"
+    }
+  ],
+  "source_file": "inner-nodes-graph-function.md"
+}

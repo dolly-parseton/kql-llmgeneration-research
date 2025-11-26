@@ -1,0 +1,31 @@
+{
+  "name": "make_list_with_nulls",
+  "category": "aggregation_function",
+  "description": "Creates a dynamic array of all the values of expr in the group, including null values.",
+  "syntax": {
+    "pattern": "make_list_with_nulls(`expr`)",
+    "input_type": "table",
+    "output_type": "dynamic"
+  },
+  "parameters": [
+    {
+      "name": "expr",
+      "type": "string",
+      "required": true,
+      "description": "The expression that to use to create the array."
+    }
+  ],
+  "related_entities": [
+    "array_sort_asc",
+    "array_sort_desc"
+  ],
+  "common_patterns": [
+    "Use array_sort_asc() or array_sort_desc() function to create an ordered list by some key"
+  ],
+  "examples": [
+    {
+      "code": "let shapes = datatable (name:string , sideCount: int)\n[\n    \"triangle\", int(null),\n    \"square\", 4,\n    \"rectangle\", 4,\n    \"pentagon\", 5,\n    \"hexagon\", 6,\n    \"heptagon\", 7,\n    \"octagon\", 8,\n    \"nonagon\", 9,\n    \"decagon\", 10\n];\nshapes\n| summarize mylist = make_list_with_nulls(sideCount)"
+    }
+  ],
+  "source_file": "make-list-with-nulls-aggregation-function.md"
+}

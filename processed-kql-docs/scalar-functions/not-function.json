@@ -1,0 +1,38 @@
+{
+  "name": "not()",
+  "category": "scalar_function",
+  "description": "Reverses the value of its bool argument.",
+  "syntax": {
+    "pattern": "not(`expr`)",
+    "input_type": "varies",
+    "output_type": "bool"
+  },
+  "parameters": [
+    {
+      "name": "expr",
+      "type": "scalar",
+      "required": true,
+      "description": "An expression that evaluates to a boolean value. The result of this expression is reversed."
+    }
+  ],
+  "related_entities": [],
+  "common_patterns": [
+    "The not() function reverses boolean values",
+    "Can be combined with other conditions"
+  ],
+  "examples": [
+    {
+      "code": "StormEvents \n| where not(EventType == \"Tornado\") \n| summarize count() by State"
+    },
+    {
+      "code": "StormEvents\n| where not(EventType == \"Hail\" or State == \"Alaska\")"
+    },
+    {
+      "code": "StormEvents\n| where not(EventType == \"Hail\" and State == \"Alaska\")"
+    },
+    {
+      "code": "StormEvents\n| where not(EventType == \"Flood\") and DamageProperty > 1000000"
+    }
+  ],
+  "source_file": "not-function.md"
+}

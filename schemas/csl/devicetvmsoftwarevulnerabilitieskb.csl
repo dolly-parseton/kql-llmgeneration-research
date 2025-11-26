@@ -1,0 +1,48 @@
+// Schema for DeviceTvmSoftwareVulnerabilitiesKB
+//
+// Description:
+//   Knowledge base of publicly disclosed vulnerabilities, including whether exploit code is publicly available.
+//
+// Table Attributes:
+//   resource_types: -
+//   categories: Security
+//   solutions: SecurityInsights
+//   basic_log: true
+//   ingestion_time_transformation: true
+//   sample_queries: -
+//
+// Generated from Microsoft Learn documentation
+// Generated at: 2025-11-24T13:31:40.608208Z
+
+.create-merge table DeviceTvmSoftwareVulnerabilitiesKB (
+    // List of all software products affected by the vulnerability.
+    AffectedSoftware: dynamic,
+    // The record size in bytes
+    _BilledSize: real,
+    // Unique identifier assigned to the security vulnerability under the Common Vulnerabilities and Exposures (CVE) system.
+    CveId: string,
+    // Severity score assigned to the security vulnerability under the Common Vulnerability Scoring System (CVSS).
+    CvssScore: real,
+    // Specifies whether ingesting the data is billable. When _IsBillable is `false` ingestion isn't billed to your Azure account
+    _IsBillable: string,
+    // Indicates whether exploit code for the vulnerability is publicly available.
+    IsExploitAvailable: bool,
+    // Date and time the item or related metadata was last modified.
+    LastModifiedTime: datetime,
+    // Date vulnerability was disclosed to the public.
+    PublishedDate: datetime,
+    // The type of agent the event was collected by. For example, `OpsManager` for Windows agent, either direct connect or Operations Manager, `Linux` for all Linux agents, or `Azure` for Azure Diagnostics
+    SourceSystem: string,
+    // The Log Analytics workspace ID
+    TenantId: string,
+    // Date and time when the record was generated.
+    TimeGenerated: datetime,
+    // Date and time when the record was generated
+    Timestamp: datetime,
+    // The name of the table
+    Type: string,
+    // Description of the vulnerability and associated risks.
+    VulnerabilityDescription: string,
+    // Severity level assigned to the security vulnerability based on the CVSS score and dynamic factors influenced by the threat landscape.
+    VulnerabilitySeverityLevel: string
+)

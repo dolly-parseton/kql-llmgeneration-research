@@ -1,0 +1,38 @@
+// Schema for MAWindowsCurrencyAssessment
+//
+// Description:
+//   Attribute | Value
+//
+// Table Attributes:
+//   resource_types: -
+//   categories: Desktop Analytics
+//   solutions: Microsoft365Analytics
+//   basic_log: false
+//   ingestion_time_transformation: false
+//   sample_queries: -
+//
+// Generated from Microsoft Learn documentation
+// Generated at: 2025-11-24T13:31:40.638387Z
+
+.create-merge table MAWindowsCurrencyAssessment (
+    AssessmentTime: datetime,
+    // The record size in bytes
+    _BilledSize: real,
+    BuildId: int,
+    BuildVersion: string,
+    DeviceEOSDate: datetime,
+    DeviceId: string,
+    DeviceServicingLevel: string,
+    FeatureCurrency: string,
+    // Specifies whether ingesting the data is billable. When _IsBillable is `false` ingestion isn't billed to your Azure account
+    _IsBillable: string,
+    LastEventTime: datetime,
+    ReleaseServicingLevel: string,
+    ReleaseVersion: string,
+    SecurityCompliance: string,
+    ServicingChannel: string,
+    ServicingState: string,
+    TimeGenerated: datetime,
+    // The name of the table
+    Type: string
+)

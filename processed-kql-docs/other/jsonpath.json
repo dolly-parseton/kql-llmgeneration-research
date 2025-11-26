@@ -1,0 +1,29 @@
+{
+  "name": "JSONPath syntax",
+  "category": "other",
+  "description": "Learn how to use JSONPath expressions to specify data mappings and KQL functions that process dynamic objects.",
+  "syntax": {
+    "pattern": "",
+    "input_type": "",
+    "output_type": ""
+  },
+  "parameters": [],
+  "related_entities": [
+    "bag_remove_keys()",
+    "extract_json()"
+  ],
+  "common_patterns": [
+    "JSONPath notation is used to specify data mappings for ingestion and external tables",
+    "The subset of JSONPath notation supported includes root object ($), property selection (.), bracket notation with quotes (['property']), and array indexing ([n])",
+    "Special characters in property names require bracket notation with quotes"
+  ],
+  "examples": [
+    {
+      "code": "{\n  \"Source\": \"Server-01\",\n  \"Timestamp\": \"2023-07-25T09:15:32.123Z\",\n  \"Log Level\": \"INFO\",\n  \"Message\": \"Application started successfully.\",\n  \"Details\": {\n    \"Service\": \"AuthService\",\n    \"Endpoint\": \"/api/login\",\n    \"Response Code\": 200,\n    \"Response Time\": 54.21,\n    \"User\": {\n      \"User ID\": \"user123\",\n      \"Username\": \"kiana_anderson\",\n      \"IP Address\": \"192.168.1.100\"\n    }\n  }\n}"
+    },
+    {
+      "code": "\"$.Source\"                     // Source field\n\"$.Timestamp\"                  // Timestamp field\n\"$['Log Level']\"               // Log Level field\n\"$.Message\"                    // Message field\n\"$.Details.Service\"            // Service field\n\"$.Details.Endpoint\"           // Endpoint field\n\"$.Details['Response Code']\"   // Response Code field\n\"$.Details['Response Time']\"   // Response Time field\n\"$.Details.User['User ID']\"    // User ID field\n\"$.Details.User.Username\"      // Username field\n\"$.Details.User['IP Address']\" // IP Address field"
+    }
+  ],
+  "source_file": "jsonpath.md"
+}

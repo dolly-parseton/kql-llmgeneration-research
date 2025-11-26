@@ -1,0 +1,34 @@
+{
+  "name": "series_pearson_correlation()",
+  "category": "aggregation_function",
+  "description": "Calculates the pearson correlation coefficient of two numeric series inputs.",
+  "syntax": {
+    "pattern": "series_pearson_correlation(`*series1*`,` *series2*`)",
+    "input_type": "dynamic",
+    "output_type": "real"
+  },
+  "parameters": [
+    {
+      "name": "series1",
+      "type": "dynamic",
+      "required": true,
+      "description": "The arrays of numeric values for calculating the correlation coefficient."
+    },
+    {
+      "name": "series2",
+      "type": "dynamic",
+      "required": true,
+      "description": "The arrays of numeric values for calculating the correlation coefficient."
+    }
+  ],
+  "related_entities": [
+    "Pearson correlation coefficient"
+  ],
+  "common_patterns": [],
+  "examples": [
+    {
+      "code": "range s1 from 1 to 5 step 1\n| extend s2 = 2 * s1 // Perfect correlation\n| summarize s1 = make_list(s1), s2 = make_list(s2)\n| extend correlation_coefficient = series_pearson_correlation(s1, s2)"
+    }
+  ],
+  "source_file": "series-pearson-correlation-function.md"
+}

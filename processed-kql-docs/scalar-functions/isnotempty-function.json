@@ -1,0 +1,30 @@
+{
+  "name": "isnotempty()",
+  "category": "scalar_function",
+  "description": "Returns true if the argument isn't an empty string, and it isn't null.",
+  "syntax": {
+    "pattern": "isnotempty(`*value*`)",
+    "input_type": "scalar",
+    "output_type": "bool"
+  },
+  "parameters": [
+    {
+      "name": "value",
+      "type": "scalar",
+      "required": true,
+      "description": "The value to check if not empty or null."
+    }
+  ],
+  "related_entities": [
+    "notempty()"
+  ],
+  "common_patterns": [
+    "Check if a string value is not empty or null"
+  ],
+  "examples": [
+    {
+      "code": "StormEvents\n| where isnotempty(BeginLat) and isnotempty(BeginLon)"
+    }
+  ],
+  "source_file": "isnotempty-function.md"
+}

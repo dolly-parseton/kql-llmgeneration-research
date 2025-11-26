@@ -1,0 +1,33 @@
+{
+  "name": "tolong()",
+  "category": "scalar_function",
+  "description": "Converts the input value to a long (signed 64-bit) number representation.",
+  "syntax": {
+    "pattern": "tolong(`*value*`)",
+    "input_type": "varies",
+    "output_type": "long"
+  },
+  "parameters": [
+    {
+      "name": "value",
+      "type": "scalar",
+      "required": true,
+      "description": "The value to convert to a long."
+    }
+  ],
+  "related_entities": [
+    "toint()",
+    "todecimal()",
+    "long"
+  ],
+  "common_patterns": [
+    "Converts scalar values to long numeric representation",
+    "Returns null on conversion failure"
+  ],
+  "examples": [
+    {
+      "code": "tolong(\"123\") == 123"
+    }
+  ],
+  "source_file": "tolong-function.md"
+}

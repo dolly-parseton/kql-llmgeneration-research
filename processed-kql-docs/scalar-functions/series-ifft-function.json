@@ -1,0 +1,30 @@
+{
+  "name": "series_ifft()",
+  "category": "scalar_function",
+  "description": "Applies the Inverse Fast Fourier Transform (IFFT) on a series. Takes a series of complex numbers in the frequency domain and transforms it back to the time/spatial domain using the Fast Fourier Transform.",
+  "syntax": {
+    "pattern": "series_ifft(`fft_real` [, `fft_imaginary`])",
+    "input_type": "varies",
+    "output_type": "varies"
+  },
+  "parameters": [
+    {
+      "name": "fft_real",
+      "type": "dynamic",
+      "required": true,
+      "description": "An array of numeric values representing the real component of the series to transform."
+    },
+    {
+      "name": "fft_imaginary",
+      "type": "dynamic",
+      "required": false,
+      "description": "An array of numeric values representing the imaginary component of the series. This parameter should be specified only if the input series contains complex numbers."
+    }
+  ],
+  "related_entities": [
+    "series_fft"
+  ],
+  "common_patterns": [],
+  "examples": [],
+  "source_file": "series-ifft-function.md"
+}

@@ -1,0 +1,484 @@
+{
+  "$comment": "Example Tier 2 primitive definitions - string, logic, joins, ordering, temporal, aggregation",
+  "primitives": [
+
+    {
+      "primitive_id": "extend.string.tostring",
+      "operator": "extend",
+      "description": "Convert value to string representation",
+      "type_variant": "string",
+      "semantic_variant": "tostring",
+      "complexity": "simple",
+      "input_requirements": {
+        "required_columns": [
+          {
+            "slot": "source_col",
+            "types": ["int", "long", "real", "bool", "datetime", "guid"],
+            "description": "Column to convert to string"
+          }
+        ]
+      },
+      "kql_template": "| extend {result_col} = tostring({source_col})",
+      "scalar_functions": ["tostring"],
+      "examples": [
+        {
+          "description": "Convert ResultType code to string for comparison",
+          "bound_to_schema": {
+            "table": "SigninLogs",
+            "columns": {"source_col": "ResultType"}
+          },
+          "bindings": {
+            "source_col": "ResultType",
+            "result_col": "ResultTypeStr"
+          },
+          "kql": "SigninLogs\n| extend ResultTypeStr = tostring(ResultType)"
+        }
+      ],
+      "tags": ["string", "type-conversion", "extend"],
+      "usage_frequency": "very_high"
+    },
+
+    {
+      "primitive_id": "extend.string.split",
+      "operator": "extend",
+      "description": "Split string into array using delimiter",
+      "type_variant": "string",
+      "semantic_variant": "split",
+      "complexity": "simple",
+      "input_requirements": {
+        "required_columns": [
+          {
+            "slot": "source_col",
+            "types": ["string"],
+            "description": "String column to split"
+          }
+        ],
+        "required_values": [
+          {
+            "slot": "delimiter",
+            "type": "string",
+            "examples": ["/", ".", "|", ","],
+            "description": "Delimiter character or string"
+          }
+        ]
+      },
+      "kql_template": "| extend {result_col} = split({source_col}, \"{delimiter}\")",
+      "scalar_functions": ["split"],
+      "examples": [
+        {
+          "description": "Parse Azure resource ID into parts",
+          "bound_to_schema": {
+            "table": "AzureActivity",
+            "columns": {"source_col": "ResourceId"}
+          },
+          "bindings": {
+            "source_col": "ResourceId",
+            "delimiter": "/",
+            "result_col": "ResourceParts"
+          },
+          "kql": "AzureActivity\n| extend ResourceParts = split(ResourceId, \"/\")"
+        }
+      ],
+      "tags": ["string", "parse", "array", "extend"],
+      "usage_frequency": "high"
+    },
+
+    {
+      "primitive_id": "extend.string.parse_json",
+      "operator": "extend",
+      "description": "Parse JSON string into dynamic object",
+      "type_variant": "string",
+      "semantic_variant": "parse_json",
+      "complexity": "simple",
+      "input_requirements": {
+        "required_columns": [
+          {
+            "slot": "json_col",
+            "types": ["string", "dynamic"],
+            "description": "Column containing JSON string"
+          }
+        ]
+      },
+      "kql_template": "| extend {result_col} = parse_json({json_col})",
+      "scalar_functions": ["parse_json"],
+      "examples": [
+        {
+          "description": "Parse device details JSON for OS extraction",
+          "bound_to_schema": {
+            "table": "SigninLogs",
+            "columns": {"json_col": "DeviceDetail"}
+          },
+          "bindings": {
+            "json_col": "DeviceDetail",
+            "result_col": "Device"
+          },
+          "kql": "SigninLogs\n| extend Device = parse_json(DeviceDetail)"
+        }
+      ],
+      "tags": ["string", "json", "parse", "dynamic", "extend"],
+      "usage_frequency": "moderate"
+    },
+
+    {
+      "primitive_id": "where.string.is_not_empty",
+      "operator": "where",
+      "description": "Filter for non-empty strings using isnotempty()",
+      "type_variant": "string",
+      "semantic_variant": "is_not_empty",
+      "complexity": "simple",
+      "input_requirements": {
+        "required_columns": [
+          {
+            "slot": "col",
+            "types": ["string"],
+            "description": "String column to check"
+          }
+        ]
+      },
+      "kql_template": "| where isnotempty({col})",
+      "scalar_functions": ["isnotempty"],
+      "examples": [
+        {
+          "description": "Filter sign-ins with IP address populated",
+          "bound_to_schema": {
+            "table": "SigninLogs",
+            "columns": {"col": "IPAddress"}
+          },
+          "bindings": {
+            "col": "IPAddress"
+          },
+          "kql": "SigninLogs\n| where isnotempty(IPAddress)"
+        }
+      ],
+      "tags": ["where", "string", "null-check", "data-quality"],
+      "usage_frequency": "very_high"
+    },
+
+    {
+      "primitive_id": "extend.logic.case",
+      "operator": "extend",
+      "description": "Multi-condition case statement for categorization",
+      "type_variant": "logic",
+      "semantic_variant": "case",
+      "complexity": "moderate",
+      "input_requirements": {
+        "required_values": [
+          {
+            "slot": "conditions",
+            "type": "array",
+            "description": "Array of condition-value pairs"
+          },
+          {
+            "slot": "default_value",
+            "type": "string",
+            "description": "Default value if no conditions match"
+          }
+        ]
+      },
+      "kql_template": "| extend {result_col} = case(\n  {conditions},\n  \"{default_value}\"\n)",
+      "scalar_functions": ["case"],
+      "examples": [
+        {
+          "description": "Categorize result codes into meaningful labels",
+          "bound_to_schema": {
+            "table": "SigninLogs",
+            "columns": {}
+          },
+          "bindings": {
+            "result_col": "ResultCategory",
+            "conditions": "ResultType == '0', 'Success', ResultType == '50074', 'MFA Failed', ResultType == '50126', 'Bad Password'",
+            "default_value": "Other Failure"
+          },
+          "kql": "SigninLogs\n| extend ResultCategory = case(\n  ResultType == '0', 'Success',\n  ResultType == '50074', 'MFA Failed',\n  ResultType == '50126', 'Bad Password',\n  'Other Failure'\n)"
+        }
+      ],
+      "tags": ["logic", "conditional", "categorization", "extend"],
+      "usage_frequency": "moderate"
+    },
+
+    {
+      "primitive_id": "where.string.has",
+      "operator": "where",
+      "description": "Filter rows where column contains term (word boundary)",
+      "type_variant": "string",
+      "semantic_variant": "has",
+      "complexity": "simple",
+      "input_requirements": {
+        "required_columns": [
+          {
+            "slot": "col",
+            "types": ["string"],
+            "description": "Column to search"
+          }
+        ],
+        "required_values": [
+          {
+            "slot": "term",
+            "type": "string",
+            "description": "Term to search for (word boundary)"
+          }
+        ]
+      },
+      "kql_template": "| where {col} has \"{term}\"",
+      "scalar_functions": [],
+      "examples": [
+        {
+          "description": "Find logs containing 'error' as a word",
+          "bound_to_schema": {
+            "table": "Syslog",
+            "columns": {"col": "SyslogMessage"}
+          },
+          "bindings": {
+            "col": "SyslogMessage",
+            "term": "error"
+          },
+          "kql": "Syslog\n| where SyslogMessage has \"error\""
+        }
+      ],
+      "tags": ["where", "string", "search", "keyword"],
+      "usage_frequency": "very_high"
+    },
+
+    {
+      "primitive_id": "where.string.regex_match",
+      "operator": "where",
+      "description": "Filter rows matching regex pattern (=~)",
+      "type_variant": "string",
+      "semantic_variant": "regex_match",
+      "complexity": "moderate",
+      "input_requirements": {
+        "required_columns": [
+          {
+            "slot": "col",
+            "types": ["string"],
+            "description": "Column to match against"
+          }
+        ],
+        "required_values": [
+          {
+            "slot": "pattern",
+            "type": "string",
+            "description": "Regex pattern (use @'pattern' format)"
+          }
+        ]
+      },
+      "kql_template": "| where {col} =~ @'{pattern}'",
+      "scalar_functions": [],
+      "examples": [
+        {
+          "description": "Find IP addresses in log messages",
+          "bound_to_schema": {
+            "table": "Syslog",
+            "columns": {"col": "SyslogMessage"}
+          },
+          "bindings": {
+            "col": "SyslogMessage",
+            "pattern": "@'\\\\b(?:[0-9]{1,3}\\\\.){3}[0-9]{1,3}\\\\b'"
+          },
+          "kql": "Syslog\n| where SyslogMessage =~ @'\\\\b(?:[0-9]{1,3}\\\\.){3}[0-9]{1,3}\\\\b'"
+        }
+      ],
+      "tags": ["where", "string", "regex", "pattern-matching"],
+      "usage_frequency": "high"
+    },
+
+    {
+      "primitive_id": "join.leftanti.single_key",
+      "operator": "join",
+      "description": "Left anti join - returns left rows WITHOUT matches in right",
+      "type_variant": "leftanti",
+      "semantic_variant": "single_key",
+      "complexity": "moderate",
+      "input_requirements": {
+        "required_columns": [
+          {
+            "slot": "left_key",
+            "types": ["any"],
+            "table": "left"
+          },
+          {
+            "slot": "right_key",
+            "types": ["any"],
+            "table": "right"
+          }
+        ],
+        "required_tables": [
+          {
+            "slot": "right_table",
+            "description": "Right table to exclude against"
+          }
+        ]
+      },
+      "kql_template": "| join kind=leftanti ({right_table}) on {left_key} == {right_key}",
+      "scalar_functions": [],
+      "examples": [
+        {
+          "description": "Find computers without recent heartbeat",
+          "bound_to_schema": {
+            "tables": {
+              "left": "SecurityEvent",
+              "right": "Heartbeat"
+            }
+          },
+          "bindings": {
+            "right_table": "Heartbeat",
+            "left_key": "Computer",
+            "right_key": "Computer"
+          },
+          "kql": "SecurityEvent\n| distinct Computer\n| join kind=leftanti (Heartbeat | where TimeGenerated >= ago(1h)) on Computer"
+        }
+      ],
+      "tags": ["join", "leftanti", "exclusion", "not-in"],
+      "usage_frequency": "moderate"
+    },
+
+    {
+      "primitive_id": "sort.descending",
+      "operator": "sort",
+      "description": "Sort results in descending order",
+      "type_variant": "ordering",
+      "semantic_variant": "descending",
+      "complexity": "simple",
+      "input_requirements": {
+        "required_columns": [
+          {
+            "slot": "sort_col",
+            "types": ["any"],
+            "description": "Column to sort by"
+          }
+        ]
+      },
+      "kql_template": "| sort by {sort_col} desc",
+      "scalar_functions": [],
+      "examples": [
+        {
+          "description": "Show top users by failed sign-in count",
+          "bound_to_schema": {
+            "table": "SigninLogs"
+          },
+          "bindings": {
+            "sort_col": "FailedCount"
+          },
+          "kql": "SigninLogs\n| summarize FailedCount = countif(ResultType != '0') by UserPrincipalName\n| sort by FailedCount desc"
+        }
+      ],
+      "tags": ["sort", "order", "descending"],
+      "usage_frequency": "very_high"
+    },
+
+    {
+      "primitive_id": "distinct.by_columns",
+      "operator": "distinct",
+      "description": "Return unique combinations of specified columns",
+      "type_variant": "deduplication",
+      "semantic_variant": "by_columns",
+      "complexity": "simple",
+      "input_requirements": {
+        "required_columns": [
+          {
+            "slot": "col_list",
+            "types": ["any"],
+            "cardinality": "multiple",
+            "description": "Columns to deduplicate by"
+          }
+        ]
+      },
+      "kql_template": "| distinct {col_list}",
+      "scalar_functions": [],
+      "examples": [
+        {
+          "description": "Get unique user-IP combinations",
+          "bound_to_schema": {
+            "table": "SigninLogs"
+          },
+          "bindings": {
+            "col_list": ["UserPrincipalName", "IPAddress"]
+          },
+          "kql": "SigninLogs\n| where TimeGenerated >= ago(7d)\n| distinct UserPrincipalName, IPAddress"
+        }
+      ],
+      "tags": ["distinct", "deduplication", "unique"],
+      "usage_frequency": "high"
+    },
+
+    {
+      "primitive_id": "extend.temporal.now",
+      "operator": "extend",
+      "description": "Get current datetime using now() function",
+      "type_variant": "temporal",
+      "semantic_variant": "now",
+      "complexity": "simple",
+      "input_requirements": {
+        "required_columns": [],
+        "required_values": []
+      },
+      "kql_template": "| extend {result_col} = now()",
+      "scalar_functions": ["now"],
+      "examples": [
+        {
+          "description": "Calculate event age from current time",
+          "bound_to_schema": {
+            "table": "SecurityEvent"
+          },
+          "bindings": {
+            "result_col": "CurrentTime"
+          },
+          "kql": "SecurityEvent\n| extend CurrentTime = now()\n| extend EventAge = CurrentTime - TimeGenerated"
+        }
+      ],
+      "tags": ["temporal", "datetime", "current-time", "extend"],
+      "usage_frequency": "moderate"
+    },
+
+    {
+      "primitive_id": "summarize.countif",
+      "operator": "summarize",
+      "description": "Count rows where condition is true",
+      "type_variant": "aggregation",
+      "semantic_variant": "countif",
+      "complexity": "moderate",
+      "input_requirements": {
+        "required_values": [
+          {
+            "slot": "condition",
+            "type": "bool_expression",
+            "examples": ["Level == 8", "ResultType != 0"],
+            "description": "Boolean condition"
+          }
+        ]
+      },
+      "kql_fragment": "countif({condition})",
+      "aggregation_functions": ["countif"],
+      "examples": [
+        {
+          "description": "Count failed sign-ins per user",
+          "bound_to_schema": {
+            "table": "SigninLogs"
+          },
+          "bindings": {
+            "condition": "ResultType != '0'",
+            "result_col": "FailedSignIns",
+            "group_col": "UserPrincipalName"
+          },
+          "kql": "SigninLogs\n| where TimeGenerated >= ago(1h)\n| summarize FailedSignIns = countif(ResultType != '0') by UserPrincipalName"
+        }
+      ],
+      "tags": ["summarize", "aggregation", "conditional", "count"],
+      "usage_frequency": "low"
+    }
+
+  ],
+  "metadata": {
+    "description": "Example Tier 2 primitives covering string functions, logic, joins, ordering, temporal, and aggregation",
+    "total_examples": 12,
+    "categories_covered": [
+      "string_functions",
+      "logic_functions",
+      "string_operators",
+      "joins",
+      "ordering",
+      "temporal",
+      "aggregation"
+    ]
+  }
+}

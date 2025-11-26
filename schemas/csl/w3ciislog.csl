@@ -1,0 +1,101 @@
+// Schema for W3CIISLog
+//
+// Description:
+//   Internet Information Server (IIS) log on Windows computers using the Log Analytics agent.
+//
+// Table Attributes:
+//   resource_types: microsoft.compute/virtualmachines,
+//
+// Generated from Microsoft Learn documentation
+// Generated at: 2025-11-24T13:31:40.697735Z
+
+.create-merge table W3CIISLog (
+    // Azure deployment ID of the cloud service the log belongs to. Only populated when events are collected using Azure Diagnostics agent when data is pulled from Azure storage.
+    AzureDeploymentID: string,
+    // The record size in bytes
+    _BilledSize: real,
+    // IP address of the client that accessed the web server.
+    cIP: string,
+    // Name of the computer that the event was collected from.
+    Computer: string,
+    // Only populated for IIS logs collected from Azure Cloud Services through Azure Diagnostics Extension.
+    Confidence: string,
+    // Number of bytes that the server received.
+    csBytes: long,
+    // Content of the cookie sent or received if any.
+    csCookie: string,
+    // Host header name if any.
+    csHost: string,
+    // Method of the request such as GET or POST.
+    csMethod: string,
+    // Site that the user last visited. This site provided a link to the current site.
+    csReferer: string,
+    // The query if any that the client was trying to perform. A Universal Resource Identifier (URI) query is necessary only for dynamic pages.
+    csUriQuery: string,
+    // Target of the action such as a web page for example Default.htm.
+    csUriStem: string,
+    // Browser type of the client.
+    csUserAgent: string,
+    // Name of the authenticated user that accessed the server. Anonymous users are indicated by a hyphen.
+    csUserName: string,
+    // Protocol version that the client used.
+    csVersion: string,
+    // Only populated for IIS logs collected from Azure Cloud Services (through Azure Diagnostics Extension).
+    Description: string,
+    // Only populated for IIS logs collected from Azure Cloud Services (through Azure Diagnostics Extension).
+    FirstReportedDateTime: string,
+    // Only populated for IIS logs collected from Azure Cloud Services (through Azure Diagnostics Extension).
+    IndicatorThreatType: string,
+    // Only populated for IIS logs collected from Azure Cloud Services (through Azure Diagnostics Extension).
+    IsActive: string,
+    // Specifies whether ingesting the data is billable. When _IsBillable is `false` ingestion isn't billed to your Azure account
+    _IsBillable: string,
+    // Only populated for IIS logs collected from Azure Cloud Services (through Azure Diagnostics Extension).
+    LastReportedDateTime: string,
+    // Only populated for IIS logs collected from Azure Cloud Services (through Azure Diagnostics Extension).
+    MaliciousIP: string,
+    // Name of the management group for Operations Manager agents. For other agents this is AOI-<workspace ID>.
+    ManagementGroupName: string,
+    // Country/region of the IP address of the client.
+    RemoteIPCountry: string,
+    // Latitude of the client IP address.
+    RemoteIPLatitude: real,
+    // Longitude of the client IP address.
+    RemoteIPLongitude: real,
+    // A unique identifier for the resource that the record is associated with
+    _ResourceId: string,
+    // Role instance of the cloud service the log belongs to. Only populated when events are collected using Azure Diagnostics agent and data is pulled from Azure storage.
+    Role: string,
+    // Role of the cloud service the log belongs to. Only populated when events are collected using Azure Diagnostics agent and data is pulled from Azure storage.
+    RoleInstance: string,
+    // Number of bytes that the server sent.
+    scBytes: long,
+    // HTTP status code.
+    scStatus: string,
+    // Substatus error code.
+    scSubStatus: string,
+    // Windows status code.
+    scWin32Status: string,
+    // Only populated for IIS logs collected from Azure Cloud Services through Azure Diagnostics Extension.
+    Severity: int,
+    // IP address of the server on which the log file entry was generated.
+    sIP: string,
+    // The type of agent the event was collected by. For example, `OpsManager` for Windows agent, either direct connect or Operations Manager, `Linux` for all Linux agents, or `Azure` for Azure Diagnostics
+    SourceSystem: string,
+    // Server port number that is configured for the service.
+    sPort: int,
+    // Name of the IIS site.
+    sSiteName: string,
+    // Only populated for IIS logs collected from Azure Cloud Services through Azure Diagnostics Extension.
+    StorageAccount: string,
+    // A unique identifier for the subscription that the record is associated with
+    _SubscriptionId: string,
+    // Date and time the record was created.
+    TimeGenerated: datetime,
+    // Length of time to process the request in milliseconds.
+    TimeTaken: long,
+    // Only populated for IIS logs collected from Azure Cloud Services through Azure Diagnostics Extension.
+    TLPLevel: string,
+    // The name of the table
+    Type: string
+)

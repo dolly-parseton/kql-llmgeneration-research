@@ -1,0 +1,86 @@
+// Schema for LIATrackingEvents
+//
+// Description:
+//   Diagnostics data for B2B messages in Azure Logic Apps. After you set up B2B communication between trading partners in your integration account, those partners can exchange messages by using protocols such as AS2, X12, and EDIFACT. To check that this communication works the way you expect, you can enable monitoring in your integration account. These minitoring logs appear here.
+//
+// Table Attributes:
+//   resource_types: microsoft.logic/integrationaccounts
+//   categories: Azure Resources
+//   solutions: LogManagement
+//   basic_log: true
+//   ingestion_time_transformation: true
+//   sample_queries: -
+//
+// Generated from Microsoft Learn documentation
+// Generated at: 2025-11-24T13:31:40.632917Z
+
+.create-merge table LIATrackingEvents (
+    // Agreement properties for the electronic data interchange functional group.
+    AgreementProperties: dynamic,
+    // The record size in bytes
+    _BilledSize: real,
+    // The ID for correlated events.
+    CorrelationId: string,
+    // The tracking event error information.
+    Error: dynamic,
+    // The Tracking record type.
+    EventRecordType: string,
+    // The event time.
+    EventTime: datetime,
+    // Specifies whether ingesting the data is billable. When _IsBillable is `false` ingestion isn't billed to your Azure account
+    _IsBillable: string,
+    // Message properties for the electronic data interchange functional group.
+    MessageProperties: dynamic,
+    // The name of the operation represented by this event.
+    OperationName: string,
+    // The version of the operation represented by this event.
+    OperationVersion: string,
+    // A unique identifier for the resource that the record is associated with
+    _ResourceId: string,
+    // The type of agent the event was collected by. For example, `OpsManager` for Windows agent, either direct connect or Operations Manager, `Linux` for all Linux agents, or `Azure` for Azure Diagnostics
+    SourceSystem: string,
+    // The tracking events source type.
+    SourceType: string,
+    // A unique identifier for the subscription that the record is associated with
+    _SubscriptionId: string,
+    // The Log Analytics workspace ID
+    TenantId: string,
+    // The timestamp (UTC) of when this event was generated.
+    TimeGenerated: datetime,
+    // The tracking ID.
+    TrackingId: string,
+    // The name of the table
+    Type: string,
+    // The name of the workflow.
+    WorkflowName: string,
+    // The client request ID of the logic app operation.
+    WorkflowOperationClientRequestId: string,
+    // The correlation ID of the logic app operation.
+    WorkflowOperationCorrelationId: string,
+    // The logic app operation name.
+    WorkflowOperationName: string,
+    // The operation tracking ID of the logic app operation.
+    WorkflowOperationOperationTrackingId: string,
+    // The tracking ID of the logic app operation.
+    WorkflowOperationTrackingId: string,
+    // The index of the repeat item batch.
+    WorkflowRepeatItemBatchIndex: int,
+    // The repeat item index.
+    WorkflowRepeatItemIndex: int,
+    // The repeat item scope name.
+    WorkflowRepeatItemScopeName: string,
+    // The resource group name of the workflow.
+    WorkflowResourceGroup: string,
+    // The client tracking ID of the run.
+    WorkflowRunClientTrackingId: string,
+    // The logic app run ID.
+    WorkflowRunId: string,
+    // The tracking ID of the run.
+    WorkflowRunTrackingId: string,
+    // The subscription ID of the workflow.
+    WorkflowSubscriptionId: string,
+    // The workflow system tracking ID.
+    WorkflowSystemId: string,
+    // The version of the workflow.
+    WorkflowVersion: string
+)

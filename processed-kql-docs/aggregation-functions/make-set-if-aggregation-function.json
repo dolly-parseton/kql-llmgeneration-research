@@ -1,0 +1,50 @@
+{
+  "name": "make_set_if()",
+  "category": "aggregation_function",
+  "description": "Creates a dynamic array of the set of distinct values that expr takes in records for which predicate evaluates to true.",
+  "syntax": {
+    "pattern": "make_set_if(`expr`, predicate [, maxSize]`)",
+    "input_type": "table",
+    "output_type": "dynamic"
+  },
+  "parameters": [
+    {
+      "name": "expr",
+      "type": "string",
+      "required": true,
+      "description": "The expression used for the aggregation calculation."
+    },
+    {
+      "name": "predicate",
+      "type": "string",
+      "required": true,
+      "description": "A predicate that has to evaluate to true in order for expr to be added to the result."
+    },
+    {
+      "name": "maxSize",
+      "type": "int",
+      "required": false,
+      "description": "The maximum number of elements returned. The default and max value is 1048576.",
+      "constraints": {
+        "default": 1048576
+      }
+    }
+  ],
+  "related_entities": [
+    "dcountif()",
+    "make_set()",
+    "make_list_if()",
+    "make_bag_if()",
+    "mv-expand"
+  ],
+  "common_patterns": [
+    "Used within summarize operator to aggregate distinct values based on a condition",
+    "Returns a dynamic array of distinct values where predicate is true"
+  ],
+  "examples": [
+    {
+      "code": "let T = datatable(name:string, day_of_birth:long)\n[\n   \"John\", 9,\n   \"Paul\", 18,\n   \"George\", 25,\n   \"Ringo\", 7\n];\nT\n| summarize make_set_if(name, strlen(name) > 4)"
+    }
+  ],
+  "source_file": "make-set-if-aggregation-function.md"
+}

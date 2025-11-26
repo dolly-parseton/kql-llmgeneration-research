@@ -1,0 +1,108 @@
+// Schema for AmlComputeClusterEvent
+//
+// Description:
+//   AmlCompute Cluster events
+//
+// Table Attributes:
+//   resource_types: microsoft.machinelearningservices/workspaces
+//   categories: Azure Resources
+//   solutions: LogManagement
+//   basic_log: false
+//   ingestion_time_transformation: true
+//   sample_queries: true
+//
+// Generated from Microsoft Learn documentation
+// Generated at: 2025-11-24T13:31:40.546094Z
+
+.create-merge table AmlComputeClusterEvent (
+    // Cluster allocation state
+    AllocationState: string,
+    // Transition time from one state to another
+    AllocationStateTransitionTime: datetime,
+    // The record size in bytes
+    _BilledSize: real,
+    // Error code received during cluster creation or scaling
+    ClusterErrorCodes: string,
+    // Name of the cluster
+    ClusterName: string,
+    // Type of the cluster
+    ClusterType: string,
+    // Count of the cores in the cluster
+    CoreCount: int,
+    // User who created the cluster
+    CreatedBy: string,
+    // Api version used while creating the cluster
+    CreationApiVersion: string,
+    // Current node count of the cluster
+    CurrentNodeCount: int,
+    // Type of event during cluster creation.
+    EventType: string,
+    // Idle node count of the cluster
+    IdleNodeCount: int,
+    // Initial node count of the cluster
+    InitialNodeCount: int,
+    InternalOperationName: string,
+    // Specifies whether ingesting the data is billable. When _IsBillable is `false` ingestion isn't billed to your Azure account
+    _IsBillable: string,
+    // Flag indicating that cluster is scaling up
+    IsResizeGrow: string,
+    // Leaving node count of the cluster
+    LeavingNodeCount: int,
+    // Maximum node count of the cluster
+    MaximumNodeCount: int,
+    // Minimum node count of the cluster
+    MinimumNodeCount: int,
+    // How the node should be deallocated
+    NodeDeallocationOption: string,
+    // Idle time in seconds before cluster is scaled down
+    NodeIdleTimeSecondsBeforeScaleDown: int,
+    // Offer with which the cluster is created
+    Offer: string,
+    // Name of the operation associated with the log event
+    OperationName: string,
+    // Preempted node count of the cluster
+    PreemptedNodeCount: string,
+    // Preparing node count of the cluster
+    PreparingNodeCount: int,
+    // Provisioning state of the cluster
+    ProvisioningState: string,
+    // Publisher of the cluster type
+    Publisher: string,
+    // Allocated quota to the cluster
+    QuotaAllocated: string,
+    // Utilized quota of the cluster
+    QuotaUtilized: string,
+    // A unique identifier for the resource that the record is associated with
+    _ResourceId: string,
+    ResultSignature: string,
+    // Running node count of the cluster
+    RunningNodeCount: int,
+    // Type of cluster scaling manual/auto
+    ScalingType: string,
+    // Sku of the Node/VM created inside cluster
+    Sku: string,
+    // The type of agent the event was collected by. For example, `OpsManager` for Windows agent, either direct connect or Operations Manager, `Linux` for all Linux agents, or `Azure` for Azure Diagnostics
+    SourceSystem: string,
+    // SubnetId of the cluster
+    SubnetId: string,
+    // A unique identifier for the subscription that the record is associated with
+    _SubscriptionId: string,
+    // Target node count of the cluster while scaling up/down
+    TargetNodeCount: int,
+    // The Log Analytics workspace ID
+    TenantId: string,
+    // Time when the log entry was generated
+    TimeGenerated: datetime,
+    // The name of the table
+    Type: string,
+    // Unusable node count of the cluster
+    UnusableNodeCount: int,
+    // Version of the image used while Node/VM is created
+    Version: string,
+    // Name of the VM family of the nodes that can be created inside cluster
+    VmFamilyName: string,
+    // Priority of the nodes created inside a cluster Dedicated/LowPriority
+    VmPriority: string,
+    // Vm size of the cluster
+    VmSize: string
+)

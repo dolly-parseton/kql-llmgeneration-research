@@ -1,0 +1,87 @@
+{
+  "$comment": "Template for creating semantic schema definitions",
+  "$comment2": "See docs/04-semantic-schemas.md for full documentation",
+
+  "table": "TableName",
+  "csl_schema": "csl/tablename.csl",
+  "description": "Brief description of what this table contains",
+
+  "temporal": {
+    "primary_timestamp": "TimeGenerated",
+    "normalization_required": false,
+    "description": "What this timestamp represents"
+  },
+
+  "dimensions": [
+    {
+      "column": "ColumnName",
+      "type": "string|int|long|real|datetime|bool|guid|dynamic",
+      "pattern": "email|ipv4|ipv6|guid|fqdn|string|numeric",
+      "cardinality": "low|medium|high",
+      "role": "primary_identity|secondary_identity|source|target|category",
+      "description": "Human-readable description of column purpose"
+    }
+  ],
+
+  "semantic_values": {
+    "StatusColumn": {
+      "column": "StatusColumn",
+      "value_type": "error_code|categorical|boolean|status",
+      "known_values": {
+        "value1": {
+          "meaning": "Human-readable description",
+          "category": "success|failure|info|warning|..."
+        }
+      },
+      "success_condition": "KQL filter for success",
+      "failure_condition": "KQL filter for failure",
+      "extensible": true,
+      "extensibility_note": "Explanation if extensible=true"
+    }
+  },
+
+  "semantic_concepts": {
+    "concept_name": {
+      "description": "What this concept represents",
+      "filter": "KQL filter expression implementing concept"
+    }
+  },
+
+  "column_groups": {
+    "group_name": ["column1", "column2", "column3"],
+    "identity": ["UserPrincipalName", "UserId", "..."],
+    "authentication": ["ResultType", "AuthMethod", "..."],
+    "location": ["IPAddress", "Location", "..."]
+  },
+
+  "dynamic_columns": {
+    "DynamicColumnName": {
+      "type": "dynamic",
+      "common_fields": ["field1", "field2", "nested.field"],
+      "description": "What this dynamic column contains"
+    }
+  },
+
+  "notes": {
+    "key1": "Important note about table usage",
+    "key2": "Caveats or special considerations"
+  },
+
+  "metadata": {
+    "version": "1.0.0",
+    "created": "YYYY-MM-DD",
+    "last_updated": "YYYY-MM-DD",
+    "sources": [
+      "schemas/csl/tablename.csl",
+      "microsoft-docs/path/to/docs.md"
+    ],
+    "coverage": {
+      "total_columns": 0,
+      "documented_dimensions": 0,
+      "semantic_values": 0,
+      "semantic_concepts": 0,
+      "column_groups": 0,
+      "dynamic_columns": 0
+    }
+  }
+}

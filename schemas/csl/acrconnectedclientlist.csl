@@ -1,0 +1,48 @@
+// Schema for ACRConnectedClientList
+//
+// Description:
+//   Logs count of Redis clients connected to a cache instance and their IP addresses, logged at a 10-second interval.
+//
+// Table Attributes:
+//   resource_types: microsoft.cache/redis
+//   categories: Azure Resources, Audit
+//   solutions: LogManagement
+//   basic_log: true
+//   ingestion_time_transformation: true
+//   sample_queries: true
+//
+// Generated from Microsoft Learn documentation
+// Generated at: 2025-11-24T13:31:40.524373Z
+
+.create-merge table ACRConnectedClientList (
+    // The record size in bytes
+    _BilledSize: real,
+    // The name of the Azure Cache for Redis instance.
+    CacheName: string,
+    // The number of Redis client connections from the associated IP address.
+    ClientCount: int,
+    // The Redis client IP address.
+    ClientIp: string,
+    // Specifies whether ingesting the data is billable. When _IsBillable is `false` ingestion isn't billed to your Azure account
+    _IsBillable: string,
+    // The location (region) the Azure Cache for Redis instance was accessed in.
+    Location: string,
+    // The Redis operation associated with the log record.
+    OperationName: string,
+    // The Redis client private link IPv6 address (if applicable).
+    PrivateLinkIpv6: string,
+    // A unique identifier for the resource that the record is associated with
+    _ResourceId: string,
+    // The role instance which logged the client list.
+    RoleInstance: string,
+    // The type of agent the event was collected by. For example, `OpsManager` for Windows agent, either direct connect or Operations Manager, `Linux` for all Linux agents, or `Azure` for Azure Diagnostics
+    SourceSystem: string,
+    // A unique identifier for the subscription that the record is associated with
+    _SubscriptionId: string,
+    // The Log Analytics workspace ID
+    TenantId: string,
+    // The timestamp of when the log was generated in UTC.
+    TimeGenerated: datetime,
+    // The name of the table
+    Type: string
+)

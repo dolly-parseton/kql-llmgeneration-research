@@ -1,0 +1,24 @@
+{
+  "name": "datetime_list_timezones()",
+  "category": "scalar_function",
+  "description": "Provides a list of supported timezones according to the Internet Assigned Numbers Authority (IANA) Time Zone Database.",
+  "syntax": {
+    "pattern": "datetime_list_timezones()",
+    "input_type": "none",
+    "output_type": "dynamic"
+  },
+  "parameters": [],
+  "related_entities": [
+    "datetime_utc_to_local()",
+    "datetime_local_to_utc()",
+    "timezone",
+    "format_datetime"
+  ],
+  "common_patterns": [],
+  "examples": [
+    {
+      "code": "print datetime_list_timezones()"
+    }
+  ],
+  "source_file": "datetime-list-timezones.md"
+}

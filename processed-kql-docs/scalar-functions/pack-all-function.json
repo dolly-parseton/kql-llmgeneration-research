@@ -1,0 +1,32 @@
+{
+  "name": "pack_all()",
+  "category": "scalar_function",
+  "description": "Creates a dynamic property bag object from all the columns of the tabular expression.",
+  "syntax": {
+    "pattern": "pack_all([ *ignore_null_empty* ])",
+    "input_type": "table",
+    "output_type": "dynamic"
+  },
+  "parameters": [
+    {
+      "name": "ignore_null_empty",
+      "type": "bool",
+      "required": false,
+      "description": "Indicates whether to ignore null/empty columns and exclude them from the resulting property bag. The default value is false."
+    }
+  ],
+  "related_entities": [
+    "pack-function",
+    "bag-unpack-plugin"
+  ],
+  "common_patterns": [
+    "Creates a dynamic object from all columns of a tabular expression",
+    "Supports optional parameter to ignore null/empty values"
+  ],
+  "examples": [
+    {
+      "code": "datatable(Source:string,Target:string,CharsCount:long)\n[\n'555-1234','555-1212',46,\n'555-1234','555-1213',50,\n'555-1313','',42, \n'','555-3456',74 \n]\n| extend Packed=pack_all(), PackedIgnoreNullEmpty=pack_all(true)"
+    }
+  ],
+  "source_file": "pack-all-function.md"
+}

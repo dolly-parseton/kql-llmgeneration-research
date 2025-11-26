@@ -1,0 +1,50 @@
+// Schema for LASummaryLogs
+//
+// Description:
+//   Provides Summary logs rules execution details, including run status, duration and errors. Can be used to view bins executions statuses, identify rules that take a long time to complete, and failures that could be optimized in query, or shorted bin time.
+//
+// Table Attributes:
+//   resource_types: microsoft.operationalinsights/workspaces
+//   categories: Azure Resources
+//   solutions: LogManagement
+//   basic_log: true
+//   ingestion_time_transformation: true
+//   sample_queries: true
+//
+// Generated from Microsoft Learn documentation
+// Generated at: 2025-11-24T13:31:40.632712Z
+
+.create-merge table LASummaryLogs (
+    // The record size in bytes
+    _BilledSize: real,
+    // The time ranges summarization is performed in minutes. For example, when bin is 60, summarization is performed every 60 minutes.
+    BinSize: int,
+    // The bin start time (UTC). For example, value can be 2023-01-01T2:00:00.000Z for bin processed between 2:00 - 3:00.
+    BinStartTime: datetime,
+    // Specifies whether ingesting the data is billable. When _IsBillable is `false` ingestion isn't billed to your Azure account
+    _IsBillable: string,
+    // An error message when applicable.
+    Message: string,
+    // The execution duration in milliseconds.
+    QueryDurationMs: long,
+    // A unique identifier for the resource that the record is associated with
+    _ResourceId: string,
+    // The number of records returned in aggregation.
+    ResultsRecordCount: long,
+    // The time the rule last modified. Can be used to reason changes in results, duration, etc.
+    RuleLastModifiedTime: datetime,
+    // The rule name.
+    RuleName: string,
+    // The type of agent the event was collected by. For example, `OpsManager` for Windows agent, either direct connect or Operations Manager, `Linux` for all Linux agents, or `Azure` for Azure Diagnostics
+    SourceSystem: string,
+    // The bin execution status. Can be Started, Succeeded or Failed.
+    Status: string,
+    // A unique identifier for the subscription that the record is associated with
+    _SubscriptionId: string,
+    // The Log Analytics workspace ID
+    TenantId: string,
+    // The bin execution start time (UTC). It represents the time bin processing started, and decoupled from bin time range. For example, TimeGenerated can be 2023-01-01T3:05:10.123Z when processing hourly bin between 2:00 - 3:00.
+    TimeGenerated: datetime,
+    // The name of the table
+    Type: string
+)

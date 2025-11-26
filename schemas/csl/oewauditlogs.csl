@@ -1,0 +1,60 @@
+// Schema for OEWAuditLogs
+//
+// Description:
+//   Audit, activity and status for the Online Experiment Workspace.
+//
+// Table Attributes:
+//   resource_types: microsoft.onlineexperimentation/workspaces
+//   categories: Azure Resources, Audit
+//   solutions: LogManagement
+//   basic_log: true
+//   ingestion_time_transformation: false
+//   sample_queries: -
+//
+// Generated from Microsoft Learn documentation
+// Generated at: 2025-11-24T13:31:40.665481Z
+
+.create-merge table OEWAuditLogs (
+    // The record size in bytes
+    _BilledSize: real,
+    // The IP address of the caller.
+    CallerIpAddress: string,
+    // The event category.
+    Category: string,
+    // The correlation Id of the operation.
+    CorrelationId: string,
+    // The duration of the operation in milliseconds.
+    DurationMs: int,
+    // The HTTP status code of the operation.
+    HttpStatusCode: int,
+    // The identity triggering the operation.
+    Identity: dynamic,
+    // Specifies whether ingesting the data is billable. When _IsBillable is `false` ingestion isn't billed to your Azure account
+    _IsBillable: string,
+    // The log level.
+    Level: string,
+    // The location of the resource.
+    Location: string,
+    // The name of the operation.
+    OperationName: string,
+    // A unique identifier for the resource that the record is associated with
+    _ResourceId: string,
+    // The description of the result of the operation.
+    ResultDescription: string,
+    // The result of the operation.
+    ResultType: string,
+    // The type of agent the event was collected by. For example, `OpsManager` for Windows agent, either direct connect or Operations Manager, `Linux` for all Linux agents, or `Azure` for Azure Diagnostics
+    SourceSystem: string,
+    // A unique identifier for the subscription that the record is associated with
+    _SubscriptionId: string,
+    // The Log Analytics workspace ID
+    TenantId: string,
+    // The timestamp (UTC) of when the log was generated.
+    TimeGenerated: datetime,
+    // The name of the table
+    Type: string,
+    // The URI of the operation.
+    URI: string,
+    // The workspace Id of the online experimentation resource.
+    WorkspaceId: string
+)

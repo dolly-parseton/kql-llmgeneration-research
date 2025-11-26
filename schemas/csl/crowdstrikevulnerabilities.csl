@@ -1,0 +1,60 @@
+// Schema for CrowdStrikeVulnerabilities
+//
+// Description:
+//   The CrowdStrikeVulnerabilities table contains logs from the CrowdStrike Vulnerabilities API that have been ingested into Microsoft Sentinel.
+//
+// Table Attributes:
+//   resource_types: -
+//   categories: Security
+//   solutions: SecurityInsights
+//   basic_log: true
+//   ingestion_time_transformation: true
+//   sample_queries: -
+//
+// Generated from Microsoft Learn documentation
+// Generated at: 2025-11-24T13:31:40.589097Z
+
+.create-merge table CrowdStrikeVulnerabilities (
+    // Agent ID of the system where vulnerability was detected.
+    Aid: string,
+    // Detailed information about the affected application.
+    App: dynamic,
+    // List of affected applications.
+    Apps: dynamic,
+    // The record size in bytes
+    _BilledSize: real,
+    // Customer ID in the CrowdStrike platform.
+    Cid: string,
+    // Confidence level of the vulnerability detection.
+    Confidence: string,
+    // Timestamp when the vulnerability was first detected.
+    CreatedTimestamp: datetime,
+    // Common Vulnerabilities and Exposures (CVE) information.
+    Cve: dynamic,
+    // List of data providers that reported this vulnerability.
+    DataProviders: dynamic,
+    // Information about the affected host system.
+    HostInfo: dynamic,
+    // Unique identifier for the vulnerability record.
+    Id: string,
+    // Specifies whether ingesting the data is billable. When _IsBillable is `false` ingestion isn't billed to your Azure account
+    _IsBillable: string,
+    // Remediation steps or recommendations for the vulnerability.
+    Remediation: dynamic,
+    // The type of agent the event was collected by. For example, `OpsManager` for Windows agent, either direct connect or Operations Manager, `Linux` for all Linux agents, or `Azure` for Azure Diagnostics
+    SourceSystem: string,
+    // Current status of the vulnerability.
+    Status: string,
+    // Information about vulnerability suppression if applied.
+    SuppressionInfo: dynamic,
+    // The Log Analytics workspace ID
+    TenantId: string,
+    // The timestamp (UTC) when the event was ingested.
+    TimeGenerated: datetime,
+    // The name of the table
+    Type: string,
+    // Timestamp when the vulnerability record was last updated.
+    UpdatedTimestamp: datetime,
+    // Unique identifier for the specific vulnerability.
+    VulnerabilityId: string
+)

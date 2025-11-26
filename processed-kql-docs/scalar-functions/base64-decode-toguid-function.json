@@ -1,0 +1,31 @@
+{
+  "name": "base64_decode_toguid()",
+  "category": "scalar_function",
+  "description": "Decodes a base64 string to a GUID.",
+  "syntax": {
+    "pattern": "base64_decode_toguid(`*base64_string*`)",
+    "input_type": "string",
+    "output_type": "guid"
+  },
+  "parameters": [
+    {
+      "name": "base64_string",
+      "type": "string",
+      "required": true,
+      "description": "The value to decode from base64 to a GUID."
+    }
+  ],
+  "related_entities": [
+    "base64_encode_fromguid()"
+  ],
+  "common_patterns": [],
+  "examples": [
+    {
+      "code": "print Quine = base64_decode_toguid(\"JpbpECu8dUy7Pv5gbeJXAA==\")  "
+    },
+    {
+      "code": "print Empty = base64_decode_toguid(\"abcd1231\")"
+    }
+  ],
+  "source_file": "base64-decode-toguid-function.md"
+}

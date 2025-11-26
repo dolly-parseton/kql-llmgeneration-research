@@ -1,0 +1,53 @@
+// Schema for KubePVInventory
+//
+// Description:
+//   Kubernetes persistent volumes and their properties.
+//
+// Table Attributes:
+//   resource_types: microsoft.containerservice/managedclusters,
+//
+// Generated from Microsoft Learn documentation
+// Generated at: 2025-11-24T13:31:40.632012Z
+
+.create-merge table KubePVInventory (
+    // The record size in bytes
+    _BilledSize: real,
+    // The ID of the Kubernetes cluster of the persistent volume
+    ClusterId: string,
+    // The name of the Kubernetes cluster of the persistent volume
+    ClusterName: string,
+    // Specifies whether ingesting the data is billable. When _IsBillable is `false` ingestion isn't billed to your Azure account
+    _IsBillable: string,
+    // A comma separated list of access modes of the persistent volume
+    PVAccessModes: string,
+    // The capacity of the persistent volume measured in bytes
+    PVCapacityBytes: real,
+    // The Kubernetes persistent volume claim name
+    PVCName: string,
+    // The Kubernetes namespace of the persistent volume claim
+    PVCNamespace: string,
+    // The Kubernetes persistent volume creation time
+    PVCreationTimeStamp: datetime,
+    // The Kubernetes persistent volume name
+    PVName: string,
+    // The status of the persistent volume: Available, Bound, Released, or Failed
+    PVStatus: string,
+    // The name of the storage class of the persistent volume
+    PVStorageClassName: string,
+    // The type of persistent volume from the list of Kubernetes supported volume plugins
+    PVType: string,
+    // The specific dimensions relating to the type of the persistent volume
+    PVTypeInfo: dynamic,
+    // A unique identifier for the resource that the record is associated with
+    _ResourceId: string,
+    // The type of agent the event was collected by. For example, `OpsManager` for Windows agent, either direct connect or Operations Manager, `Linux` for all Linux agents, or `Azure` for Azure Diagnostics
+    SourceSystem: string,
+    // A unique identifier for the subscription that the record is associated with
+    _SubscriptionId: string,
+    // The Log Analytics workspace ID
+    TenantId: string,
+    // The date and time the record was created
+    TimeGenerated: datetime,
+    // The name of the table
+    Type: string
+)

@@ -1,0 +1,79 @@
+{
+  "name": "summarize operator",
+  "category": "tabular_operator",
+  "description": "Produces a table that aggregates the content of the input table. The operator groups rows by specified expressions and computes aggregation functions over each group.",
+  "syntax": {
+    "pattern": "{T} | summarize [ SummarizeParameters ] [[Column =] Aggregation [, ...]] [`by` [Column =] GroupExpression [, ...]]",
+    "input_type": "table",
+    "output_type": "table"
+  },
+  "parameters": [
+    {
+      "name": "Column",
+      "type": "string",
+      "required": false,
+      "description": "The name for the result column. Defaults to a name derived from the expression."
+    },
+    {
+      "name": "Aggregation",
+      "type": "string",
+      "required": true,
+      "description": "A call to an aggregation function such as count() or avg(), with column names as arguments."
+    },
+    {
+      "name": "GroupExpression",
+      "type": "scalar",
+      "required": true,
+      "description": "A scalar expression that can reference the input data. The output has as many records as there are distinct values of all the group expressions."
+    },
+    {
+      "name": "SummarizeParameters",
+      "type": "string",
+      "required": false,
+      "description": "Zero or more space-separated parameters in the form of Name = Value that control the behavior. See supported parameters."
+    }
+  ],
+  "related_entities": [
+    "aggregation function",
+    "bin operator"
+  ],
+  "common_patterns": [
+    "grouping by column expressions",
+    "aggregating with functions like count(), avg(), sum()",
+    "using bin() for numeric range grouping",
+    "handling empty input tables with different group-by scenarios"
+  ],
+  "examples": [
+    {
+      "code": "StormEvents\n| where InjuriesDirect > 0\n| summarize by State, EventType"
+    },
+    {
+      "code": "StormEvents\n| where State == \"HAWAII\" and EventType == \"Heavy Rain\"\n| project Duration = EndTime - StartTime\n| summarize Min = min(Duration), Max = max(Duration)"
+    },
+    {
+      "code": "StormEvents\n| summarize TypesOfStorms=dcount(EventType) by State\n| sort by TypesOfStorms"
+    },
+    {
+      "code": "StormEvents\n| project EventType, Duration = EndTime - StartTime\n| where Duration > 1d\n| summarize EventCount=count() by EventType, Length=bin(Duration, 1d)\n| sort by Length"
+    },
+    {
+      "code": "datatable(x:long)[]\n| summarize any_x=take_any(x), arg_max_x=arg_max(x, *), arg_min_x=arg_min(x, *), avg(x), buildschema(todynamic(tostring(x))), max(x), min(x), percentile(x, 55), hll(x) ,stdev(x), sum(x), sumif(x, x > 0), tdigest(x), variance(x)"
+    },
+    {
+      "code": "datatable(x:long)[]\n| summarize  count(x), countif(x > 0) , dcount(x), dcountif(x, x > 0)"
+    },
+    {
+      "code": "datatable(x:long)[]\n| summarize  make_set(x), make_list(x)"
+    },
+    {
+      "code": "range x from 1 to 4 step 1\n| extend y = iff(x == 1, real(null), real(5))\n| summarize sum(y), avg(y)"
+    },
+    {
+      "code": "range x from 1 to 2 step 1\n| extend y = iff(x == 1, real(null), real(5))\n| summarize count(y)"
+    },
+    {
+      "code": "range x from 1 to 2 step 1\n| extend y = iff(x == 1, real(null), real(5))\n| summarize make_set(y), make_set(y)"
+    }
+  ],
+  "source_file": "summarize-operator.md"
+}

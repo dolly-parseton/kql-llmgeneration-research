@@ -1,0 +1,26 @@
+{
+  "name": "dayofyear()",
+  "category": "scalar_function",
+  "description": "Returns the day number of the given year for a specified datetime value.",
+  "syntax": {
+    "pattern": "dayofyear(`*date*`)",
+    "input_type": "datetime",
+    "output_type": "int"
+  },
+  "parameters": [
+    {
+      "name": "date",
+      "type": "datetime",
+      "required": true,
+      "description": "The datetime for which to determine the day number."
+    }
+  ],
+  "related_entities": [],
+  "common_patterns": [],
+  "examples": [
+    {
+      "code": "dayofyear(datetime(2015-12-14))"
+    }
+  ],
+  "source_file": "day-of-year-function.md"
+}

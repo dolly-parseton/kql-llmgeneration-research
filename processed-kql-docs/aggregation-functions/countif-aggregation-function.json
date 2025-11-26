@@ -1,0 +1,33 @@
+{
+  "name": "countif",
+  "category": "aggregation_function",
+  "description": "Counts the rows in which predicate evaluates to true.",
+  "syntax": {
+    "pattern": "countif ( *predicate* )",
+    "input_type": "table",
+    "output_type": "long"
+  },
+  "parameters": [
+    {
+      "name": "predicate",
+      "type": "bool",
+      "required": true,
+      "description": "The expression used for aggregation calculation. The value can be any scalar expression with a return type of bool."
+    }
+  ],
+  "related_entities": [
+    "count_distinctif",
+    "dcountif",
+    "count"
+  ],
+  "common_patterns": [],
+  "examples": [
+    {
+      "code": "StormEvents\n| summarize TotalCount=count(),TotalWithDamage=countif(DamageCrops >0) by State"
+    },
+    {
+      "code": "let T = datatable(name:string, day_of_birth:long)\n[\n   \"John\", 9,\n   \"Paul\", 18,\n   \"George\", 25,\n   \"Ringo\", 7\n];\nT\n| summarize countif(strlen(name) > 4)"
+    }
+  ],
+  "source_file": "countif-aggregation-function.md"
+}

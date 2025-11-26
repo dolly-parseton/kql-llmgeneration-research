@@ -1,0 +1,70 @@
+// Schema for SecureScoreControls
+//
+// Description:
+//   Azure Security Center Secure Score per control. A control is a logical group of related security recommendations, its secure score reflects the security posture per the control.
+//
+// Table Attributes:
+//   resource_types: -
+//   categories: -
+//   solutions: Security, SecurityCenter, SecurityCenterFree
+//   basic_log: false
+//   ingestion_time_transformation: true
+//   sample_queries: -
+//
+// Generated from Microsoft Learn documentation
+// Generated at: 2025-11-24T13:31:40.675877Z
+
+.create-merge table SecureScoreControls (
+    // The ID of the assessed resource
+    AssessedResourceId: string,
+    // The record size in bytes
+    _BilledSize: real,
+    // The ID of the assessed control
+    ControlId: string,
+    // The display name of the control
+    ControlName: string,
+    // The type of security control (for example, BuiltIn)
+    ControlType: string,
+    // The current secure score per control
+    CurrentScore: real,
+    // The description of the control
+    Description: string,
+    // Data source environment.
+    Environment: string,
+    // The number of healthy resources
+    HealthyResources: int,
+    // Specifies whether ingesting the data is billable. When _IsBillable is `false` ingestion isn't billed to your Azure account
+    _IsBillable: string,
+    // Indicates whether the data was exported as part of a snapshot when 'true', or streamed in real-time when 'false'.
+    IsSnapshot: bool,
+    // The maximum control score
+    MaxScore: int,
+    // The number of not applicable resources
+    NotApplicableResources: int,
+    // The percentage of the score (current score divided by max score)
+    PercentageScore: real,
+    // The complete set of metadata.
+    Properties: dynamic,
+    // The recommendation resource IDs for the recommendations assessed in the control
+    RecommendationResourceIds: dynamic,
+    // A unique identifier for the resource that the record is associated with
+    _ResourceId: string,
+    // Resource provider type of the assessed resource
+    ResourceProviderType: string,
+    // The ID of the subscription
+    SecureScoresSubscriptionId: string,
+    // The type of agent the event was collected by. For example, `OpsManager` for Windows agent, either direct connect or Operations Manager, `Linux` for all Linux agents, or `Azure` for Azure Diagnostics
+    SourceSystem: string,
+    // A unique identifier for the subscription that the record is associated with
+    _SubscriptionId: string,
+    // The Log Analytics workspace ID
+    TenantId: string,
+    // The (UTC) date and time the control score was generated
+    TimeGenerated: datetime,
+    // The name of the table
+    Type: string,
+    // The number of unhealthy resources
+    UnhealthyResources: int,
+    // The weight for calculation of an aggregated score for several scopes
+    Weight: long
+)

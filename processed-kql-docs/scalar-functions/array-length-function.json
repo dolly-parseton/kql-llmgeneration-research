@@ -1,0 +1,30 @@
+{
+  "name": "array_length",
+  "category": "scalar_function",
+  "description": "Calculates the number of elements in a dynamic array.",
+  "syntax": {
+    "pattern": "array_length(`*array*`)",
+    "input_type": "dynamic",
+    "output_type": "int"
+  },
+  "parameters": [
+    {
+      "name": "array",
+      "type": "dynamic",
+      "required": true,
+      "description": "The array for which to calculate length."
+    }
+  ],
+  "related_entities": [
+    "arraylength"
+  ],
+  "common_patterns": [
+    "Deprecated aliases: arraylength()"
+  ],
+  "examples": [
+    {
+      "code": "print array_length(dynamic([1, 2, 3, \"four\"]))"
+    }
+  ],
+  "source_file": "array-length-function.md"
+}

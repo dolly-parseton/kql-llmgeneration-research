@@ -1,0 +1,26 @@
+{
+  "name": "series_log()",
+  "category": "scalar_function",
+  "description": "Calculates the element-wise natural logarithm function (base-e) of the numeric series input.",
+  "syntax": {
+    "pattern": "series_log(`*series*`)",
+    "input_type": "dynamic",
+    "output_type": "dynamic"
+  },
+  "parameters": [
+    {
+      "name": "series",
+      "type": "dynamic",
+      "required": true,
+      "description": "An array of numeric values on which the natural logarithm function is applied."
+    }
+  ],
+  "related_entities": [],
+  "common_patterns": [],
+  "examples": [
+    {
+      "code": "print s = dynamic([1,2,3])\n| extend s_log = series_log(s)"
+    }
+  ],
+  "source_file": "series-log-function.md"
+}

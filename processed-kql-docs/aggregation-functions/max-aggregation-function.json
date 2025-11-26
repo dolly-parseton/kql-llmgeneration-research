@@ -1,0 +1,33 @@
+{
+  "name": "max()",
+  "category": "aggregation_function",
+  "description": "Finds the maximum value of the expression in the table.",
+  "syntax": {
+    "pattern": "max(`expr`)",
+    "input_type": "table",
+    "output_type": "varies"
+  },
+  "parameters": [
+    {
+      "name": "expr",
+      "type": "string",
+      "required": true,
+      "description": "The expression for which the maximum value is determined."
+    }
+  ],
+  "related_entities": [
+    "arg_max",
+    "min function",
+    "avg function",
+    "percentile function"
+  ],
+  "common_patterns": [
+    "This function gives you the max on its own. If you want to see other columns in addition to the max, use arg_max"
+  ],
+  "examples": [
+    {
+      "code": "StormEvents\n| summarize LatestEvent=max(StartTime)"
+    }
+  ],
+  "source_file": "max-aggregation-function.md"
+}

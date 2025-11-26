@@ -1,0 +1,41 @@
+// Schema for WVDCheckpoints
+//
+// Description:
+//   Windows Virtual Desktop Checkpoint Activity
+//
+// Table Attributes:
+//   resource_types: microsoft.desktopvirtualization/hostpools,
+//
+// Generated from Microsoft Learn documentation
+// Generated at: 2025-11-24T13:31:40.702243Z
+
+.create-merge table WVDCheckpoints (
+    // The type of activity for which this checkpoint was reported.
+    ActivityType: string,
+    // The record size in bytes
+    _BilledSize: real,
+    // The correlation Id for the activity.
+    CorrelationId: string,
+    // Specifies whether ingesting the data is billable. When _IsBillable is `false` ingestion isn't billed to your Azure account
+    _IsBillable: string,
+    // The name of the checkpoint.
+    Name: string,
+    // The parameters for the checkpoint.
+    Parameters: dynamic,
+    // A unique identifier for the resource that the record is associated with
+    _ResourceId: string,
+    // The component that emitted the checkpoint.
+    Source: string,
+    // The type of agent the event was collected by. For example, `OpsManager` for Windows agent, either direct connect or Operations Manager, `Linux` for all Linux agents, or `Azure` for Azure Diagnostics
+    SourceSystem: string,
+    // A unique identifier for the subscription that the record is associated with
+    _SubscriptionId: string,
+    // The Log Analytics workspace ID
+    TenantId: string,
+    // The timestamp (UTC) of the event.
+    TimeGenerated: datetime,
+    // The name of the table
+    Type: string,
+    // The user name for the activity associated with the checkpoint.
+    UserName: string
+)

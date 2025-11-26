@@ -1,0 +1,32 @@
+{
+  "name": "series_fit_line()",
+  "category": "aggregation_function",
+  "description": "Applies linear regression on a series, returning multiple columns. Takes an expression containing dynamic numerical array as input and does linear regression to find the line that best fits it.",
+  "syntax": {
+    "pattern": "series_fit_line(`series`)",
+    "input_type": "dynamic",
+    "output_type": "table"
+  },
+  "parameters": [
+    {
+      "name": "series",
+      "type": "dynamic",
+      "required": true,
+      "description": "An array of numeric values."
+    }
+  ],
+  "related_entities": [
+    "make-series"
+  ],
+  "common_patterns": [
+    "Used on time series arrays",
+    "Fits the output of make-series operator",
+    "Returns multiple columns including rsquare, slope, variance, rvariance, interception, and line_fit"
+  ],
+  "examples": [
+    {
+      "code": "print\n    id=' ',\n    x=range(bin(now(), 1h) - 11h, bin(now(), 1h), 1h),\n    y=dynamic([2, 5, 6, 8, 11, 15, 17, 18, 25, 26, 30, 30])\n| extend (RSquare, Slope, Variance, RVariance, Interception, LineFit)=series_fit_line(y)\n| render timechart"
+    }
+  ],
+  "source_file": "series-fit-line-function.md"
+}

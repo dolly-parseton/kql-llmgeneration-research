@@ -1,0 +1,58 @@
+// Schema for AlertHistory
+//
+// Description:
+//   Attribute | Value
+//
+// Table Attributes:
+//   resource_types: -
+//   categories: Azure Monitor
+//   solutions: AlertManagement
+//   basic_log: false
+//   ingestion_time_transformation: false
+//   sample_queries: -
+//
+// Generated from Microsoft Learn documentation
+// Generated at: 2025-11-24T13:31:40.545702Z
+
+.create-merge table AlertHistory (
+    AlertContext: string,
+    AlertDescription: string,
+    AlertId: string,
+    AlertName: string,
+    AlertPriority: string,
+    AlertSeverity: string,
+    AlertState: string,
+    // The record size in bytes
+    _BilledSize: real,
+    Custom1: string,
+    Custom10: string,
+    Custom2: string,
+    Custom3: string,
+    Custom4: string,
+    Custom5: string,
+    Custom6: string,
+    Custom7: string,
+    Custom8: string,
+    Custom9: string,
+    // Specifies whether ingesting the data is billable. When _IsBillable is `false` ingestion isn't billed to your Azure account
+    _IsBillable: string,
+    LastModifiedBy: string,
+    ManagementGroupName: string,
+    RepeatCount: int,
+    ResolvedBy: string,
+    // A unique identifier for the resource that the record is associated with
+    _ResourceId: string,
+    SourceDisplayName: string,
+    SourceFullName: string,
+    // The type of agent the event was collected by. For example, `OpsManager` for Windows agent, either direct connect or Operations Manager, `Linux` for all Linux agents, or `Azure` for Azure Diagnostics
+    SourceSystem: string,
+    // A unique identifier for the subscription that the record is associated with
+    _SubscriptionId: string,
+    TicketId: string,
+    TimeGenerated: datetime,
+    TimeLastModified: datetime,
+    TimeRaised: datetime,
+    TimeResolved: datetime,
+    // The name of the table
+    Type: string
+)

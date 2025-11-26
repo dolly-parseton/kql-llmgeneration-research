@@ -1,0 +1,35 @@
+{
+  "name": "series_add()",
+  "category": "aggregation_function",
+  "description": "Calculates the element-wise addition of two numeric series inputs.",
+  "syntax": {
+    "pattern": "series_add(`*series1*`, *series2*)",
+    "input_type": "dynamic",
+    "output_type": "dynamic"
+  },
+  "parameters": [
+    {
+      "name": "series1",
+      "type": "dynamic",
+      "required": true,
+      "description": "The numeric arrays to be element-wise added into a dynamic array result."
+    },
+    {
+      "name": "series2",
+      "type": "dynamic",
+      "required": true,
+      "description": "The numeric arrays to be element-wise added into a dynamic array result."
+    }
+  ],
+  "related_entities": [],
+  "common_patterns": [
+    "Element-wise addition of two numeric arrays",
+    "Returns null for non-numeric elements or mismatched array sizes"
+  ],
+  "examples": [
+    {
+      "code": "range x from 1 to 3 step 1\n| extend y = x * 2\n| extend z = y * 2\n| project s1 = pack_array(x,y,z), s2 = pack_array(z, y, x)\n| extend s1_add_s2 = series_add(s1, s2)"
+    }
+  ],
+  "source_file": "series-add-function.md"
+}

@@ -1,0 +1,47 @@
+{
+  "name": "strcat_delim()",
+  "category": "scalar_function",
+  "description": "Concatenates between 2 and 64 arguments, using a specified delimiter as the first argument.",
+  "syntax": {
+    "pattern": "strcat_delim(`delimiter`, `argument1`, `argument2`[, `argumentN`])",
+    "input_type": "varies",
+    "output_type": "string"
+  },
+  "parameters": [
+    {
+      "name": "delimiter",
+      "type": "string",
+      "required": true,
+      "description": "The string to be used as separator in the concatenation."
+    },
+    {
+      "name": "argument1",
+      "type": "scalar",
+      "required": true,
+      "description": "The expressions to concatenate."
+    },
+    {
+      "name": "argument2",
+      "type": "scalar",
+      "required": true,
+      "description": "The expressions to concatenate."
+    },
+    {
+      "name": "argumentN",
+      "type": "scalar",
+      "required": false,
+      "description": "The expressions to concatenate."
+    }
+  ],
+  "related_entities": [],
+  "common_patterns": [
+    "Concatenates multiple string arguments with a specified delimiter",
+    "Arguments are forcibly converted to strings if they aren't already"
+  ],
+  "examples": [
+    {
+      "code": "print st = strcat_delim('-', 1, '2', 'A', 1s)"
+    }
+  ],
+  "source_file": "strcat-delim-function.md"
+}

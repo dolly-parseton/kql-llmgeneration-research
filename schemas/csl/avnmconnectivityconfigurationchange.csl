@@ -1,0 +1,52 @@
+// Schema for AVNMConnectivityConfigurationChange
+//
+// Description:
+//   Includes logs related to application or removal of connectivity configuration, on network resources like a virtual network.
+//
+// Table Attributes:
+//   resource_types: microsoft.network/networkmanagers
+//   categories: Azure Resources, Network, Audit
+//   solutions: LogManagement
+//   basic_log: true
+//   ingestion_time_transformation: true
+//   sample_queries: true
+//
+// Generated from Microsoft Learn documentation
+// Generated at: 2025-11-24T13:31:40.567541Z
+
+.create-merge table AVNMConnectivityConfigurationChange (
+    // List of connectivity configuration IDs along with the connectivity topology currently applied to the network resources like virtual networks listed in NetworkResourceIds by your network manager.
+    AppliedConnectivityConfigurations: dynamic,
+    // The record size in bytes
+    _BilledSize: real,
+    // The correlation ID associated with the connectivity configuration change operation of network resources. Logs having same correlation Ids are part of same connectivity configuration change operation.
+    CorrelationId: string,
+    // Specifies whether ingesting the data is billable. When _IsBillable is `false` ingestion isn't billed to your Azure account
+    _IsBillable: string,
+    // Region of the network resource managed by network manager like virtual network.
+    Location: string,
+    // Indicates the log level and can include: Info, Warning, Error.
+    LogLevel: string,
+    // A brief success or failure message.
+    Message: string,
+    // Virtual Network IDs for which applied connectivity configurations changed.
+    NetworkResourceIds: dynamic,
+    // Name of the operation that applies connectivity configuration or removes applied connectivity configuration on network resources like virtual network.
+    OperationName: string,
+    // A unique identifier for the resource that the record is associated with
+    _ResourceId: string,
+    // Indicates the operation status and can include: Success, Failure.
+    ResultType: string,
+    // A descriptive self diagnosis message that can include explanations and resolution steps in the case of failures or warnings.
+    SelfDiagnosis: string,
+    // The type of agent the event was collected by. For example, `OpsManager` for Windows agent, either direct connect or Operations Manager, `Linux` for all Linux agents, or `Azure` for Azure Diagnostics
+    SourceSystem: string,
+    // A unique identifier for the subscription that the record is associated with
+    _SubscriptionId: string,
+    // The Log Analytics workspace ID
+    TenantId: string,
+    // The date and time the event was generated.
+    TimeGenerated: datetime,
+    // The name of the table
+    Type: string
+)

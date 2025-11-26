@@ -1,0 +1,32 @@
+{
+  "name": "covariancep",
+  "category": "aggregation_function",
+  "description": "Calculates the population covariance of two random variables expr1 and expr2.",
+  "syntax": {
+    "pattern": "covariancep(`expr1`, `expr2`)",
+    "input_type": "table",
+    "output_type": "real"
+  },
+  "parameters": [
+    {
+      "name": "expr1",
+      "type": "real",
+      "required": true,
+      "description": "First random variable expression."
+    },
+    {
+      "name": "expr2",
+      "type": "real",
+      "required": true,
+      "description": "Second random variable expression."
+    }
+  ],
+  "related_entities": [],
+  "common_patterns": [],
+  "examples": [
+    {
+      "code": "datatable(x:real, y:real) [\n    1.0, 14.0,\n    2.0, 10.0,\n    3.0, 17.0,\n    4.0, 20.0,\n    5.0, 50.0,\n]\n| summarize covariancep(x, y)"
+    }
+  ],
+  "source_file": "covariancep-aggregation-function.md"
+}

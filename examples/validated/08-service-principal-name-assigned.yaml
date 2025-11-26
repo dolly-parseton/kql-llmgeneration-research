@@ -1,0 +1,52 @@
+source: ./sources/analytics_rules/Azure-Sentinel/Detections/SecurityEvent/UserPrincipalNameAssignedToUserAccount.yaml
+type: ANALYTICS_RULE
+query: |-
+  SecurityEvent
+  | where EventID == 5136 
+  | parse EventData with * 'AttributeLDAPDisplayName">' AttributeLDAPDisplayName "<" *
+  | parse EventData with * 'ObjectClass">' ObjectClass "<" *
+  | where AttributeLDAPDisplayName == "servicePrincipalName" and  ObjectClass == "user"
+  | parse EventData with * 'ObjectDN">' ObjectDN "<" *
+  | parse EventData with * 'AttributeValue">' AttributeValue "<" *
+  | summarize StartTime = min(TimeGenerated), EndTime = max(TimeGenerated) by Computer, SubjectAccount, ObjectDN, AttributeValue, SubjectUserName, SubjectDomainName, SubjectUserSid
+  | extend HostName = tostring(split(Computer, ".")[0]), DomainIndex = toint(indexof(Computer, '.'))
+  | extend HostNameDomain = iff(DomainIndex != -1, substring(Computer, DomainIndex + 1), Computer)
+  | project-away DomainIndex
+metadata:
+  field_path: query
+validation:
+  is_valid: true
+  diagnostics: []
+  syntax_nodes_count: 212
+  has_syntax_errors: false
+  has_semantic_errors: false
+  with_semantics: true
+  tables:
+  - SecurityEvent
+  columns:
+  - table: SecurityEvent
+    name: EventID
+  - table: SecurityEvent
+    name: EventData
+  - table: SecurityEvent
+    name: TimeGenerated
+  - table: SecurityEvent
+    name: Computer
+  - table: SecurityEvent
+    name: SubjectAccount
+  - table: SecurityEvent
+    name: SubjectUserName
+  - table: SecurityEvent
+    name: SubjectDomainName
+  - table: SecurityEvent
+    name: SubjectUserSid
+  functions:
+  - min
+  - max
+  - tostring
+  - split
+  - toint
+  - indexof
+  - iff
+  - substring
+  timestamp_references: []

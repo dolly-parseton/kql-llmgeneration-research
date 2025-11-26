@@ -1,0 +1,33 @@
+{
+  "name": "Datetime / timespan arithmetic",
+  "category": "other",
+  "description": "Kusto supports performing arithmetic operations on values of types datetime and timespan.",
+  "syntax": {
+    "pattern": "",
+    "input_type": "",
+    "output_type": ""
+  },
+  "parameters": [],
+  "related_entities": [
+    "unixtime_seconds_todatetime()",
+    "unixtime_milliseconds_todatetime()",
+    "unixtime_microseconds_todatetime()",
+    "unixtime_nanoseconds_todatetime()"
+  ],
+  "common_patterns": [
+    "Subtracting two datetime values to get a timespan",
+    "Adding or subtracting timespan values",
+    "Adding or subtracting a timespan from a datetime",
+    "Dividing two timespan values to get a quotient",
+    "Multiplying a numeric value by a timespan value"
+  ],
+  "examples": [
+    {
+      "code": "let fromUnixTime = (t: long) { \n    datetime(1970-01-01) + t * 1sec \n};\nprint result = fromUnixTime(1546897531)"
+    },
+    {
+      "code": "let toUnixTime = (dt: datetime) { \n    (dt - datetime(1970-01-01)) / 1s \n};\nprint result = toUnixTime(datetime(2019-01-07 21:45:31.0000000))"
+    }
+  ],
+  "source_file": "datetime-timespan-arithmetic.md"
+}

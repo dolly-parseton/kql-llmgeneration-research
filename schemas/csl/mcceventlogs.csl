@@ -1,0 +1,48 @@
+// Schema for MCCEventLogs
+//
+// Description:
+//   This table includes logs for cache events. Can be used for performance metrics.
+//
+// Table Attributes:
+//   resource_types: microsoft.connectedcache/cachenodes
+//   categories: Azure Resources
+//   solutions: LogManagement
+//   basic_log: false
+//   ingestion_time_transformation: true
+//   sample_queries: -
+//
+// Generated from Microsoft Learn documentation
+// Generated at: 2025-11-24T13:31:40.639083Z
+
+.create-merge table MCCEventLogs (
+    // The record size in bytes
+    _BilledSize: real,
+    // Unique CacheNode identifier.
+    CacheNodeId: string,
+    // The total data volume (MB) per second delivered including: data volume (MB) that came directly from cache (hitMbps) and data volume (MB) that Microsoft Connected Cache had to download from CDN to see the cache (missMbps).
+    EgressMbps: real,
+    // Data volume (MB) per second that came directly from Microsoft Connected Cache.
+    HitMbps: real,
+    // Ratio of Data volume (MB) per second that came directly from Microsoft Connected Cache(hitMbps) to The total data volume (MB) per second delivered(egressMbps).
+    HitRatioMbps: real,
+    // The number of times data is found in the cache.
+    Hits: int,
+    // Specifies whether ingesting the data is billable. When _IsBillable is `false` ingestion isn't billed to your Azure account
+    _IsBillable: string,
+    // The number of times data is not found in the cache and had to download from CDN.
+    Misses: int,
+    // Data volume (MB) per second that Microsoft Connected Cache had to download from CDN to see the cache.
+    MissMbps: real,
+    // A unique identifier for the resource that the record is associated with
+    _ResourceId: string,
+    // The type of agent the event was collected by. For example, `OpsManager` for Windows agent, either direct connect or Operations Manager, `Linux` for all Linux agents, or `Azure` for Azure Diagnostics
+    SourceSystem: string,
+    // A unique identifier for the subscription that the record is associated with
+    _SubscriptionId: string,
+    // The Log Analytics workspace ID
+    TenantId: string,
+    // Timestamp (UTC) when the log was created.
+    TimeGenerated: datetime,
+    // The name of the table
+    Type: string
+)

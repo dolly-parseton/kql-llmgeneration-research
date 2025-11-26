@@ -1,0 +1,31 @@
+{
+  "name": "Pivot chart",
+  "category": "visualization",
+  "description": "Displays a pivot table and chart. You can interactively select data, columns, rows, and various chart types.",
+  "syntax": {
+    "pattern": "{T} | render pivotchart",
+    "input_type": "table",
+    "output_type": "table"
+  },
+  "parameters": [
+    {
+      "name": "T",
+      "type": "string",
+      "required": true,
+      "description": "Input table name."
+    }
+  ],
+  "related_entities": [
+    "render operator"
+  ],
+  "common_patterns": [
+    "Used in the context of the render operator",
+    "Can only be used in Kusto.Explorer but isn't available in the Azure Data Explorer web UI"
+  ],
+  "examples": [
+    {
+      "code": "SalesFact\n| join kind= inner Products on ProductKey\n| where ProductCategoryName has \"Computers\" and ProductName has \"Contoso\"\n| where DateKey between (datetime(2006-12-31) .. datetime(2007-02-01))\n| project SalesAmount, ProductName, DateKey\n| render pivotchart"
+    }
+  ],
+  "source_file": "visualization-pivotchart.md"
+}

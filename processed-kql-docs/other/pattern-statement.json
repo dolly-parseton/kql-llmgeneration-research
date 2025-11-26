@@ -1,0 +1,91 @@
+{
+  "name": "Pattern statement",
+  "category": "other",
+  "description": "A pattern is a construct that maps string tuples to tabular expressions. Each pattern must declare a pattern name and optionally define a pattern mapping. Patterns that define a mapping return a tabular expression when invoked.",
+  "syntax": {
+    "pattern": "declare pattern PatternName; declare pattern PatternName = (ArgName: ArgType [, ... ]) [[ PathName: PathArgType ]] { (ArgValue1_1 [, ArgValue2_1,... ]) [. [ PathValue_1 ]] = { expression1 } ; ... } ; PatternName (ArgValue1 [, ArgValue2 ...]).PathValue PatternName (ArgValue1 [, ArgValue2 ...]).[\"PathValue\"]",
+    "input_type": "varies",
+    "output_type": "varies"
+  },
+  "parameters": [
+    {
+      "name": "PatternName",
+      "type": "string",
+      "required": true,
+      "description": "The name of the pattern."
+    },
+    {
+      "name": "ArgName",
+      "type": "string",
+      "required": true,
+      "description": "The name of the argument. Patterns can have one or more arguments."
+    },
+    {
+      "name": "ArgType",
+      "type": "string",
+      "required": true,
+      "description": "The scalar data type of the ArgName argument. Possible values: string"
+    },
+    {
+      "name": "PathName",
+      "type": "string",
+      "required": false,
+      "description": "The name of the path argument. Patterns can have no path or one path."
+    },
+    {
+      "name": "PathArgType",
+      "type": "string",
+      "required": false,
+      "description": "The type of the PathArgType argument. Possible values: string"
+    },
+    {
+      "name": "ArgValue",
+      "type": "string",
+      "required": true,
+      "description": "The ArgName and optional PathName tuple values to be mapped to an expression."
+    },
+    {
+      "name": "PathValue",
+      "type": "string",
+      "required": false,
+      "description": "The value to map for PathName."
+    },
+    {
+      "name": "expression",
+      "type": "string",
+      "required": true,
+      "description": "A tabular or lambda expression that references a function returning tabular data. For example: Logs | where Timestamp > ago(1h)"
+    }
+  ],
+  "related_entities": [],
+  "common_patterns": [
+    "Declare an empty pattern: declare pattern PatternName;",
+    "Declare and define a pattern with arguments and optional path: declare pattern PatternName = (ArgName: ArgType [, ... ]) [[ PathName: PathArgType ]] { (ArgValue1_1 [, ArgValue2_1,... ]) [. [ PathValue_1 ]] = { expression1 } ; ... } ;",
+    "Invoke a pattern with path access: PatternName (ArgValue1 [, ArgValue2 ...]).PathValue",
+    "Invoke a pattern with bracket path access: PatternName (ArgValue1 [, ArgValue2 ...]).[\"PathValue\"]"
+  ],
+  "examples": [
+    {
+      "code": "declare pattern country = (name:string)[state:string]\n{\n  (\"USA\").[\"New York\"] = { print Capital = \"Albany\" };\n  (\"USA\").[\"Washington\"] = { print Capital = \"Olympia\" };\n  (\"Canada\").[\"Alberta\"] = { print Capital = \"Edmonton\" };\n};\ncountry(\"Canada\").Alberta"
+    },
+    {
+      "code": "declare pattern App = (applicationId:string)[scope:string]\n{\n    ('a1').['Data']    = { range x from 1 to 5 step 1 | project App = \"App #1\", Data    = x };\n    ('a1').['Metrics'] = { range x from 1 to 5 step 1 | project App = \"App #1\", Metrics = rand() };\n    ('a2').['Data']    = { range x from 1 to 5 step 1 | project App = \"App #2\", Data    = 10 - x };\n    ('a3').['Metrics'] = { range x from 1 to 5 step 1 | project App = \"App #3\", Metrics = rand() };\n};\nunion App('a2').Data, App('a1').Metrics"
+    },
+    {
+      "code": "declare pattern app = (applicationId:string)[eventType:string]\n{\n    (\"ApplicationX\").[\"StopEvents\"] = { database(\"AppX\").Events | where EventType == \"StopEvent\" };\n    (\"ApplicationX\").[\"StartEvents\"] = { database(\"AppX\").Events | where EventType == \"StartEvent\" };\n};\nunion\n  app(\"ApplicationX\").StartEvents,\n  app('ApplicationX').StartEvents,\n  app(\"ApplicationX\").['StartEvents'],\n  app(\"ApplicationX\").[\"StartEvents\"]"
+    },
+    {
+      "code": "declare pattern app = (applicationId:string)[eventType:string]\n{\n    (\"ApplicationX\").[\"StopEvents\"] = { database(\"AppX\").Events | where EventType == \"StopEvent\" };\n    (\"ApplicationX\").[\"StartEvents\"] = { database(\"AppX\").Events | where EventType == \"StartEvent\" };\n};\nunion app(\"ApplicationX\").[\"*\"]\n| count"
+    },
+    {
+      "code": "map_ip_to_longlat(\"10.10.10.10\")"
+    },
+    {
+      "code": "declare pattern map_ip_to_longlat;\nmap_ip_to_longlat(\"10.10.10.10\")"
+    },
+    {
+      "code": "declare pattern map_ip_to_longlat = (address:string)\n{\n  (\"10.10.10.10\") = { print Lat=37.405992, Long=-122.078515 };\n};\nmap_ip_to_longlat(\"10.10.10.10\")"
+    }
+  ],
+  "source_file": "pattern-statement.md"
+}

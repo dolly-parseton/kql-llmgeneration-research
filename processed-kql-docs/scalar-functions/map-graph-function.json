@@ -1,0 +1,42 @@
+{
+  "name": "map()",
+  "category": "scalar_function",
+  "description": "The `map()` graph function calculates an expression for each edge or inner node along a variable length path and returns a dynamic array of all results.",
+  "syntax": {
+    "pattern": "map(*edge*, *expression*)",
+    "input_type": "varies",
+    "output_type": "dynamic"
+  },
+  "parameters": [
+    {
+      "name": "edge",
+      "type": "string",
+      "required": true,
+      "description": "A variable length edge from the graph-match operator or graph-shortest-paths operator pattern."
+    },
+    {
+      "name": "expression",
+      "type": "string",
+      "required": true,
+      "description": "The calculation to perform over the properties of the edge or inner node, when inner_nodes is used, in the variable length edge. A property is referenced using the property name directly. The expression is evaluated for each edge or inner node in the variable length edge."
+    }
+  ],
+  "related_entities": [
+    "graph-match operator",
+    "graph-shortest-paths operator",
+    "inner_nodes()"
+  ],
+  "common_patterns": [
+    "Used with graph-match and graph-shortest-paths operators",
+    "Returns dynamic array of results for each edge or inner node in variable length path"
+  ],
+  "examples": [
+    {
+      "code": "let connections = datatable(from_station:string, to_station:string, line:string) \n[ \n  \"Central\", \"North\", \"red\",\n  \"North\", \"Central\", \"red\", \n  \"Central\", \"South\",  \"red\", \n  \"South\", \"Central\",  \"red\", \n  \"South\", \"South-West\", \"red\", \n  \"South-West\", \"South\", \"red\", \n  \"South-West\", \"West\", \"red\", \n  \"West\", \"South-West\", \"red\", \n  \"Central\", \"East\", \"blue\", \n  \"East\", \"Central\", \"blue\", \n  \"Central\", \"West\", \"blue\",\n  \"West\", \"Central\", \"blue\",\n]; \nconnections \n| make-graph from_station --> to_station with_node_id=station\n| graph-shortest-paths (start)-[connections*1..5]->(destination)\n  where start.station == \"South-West\" and destination.station == \"North\"\n  project from = start.station, path = map(connections, strcat(to_station, \" (\", line, \")\")), to = destination.station"
+    },
+    {
+      "code": "let connections = datatable(from_station:string, to_station:string, line:string) \n[ \n  \"Central\", \"North\", \"red\",\n  \"North\", \"Central\", \"red\", \n  \"Central\", \"South\",  \"red\", \n  \"South\", \"Central\",  \"red\", \n  \"South\", \"South-West\", \"red\", \n  \"South-West\", \"South\", \"red\", \n  \"South-West\", \"West\", \"red\", \n  \"West\", \"South-West\", \"red\", \n  \"Central\", \"East\", \"blue\", \n  \"East\", \"Central\", \"blue\", \n  \"Central\", \"West\", \"blue\",\n  \"West\", \"Central\", \"blue\",\n]; \nlet stations = datatable(station:string, wifi:bool) \n[ \n  \"Central\", true,\n  \"North\", false,\n  \"South\", false,\n  \"South-West\", true,\n  \"West\", true,\n  \"East\", false\n];\nconnections \n| make-graph from_station --> to_station with stations on station\n| graph-match cycles=none (start)-[connections*1..5]->(destination)\n  where start.station == \"South-West\" and destination.station == \"East\"\n  project stopovers = strcat_array(map(inner_nodes(connections), station), \"->\"),\n          stopovers_with_wifi = set_intersect(map(inner_nodes(connections), station), map(inner_nodes(connections), iff(wifi, station, \"\")))"
+    }
+  ],
+  "source_file": "map-graph-function.md"
+}

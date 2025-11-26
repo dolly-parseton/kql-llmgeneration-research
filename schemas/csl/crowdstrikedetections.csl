@@ -1,0 +1,170 @@
+// Schema for CrowdStrikeDetections
+//
+// Description:
+//   The CrowdStrikeDetections table contains logs from the CrowdStrike Detections API that have been ingested into Microsoft Sentinel.
+//
+// Table Attributes:
+//   resource_types: -
+//   categories: Security
+//   solutions: SecurityInsights
+//   basic_log: true
+//   ingestion_time_transformation: true
+//   sample_queries: true
+//
+// Generated from Microsoft Learn documentation
+// Generated at: 2025-11-24T13:31:40.588288Z
+
+.create-merge table CrowdStrikeDetections (
+    // List of adversary IDs associated with the detection.
+    AdversaryIds: dynamic,
+    // Identifier for the agent scan that detected this threat.
+    AgentScanId: string,
+    // The suspected file type of the malicious file.
+    AllegedFiletype: string,
+    // Name of the user assigned to investigate the detection.
+    AssignedToName: string,
+    // User ID of the assigned investigator.
+    AssignedToUid: string,
+    // UUID of the assigned investigator.
+    AssignedToUuid: string,
+    // List of behaviors detected that contributed to this detection.
+    Behaviors: dynamic,
+    // List of behaviors that have been processed and analyzed.
+    BehaviorsProcessed: dynamic,
+    // The record size in bytes
+    _BilledSize: real,
+    // List of child process IDs spawned by the detected process.
+    ChildProcessIds: dynamic,
+    // Customer ID in the CrowdStrike platform.
+    Cid: string,
+    // Indicates if the detection involves cloud-based indicators.
+    CloudIndicator: bool,
+    // Command line used to execute the detected process.
+    Cmdline: string,
+    // Composite identifier combining multiple detection attributes.
+    CompositeId: string,
+    // Confidence score of the detection (0-100).
+    Confidence: int,
+    // Timestamp when the detection data was last crawled.
+    CrawledTimestamp: datetime,
+    // Timestamp when the detection was first created.
+    CreatedTimestamp: datetime,
+    // Date when the detection record was last updated.
+    DateUpdated: string,
+    // Additional context information about the detection.
+    DetectionContext: dynamic,
+    // Unique identifier for the detection.
+    DetectionId: string,
+    // Type or category of the detection.
+    DetectionType: string,
+    // Information about the device where the detection occurred.
+    Device: dynamic,
+    // Indicates if an email notification was sent for this detection.
+    EmailSent: bool,
+    // Link to the detection details in the CrowdStrike Falcon console.
+    FalconHostLink: string,
+    // Name of the file associated with the detection.
+    Filename: string,
+    // Full path to the file associated with the detection.
+    Filepath: string,
+    // Timestamp of the first behavior in the detection sequence.
+    FirstBehavior: datetime,
+    // Global prevalence rating of the detected file.
+    GlobalPrevalence: string,
+    // Details about the grandparent process in the process tree.
+    GrandparentDetails: dynamic,
+    // Information about the host where the detection occurred.
+    HostInfo: dynamic,
+    // Associated incident information if the detection is part of an incident.
+    Incident: dynamic,
+    // Identifier for the indicator of compromise (IOC) that triggered the detection.
+    IndicatorId: string,
+    // Context information about the indicator of compromise.
+    IocContext: dynamic,
+    // Specifies whether ingesting the data is billable. When _IsBillable is `false` ingestion isn't billed to your Azure account
+    _IsBillable: string,
+    // Timestamp of the most recent behavior in the detection.
+    LastBehavior: datetime,
+    // Local prevalence rating of the detected file within the organization.
+    LocalPrevalence: string,
+    // Local process ID on the system where the detection occurred.
+    LocalProcessId: string,
+    // Domain used for user logon associated with the detection.
+    LogonDomain: string,
+    // Maximum confidence score across all behaviors in the detection.
+    MaxConfidence: int,
+    // Maximum severity level across all behaviors in the detection.
+    MaxSeverity: int,
+    // Text representation of the maximum severity level.
+    MaxSeverityDisplayName: string,
+    // MD5 hash of the detected file.
+    Md5: string,
+    // List of network connections made by the detected process.
+    NetworkAccesses: dynamic,
+    // Operating system name where the detection occurred.
+    OsName: string,
+    // Notes added by CrowdStrike Overwatch analysts.
+    OverwatchNotes: string,
+    // Details about the parent process in the process tree.
+    ParentDetails: dynamic,
+    // Process ID of the parent process.
+    ParentProcessId: string,
+    // Numerical identifier for the action taken by the detection pattern.
+    PatternDisposition: int,
+    // Text description of the pattern disposition action.
+    PatternDispositionDescription: string,
+    // Detailed information about the pattern disposition.
+    PatternDispositionDetails: dynamic,
+    // Timestamp when the detected process ended.
+    ProcessEndTime: string,
+    // Process ID of the detected process.
+    ProcessId: string,
+    // Timestamp when the detected process started.
+    ProcessStartTime: string,
+    // Indicates if the detected file was quarantined.
+    Quarantined: bool,
+    // List of files that were quarantined as part of this detection.
+    QuarantinedFiles: dynamic,
+    // Identifier for the scan that detected the threat.
+    ScanId: string,
+    // Time in seconds from detection creation to resolution.
+    SecondsToResolved: int,
+    // Time in seconds from detection creation to triage.
+    SecondsToTriaged: int,
+    // SHA1 hash of the detected file.
+    Sha1: string,
+    // SHA256 hash of the detected file.
+    Sha256: string,
+    // Indicates if the detection should be displayed in the user interface.
+    ShowInUi: bool,
+    // The type of agent the event was collected by. For example, `OpsManager` for Windows agent, either direct connect or Operations Manager, `Linux` for all Linux agents, or `Azure` for Azure Diagnostics
+    SourceSystem: string,
+    // Current status of the detection (e.g., new, in_progress, resolved).
+    Status: string,
+    // Instance ID of the detection template used.
+    TemplateInstanceId: int,
+    // Interface ID of the detection template.
+    TemplateInterfaceId: int,
+    // Name of the detection template interface.
+    TemplateInterfaceName: string,
+    // The Log Analytics workspace ID
+    TenantId: string,
+    // The timestamp (UTC) when the detection was ingested.
+    TimeGenerated: datetime,
+    // Identifier for the process tree associated with the detection.
+    TreeId: string,
+    // Root process identifier of the process tree.
+    TreeRoot: string,
+    // Graph ID of the process that triggered the detection.
+    TriggeringProcessGraphId: string,
+    // The name of the table
+    Type: string,
+    // Timestamp when the detection was last updated.
+    UpdatedTimestamp: datetime,
+    // User ID associated with the detected process.
+    UserId: string,
+    // Username associated with the detected process.
+    UserName: string,
+    // User principal name (UPN) associated with the detected process.
+    UserPrincipal: string
+)

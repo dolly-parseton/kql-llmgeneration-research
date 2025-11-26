@@ -1,0 +1,26 @@
+{
+  "name": "radians()",
+  "category": "scalar_function",
+  "description": "Converts angle value in degrees into value in radians, using formula `radians = (PI / 180 ) * angle_in_degrees`",
+  "syntax": {
+    "pattern": "radians(`*degrees*`)",
+    "input_type": "real",
+    "output_type": "real"
+  },
+  "parameters": [
+    {
+      "name": "degrees",
+      "type": "real",
+      "required": true,
+      "description": "The angle in degrees."
+    }
+  ],
+  "related_entities": [],
+  "common_patterns": [],
+  "examples": [
+    {
+      "code": "print radians0 = radians(90), radians1 = radians(180), radians2 = radians(360) "
+    }
+  ],
+  "source_file": "radians-function.md"
+}

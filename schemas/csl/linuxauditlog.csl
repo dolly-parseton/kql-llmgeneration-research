@@ -1,0 +1,90 @@
+// Schema for LinuxAuditLog
+//
+// Description:
+//   Attribute | Value
+//
+// Table Attributes:
+//   resource_types: -
+//   categories: Security
+//   solutions: Security, SecurityInsights
+//   basic_log: false
+//   ingestion_time_transformation: true
+//   sample_queries: -
+//
+// Generated from Microsoft Learn documentation
+// Generated at: 2025-11-24T13:31:40.633194Z
+
+.create-merge table LinuxAuditLog (
+    a0: string,
+    a1: string,
+    a2: string,
+    a3: string,
+    a4: string,
+    a5: string,
+    a6: string,
+    a7: string,
+    a8: string,
+    a9: string,
+    acct: string,
+    addr: string,
+    arch: string,
+    argc: long,
+    audit_user: string,
+    AuditID: string,
+    auid: long,
+    // The record size in bytes
+    _BilledSize: real,
+    cmd: string,
+    comm: string,
+    Computer: string,
+    ComputerEnvironment: string,
+    cwd: string,
+    data: string,
+    effective_group: string,
+    effective_user: string,
+    egid: long,
+    euid: long,
+    exe: string,
+    exit: string,
+    ExternalAgentIp: string,
+    family: string,
+    filetype: string,
+    gid: long,
+    group: string,
+    hostname: string,
+    icmptype: string,
+    // Specifies whether ingesting the data is billable. When _IsBillable is `false` ingestion isn't billed to your Azure account
+    _IsBillable: string,
+    key: string,
+    ManagementGroup: string,
+    ManagementGroupName: string,
+    name: string,
+    node: string,
+    op: string,
+    path: string,
+    pid: long,
+    ppid: long,
+    RawRecord: string,
+    RecordType: string,
+    res: string,
+    ResourceId: string,
+    // A unique identifier for the resource that the record is associated with
+    _ResourceId: string,
+    result: string,
+    SerialNumber: string,
+    ses: long,
+    SourceComputerId: string,
+    // A unique identifier for the subscription that the record is associated with
+    _SubscriptionId: string,
+    success: string,
+    syscall: string,
+    terminal: string,
+    TimeGenerated: datetime,
+    TimeUploaded: datetime,
+    tty: string,
+    // The name of the table
+    Type: string,
+    uid: long,
+    user: string,
+    vm: string
+)

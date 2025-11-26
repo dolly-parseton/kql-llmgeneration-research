@@ -1,0 +1,36 @@
+{
+  "name": "format_timespan()",
+  "category": "scalar_function",
+  "description": "Formats a timespan according to the provided format.",
+  "syntax": {
+    "pattern": "format_timespan(`timespan`, `format`)",
+    "input_type": "timespan",
+    "output_type": "string"
+  },
+  "parameters": [
+    {
+      "name": "timespan",
+      "type": "timespan",
+      "required": true,
+      "description": "The value to format."
+    },
+    {
+      "name": "format",
+      "type": "string",
+      "required": true,
+      "description": "The output format comprised of one or more of the supported format elements."
+    }
+  ],
+  "related_entities": [],
+  "common_patterns": [
+    "The function formats timespan values according to custom format specifiers",
+    "Supports various format elements like days (d), hours (H), minutes (m), seconds (s), and fractional seconds (f, ff, fff, etc.)",
+    "Supports padding with zeros for single-digit values (dd, mm, ss)"
+  ],
+  "examples": [
+    {
+      "code": "let t = time(29.09:00:05.12345);\nprint \nv1=format_timespan(t, 'dd.hh:mm:ss:FF'),\nv2=format_timespan(t, 'ddd.h:mm:ss [fffffff]')"
+    }
+  ],
+  "source_file": "format-timespan-function.md"
+}

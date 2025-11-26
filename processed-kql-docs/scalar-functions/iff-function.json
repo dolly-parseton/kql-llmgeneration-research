@@ -1,0 +1,49 @@
+{
+  "name": "iff()",
+  "category": "scalar_function",
+  "description": "Returns the 'then' value when the 'if' condition evaluates to `true`, otherwise it returns the 'else' value.",
+  "syntax": {
+    "pattern": "iff(`if`, `then`, `else`)",
+    "input_type": "varies",
+    "output_type": "varies"
+  },
+  "parameters": [
+    {
+      "name": "if",
+      "type": "string",
+      "required": true,
+      "description": "An expression that evaluates to a boolean value."
+    },
+    {
+      "name": "then",
+      "type": "scalar",
+      "required": true,
+      "description": "An expression that returns its value when the 'if' condition evaluates to `true`."
+    },
+    {
+      "name": "else",
+      "type": "scalar",
+      "required": true,
+      "description": "An expression that returns its value when the 'if' condition evaluates to `false`."
+    }
+  ],
+  "related_entities": [
+    "scalar-functions.md",
+    "array-iff-function.md",
+    "bin-function.md",
+    "extend-operator.md"
+  ],
+  "common_patterns": [
+    "Used for conditional logic in queries",
+    "Can be combined with other functions for complex evaluations"
+  ],
+  "examples": [
+    {
+      "code": "StormEvents\n| extend Rain = iff((EventType in (\"Heavy Rain\", \"Flash Flood\", \"Flood\")), \"Rain event\", \"Not rain event\")\n| project State, EventId, EventType, Rain"
+    },
+    {
+      "code": "StormEvents\n| extend TotalDamage = DamageCrops + DamageProperty\n| extend Severity = iff(TotalDamage > 1000000 or InjuriesDirect > 10 or DeathsDirect > 0, \"High\", iff(TotalDamage < 50000 and InjuriesDirect == 0 and DeathsDirect == 0, \"Low\", \"Moderate\"))\n| summarize TotalEvents = count(), SeverityEvents = count() by Severity"
+    }
+  ],
+  "source_file": "iff-function.md"
+}

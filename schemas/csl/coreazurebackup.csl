@@ -1,0 +1,97 @@
+// Schema for CoreAzureBackup
+//
+// Description:
+//   Attribute | Value
+//
+// Table Attributes:
+//   resource_types: microsoft.recoveryservices/vaults
+//   categories: IT & Management Tools, Azure Resources
+//   solutions: LogManagement
+//   basic_log: false
+//   ingestion_time_transformation: true
+//   sample_queries: true
+//
+// Generated from Microsoft Learn documentation
+// Generated at: 2025-11-24T13:31:40.587723Z
+
+.create-merge table CoreAzureBackup (
+    AgentVersion: string,
+    ArchiveTierLatestRecoveryPointLocation: string,
+    ArchiveTierLatestRecoveryPointTime: datetime,
+    ArchiveTierOldestRecoveryPointLocation: string,
+    ArchiveTierOldestRecoveryPointTime: datetime,
+    ArchiveTierStorageConsumedInMBs: real,
+    ArchiveTierStorageReplicationType: string,
+    AzureBackupAgentVersion: string,
+    AzureDataCenter: string,
+    BackupItemAppVersion: string,
+    BackupItemFriendlyName: string,
+    BackupItemFrontEndSize: real,
+    BackupItemId: string,
+    BackupItemName: string,
+    BackupItemProtectionState: string,
+    BackupItemType: string,
+    BackupItemUniqueId: string,
+    BackupManagementServerName: string,
+    BackupManagementServerOSVersion: string,
+    BackupManagementServerType: string,
+    BackupManagementServerUniqueId: string,
+    BackupManagementServerVersion: string,
+    BackupManagementType: string,
+    // The record size in bytes
+    _BilledSize: real,
+    BillingGroupFriendlyName: string,
+    BillingGroupUniqueId: string,
+    Category: string,
+    DatasourceFriendlyName: string,
+    DatasourceResourceGroupName: string,
+    DatasourceResourceId: string,
+    DatasourceSetFriendlyName: string,
+    DatasourceSetResourceId: string,
+    DatasourceSetType: string,
+    DatasourceSubscriptionId: string,
+    DatasourceType: string,
+    ExtendedProperties: dynamic,
+    IsArchiveEnabled: bool,
+    // Specifies whether ingesting the data is billable. When _IsBillable is `false` ingestion isn't billed to your Azure account
+    _IsBillable: string,
+    LatestRecoveryPointLocation: string,
+    LatestRecoveryPointTime: datetime,
+    OldestRecoveryPointLocation: string,
+    OldestRecoveryPointTime: datetime,
+    OperationName: string,
+    PolicyId: string,
+    PolicyName: string,
+    PolicyUniqueId: string,
+    ProtectedContainerFriendlyName: string,
+    ProtectedContainerLocation: string,
+    ProtectedContainerName: string,
+    ProtectedContainerOSType: string,
+    ProtectedContainerOSVersion: string,
+    ProtectedContainerProtectionState: string,
+    ProtectedContainerType: string,
+    ProtectedContainerUniqueId: string,
+    ProtectedContainerWorkloadType: string,
+    ProtectionGroupName: string,
+    ResourceGroupName: string,
+    ResourceId: string,
+    // A unique identifier for the resource that the record is associated with
+    _ResourceId: string,
+    SchemaVersion: string,
+    SecondaryBackupProtectionState: string,
+    // The type of agent the event was collected by. For example, `OpsManager` for Windows agent, either direct connect or Operations Manager, `Linux` for all Linux agents, or `Azure` for Azure Diagnostics
+    SourceSystem: string,
+    State: string,
+    StorageConsumedInMBs: real,
+    StorageReplicationType: string,
+    SubscriptionId: string,
+    // A unique identifier for the subscription that the record is associated with
+    _SubscriptionId: string,
+    TimeGenerated: datetime,
+    // The name of the table
+    Type: string,
+    VaultName: string,
+    VaultTags: string,
+    VaultType: string,
+    VaultUniqueId: string
+)

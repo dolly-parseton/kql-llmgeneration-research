@@ -1,0 +1,49 @@
+{
+  "name": "Tabular expression statements",
+  "category": "other",
+  "description": "Tabular expression statements are used to produce tabular datasets by combining tabular data sources, tabular data operators, and optional rendering operators. The statement follows a pipe-based syntax where each operator accepts a tabular dataset from the previous operator and emits a tabular dataset to the next operator.",
+  "syntax": {
+    "pattern": "*Source* | *Operator1* | *Operator2* | *RenderInstruction*",
+    "input_type": "table",
+    "output_type": "table"
+  },
+  "parameters": [
+    {
+      "name": "*Source*",
+      "type": "string",
+      "required": true,
+      "description": "A tabular data source. See Tabular data sources."
+    },
+    {
+      "name": "*Operator*",
+      "type": "string",
+      "required": true,
+      "description": "Tabular data operators, such as filters and projections."
+    },
+    {
+      "name": "*RenderInstruction*",
+      "type": "string",
+      "required": false,
+      "description": "Rendering operators or instructions."
+    }
+  ],
+  "related_entities": [
+    "range-operator",
+    "print-operator",
+    "join-operator"
+  ],
+  "common_patterns": [
+    "Tabular expression statements use pipe character (|) to chain operators",
+    "Each operator accepts tabular dataset from previous operator and emits tabular dataset to next operator",
+    "Tabular data sources include tables, range operator, print operator, function invocations returning tables, and table literals"
+  ],
+  "examples": [
+    {
+      "code": "StormEvents \n| where State == \"FLORIDA\"\n| count"
+    },
+    {
+      "code": "StormEvents \n| where InjuriesDirect + InjuriesIndirect > 50\n| join (PopulationData) on State\n| project State, Population, TotalInjuries = InjuriesDirect + InjuriesIndirect"
+    }
+  ],
+  "source_file": "tabular-expression-statements.md"
+}

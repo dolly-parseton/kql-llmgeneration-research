@@ -1,0 +1,19 @@
+{
+  "name": "current_principal_details()",
+  "category": "scalar_function",
+  "description": "Returns the details of the principal running the query.",
+  "syntax": {
+    "pattern": "current_principal_details()",
+    "input_type": "varies",
+    "output_type": "dynamic"
+  },
+  "parameters": [],
+  "related_entities": [],
+  "common_patterns": [],
+  "examples": [
+    {
+      "code": "print details=current_principal_details()"
+    }
+  ],
+  "source_file": "current-principal-details-function.md"
+}

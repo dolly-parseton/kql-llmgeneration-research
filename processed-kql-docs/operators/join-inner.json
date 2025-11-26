@@ -1,0 +1,24 @@
+{
+  "name": "inner join",
+  "category": "tabular_operator",
+  "description": "The `inner` join flavor is like the standard inner join from the SQL world. An output record is produced whenever a record on the left side has the same join key as the record on the right side.",
+  "syntax": {
+    "pattern": "*LeftTable* `|` `join` `kind=inner` [ *Hints* ] *RightTable* `on` *Conditions*",
+    "input_type": "table",
+    "output_type": "table"
+  },
+  "parameters": [],
+  "related_entities": [
+    "join operator"
+  ],
+  "common_patterns": [
+    "Merges rows from two tables based on matching join keys",
+    "Produces output only for records that exist in both tables"
+  ],
+  "examples": [
+    {
+      "code": "let X = datatable(Key:string, Value1:long)\n[\n    'a',1,\n    'b',2,\n    'b',3,\n    'k',5,\n    'c',4\n];\nlet Y = datatable(Key:string, Value2:long)\n[\n    'b',10,\n    'c',20,\n    'c',30,\n    'd',40,\n    'k',50\n];\nX | join kind=inner Y on Key"
+    }
+  ],
+  "source_file": "join-inner.md"
+}

@@ -1,0 +1,42 @@
+// Schema for AppSystemEvents
+//
+// Description:
+//   Application Insights system events.
+//
+// Table Attributes:
+//   resource_types: microsoft.insights/components
+//   categories: Applications
+//   solutions: LogManagement
+//   basic_log: false
+//   ingestion_time_transformation: true
+//   sample_queries: -
+//
+// Generated from Microsoft Learn documentation
+// Generated at: 2025-11-24T13:31:40.558697Z
+
+.create-merge table AppSystemEvents (
+    // The record size in bytes
+    _BilledSize: real,
+    // Event type
+    EventType: string,
+    // Specifies whether ingesting the data is billable. When _IsBillable is `false` ingestion isn't billed to your Azure account
+    _IsBillable: string,
+    // Event measurements.
+    Measurements: dynamic,
+    // Event name
+    Name: string,
+    // Event properties.
+    Properties: dynamic,
+    // A unique identifier for the resource that the record is associated with
+    _ResourceId: string,
+    // The type of agent the event was collected by. For example, `OpsManager` for Windows agent, either direct connect or Operations Manager, `Linux` for all Linux agents, or `Azure` for Azure Diagnostics
+    SourceSystem: string,
+    // A unique identifier for the subscription that the record is associated with
+    _SubscriptionId: string,
+    // The Log Analytics workspace ID
+    TenantId: string,
+    // Date and time when the system event was recorded.
+    TimeGenerated: datetime,
+    // The name of the table
+    Type: string
+)

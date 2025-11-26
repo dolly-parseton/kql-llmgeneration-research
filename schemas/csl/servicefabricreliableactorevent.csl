@@ -1,0 +1,60 @@
+// Schema for ServiceFabricReliableActorEvent
+//
+// Description:
+//   Attribute | Value
+//
+// Table Attributes:
+//   resource_types: -
+//   categories: Azure Resources
+//   solutions: LogManagement
+//   basic_log: false
+//   ingestion_time_transformation: false
+//   sample_queries: -
+//
+// Generated from Microsoft Learn documentation
+// Generated at: 2025-11-24T13:31:40.679865Z
+
+.create-merge table ServiceFabricReliableActorEvent (
+    ActorId: string,
+    ActorIdKind: int,
+    ActorType: string,
+    ApplicationName: string,
+    ApplicationTypeName: string,
+    AzureDeploymentID: string,
+    // The record size in bytes
+    _BilledSize: real,
+    ChannelName: string,
+    Computer: string,
+    CountOfWaitingMethodCalls: long,
+    EventId: int,
+    EventMessage: string,
+    EventSourceName: string,
+    Exception: string,
+    // Specifies whether ingesting the data is billable. When _IsBillable is `false` ingestion isn't billed to your Azure account
+    _IsBillable: string,
+    IsStateful: bool,
+    KeywordName: string,
+    Level: string,
+    MethodExecutionTimeTicks: long,
+    MethodName: string,
+    MethodSignature: string,
+    NodeId: string,
+    NodeName: string,
+    OpcodeName: string,
+    PartitionId: string,
+    Pid: int,
+    ProviderGuid: string,
+    ReplicaId: long,
+    ReplicaOrInstanceId: long,
+    Role: string,
+    SaveStateExecutionTimeTicks: long,
+    ServiceName: string,
+    ServiceTypeName: string,
+    // The type of agent the event was collected by. For example, `OpsManager` for Windows agent, either direct connect or Operations Manager, `Linux` for all Linux agents, or `Azure` for Azure Diagnostics
+    SourceSystem: string,
+    TaskName: string,
+    Tid: int,
+    TimeGenerated: datetime,
+    // The name of the table
+    Type: string
+)

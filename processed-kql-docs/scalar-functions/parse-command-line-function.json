@@ -1,0 +1,32 @@
+{
+  "name": "parse_command_line",
+  "category": "scalar_function",
+  "description": "Parses a Unicode command-line string and returns a dynamic array of the command-line arguments.",
+  "syntax": {
+    "pattern": "parse_command_line(`command_line`, `parser_type`)",
+    "input_type": "string",
+    "output_type": "dynamic"
+  },
+  "parameters": [
+    {
+      "name": "command_line",
+      "type": "string",
+      "required": true,
+      "description": "The command line value to parse."
+    },
+    {
+      "name": "parser_type",
+      "type": "string",
+      "required": true,
+      "description": "The only value that is currently supported is \"windows\", which parses the command line the same way as CommandLineToArgvW."
+    }
+  ],
+  "related_entities": [],
+  "common_patterns": [],
+  "examples": [
+    {
+      "code": "print parse_command_line(\"echo \\\"hello world!\\\"\", \"windows\")"
+    }
+  ],
+  "source_file": "parse-command-line-function.md"
+}

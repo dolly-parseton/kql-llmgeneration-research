@@ -1,0 +1,46 @@
+{
+  "name": "!hasprefix_cs operator",
+  "category": "scalar_function",
+  "description": "Filters a record set for data that doesn't have a case-sensitive starting string. The !hasprefix_cs operator searches for indexed terms, where an indexed term is three or more characters.",
+  "syntax": {
+    "pattern": "{T} | where {column} !hasprefix_cs ({expression})",
+    "input_type": "table",
+    "output_type": "table"
+  },
+  "parameters": [
+    {
+      "name": "T",
+      "type": "string",
+      "required": true,
+      "description": "The tabular input whose records are to be filtered."
+    },
+    {
+      "name": "column",
+      "type": "string",
+      "required": true,
+      "description": "The column by which to filter."
+    },
+    {
+      "name": "expression",
+      "type": "scalar",
+      "required": true,
+      "description": "The scalar or literal expression for which to search."
+    }
+  ],
+  "related_entities": [
+    "hasprefix",
+    "!hasprefix",
+    "hasprefix_cs"
+  ],
+  "common_patterns": [
+    "Filters records where a string column does not start with a specific case-sensitive prefix",
+    "Performs fast lookup for terms with 3+ characters using term index",
+    "Scans values for terms with fewer than 3 characters"
+  ],
+  "examples": [
+    {
+      "code": "StormEvents\n| summarize event_count=count() by State\n| where State !hasprefix_cs \"P\"\n| count"
+    }
+  ],
+  "source_file": "not-hasprefix-cs-operator.md"
+}

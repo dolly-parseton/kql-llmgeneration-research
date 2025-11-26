@@ -1,0 +1,38 @@
+{
+  "name": "split()",
+  "category": "scalar_function",
+  "description": "The `split()` function takes a string and splits it into substrings based on a specified delimiter, returning the substrings in an array. Optionally, you can retrieve a specific substring by specifying its index.",
+  "syntax": {
+    "pattern": "split(`source`, `delimiter` [, `requestedIndex`])",
+    "input_type": "string",
+    "output_type": "dynamic"
+  },
+  "parameters": [
+    {
+      "name": "source",
+      "type": "string",
+      "required": true,
+      "description": "The source string that is split according to the given delimiter."
+    },
+    {
+      "name": "delimiter",
+      "type": "string",
+      "required": true,
+      "description": "The delimiter that will be used in order to split the source string."
+    },
+    {
+      "name": "requestedIndex",
+      "type": "int",
+      "required": false,
+      "description": "A zero-based index. If provided, the returned string array contains the requested substring at the index if it exists."
+    }
+  ],
+  "related_entities": [],
+  "common_patterns": [],
+  "examples": [
+    {
+      "code": "print\n    split(\"aa_bb\", \"_\"),           // [\"aa\",\"bb\"]\n    split(\"aaa_bbb_ccc\", \"_\", 1),  // [\"bbb\"]\n    split(\"\", \"_\"),                // [\"\"]\n    split(\"a__b\", \"_\"),            // [\"a\",\"\",\"b\"]\n    split(\"aabbcc\", \"bb\")          // [\"aa\",\"cc\"]"
+    }
+  ],
+  "source_file": "split-function.md"
+}

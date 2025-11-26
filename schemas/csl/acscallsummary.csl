@@ -1,0 +1,84 @@
+// Schema for ACSCallSummary
+//
+// Description:
+//   Call summary logs provide an overview about a call made through ACS. There is one log for every participant in the call, and logs contain information about the duration of the call, the duration of the individual participant, the type of participant (e.g. VoIP, PSTN, etc.), as well as the endpoint information like the OS version being used, or the SDK version of the ACS platform.
+//
+// Table Attributes:
+//   resource_types: microsoft.communication/communicationservices
+//   categories: Azure Resources
+//   solutions: LogManagement
+//   basic_log: true
+//   ingestion_time_transformation: true
+//   sample_queries: true
+//
+// Generated from Microsoft Learn documentation
+// Generated at: 2025-11-24T13:31:40.527803Z
+
+.create-merge table ACSCallSummary (
+    // The record size in bytes
+    _BilledSize: real,
+    // JSON containing the fields with debug details about the call.
+    CallDebuggingInfo: string,
+    // Duration of the call in seconds.
+    CallDuration: long,
+    // Start time of the call.
+    CallStartTime: datetime,
+    // Type of the call, for example P2P (peer to peer).
+    CallType: string,
+    // The log category of the event. Logs with the same log category and resource type will have the same properties fields.
+    Category: string,
+    // The ID for correlated events. Can be used to identify correlated events between multiple tables.
+    CorrelationId: string,
+    // JSON containing the DiagnosticOptions provided during client initialization containing appName, appVersion and tags.
+    DiagnosticOptions: string,
+    // The ID of the endpoint.
+    EndpointId: string,
+    // Type of the endpoint, for example VoIP (voice over IP).
+    EndpointType: string,
+    // The indentifier of the call used to correlate. Can be used to identify correlated events between multiple tables.
+    Identifier: string,
+    // Specifies whether ingesting the data is billable. When _IsBillable is `false` ingestion isn't billed to your Azure account
+    _IsBillable: string,
+    // The operation associated with log record.
+    OperationName: string,
+    // The API-version associated with the operation or version of the operation (if there is no API version).
+    OperationVersion: string,
+    // Operating System version.
+    OsVersion: string,
+    // Duration of the participant call in seconds.
+    ParticipantDuration: long,
+    // Participant's call end reason.
+    ParticipantEndReason: string,
+    // Participant's call end reason sub code.
+    ParticipantEndSubCode: string,
+    // ID of the participant.
+    ParticipantId: string,
+    // Start time of the participant.
+    ParticipantStartTime: datetime,
+    // The ID of the Microsoft tenant associated with the identity of the participant. The tenant can either be the Azure tenant that owns the ACS resource or the Microsoft tenant of an M365 identity. This field is used to guide cross-tenant redaction.
+    ParticipantTenantId: string,
+    // Description of the participant as a combination of its client (Azure Communication Services (ACS) or Teams), and its identity, (ACS or Microsoft 365). Possible values include: ACS (ACS identity and ACS SDK), Teams (Teams identity and Teams client), ACS as Teams external user (ACS identity and ACS SDK in Teams call or meeting), and ACS as Microsoft 365 user (M365 identity and ACS client).
+    ParticipantType: string,
+    // The type and direction of PSTN participants, including emergency calling, direct routing, transfer, forwarding, etc.
+    PstnParticipantCallType: string,
+    // A unique identifier for the resource that the record is associated with
+    _ResourceId: string,
+    // The category of participant call end reason.
+    ResultCategory: string,
+    // SDK version.
+    SdkVersion: string,
+    // The type of agent the event was collected by. For example, `OpsManager` for Windows agent, either direct connect or Operations Manager, `Linux` for all Linux agents, or `Azure` for Azure Diagnostics
+    SourceSystem: string,
+    // A unique identifier for the subscription that the record is associated with
+    _SubscriptionId: string,
+    // Thread ID of the team.
+    TeamsThreadId: string,
+    // The Log Analytics workspace ID
+    TenantId: string,
+    // The timestamp (UTC) of when the log was generated.
+    TimeGenerated: datetime,
+    // Boolean value that identify Teams Phone Extensibility calls.
+    TPE: bool,
+    // The name of the table
+    Type: string
+)

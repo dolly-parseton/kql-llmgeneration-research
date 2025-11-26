@@ -1,0 +1,78 @@
+// Schema for GCPNAT
+//
+// Description:
+//   The Google Cloud Platform NAT data connector provides the capability to ingest Cloud NAT Audit logs and Cloud NAT Traffic logs into Microsoft Sentinel using the Compute Engine API. Refer the [Product overview](https://cloud.google.com/nat/docs/overview) document for more details.
+//
+// Table Attributes:
+//   resource_types: -
+//   categories: Security
+//   solutions: SecurityInsights
+//   basic_log: true
+//   ingestion_time_transformation: true
+//   sample_queries: -
+//
+// Generated from Microsoft Learn documentation
+// Generated at: 2025-11-24T13:31:40.619072Z
+
+.create-merge table GCPNAT (
+    // Status of the NAT IP address allocation.
+    AllocationStatus: string,
+    // Autonomous System Number (ASN) associated with the destination IP.
+    ASN: string,
+    // The record size in bytes
+    _BilledSize: real,
+    // City of the destination IP address (geo-located).
+    City: string,
+    // Continent where the destination IP is located.
+    Continent: string,
+    // Country of the destination IP address (geo-located).
+    Country: string,
+    // Continent or larger geographical region of the destination.
+    DestinationRegion: string,
+    // Destination external IP address the traffic was sent to.
+    DestIp: string,
+    // Destination port on the remote host.
+    DestPort: string,
+    // Region of the destination endpoint.
+    EndpointRegion: string,
+    // Zone of the destination endpoint if applicable.
+    EndpointZone: string,
+    // Name of the Cloud NAT gateway instance.
+    GatewayName: string,
+    // Type of the monitored GCP resource (e.g., 'router', 'gce_instance').
+    GCPResourceType: string,
+    // Unique identifier for the log entry within the GCP logging system.
+    InsertId: string,
+    // Specifies whether ingesting the data is billable. When _IsBillable is `false` ingestion isn't billed to your Azure account
+    _IsBillable: string,
+    // Name of the log stream.
+    LogName: string,
+    // Public NAT IP address assigned for this flow.
+    NatIp: string,
+    // Public NAT port assigned for this flow.
+    NatPort: string,
+    // ID of the GCP project that generated the log entry.
+    ProjectId: string,
+    // Network protocol used in the connection.
+    Protocol: string,
+    // The time the log entry was received by GCP Logging.
+    ReceiveTimestamp: datetime,
+    // Region of the GCP resource involved in the NAT traffic.
+    Region: string,
+    // Identifier of the Cloud Router managing the NAT gateway.
+    RouterId: string,
+    // The type of agent the event was collected by. For example, `OpsManager` for Windows agent, either direct connect or Operations Manager, `Linux` for all Linux agents, or `Azure` for Azure Diagnostics
+    SourceSystem: string,
+    // Source internal IP address from which the traffic originated.
+    SrcIp: string,
+    // Source port on the internal VM or resource.
+    SrcPort: string,
+    // The Log Analytics workspace ID
+    TenantId: string,
+    // The timestamp when the log was ingested by Log Analytics.
+    TimeGenerated: datetime,
+    // The name of the table
+    Type: string,
+    // Name of the virtual machine that initiated the NAT traffic.
+    VmName: string
+)

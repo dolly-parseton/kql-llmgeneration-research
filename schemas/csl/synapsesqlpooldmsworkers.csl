@@ -1,0 +1,74 @@
+// Schema for SynapseSqlPoolDmsWorkers
+//
+// Description:
+//   Information about workers completing DMS steps in an Azure Synapse dedicated SQL pool.
+//
+// Table Attributes:
+//   resource_types: microsoft.synapse/workspaces
+//   categories: Azure Resources
+//   solutions: LogManagement
+//   basic_log: true
+//   ingestion_time_transformation: true
+//   sample_queries: -
+//
+// Generated from Microsoft Learn documentation
+// Generated at: 2025-11-24T13:31:40.688539Z
+
+.create-merge table SynapseSqlPoolDmsWorkers (
+    // The record size in bytes
+    _BilledSize: real,
+    // The bytes processed of the DMS workers.
+    BytesProcessed: int,
+    // The category of the log.
+    Category: string,
+    // The cpu time for the DMS workers.
+    CpuTime: int,
+    // The row count of the DMS workers.
+    DestinationInfo: string,
+    // The distribution id of the DMS workers.
+    DistributionId: int,
+    // The DMS cpu Id for the DMS workers.
+    DmsCpuId: int,
+    // The DMS step index of the DMS workers.
+    DmsStepIndex: int,
+    // The end time (UTC) for the DMS workers.
+    EndTime: datetime,
+    // The errorId of the DMS workers.
+    ErrorId: string,
+    // Specifies whether ingesting the data is billable. When _IsBillable is `false` ingestion isn't billed to your Azure account
+    _IsBillable: string,
+    // The logical server name of the SQL DW.
+    LogicalServerName: string,
+    // The operation associated with log record.
+    OperationName: string,
+    // The pdw node id of the DMS workers.
+    PdwNodeId: int,
+    // The requestId of the DMS workers.
+    RequestId: string,
+    // The azure resourceGroup of the SQL DW.
+    ResourceGroup: string,
+    // A unique identifier for the resource that the record is associated with
+    _ResourceId: string,
+    // The rows processed of the DMS workers.
+    RowsProcessed: int,
+    // The row count of the DMS workers.
+    SourceInfo: string,
+    // The type of agent the event was collected by. For example, `OpsManager` for Windows agent, either direct connect or Operations Manager, `Linux` for all Linux agents, or `Azure` for Azure Diagnostics
+    SourceSystem: string,
+    // The SQL Sp Id for the DMS workers.
+    SqlSpId: int,
+    // The startTime (UTC) of the DMS workers.
+    StartTime: datetime,
+    // The status of the DMS workers.
+    Status: string,
+    // The step index of the DMS workers.
+    StepIndex: int,
+    // A unique identifier for the subscription that the record is associated with
+    _SubscriptionId: string,
+    // The Log Analytics workspace ID
+    TenantId: string,
+    // The timestamp (UTC) of when the log was generated.
+    TimeGenerated: datetime,
+    // The type of the DMS workers.
+    Type: string
+)

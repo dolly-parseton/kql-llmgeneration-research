@@ -1,0 +1,328 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://kql-training-data/schemas/primitive.schema.json",
+  "title": "KQL Primitive Definition",
+  "description": "Schema for defining atomic KQL query primitives",
+  "type": "object",
+  "required": [
+    "primitive_id",
+    "operator",
+    "description",
+    "input_requirements",
+    "examples"
+  ],
+  "properties": {
+    "primitive_id": {
+      "type": "string",
+      "description": "Unique identifier: operator.type_variant.semantic_variant",
+      "pattern": "^[a-z]+\\.[a-z_]+(?:\\.[a-z_]+)?$",
+      "examples": [
+        "where.temporal.relative_past",
+        "extend.arithmetic.ratio",
+        "summarize.count"
+      ]
+    },
+    "operator": {
+      "type": "string",
+      "description": "KQL tabular operator name",
+      "enum": [
+        "where",
+        "extend",
+        "summarize",
+        "project",
+        "project-away",
+        "project-rename",
+        "project-reorder",
+        "join",
+        "union",
+        "sort",
+        "top",
+        "take",
+        "distinct",
+        "mv-expand",
+        "mv-apply",
+        "parse",
+        "parse-where",
+        "evaluate",
+        "make-series",
+        "render",
+        "count",
+        "sample",
+        "sample-distinct",
+        "reduce",
+        "serialize"
+      ]
+    },
+    "description": {
+      "type": "string",
+      "description": "Clear description of what this primitive does",
+      "minLength": 10
+    },
+    "input_requirements": {
+      "type": "object",
+      "description": "Required and optional inputs for this primitive",
+      "properties": {
+        "required_columns": {
+          "type": "array",
+          "description": "Column slots that must be bound",
+          "items": {
+            "$ref": "#/definitions/columnSlot"
+          }
+        },
+        "optional_columns": {
+          "type": "array",
+          "description": "Column slots that are optional",
+          "items": {
+            "$ref": "#/definitions/columnSlot"
+          }
+        },
+        "required_values": {
+          "type": "array",
+          "description": "Non-column values that must be provided",
+          "items": {
+            "$ref": "#/definitions/valueSlot"
+          }
+        },
+        "optional_values": {
+          "type": "array",
+          "description": "Non-column values that are optional",
+          "items": {
+            "$ref": "#/definitions/valueSlot"
+          }
+        },
+        "required_tables": {
+          "type": "array",
+          "description": "Table slots that must be bound",
+          "items": {
+            "$ref": "#/definitions/tableSlot"
+          }
+        }
+      }
+    },
+    "kql_template": {
+      "type": "string",
+      "description": "KQL template with {slot} placeholders (for full operators)"
+    },
+    "kql_fragment": {
+      "type": "string",
+      "description": "KQL fragment (for aggregation functions that compose)"
+    },
+    "scalar_functions": {
+      "type": "array",
+      "description": "Scalar functions used in this primitive",
+      "items": {
+        "type": "string"
+      },
+      "default": []
+    },
+    "aggregation_functions": {
+      "type": "array",
+      "description": "Aggregation functions used in this primitive",
+      "items": {
+        "type": "string"
+      },
+      "default": []
+    },
+    "examples": {
+      "type": "array",
+      "description": "Concrete examples with schema bindings",
+      "minItems": 1,
+      "items": {
+        "$ref": "#/definitions/example"
+      }
+    },
+    "tags": {
+      "type": "array",
+      "description": "Categorization tags for searching",
+      "items": {
+        "type": "string"
+      },
+      "default": []
+    },
+    "complexity": {
+      "type": "string",
+      "description": "Complexity level of this primitive",
+      "enum": ["simple", "moderate", "complex"],
+      "default": "simple"
+    },
+    "semantic_equivalents": {
+      "type": "array",
+      "description": "Other primitive IDs with equivalent semantics",
+      "items": {
+        "type": "string"
+      },
+      "default": []
+    },
+    "notes": {
+      "type": "string",
+      "description": "Additional notes or caveats"
+    },
+    "related_primitives": {
+      "type": "array",
+      "description": "Related primitive IDs",
+      "items": {
+        "type": "string"
+      },
+      "default": []
+    }
+  },
+  "oneOf": [
+    {
+      "required": ["kql_template"]
+    },
+    {
+      "required": ["kql_fragment"]
+    }
+  ],
+  "definitions": {
+    "columnSlot": {
+      "type": "object",
+      "description": "A slot that references one or more table columns",
+      "required": ["slot", "types"],
+      "properties": {
+        "slot": {
+          "type": "string",
+          "description": "Slot name used in templates",
+          "pattern": "^[a-z_]+$"
+        },
+        "types": {
+          "type": "array",
+          "description": "Allowed KQL data types for this column",
+          "items": {
+            "type": "string",
+            "enum": [
+              "string",
+              "int",
+              "long",
+              "real",
+              "decimal",
+              "datetime",
+              "timespan",
+              "bool",
+              "guid",
+              "dynamic",
+              "any"
+            ]
+          },
+          "minItems": 1
+        },
+        "cardinality": {
+          "type": "string",
+          "description": "Whether this slot accepts single or multiple columns",
+          "enum": ["single", "multiple"],
+          "default": "single"
+        },
+        "description": {
+          "type": "string",
+          "description": "What this slot represents"
+        }
+      }
+    },
+    "valueSlot": {
+      "type": "object",
+      "description": "A slot that takes a literal value or parameter",
+      "required": ["slot", "type"],
+      "properties": {
+        "slot": {
+          "type": "string",
+          "description": "Slot name used in templates",
+          "pattern": "^[a-z_]+$"
+        },
+        "type": {
+          "type": "string",
+          "description": "Type of value expected",
+          "enum": [
+            "numeric",
+            "string",
+            "timespan",
+            "identifier",
+            "boolean",
+            "object",
+            "kql_fragment"
+          ]
+        },
+        "examples": {
+          "type": "array",
+          "description": "Example values for this slot",
+          "items": {}
+        },
+        "description": {
+          "type": "string",
+          "description": "What this slot represents"
+        },
+        "default": {
+          "description": "Default value if not provided"
+        }
+      }
+    },
+    "tableSlot": {
+      "type": "object",
+      "description": "A slot that references a table",
+      "required": ["slot", "type"],
+      "properties": {
+        "slot": {
+          "type": "string",
+          "description": "Slot name used in templates",
+          "pattern": "^[a-z_]+$"
+        },
+        "type": {
+          "type": "string",
+          "description": "Must be 'table'",
+          "const": "table"
+        },
+        "description": {
+          "type": "string",
+          "description": "What this table represents"
+        }
+      }
+    },
+    "example": {
+      "type": "object",
+      "description": "Concrete example with schema binding",
+      "required": ["description", "bound_to_schema", "slot_bindings", "kql"],
+      "properties": {
+        "description": {
+          "type": "string",
+          "description": "What this example demonstrates"
+        },
+        "bound_to_schema": {
+          "type": "object",
+          "description": "Schema elements used in this example",
+          "properties": {
+            "table": {
+              "type": "string",
+              "description": "Primary table name"
+            },
+            "tables": {
+              "type": "object",
+              "description": "Multiple tables (for joins)",
+              "additionalProperties": {
+                "type": "string"
+              }
+            },
+            "columns": {
+              "type": "object",
+              "description": "Slot to column mappings",
+              "additionalProperties": {
+                "anyOf": [
+                  {"type": "string"},
+                  {"type": "array", "items": {"type": "string"}},
+                  {"type": "object"}
+                ]
+              }
+            }
+          }
+        },
+        "slot_bindings": {
+          "type": "object",
+          "description": "Actual values bound to all slots",
+          "additionalProperties": {}
+        },
+        "kql": {
+          "type": "string",
+          "description": "Complete generated KQL query"
+        }
+      }
+    }
+  }
+}

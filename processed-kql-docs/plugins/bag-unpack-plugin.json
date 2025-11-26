@@ -1,0 +1,99 @@
+{
+  "name": "bag_unpack",
+  "category": "plugin",
+  "description": "The `bag_unpack` plugin unpacks a single column of type `dynamic`, by treating each property bag top-level slot as a column. The plugin is invoked with the [`evaluate`](evaluate-operator.md) operator.",
+  "syntax": {
+    "pattern": "*T* | evaluate bag_unpack(*Column* [, *OutputColumnPrefix* ] [, *columnsConflict* ] [, *ignoredProperties* ] ) [: *OutputSchema*]",
+    "input_type": "table",
+    "output_type": "table"
+  },
+  "parameters": [
+    {
+      "name": "T",
+      "type": "string",
+      "required": true,
+      "description": "The tabular input whose column *Column* is to be unpacked."
+    },
+    {
+      "name": "Column",
+      "type": "dynamic",
+      "required": true,
+      "description": "The column of *T* to unpack."
+    },
+    {
+      "name": "OutputColumnPrefix",
+      "type": "string",
+      "required": false,
+      "description": "A common prefix to add to all columns produced by the plugin."
+    },
+    {
+      "name": "columnsConflict",
+      "type": "string",
+      "required": false,
+      "description": "The direction for column conflict resolution. Valid values: error - Query produces an error (default) replace_source - Source column is replaced keep_source - Source column is kept",
+      "constraints": {
+        "allowed_values": [
+          "error",
+          "replace_source",
+          "keep_source"
+        ],
+        "default": "error"
+      }
+    },
+    {
+      "name": "ignoredProperties",
+      "type": "dynamic",
+      "required": false,
+      "description": "An optional set of bag properties to be ignored."
+    },
+    {
+      "name": "OutputSchema",
+      "type": "varies",
+      "required": false,
+      "description": "Specify the column names and types for the `bag_unpack` plugin output. For syntax information, see [Output schema syntax](#output-schema-syntax), and to understand the implications, see [Performance considerations](#performance-considerations)."
+    }
+  ],
+  "related_entities": [
+    "evaluate",
+    "parse-json-function",
+    "mv-expand-operator",
+    "pack-all-function"
+  ],
+  "common_patterns": [
+    "Use with evaluate operator",
+    "Supports optional prefix for column names",
+    "Supports conflict resolution modes",
+    "Supports ignoring specific properties",
+    "Supports output schema specification for performance optimization"
+  ],
+  "examples": [
+    {
+      "code": "datatable(d:dynamic)\n[\n    dynamic({\"Name\": \"John\", \"Age\":20}),\n    dynamic({\"Name\": \"Dave\", \"Age\":40}),\n    dynamic({\"Name\": \"Jasmine\", \"Age\":30}),\n]\n| evaluate bag_unpack(d)"
+    },
+    {
+      "code": "datatable(d:dynamic)\n[\n    dynamic({\"Name\": \"John\", \"Age\":20}),\n    dynamic({\"Name\": \"Dave\", \"Age\":40}),\n    dynamic({\"Name\": \"Jasmine\", \"Age\":30}),\n]\n| evaluate bag_unpack(d, 'Property_')"
+    },
+    {
+      "code": "datatable(Name:string, d:dynamic)\n[\n    'James', dynamic({\"Name\": \"John\", \"Age\":20}),\n    'David', dynamic({ \"Age\":40}),\n    'Emily', dynamic({\"Name\": \"Jasmine\", \"Age\":30}),\n]\n| evaluate bag_unpack(d, columnsConflict='replace_source') // Replace old column Name by new column"
+    },
+    {
+      "code": "datatable(Name:string, d:dynamic)\n[\n    'James', dynamic({\"Name\": \"John\", \"Age\":20}),\n    'David', dynamic({\"Name\": \"Dave\", \"Age\":40}),\n    'Emily', dynamic({\"Name\": \"Jasmine\", \"Age\":30}),\n]\n| evaluate bag_unpack(d, columnsConflict='keep_source') // Keep old column Name"
+    },
+    {
+      "code": "datatable(d:dynamic)\n[\n    dynamic({\"Name\": \"John\", \"Age\":20, \"Address\": \"Address-1\" }),\n    dynamic({\"Name\": \"Dave\", \"Age\":40, \"Address\": \"Address-2\"}),\n    dynamic({\"Name\": \"Jasmine\", \"Age\":30, \"Address\": \"Address-3\"}),\n]\n// Ignore 'Age' and 'Address' properties\n| evaluate bag_unpack(d, ignoredProperties=dynamic(['Address', 'Age']))"
+    },
+    {
+      "code": "datatable(d:dynamic)\n[\n    dynamic({\"Name\": \"John\", \"Age\":20}),\n    dynamic({ \"Name\": \"Dave\", \"Height\": 170, \"Age\":40}),\n    dynamic({\"Name\": \"Jasmine\", \"Age\":30}),\n]\n| evaluate bag_unpack(d)"
+    },
+    {
+      "code": "datatable(d:dynamic, Description: string)\n[\n    dynamic({\"Name\": \"John\", \"Age\":20, \"height\":180}), \"Student\",\n    dynamic({\"Name\": \"Dave\", \"Age\":40, \"height\":160}), \"Teacher\",\n    dynamic({\"Name\": \"Jasmine\", \"Age\":30, \"height\":172}), \"Student\",\n]\n| evaluate bag_unpack(d) : (*, Name:string, Age:long)"
+    },
+    {
+      "code": "    SalesDynamic\n    | evaluate bag_unpack(Customer_Properties) \n    | summarize Sales=sum(SalesAmount) by Country, State\n    "
+    },
+    {
+      "code": "    SalesDynamic\n    | evaluate bag_unpack(Customer_Properties) :  (*, Country:string, State:string, City:string)\n    | summarize Sales=sum(SalesAmount) by Country, State\n    "
+    }
+  ],
+  "source_file": "bag-unpack-plugin.md"
+}

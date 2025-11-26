@@ -1,0 +1,50 @@
+// Schema for StorageCacheOperationEvents
+//
+// Description:
+//   Logs for Azure HPC Cache API requests.
+//
+// Table Attributes:
+//   resource_types: microsoft.storagecache/caches
+//   categories: Azure Resources
+//   solutions: LogManagement
+//   basic_log: false
+//   ingestion_time_transformation: true
+//   sample_queries: true
+//
+// Generated from Microsoft Learn documentation
+// Generated at: 2025-11-24T13:31:40.682967Z
+
+.create-merge table StorageCacheOperationEvents (
+    // The record size in bytes
+    _BilledSize: real,
+    // Unique identifier to be used to correlate logs, if available.
+    CorrelationId: string,
+    // Specifies whether ingesting the data is billable. When _IsBillable is `false` ingestion isn't billed to your Azure account
+    _IsBillable: string,
+    // The region of the resource associated with the event.
+    Location: string,
+    // The operation name for which the log entry was created.
+    OperationName: string,
+    // Name of the priming job associated with the operation, if available.
+    PrimingJobName: string,
+    // A unique identifier for the resource that the record is associated with
+    _ResourceId: string,
+    // HTTP status of API request.
+    ResponseCode: int,
+    // Details about the result, if available.
+    ResultDescription: string,
+    // Result of the REST API request.
+    ResultType: string,
+    // The type of agent the event was collected by. For example, `OpsManager` for Windows agent, either direct connect or Operations Manager, `Linux` for all Linux agents, or `Azure` for Azure Diagnostics
+    SourceSystem: string,
+    // Name of the storage target associated with the operation, if available.
+    StorageTargetName: string,
+    // A unique identifier for the subscription that the record is associated with
+    _SubscriptionId: string,
+    // The Log Analytics workspace ID
+    TenantId: string,
+    // Timestamp (UTC) when the log was created.
+    TimeGenerated: datetime,
+    // The name of the table
+    Type: string
+)

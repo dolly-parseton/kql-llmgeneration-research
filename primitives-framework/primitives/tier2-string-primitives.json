@@ -1,0 +1,894 @@
+{
+  "$comment": "Tier 2 String Primitives - String manipulation functions (2000-3000 files usage)",
+  "primitives": [
+    {
+      "primitive_id": "extend.string.tostring",
+      "operator": "extend",
+      "description": "Convert value to string representation",
+      "type_variant": "string",
+      "semantic_variant": "tostring",
+      "complexity": "simple",
+      "input_requirements": {
+        "required_columns": [
+          {
+            "slot": "source_col",
+            "types": [
+              "int",
+              "long",
+              "real",
+              "bool",
+              "datetime",
+              "timespan",
+              "guid",
+              "dynamic"
+            ],
+            "description": "Column to convert to string"
+          }
+        ],
+        "optional_columns": [],
+        "required_values": [],
+        "optional_values": []
+      },
+      "output_schema": {
+        "new_columns": [
+          {
+            "slot": "result_col",
+            "type": "string",
+            "description": "String representation of source value"
+          }
+        ]
+      },
+      "kql_template": "| extend {result_col} = tostring({source_col})",
+      "scalar_functions": [
+        "tostring"
+      ],
+      "examples": [
+        {
+          "description": "Convert numeric event ID to string for concatenation",
+          "bound_to_schema": {
+            "table": "SecurityEvent",
+            "columns": {
+              "EventID": "int"
+            }
+          },
+          "bindings": {
+            "source_col": "EventID",
+            "result_col": "EventIDString"
+          },
+          "kql": "SecurityEvent\n| extend EventIDString = tostring(EventID)"
+        },
+        {
+          "description": "Convert timestamp to string for display",
+          "bound_to_schema": {
+            "table": "Syslog",
+            "columns": {
+              "TimeGenerated": "datetime"
+            }
+          },
+          "bindings": {
+            "source_col": "TimeGenerated",
+            "result_col": "TimeString"
+          },
+          "kql": "Syslog\n| extend TimeString = tostring(TimeGenerated)"
+        }
+      ],
+      "tags": [
+        "string",
+        "type-conversion",
+        "extend"
+      ],
+      "usage_frequency": "very_high",
+      "notes": "Appears in 2956 analytics rules (20.7%). Essential for type conversion before string operations."
+    },
+    {
+      "primitive_id": "extend.string.split",
+      "operator": "extend",
+      "description": "Split string into array by delimiter",
+      "type_variant": "string",
+      "semantic_variant": "split",
+      "complexity": "simple",
+      "input_requirements": {
+        "required_columns": [
+          {
+            "slot": "source_col",
+            "types": [
+              "string"
+            ],
+            "description": "String column to split"
+          }
+        ],
+        "optional_columns": [],
+        "required_values": [
+          {
+            "slot": "delimiter",
+            "type": "string",
+            "examples": [
+              ",",
+              "\\n",
+              "|",
+              " "
+            ],
+            "description": "Delimiter to split on"
+          }
+        ],
+        "optional_values": []
+      },
+      "output_schema": {
+        "new_columns": [
+          {
+            "slot": "result_col",
+            "type": "dynamic",
+            "description": "Array of string parts"
+          }
+        ]
+      },
+      "kql_template": "| extend {result_col} = split({source_col}, \"{delimiter}\")",
+      "scalar_functions": [
+        "split"
+      ],
+      "examples": [
+        {
+          "description": "Split comma-separated list of users",
+          "bound_to_schema": {
+            "table": "SecurityEvent",
+            "columns": {
+              "TargetUserName": "string"
+            }
+          },
+          "bindings": {
+            "source_col": "TargetUserName",
+            "delimiter": ",",
+            "result_col": "UserList"
+          },
+          "kql": "SecurityEvent\n| extend UserList = split(TargetUserName, \",\")"
+        },
+        {
+          "description": "Split file path by backslash",
+          "bound_to_schema": {
+            "table": "DeviceFileEvents",
+            "columns": {
+              "FolderPath": "string"
+            }
+          },
+          "bindings": {
+            "source_col": "FolderPath",
+            "delimiter": "\\\\",
+            "result_col": "PathParts"
+          },
+          "kql": "DeviceFileEvents\n| extend PathParts = split(FolderPath, \"\\\\\")"
+        }
+      ],
+      "tags": [
+        "string",
+        "parsing",
+        "array",
+        "extend"
+      ],
+      "usage_frequency": "very_high",
+      "notes": "Appears in 2134 analytics rules (14.9%). Common for parsing delimited data like CSVs, paths, or multi-value fields."
+    },
+    {
+      "primitive_id": "extend.string.parse_json",
+      "operator": "extend",
+      "description": "Parse JSON string into dynamic object",
+      "type_variant": "string",
+      "semantic_variant": "parse_json",
+      "complexity": "simple",
+      "input_requirements": {
+        "required_columns": [
+          {
+            "slot": "json_col",
+            "types": [
+              "string"
+            ],
+            "description": "Column containing JSON string"
+          }
+        ],
+        "optional_columns": [],
+        "required_values": [],
+        "optional_values": []
+      },
+      "output_schema": {
+        "new_columns": [
+          {
+            "slot": "result_col",
+            "type": "dynamic",
+            "description": "Parsed JSON object"
+          }
+        ]
+      },
+      "kql_template": "| extend {result_col} = parse_json({json_col})",
+      "scalar_functions": [
+        "parse_json"
+      ],
+      "examples": [
+        {
+          "description": "Parse JSON properties from Azure Activity log",
+          "bound_to_schema": {
+            "table": "AzureActivity",
+            "columns": {
+              "Properties": "string"
+            }
+          },
+          "bindings": {
+            "json_col": "Properties",
+            "result_col": "ParsedProperties"
+          },
+          "kql": "AzureActivity\n| extend ParsedProperties = parse_json(Properties)"
+        },
+        {
+          "description": "Parse JSON event data for field extraction",
+          "bound_to_schema": {
+            "table": "SecurityEvent",
+            "columns": {
+              "EventData": "string"
+            }
+          },
+          "bindings": {
+            "json_col": "EventData",
+            "result_col": "EventObject"
+          },
+          "kql": "SecurityEvent\n| extend EventObject = parse_json(EventData)\n| extend TargetUser = tostring(EventObject.TargetUserName)"
+        }
+      ],
+      "tags": [
+        "string",
+        "json",
+        "parsing",
+        "dynamic",
+        "extend"
+      ],
+      "usage_frequency": "high",
+      "notes": "Appears in 1001 analytics rules (7.0%). Critical for handling JSON columns in logs."
+    },
+    {
+      "primitive_id": "extend.string.strcat",
+      "operator": "extend",
+      "description": "Concatenate multiple strings with strcat function",
+      "type_variant": "string",
+      "semantic_variant": "strcat",
+      "complexity": "simple",
+      "input_requirements": {
+        "required_columns": [
+          {
+            "slot": "col1",
+            "types": [
+              "string"
+            ],
+            "description": "First string column"
+          },
+          {
+            "slot": "col2",
+            "types": [
+              "string"
+            ],
+            "description": "Second string column"
+          }
+        ],
+        "optional_columns": [
+          {
+            "slot": "col3",
+            "types": [
+              "string"
+            ],
+            "description": "Additional string column (repeatable)"
+          }
+        ],
+        "required_values": [],
+        "optional_values": [
+          {
+            "slot": "separator",
+            "type": "string",
+            "examples": [
+              " ",
+              "-",
+              "_",
+              ""
+            ],
+            "description": "Optional separator between strings"
+          }
+        ]
+      },
+      "output_schema": {
+        "new_columns": [
+          {
+            "slot": "result_col",
+            "type": "string",
+            "description": "Concatenated string"
+          }
+        ]
+      },
+      "kql_template": "| extend {result_col} = strcat({col1}, {col2})",
+      "scalar_functions": [
+        "strcat"
+      ],
+      "examples": [
+        {
+          "description": "Combine computer and account for unique identifier",
+          "bound_to_schema": {
+            "table": "SecurityEvent",
+            "columns": {
+              "Computer": "string",
+              "Account": "string"
+            }
+          },
+          "bindings": {
+            "col1": "Computer",
+            "col2": "Account",
+            "result_col": "ComputerAccount"
+          },
+          "kql": "SecurityEvent\n| extend ComputerAccount = strcat(Computer, \"_\", Account)"
+        },
+        {
+          "description": "Build full name from components",
+          "bound_to_schema": {
+            "table": "IdentityInfo",
+            "columns": {
+              "FirstName": "string",
+              "LastName": "string"
+            }
+          },
+          "bindings": {
+            "col1": "FirstName",
+            "col2": "LastName",
+            "result_col": "FullName"
+          },
+          "kql": "IdentityInfo\n| extend FullName = strcat(FirstName, \" \", LastName)"
+        }
+      ],
+      "tags": [
+        "string",
+        "concatenation",
+        "extend"
+      ],
+      "usage_frequency": "high",
+      "notes": "Appears in 912 analytics rules (6.4%). Alternative to string interpolation, commonly used for building composite keys."
+    },
+    {
+      "primitive_id": "extend.string.extract",
+      "operator": "extend",
+      "description": "Extract substring using regex pattern with capture group",
+      "type_variant": "string",
+      "semantic_variant": "extract",
+      "complexity": "moderate",
+      "input_requirements": {
+        "required_columns": [
+          {
+            "slot": "source_col",
+            "types": [
+              "string"
+            ],
+            "description": "String column to extract from"
+          }
+        ],
+        "optional_columns": [],
+        "required_values": [
+          {
+            "slot": "pattern",
+            "type": "string",
+            "examples": [
+              "@'(\\d+)'",
+              "@'([A-Z]+)'",
+              "@'IP: ([0-9.]+)'"
+            ],
+            "description": "Regex pattern with capture group (use @'pattern' for verbatim strings)"
+          },
+          {
+            "slot": "capture_group",
+            "type": "int",
+            "examples": [
+              0,
+              1,
+              2
+            ],
+            "description": "Capture group index (0=full match, 1=first group)"
+          }
+        ],
+        "optional_values": [
+          {
+            "slot": "result_type",
+            "type": "string",
+            "examples": [
+              "typeof(string)",
+              "typeof(long)"
+            ],
+            "description": "Optional type conversion of extracted value"
+          }
+        ]
+      },
+      "output_schema": {
+        "new_columns": [
+          {
+            "slot": "result_col",
+            "type": "string",
+            "description": "Extracted substring (or converted type)"
+          }
+        ]
+      },
+      "kql_template": "| extend {result_col} = extract({pattern}, {capture_group}, {source_col})",
+      "scalar_functions": [
+        "extract"
+      ],
+      "examples": [
+        {
+          "description": "Extract IP address from message text",
+          "bound_to_schema": {
+            "table": "Syslog",
+            "columns": {
+              "SyslogMessage": "string"
+            }
+          },
+          "bindings": {
+            "source_col": "SyslogMessage",
+            "pattern": "@'IP: ([0-9.]+)'",
+            "capture_group": 1,
+            "result_col": "ExtractedIP"
+          },
+          "kql": "Syslog\n| extend ExtractedIP = extract(@'IP: ([0-9.]+)', 1, SyslogMessage)"
+        },
+        {
+          "description": "Extract numeric error code from message",
+          "bound_to_schema": {
+            "table": "SecurityEvent",
+            "columns": {
+              "Message": "string"
+            }
+          },
+          "bindings": {
+            "source_col": "Message",
+            "pattern": "@'Error (\\\\d+)'",
+            "capture_group": 1,
+            "result_col": "ErrorCode"
+          },
+          "kql": "SecurityEvent\n| extend ErrorCode = extract(@'Error (\\d+)', 1, Message, typeof(long))"
+        }
+      ],
+      "tags": [
+        "string",
+        "regex",
+        "parsing",
+        "extract",
+        "extend"
+      ],
+      "usage_frequency": "high",
+      "notes": "Appears in 828 analytics rules (5.8%). Use @'pattern' syntax for verbatim strings to avoid double-escaping backslashes."
+    },
+    {
+      "primitive_id": "extend.string.replace",
+      "operator": "extend",
+      "description": "Replace all occurrences of substring or pattern",
+      "type_variant": "string",
+      "semantic_variant": "replace",
+      "complexity": "simple",
+      "input_requirements": {
+        "required_columns": [
+          {
+            "slot": "source_col",
+            "types": [
+              "string"
+            ],
+            "description": "String column to modify"
+          }
+        ],
+        "optional_columns": [],
+        "required_values": [
+          {
+            "slot": "search_pattern",
+            "type": "string",
+            "examples": [
+              "@'\\\\\\\\' ",
+              "\" \"",
+              "@'[^a-zA-Z0-9]'"
+            ],
+            "description": "String or regex pattern to find (use @'pattern' for regex)"
+          },
+          {
+            "slot": "replacement",
+            "type": "string",
+            "examples": [
+              "/",
+              "_",
+              ""
+            ],
+            "description": "Replacement string"
+          }
+        ],
+        "optional_values": []
+      },
+      "output_schema": {
+        "new_columns": [
+          {
+            "slot": "result_col",
+            "type": "string",
+            "description": "String with replacements applied"
+          }
+        ]
+      },
+      "kql_template": "| extend {result_col} = replace({search_pattern}, {replacement}, {source_col})",
+      "scalar_functions": [
+        "replace"
+      ],
+      "examples": [
+        {
+          "description": "Replace backslashes with forward slashes in path",
+          "bound_to_schema": {
+            "table": "DeviceFileEvents",
+            "columns": {
+              "FolderPath": "string"
+            }
+          },
+          "bindings": {
+            "source_col": "FolderPath",
+            "search_pattern": "@'\\\\\\\\'",
+            "replacement": "/",
+            "result_col": "NormalizedPath"
+          },
+          "kql": "DeviceFileEvents\n| extend NormalizedPath = replace(@'\\\\', '/', FolderPath)"
+        },
+        {
+          "description": "Remove special characters from username",
+          "bound_to_schema": {
+            "table": "SecurityEvent",
+            "columns": {
+              "Account": "string"
+            }
+          },
+          "bindings": {
+            "source_col": "Account",
+            "search_pattern": "@'[^a-zA-Z0-9]'",
+            "replacement": "",
+            "result_col": "CleanAccount"
+          },
+          "kql": "SecurityEvent\n| extend CleanAccount = replace(@'[^a-zA-Z0-9]', '', Account)"
+        }
+      ],
+      "tags": [
+        "string",
+        "replace",
+        "regex",
+        "extend"
+      ],
+      "usage_frequency": "moderate",
+      "notes": "Appears in 615 analytics rules (4.3%). Can use regex patterns with @'pattern' syntax."
+    },
+    {
+      "primitive_id": "extend.string.tolower",
+      "operator": "extend",
+      "description": "Convert string to lowercase",
+      "type_variant": "string",
+      "semantic_variant": "tolower",
+      "complexity": "simple",
+      "input_requirements": {
+        "required_columns": [
+          {
+            "slot": "source_col",
+            "types": [
+              "string"
+            ],
+            "description": "String column to convert"
+          }
+        ],
+        "optional_columns": [],
+        "required_values": [],
+        "optional_values": []
+      },
+      "output_schema": {
+        "new_columns": [
+          {
+            "slot": "result_col",
+            "type": "string",
+            "description": "Lowercase string"
+          }
+        ]
+      },
+      "kql_template": "| extend {result_col} = tolower({source_col})",
+      "scalar_functions": [
+        "tolower"
+      ],
+      "examples": [
+        {
+          "description": "Normalize computer name for case-insensitive comparison",
+          "bound_to_schema": {
+            "table": "SecurityEvent",
+            "columns": {
+              "Computer": "string"
+            }
+          },
+          "bindings": {
+            "source_col": "Computer",
+            "result_col": "ComputerLower"
+          },
+          "kql": "SecurityEvent\n| extend ComputerLower = tolower(Computer)"
+        },
+        {
+          "description": "Normalize email address for deduplication",
+          "bound_to_schema": {
+            "table": "SigninLogs",
+            "columns": {
+              "UserPrincipalName": "string"
+            }
+          },
+          "bindings": {
+            "source_col": "UserPrincipalName",
+            "result_col": "EmailLower"
+          },
+          "kql": "SigninLogs\n| extend EmailLower = tolower(UserPrincipalName)"
+        }
+      ],
+      "tags": [
+        "string",
+        "case-conversion",
+        "normalization",
+        "extend"
+      ],
+      "usage_frequency": "moderate",
+      "notes": "Appears in 562 analytics rules (3.9%). Essential for case-insensitive comparisons and deduplication."
+    },
+    {
+      "primitive_id": "extend.string.substring",
+      "operator": "extend",
+      "description": "Extract substring by position and length",
+      "type_variant": "string",
+      "semantic_variant": "substring",
+      "complexity": "simple",
+      "input_requirements": {
+        "required_columns": [
+          {
+            "slot": "source_col",
+            "types": [
+              "string"
+            ],
+            "description": "String column to extract from"
+          }
+        ],
+        "optional_columns": [],
+        "required_values": [
+          {
+            "slot": "start_index",
+            "type": "int",
+            "examples": [
+              0,
+              5,
+              10
+            ],
+            "description": "Starting position (0-based)"
+          }
+        ],
+        "optional_values": [
+          {
+            "slot": "length",
+            "type": "int",
+            "examples": [
+              5,
+              10,
+              20
+            ],
+            "description": "Length to extract (omit for rest of string)"
+          }
+        ]
+      },
+      "output_schema": {
+        "new_columns": [
+          {
+            "slot": "result_col",
+            "type": "string",
+            "description": "Extracted substring"
+          }
+        ]
+      },
+      "kql_template": "| extend {result_col} = substring({source_col}, {start_index}, {length})",
+      "scalar_functions": [
+        "substring"
+      ],
+      "examples": [
+        {
+          "description": "Extract first 10 characters of message",
+          "bound_to_schema": {
+            "table": "Syslog",
+            "columns": {
+              "SyslogMessage": "string"
+            }
+          },
+          "bindings": {
+            "source_col": "SyslogMessage",
+            "start_index": 0,
+            "length": 10,
+            "result_col": "MessagePrefix"
+          },
+          "kql": "Syslog\n| extend MessagePrefix = substring(SyslogMessage, 0, 10)"
+        },
+        {
+          "description": "Extract domain from email address after @ symbol",
+          "bound_to_schema": {
+            "table": "SigninLogs",
+            "columns": {
+              "UserPrincipalName": "string"
+            }
+          },
+          "bindings": {
+            "source_col": "UserPrincipalName",
+            "start_index": "indexof(UserPrincipalName, '@') + 1",
+            "result_col": "Domain"
+          },
+          "kql": "SigninLogs\n| extend AtIndex = indexof(UserPrincipalName, '@')\n| extend Domain = substring(UserPrincipalName, AtIndex + 1)"
+        }
+      ],
+      "tags": [
+        "string",
+        "substring",
+        "extract",
+        "extend"
+      ],
+      "usage_frequency": "moderate",
+      "notes": "Appears in 443 analytics rules (3.1%). Length parameter is optional - omit to extract to end of string."
+    },
+    {
+      "primitive_id": "extend.string.trim",
+      "operator": "extend",
+      "description": "Remove leading and trailing whitespace",
+      "type_variant": "string",
+      "semantic_variant": "trim",
+      "complexity": "simple",
+      "input_requirements": {
+        "required_columns": [
+          {
+            "slot": "source_col",
+            "types": [
+              "string"
+            ],
+            "description": "String column to trim"
+          }
+        ],
+        "optional_columns": [],
+        "required_values": [],
+        "optional_values": [
+          {
+            "slot": "regex_pattern",
+            "type": "string",
+            "examples": [
+              "@'\\\\s+'",
+              "@'[.,]+'"
+            ],
+            "description": "Optional regex pattern of characters to trim (default: whitespace)"
+          }
+        ]
+      },
+      "output_schema": {
+        "new_columns": [
+          {
+            "slot": "result_col",
+            "type": "string",
+            "description": "Trimmed string"
+          }
+        ]
+      },
+      "kql_template": "| extend {result_col} = trim(@'\\s+', {source_col})",
+      "scalar_functions": [
+        "trim"
+      ],
+      "examples": [
+        {
+          "description": "Remove whitespace from account name",
+          "bound_to_schema": {
+            "table": "SecurityEvent",
+            "columns": {
+              "Account": "string"
+            }
+          },
+          "bindings": {
+            "source_col": "Account",
+            "result_col": "TrimmedAccount"
+          },
+          "kql": "SecurityEvent\n| extend TrimmedAccount = trim(@'\\s+', Account)"
+        },
+        {
+          "description": "Remove leading/trailing punctuation",
+          "bound_to_schema": {
+            "table": "Syslog",
+            "columns": {
+              "ProcessName": "string"
+            }
+          },
+          "bindings": {
+            "source_col": "ProcessName",
+            "regex_pattern": "@'[.,]+'",
+            "result_col": "CleanProcessName"
+          },
+          "kql": "Syslog\n| extend CleanProcessName = trim(@'[.,]+', ProcessName)"
+        }
+      ],
+      "tags": [
+        "string",
+        "trim",
+        "whitespace",
+        "extend"
+      ],
+      "usage_frequency": "low",
+      "notes": "Appears in 279 analytics rules (2.0%). Can trim custom characters using regex pattern."
+    },
+    {
+      "primitive_id": "extend.string.toupper",
+      "operator": "extend",
+      "description": "Convert string to uppercase",
+      "type_variant": "string",
+      "semantic_variant": "toupper",
+      "complexity": "simple",
+      "input_requirements": {
+        "required_columns": [
+          {
+            "slot": "source_col",
+            "types": [
+              "string"
+            ],
+            "description": "String column to convert"
+          }
+        ],
+        "optional_columns": [],
+        "required_values": [],
+        "optional_values": []
+      },
+      "output_schema": {
+        "new_columns": [
+          {
+            "slot": "result_col",
+            "type": "string",
+            "description": "Uppercase string"
+          }
+        ]
+      },
+      "kql_template": "| extend {result_col} = toupper({source_col})",
+      "scalar_functions": [
+        "toupper"
+      ],
+      "examples": [
+        {
+          "description": "Normalize computer name to uppercase",
+          "bound_to_schema": {
+            "table": "SecurityEvent",
+            "columns": {
+              "Computer": "string"
+            }
+          },
+          "bindings": {
+            "source_col": "Computer",
+            "result_col": "ComputerUpper"
+          },
+          "kql": "SecurityEvent\n| extend ComputerUpper = toupper(Computer)"
+        },
+        {
+          "description": "Convert event type to uppercase for matching",
+          "bound_to_schema": {
+            "table": "AzureActivity",
+            "columns": {
+              "OperationName": "string"
+            }
+          },
+          "bindings": {
+            "source_col": "OperationName",
+            "result_col": "OperationNameUpper"
+          },
+          "kql": "AzureActivity\n| extend OperationNameUpper = toupper(OperationName)"
+        }
+      ],
+      "tags": [
+        "string",
+        "case-conversion",
+        "normalization",
+        "extend"
+      ],
+      "usage_frequency": "low",
+      "notes": "Appears in 208 analytics rules (1.5%). Less common than tolower for normalization."
+    }
+  ],
+  "metadata": {
+    "version": "1.0.0",
+    "tier": "tier2",
+    "category": "string_functions",
+    "description": "Tier 2 string manipulation primitives - high-frequency string functions from analytics rules",
+    "total_primitives": 10,
+    "based_on_analysis": "Function usage from 14,291 analytics rules",
+    "coverage_contribution": "String functions are critical for log parsing and data normalization. These 10 primitives appear in 2000-3000 rules each.",
+    "usage_range": "208-2956 rules (1.5%-20.7%)",
+    "cumulative_coverage": "Combined with Tier 1, targeting 60-70% reconstruction coverage"
+  }
+}

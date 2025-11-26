@@ -1,0 +1,35 @@
+{
+  "name": "base64_encode_fromguid()",
+  "category": "scalar_function",
+  "description": "Encodes a GUID to a base64 string.",
+  "syntax": {
+    "pattern": "base64_encode_fromguid(`*guid*`)",
+    "input_type": "guid",
+    "output_type": "string"
+  },
+  "parameters": [
+    {
+      "name": "guid",
+      "type": "guid",
+      "required": true,
+      "description": "The value to encode to a base64 string."
+    }
+  ],
+  "related_entities": [
+    "base64_decode_toguid()",
+    "toguid()"
+  ],
+  "common_patterns": [
+    "Encodes a GUID to base64 string format",
+    "Throws error when non-GUID input is provided"
+  ],
+  "examples": [
+    {
+      "code": "print Quine = base64_encode_fromguid(toguid(\"ae3133f2-6e22-49ae-b06a-16e6a9b212eb\"))  "
+    },
+    {
+      "code": "print Empty = base64_encode_fromguid(\"abcd1231\")"
+    }
+  ],
+  "source_file": "base64-encode-fromguid-function.md"
+}

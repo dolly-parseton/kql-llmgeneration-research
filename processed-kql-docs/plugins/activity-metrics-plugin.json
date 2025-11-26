@@ -1,0 +1,80 @@
+{
+  "name": "activity_metrics plugin",
+  "category": "plugin",
+  "description": "Calculates useful metrics that include distinct count values, distinct count of new values, retention rate, and churn rate. This plugin is different from activity_counts_metrics plugin in which every time window is compared to all previous time windows.",
+  "syntax": {
+    "pattern": "{T} | evaluate activity_metrics({IdColumn}, {TimelineColumn}, [{Start}, {End},] {Window} [, {dim1}, {dim2}, ...])",
+    "input_type": "table",
+    "output_type": "table"
+  },
+  "parameters": [
+    {
+      "name": "T",
+      "type": "string",
+      "required": true,
+      "description": "The input used to calculate activity metrics."
+    },
+    {
+      "name": "IdColumn",
+      "type": "string",
+      "required": true,
+      "description": "The name of the column with ID values that represent user activity."
+    },
+    {
+      "name": "TimelineColumn",
+      "type": "string",
+      "required": true,
+      "description": "The name of the column that represents timeline."
+    },
+    {
+      "name": "Start",
+      "type": "datetime",
+      "required": true,
+      "description": "The analysis start period."
+    },
+    {
+      "name": "End",
+      "type": "datetime",
+      "required": true,
+      "description": "The analysis end period."
+    },
+    {
+      "name": "Window",
+      "type": "decimal, datetime, or timespan",
+      "required": true,
+      "description": "The analysis window period. This value may also be a string of week, month, or year, in which case all periods will be startofweek, startofmonth, or startofyear respectively."
+    },
+    {
+      "name": "dim1",
+      "type": "dynamic",
+      "required": false,
+      "description": "An array of the dimensions columns that slice the activity metrics calculation."
+    },
+    {
+      "name": "dim2",
+      "type": "dynamic",
+      "required": false,
+      "description": "An array of the dimensions columns that slice the activity metrics calculation."
+    }
+  ],
+  "related_entities": [
+    "activity_counts_metrics plugin",
+    "startofweek-function",
+    "startofmonth-function",
+    "startofyear-function"
+  ],
+  "common_patterns": [
+    "Calculates retention rate and churn rate for time windows",
+    "Compares each time window to the previous window",
+    "Supports dimension slicing of results"
+  ],
+  "examples": [
+    {
+      "code": "// Generate random data of user activities\nlet _start = datetime(2017-01-02);\nlet _end = datetime(2017-05-31);\nrange _day from _start to _end  step 1d\n| extend d = tolong((_day - _start)/1d)\n| extend r = rand()+1\n| extend _users=range(tolong(d*50*r), tolong(d*50*r+200*r-1), 1)\n| mv-expand id=_users to typeof(long) limit 1000000\n//\n| evaluate activity_metrics(['id'], _day, _start, _end, 7d)\n| project _day, retention_rate, churn_rate\n| render timechart"
+    },
+    {
+      "code": "// Generate random data of user activities\nlet _start = datetime(2017-01-02);\nlet _end = datetime(2017-05-31);\nrange _day from _start to _end  step 1d\n| extend d = tolong((_day - _start)/1d)\n| extend r = rand()+1\n| extend _users=range(tolong(d*50*r), tolong(d*50*r+200*r-1), 1)\n| mv-expand id=_users to typeof(long) limit 1000000\n//\n| evaluate activity_metrics(['id'], _day, _start, _end, 7d)\n| project _day, dcount_values, dcount_newvalues\n| render timechart"
+    }
+  ],
+  "source_file": "activity-metrics-plugin.md"
+}

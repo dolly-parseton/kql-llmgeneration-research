@@ -1,0 +1,58 @@
+// Schema for TOUserDiagnostics
+//
+// Description:
+//   Contains all Toolchain orchestrator API Server user diagnostics logs. These events are useful for diagnose failed requests on Toolchain orchestrator. Requires Diagnostic Settings to use the Resource Specific destination table.
+//
+// Table Attributes:
+//   resource_types: microsoft.toolchainorchestrator/diagnostics
+//   categories: Azure Resources
+//   solutions: LogManagement
+//   basic_log: true
+//   ingestion_time_transformation: true
+//   sample_queries: true
+//
+// Generated from Microsoft Learn documentation
+// Generated at: 2025-11-24T13:31:40.690658Z
+
+.create-merge table TOUserDiagnostics (
+    // The record size in bytes
+    _BilledSize: real,
+    // Category of the event.
+    Category: string,
+    // Correlation ID of the operation.
+    CorrelationId: string,
+    // The Azure Edge custom location resource Id on which the operation happens.
+    EdgeLocation: string,
+    // Specifies whether ingesting the data is billable. When _IsBillable is `false` ingestion isn't billed to your Azure account
+    _IsBillable: string,
+    // Azure region in which the Toolchain orchestrator diagnostic resource is located.
+    Location: string,
+    // The diagnose message.
+    Message: string,
+    // The operating resource id refers to the specific operational resource that the Toolchain orchestrator is managing when this event is triggered.
+    OperatingResourceId: string,
+    // The operating resource K8s id refers to K8s resource id (namespace/name) of the specific operational resource that the Toolchain orchestrator is managing when this event is triggered.
+    OperatingResourceK8SId: string,
+    // Operation name of the event.
+    OperationName: string,
+    // Properties of the event.
+    Properties: dynamic,
+    // A unique identifier for the resource that the record is associated with
+    _ResourceId: string,
+    // The type of agent the event was collected by. For example, `OpsManager` for Windows agent, either direct connect or Operations Manager, `Linux` for all Linux agents, or `Azure` for Azure Diagnostics
+    SourceSystem: string,
+    // A unique identifier for the subscription that the record is associated with
+    _SubscriptionId: string,
+    // The Log Analytics workspace ID
+    TenantId: string,
+    // Event generation time.
+    TimeGenerated: datetime,
+    // Toolchain orchestrator service pod name.
+    TOServiceInstance: string,
+    // Toolchain orchestrator service name.
+    TOServiceName: string,
+    // The name of the table
+    Type: string,
+    // The Microsoft Entra ID object Id of the requester.
+    User: string
+)

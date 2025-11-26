@@ -1,0 +1,84 @@
+{
+  "name": "activity_engagement plugin",
+  "category": "plugin",
+  "description": "Calculates activity engagement ratio based on ID column over a sliding timeline window. The activity_engagement plugin can be used for calculating DAU/WAU/MAU (daily/weekly/monthly activities).",
+  "syntax": {
+    "pattern": "{T} | evaluate activity_engagement({IdColumn}, {TimelineColumn}, [{Start}, {End},] {InnerActivityWindow}, {OuterActivityWindow} [, {dim1}, {dim2}, ...])",
+    "input_type": "table",
+    "output_type": "table"
+  },
+  "parameters": [
+    {
+      "name": "T",
+      "type": "string",
+      "required": true,
+      "description": "The tabular input used to calculate engagement."
+    },
+    {
+      "name": "IdCoumn",
+      "type": "string",
+      "required": true,
+      "description": "The name of the column with ID values that represent user activity."
+    },
+    {
+      "name": "TimelineColumn",
+      "type": "string",
+      "required": true,
+      "description": "The name of the column that represents timeline."
+    },
+    {
+      "name": "Start",
+      "type": "datetime",
+      "required": false,
+      "description": "The analysis start period."
+    },
+    {
+      "name": "End",
+      "type": "datetime",
+      "required": false,
+      "description": "The analysis end period."
+    },
+    {
+      "name": "InnerActivityWindow",
+      "type": "timespan",
+      "required": true,
+      "description": "The inner-scope analysis window period."
+    },
+    {
+      "name": "OuterActivityWindow",
+      "type": "timespan",
+      "required": true,
+      "description": "The outer-scope analysis window period."
+    },
+    {
+      "name": "dim1",
+      "type": "dynamic",
+      "required": false,
+      "description": "An array of the dimensions columns that slice the activity metrics calculation."
+    },
+    {
+      "name": "dim2",
+      "type": "dynamic",
+      "required": false,
+      "description": "An array of the dimensions columns that slice the activity metrics calculation."
+    }
+  ],
+  "related_entities": [],
+  "common_patterns": [
+    "Calculates DAU/WAU/MAU ratios",
+    "Uses sliding timeline window",
+    "Supports dimension slicing"
+  ],
+  "examples": [
+    {
+      "code": "// Generate random data of user activities\nlet _start = datetime(2017-01-01);\nlet _end = datetime(2017-01-31);\nrange _day from _start to _end  step 1d\n| extend d = tolong((_day - _start)/1d)\n| extend r = rand()+1\n| extend _users=range(tolong(d*50*r), tolong(d*50*r+100*r-1), 1) \n| mv-expand id=_users to typeof(long) limit 1000000\n// Calculate DAU/WAU ratio\n| evaluate activity_engagement(['id'], _day, _start, _end, 1d, 7d)\n| project _day, Dau_Wau=activity_ratio*100 \n| render timechart "
+    },
+    {
+      "code": "// Generate random data of user activities\nlet _start = datetime(2017-01-01);\nlet _end = datetime(2017-05-31);\nrange _day from _start to _end  step 1d\n| extend d = tolong((_day - _start)/1d)\n| extend r = rand()+1\n| extend _users=range(tolong(d*50*r), tolong(d*50*r+100*r-1), 1) \n| mv-expand id=_users to typeof(long) limit 1000000\n// Calculate DAU/MAU ratio\n| evaluate activity_engagement(['id'], _day, _start, _end, 1d, 30d)\n| project _day, Dau_Mau=activity_ratio*100 \n| render timechart "
+    },
+    {
+      "code": "// Generate random data of user activities\nlet _start = datetime(2017-01-01);\nlet _end = datetime(2017-05-31);\nrange _day from _start to _end  step 1d\n| extend d = tolong((_day - _start)/1d)\n| extend r = rand()+1\n| extend _users=range(tolong(d*50*r), tolong(d*50*r+100*r-1), 1) \n| mv-expand id=_users to typeof(long) limit 1000000\n| extend mod3 = strcat(\"mod3=\", id % 3)\n// Calculate DAU/MAU ratio\n| evaluate activity_engagement(['id'], _day, _start, _end, 1d, 30d, mod3)\n| project _day, Dau_Mau=activity_ratio*100, mod3 \n| render timechart "
+    }
+  ],
+  "source_file": "activity-engagement-plugin.md"
+}

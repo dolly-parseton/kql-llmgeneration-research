@@ -1,0 +1,66 @@
+// Schema for AKSAudit
+//
+// Description:
+//   Contains all Kubernetes API Server audit logs including events with the get and list verbs. These events are useful for monitoring all of the interactions with the Kubernetes API. To limit the scope to modifying operations see the AKSAuditAdmin table. Requires Diagnostic Settings to use the Resource Specific destination table.
+//
+// Table Attributes:
+//   resource_types: microsoft.containerservice/managedclusters
+//   categories: Audit, Azure Resources, Containers
+//   solutions: LogManagement
+//   basic_log: true
+//   ingestion_time_transformation: true
+//   sample_queries: true
+//
+// Generated from Microsoft Learn documentation
+// Generated at: 2025-11-24T13:31:40.544380Z
+
+.create-merge table AKSAudit (
+    // An unstructed key-value map associated with this audit event. These annotations are set by plugins as part of the request serving chain and are included at the Metadata event level.
+    Annotations: dynamic,
+    // Unique audit ID that is generated for each request.
+    AuditId: string,
+    // The record size in bytes
+    _BilledSize: real,
+    // Specifies whether ingesting the data is billable. When _IsBillable is `false` ingestion isn't billed to your Azure account
+    _IsBillable: string,
+    // Level (Metadata, Request, RequestResponse) of the audit event.
+    Level: string,
+    // The Kubernetes object reference this event was targeted for. This field does not apply for list requests nor non-resource requests.
+    ObjectRef: dynamic,
+    // Name of the pod emitting this audit event.
+    PodName: string,
+    // Kubernetes API object from the request in object format or the string 'skipped-too-big-size-object'. This is omitted for non-resource requests.
+    RequestObject: dynamic,
+    // Time when the API Server first received the request.
+    RequestReceivedTime: datetime,
+    // The URI of the request made by the client to the server.
+    RequestUri: string,
+    // A unique identifier for the resource that the record is associated with
+    _ResourceId: string,
+    // Kubernetes API object from the response, in object format or the string 'skipped-too-big-size-object'. This is omitted for non-resource requests.
+    ResponseObject: dynamic,
+    // Response status for the request, which includes the response code. In error cases, this object will include the error message property.
+    ResponseStatus: dynamic,
+    // The list of source IP addresses for the originating client and intermediate proxies.
+    SourceIps: dynamic,
+    // The type of agent the event was collected by. For example, `OpsManager` for Windows agent, either direct connect or Operations Manager, `Linux` for all Linux agents, or `Azure` for Azure Diagnostics
+    SourceSystem: string,
+    // The request handling stage (RequestReceived, ResponseStarted, ResponseComplete, Panic) at which this audit event was generated.
+    Stage: string,
+    // Time when the request reached the current audit stage.
+    StageReceivedTime: datetime,
+    // A unique identifier for the subscription that the record is associated with
+    _SubscriptionId: string,
+    // The Log Analytics workspace ID
+    TenantId: string,
+    // Event generation time.
+    TimeGenerated: datetime,
+    // The name of the table
+    Type: string,
+    // Authenticated user metadata of the requesting client, including optional fields such as UID and groups.
+    User: dynamic,
+    // The user agent string presented by the originating client.
+    UserAgent: string,
+    // The Kubernetes verb associated with the request. For non-resource requests, this is the lower-cased HTTP method.
+    Verb: string
+)

@@ -1,0 +1,33 @@
+{
+  "name": "exp2()",
+  "category": "scalar_function",
+  "description": "Returns the base-2 exponential value of x, which is 2 raised to the power x: 2^x.",
+  "syntax": {
+    "pattern": "exp2(`x`)",
+    "input_type": "real",
+    "output_type": "real"
+  },
+  "parameters": [
+    {
+      "name": "x",
+      "type": "real",
+      "required": true,
+      "description": "The value of the exponent."
+    }
+  ],
+  "related_entities": [
+    "log2()",
+    "exp()",
+    "exp10()"
+  ],
+  "common_patterns": [],
+  "examples": [
+    {
+      "code": "print result = exp2(3)"
+    },
+    {
+      "code": "result\n--------\n8"
+    }
+  ],
+  "source_file": "exp2-function.md"
+}

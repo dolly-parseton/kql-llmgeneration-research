@@ -1,0 +1,50 @@
+// Schema for AmlRegistryReadEventsLog
+//
+// Description:
+//   Azure ML Registry Read events log. It keeps records of Read operations with registries data access (data plane), including user identity, asset name and version for each access event.
+//
+// Table Attributes:
+//   resource_types: microsoft.machinelearningservices/registries
+//   categories: Audit, Azure Resources
+//   solutions: LogManagement
+//   basic_log: false
+//   ingestion_time_transformation: true
+//   sample_queries: -
+//
+// Generated from Microsoft Learn documentation
+// Generated at: 2025-11-24T13:31:40.548888Z
+
+.create-merge table AmlRegistryReadEventsLog (
+    // AzureML Asset name associated with log record.
+    AssetName: string,
+    // AzureML Asset version associated with log record.
+    AssetVersion: string,
+    // The record size in bytes
+    _BilledSize: real,
+    // The correlation ID associated with log record.
+    CorrelationId: string,
+    // Specifies whether ingesting the data is billable. When _IsBillable is `false` ingestion isn't billed to your Azure account
+    _IsBillable: string,
+    // Labels associated with log record.
+    Labels: string,
+    // ARM ResourceId of the registry that generated this log record.
+    RegistryResourceId: string,
+    // TenantId associated with log record.
+    RegistryTenantId: string,
+    // A unique identifier for the resource that the record is associated with
+    _ResourceId: string,
+    // The type of agent the event was collected by. For example, `OpsManager` for Windows agent, either direct connect or Operations Manager, `Linux` for all Linux agents, or `Azure` for Azure Diagnostics
+    SourceSystem: string,
+    // A unique identifier for the subscription that the record is associated with
+    _SubscriptionId: string,
+    // The Log Analytics workspace ID
+    TenantId: string,
+    // The timestamp (UTC) of when the log was generated.
+    TimeGenerated: datetime,
+    // The name of the table
+    Type: string,
+    // User name who initialized the event.
+    UserName: string,
+    // User AAD object ID who initialized the event.
+    UserObjectId: string
+)

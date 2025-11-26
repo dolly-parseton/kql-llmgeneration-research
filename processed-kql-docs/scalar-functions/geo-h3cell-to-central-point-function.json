@@ -1,0 +1,35 @@
+{
+  "name": "geo_h3cell_to_central_point()",
+  "category": "scalar_function",
+  "description": "Calculates the geospatial coordinates that represent the center of an H3 Cell.",
+  "syntax": {
+    "pattern": "geo_h3cell_to_central_point(`h3cell`)",
+    "input_type": "string",
+    "output_type": "dynamic"
+  },
+  "parameters": [
+    {
+      "name": "h3cell",
+      "type": "string",
+      "required": true,
+      "description": "An H3 Cell token value as it was calculated by geo_point_to_h3cell().",
+      "constraints": {}
+    }
+  ],
+  "related_entities": [
+    "geo_point_to_h3cell()"
+  ],
+  "common_patterns": [],
+  "examples": [
+    {
+      "code": "print h3cell = geo_h3cell_to_central_point(\"862a1072fffffff\")"
+    },
+    {
+      "code": "print longitude = geo_h3cell_to_central_point(\"862a1072fffffff\").coordinates[0]"
+    },
+    {
+      "code": "print h3cell = geo_h3cell_to_central_point(\"1\")"
+    }
+  ],
+  "source_file": "geo-h3cell-to-central-point-function.md"
+}

@@ -1,0 +1,84 @@
+// Schema for BehaviorAnalytics
+//
+// Description:
+//   This table stores the enriched events for Sentinel UEBA, providing behavior analytics over raw data.
+//
+// Table Attributes:
+//   resource_types: -
+//   categories: Security
+//   solutions: BehaviorAnalyticsInsights
+//   basic_log: false
+//   ingestion_time_transformation: true
+//   sample_queries: -
+//
+// Generated from Microsoft Learn documentation
+// Generated at: 2025-11-24T13:31:40.578108Z
+
+.create-merge table BehaviorAnalytics (
+    // The specific type of action that triggered the event.
+    ActionType: string,
+    // Activity and behavioral insights.
+    ActivityInsights: dynamic,
+    // The activity type that triggered the event.
+    ActivityType: string,
+    // The name of the user initiating the action that generated the event.
+    ActorName: string,
+    // The principal name of the user initiating the action that generated the event.
+    ActorPrincipalName: string,
+    // The record size in bytes
+    _BilledSize: real,
+    // The hostname of the destination device.
+    DestinationDevice: string,
+    // The destination IP address.
+    DestinationIPAddress: string,
+    // The destination Geo location based on the IP address.
+    DestinationIPLocation: string,
+    // The name of the device on which the event occurred or which reported the event, depending on the schema.
+    Device: string,
+    // Devices metadata and insights.
+    DevicesInsights: dynamic,
+    // The version of the product generating the event.
+    EventProductVersion: string,
+    // Data source for this event.
+    EventSource: string,
+    // The vendor of the product generating the event.
+    EventVendor: string,
+    // Investigation priority score.
+    InvestigationPriority: int,
+    // Specifies whether ingesting the data is billable. When _IsBillable is `false` ingestion isn't billed to your Azure account
+    _IsBillable: string,
+    // The original table from which the record was fetched.
+    NativeTableName: string,
+    // A unique identifier for the resource that the record is associated with
+    _ResourceId: string,
+    // The hostname of the source device.
+    SourceDevice: string,
+    // The source IP address.
+    SourceIPAddress: string,
+    // The source Geo location based on the IP address.
+    SourceIPLocation: string,
+    // The unique Id of the source raw event.
+    SourceRecordId: string,
+    // The type of agent the event was collected by. For example, `OpsManager` for Windows agent, either direct connect or Operations Manager, `Linux` for all Linux agents, or `Azure` for Azure Diagnostics
+    SourceSystem: string,
+    // A unique identifier for the subscription that the record is associated with
+    _SubscriptionId: string,
+    // The name of the target user in the action that generated the event.
+    TargetName: string,
+    // The name of the target user in the action that generated the event.
+    TargetPrincipalName: string,
+    // The Log Analytics workspace ID
+    TenantId: string,
+    // Time when the raw event was generated (UTC).
+    TimeGenerated: datetime,
+    // Time when enrichment processing occurred (UTC).
+    TimeProcessed: datetime,
+    // The name of the table
+    Type: string,
+    // User name of the account.
+    UserName: string,
+    // User principal name of the account.
+    UserPrincipalName: string,
+    // Users metadata and insights.
+    UsersInsights: dynamic
+)

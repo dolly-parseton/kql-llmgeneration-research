@@ -1,0 +1,67 @@
+{
+  "name": "diffpatterns_text plugin",
+  "category": "plugin",
+  "description": "Compares two datasets of string values and finds text patterns that characterize differences between the two datasets. The plugin is invoked with the [`evaluate`](evaluate-operator.md) operator.",
+  "syntax": {
+    "pattern": "T | evaluate diffpatterns_text(`*TextColumn*, *BooleanCondition* [, *MinTokens*, *Threshold* , *MaxTokens*]`)",
+    "input_type": "table",
+    "output_type": "table"
+  },
+  "parameters": [
+    {
+      "name": "TextColumn",
+      "type": "string",
+      "required": true,
+      "description": "The text column to analyze."
+    },
+    {
+      "name": "BooleanCondition",
+      "type": "string",
+      "required": true,
+      "description": "An expression that evaluates to a boolean value. The algorithm splits the query into the two datasets to compare based on this expression."
+    },
+    {
+      "name": "MinTokens",
+      "type": "int",
+      "required": false,
+      "description": "An integer value between 0 and 200 that represents the minimal number of non-wildcard tokens per result pattern. The default is 1.",
+      "constraints": {
+        "min": 0,
+        "max": 200,
+        "default": 1
+      }
+    },
+    {
+      "name": "Threshold",
+      "type": "decimal",
+      "required": false,
+      "description": "A decimal value between 0.015 and 1 that sets the minimal pattern ratio difference between the two sets. Default is 0.05. See [diffpatterns](diffpatterns-plugin.md).",
+      "constraints": {
+        "min": 0.015,
+        "max": 1,
+        "default": 0.05
+      }
+    },
+    {
+      "name": "MaxTokens",
+      "type": "int",
+      "required": false,
+      "description": "An integer value between 0 and 20 that sets the maximal number of tokens per result pattern, specifying a lower limit decreases the query runtime.",
+      "constraints": {
+        "min": 0,
+        "max": 20
+      }
+    }
+  ],
+  "related_entities": [
+    "evaluate",
+    "diffpatterns"
+  ],
+  "common_patterns": [],
+  "examples": [
+    {
+      "code": "StormEvents     \n| where EventNarrative != \"\" and monthofyear(StartTime) > 1 and monthofyear(StartTime) < 9\n| where EventType == \"Drought\" or EventType == \"Extreme Cold/Wind Chill\"\n| evaluate diffpatterns_text(EpisodeNarrative, EventType == \"Extreme Cold/Wind Chill\", 2)"
+    }
+  ],
+  "source_file": "diffpatterns-text-plugin.md"
+}

@@ -1,0 +1,62 @@
+// Schema for ApiManagementGatewayLlmLog
+//
+// Description:
+//   Gateway Logs related to language models for API Management Language.
+//
+// Table Attributes:
+//   resource_types: microsoft.apimanagement/service
+//   categories: -
+//   solutions: LogManagement
+//   basic_log: true
+//   ingestion_time_transformation: true
+//   sample_queries: -
+//
+// Generated from Microsoft Learn documentation
+// Generated at: 2025-11-24T13:31:40.551501Z
+
+.create-merge table ApiManagementGatewayLlmLog (
+    // API version used by client.
+    ApiVersion: string,
+    // The record size in bytes
+    _BilledSize: real,
+    // The number of completion tokens used by the request.
+    CompletionTokens: int,
+    // Unique id corresponding with the same field in ApiManagementGatewayLogs.
+    CorrelationId: string,
+    // Deployment name used by client.
+    DeploymentName: string,
+    // Specifies whether ingesting the data is billable. When _IsBillable is `false` ingestion isn't billed to your Azure account
+    _IsBillable: string,
+    // Boolean value indicating if the request specified stream mode to be false.
+    IsStreamCompletion: bool,
+    // Model name used by the request.
+    ModelName: string,
+    // Field denotes the specific name or identifier of the operation being performed.
+    OperationName: string,
+    // The number of prompt tokens used by the request.
+    PromptTokens: int,
+    // The field indicates the geographical location or data center region within the Azure cloud infrastructure where a specific resource or service is deployed.
+    Region: string,
+    // Language model's request Id.
+    RequestId: string,
+    // Contents of the request messages.
+    RequestMessages: dynamic,
+    // A unique identifier for the resource that the record is associated with
+    _ResourceId: string,
+    // Contents of the response messages.
+    ResponseMessages: dynamic,
+    // The index of this entry in the message exchange.
+    SequenceNumber: int,
+    // The type of agent the event was collected by. For example, `OpsManager` for Windows agent, either direct connect or Operations Manager, `Linux` for all Linux agents, or `Azure` for Azure Diagnostics
+    SourceSystem: string,
+    // A unique identifier for the subscription that the record is associated with
+    _SubscriptionId: string,
+    // The Log Analytics workspace ID
+    TenantId: string,
+    // Date and time when request processing started.
+    TimeGenerated: datetime,
+    // The number of total tokens used by the request.
+    TotalTokens: int,
+    // The name of the table
+    Type: string
+)

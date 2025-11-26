@@ -1,0 +1,48 @@
+// Schema for AMSStreamingEndpointRequests
+//
+// Description:
+//   Contains information about requests to streaming endpoints. A streaming endpoint receives HTTP requests needed to stream video content. These requests usually come from video players or from the CDN.
+//
+// Table Attributes:
+//   resource_types: microsoft.media/mediaservices
+//   categories: Audit, Azure Resources
+//   solutions: LogManagement
+//   basic_log: true
+//   ingestion_time_transformation: true
+//   sample_queries: true
+//
+// Generated from Microsoft Learn documentation
+// Generated at: 2025-11-24T13:31:40.550202Z
+
+.create-merge table AMSStreamingEndpointRequests (
+    // The record size in bytes
+    _BilledSize: real,
+    // IP address of the client.
+    ClientIP: string,
+    // Specifies whether ingesting the data is billable. When _IsBillable is `false` ingestion isn't billed to your Azure account
+    _IsBillable: string,
+    // Message level. Possible values are Informational, Warning, Error, Critical and Verbose.
+    Level: string,
+    // Location of the service sending the event.
+    Location: string,
+    // The name of the operation that triggered the event.
+    OperationName: string,
+    // Azure Media Services operation version.
+    OperationVersion: string,
+    // A unique identifier for the resource that the record is associated with
+    _ResourceId: string,
+    // The type of agent the event was collected by. For example, `OpsManager` for Windows agent, either direct connect or Operations Manager, `Linux` for all Linux agents, or `Azure` for Azure Diagnostics
+    SourceSystem: string,
+    // Status code of the request.
+    Status: string,
+    // A unique identifier for the subscription that the record is associated with
+    _SubscriptionId: string,
+    // The Log Analytics workspace ID
+    TenantId: string,
+    // The timestamp (UTC) when the event was generated.
+    TimeGenerated: datetime,
+    // The name of the table
+    Type: string,
+    // The streaming URL from Azure Media Services.
+    URL: string
+)

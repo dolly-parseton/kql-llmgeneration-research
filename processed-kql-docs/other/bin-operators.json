@@ -1,0 +1,22 @@
+{
+  "name": "Bitwise (binary) operators",
+  "category": "other",
+  "description": "This article lists the bitwise (binary) operators supported in the Kusto Query Language.",
+  "syntax": {
+    "pattern": "",
+    "input_type": "",
+    "output_type": ""
+  },
+  "parameters": [],
+  "related_entities": [
+    "binary_and",
+    "binary_not",
+    "binary_or",
+    "binary_shift_left",
+    "binary_shift_right",
+    "binary_xor"
+  ],
+  "common_patterns": [],
+  "examples": [],
+  "source_file": "bin-operators.md"
+}

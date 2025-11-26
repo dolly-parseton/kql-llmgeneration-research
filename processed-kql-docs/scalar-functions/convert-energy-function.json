@@ -1,0 +1,38 @@
+{
+  "name": "convert_energy",
+  "category": "scalar_function",
+  "description": "Converts an energy value from one unit to another.",
+  "syntax": {
+    "pattern": "convert_energy(`value`, `from`, `to`)",
+    "input_type": "varies",
+    "output_type": "real"
+  },
+  "parameters": [
+    {
+      "name": "value",
+      "type": "real",
+      "required": true,
+      "description": "The value to be converted."
+    },
+    {
+      "name": "from",
+      "type": "string",
+      "required": true,
+      "description": "The unit to convert from. For possible values, see Conversion units."
+    },
+    {
+      "name": "to",
+      "type": "string",
+      "required": true,
+      "description": "The unit to convert to. For possible values, see Conversion units."
+    }
+  ],
+  "related_entities": [],
+  "common_patterns": [],
+  "examples": [
+    {
+      "code": "print result = convert_energy(1.2, 'Joule', 'BritishThermalUnit')"
+    }
+  ],
+  "source_file": "convert-energy-function.md"
+}

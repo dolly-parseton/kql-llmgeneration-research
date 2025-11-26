@@ -1,0 +1,116 @@
+{
+  "name": "Cross-cluster and cross-database queries",
+  "category": "other",
+  "description": "This article describes cross-database and cross-cluster queries, explaining how to execute queries that involve entities located outside the current context database.",
+  "syntax": {
+    "pattern": "",
+    "input_type": "",
+    "output_type": ""
+  },
+  "parameters": [],
+  "related_entities": [
+    "cluster-function",
+    "database-function",
+    "union-operator",
+    "restrict-statement",
+    "pivot-plugin"
+  ],
+  "common_patterns": [
+    "Use cluster() and database() functions to qualify entity names for cross-cluster or cross-database queries",
+    "Qualified names can be used with the union operator and wildcards",
+    "Functions and views can reference tables across database and cluster/eventhouse boundaries"
+  ],
+  "examples": [
+    {
+      "code": "database(\"<DatabaseName>\").<TableName>"
+    },
+    {
+      "code": "cluster(\"<ClusterName>\").database(\"<DatabaseName>\").<TableName>"
+    },
+    {
+      "code": "database(\"<DatabaseName>\").<TableName>"
+    },
+    {
+      "code": "cluster(\"<EventhouseClusterURI>\").database(\"<DatabaseName>\").<TableName>"
+    },
+    {
+      "code": "union withsource=TableName *, database(\"OtherDb*\").*Table, cluster(\"OtherCluster\").database(\"*\").*"
+    },
+    {
+      "code": "union withsource=TableName *, database(\"OtherDb*\").*Table, cluster(\"OtherEventhouseClusterURI\").database(\"*\").*"
+    },
+    {
+      "code": "restrict access to (my*, database(\"MyOther*\").*, cluster(\"OtherCluster\").database(\"my2*\").*);"
+    },
+    {
+      "code": "restrict access to (event*, database(\"EventOther*\").*, cluster(\"OtherEventhouseClusterURI\").database(\"event2*\").*);"
+    },
+    {
+      "code": "let MyView = Table1 join database(\"OtherDb\").Table2 on Key | join cluster(\"OtherCluster\").database(\"SomeDb\").Table3 on Key;\nMyView | where ..."
+    },
+    {
+      "code": ".create function MyView(v:string) { Table1 | where Column1 has v ...  }  "
+    },
+    {
+      "code": ".create function MyCalc(a:double, b:double, c:double) { (a + b) / c }  "
+    },
+    {
+      "code": "database(\"OtherDb\").MyView(\"exception\") | extend CalCol=database(\"OtherDb\").MyCalc(Col1, Col2, Col3) | take 10"
+    },
+    {
+      "code": "let EventView = Table1 join database(\"OtherDb\").Table2 on Key | join cluster(\"OtherEventhouseClusterURI\").database(\"SomeDb\").Table3 on Key;\nEventView | where ..."
+    },
+    {
+      "code": ".create function EventView(v:string) { Table1 | where Column1 has v ...  }  "
+    },
+    {
+      "code": ".create function EventCalc(a:double, b:double, c:double) { (a + b) / c }  "
+    },
+    {
+      "code": ".create function EventView(v:string) { Table1 | where Column1 has v ...  }  "
+    },
+    {
+      "code": ".create function EventCalc(a:double, b:double, c:double) { (a + b) / c }  "
+    },
+    {
+      "code": "database(\"OtherDb\").EventView(\"exception\") | extend CalCol=database(\"OtherDb\").EventCalc(Col1, Col2, Col3) | take 10"
+    },
+    {
+      "code": "cluster(\"OtherCluster\").database(\"SomeDb\").MyView(\"exception\") | count"
+    },
+    {
+      "code": "MyTable | extend CalCol=cluster(\"OtherCluster\").database(\"OtherDb\").MyCalc(Col1, Col2, Col3) | take 10"
+    },
+    {
+      "code": "cluster(\"OtherCluster\").database(\"OtherDb\").MyCalc(datatable(x:string, y:string)[\"x\",\"y\"] )"
+    },
+    {
+      "code": "cluster(\"OtherEventhouseURI\").database(\"SomeDb\").EventView(\"exception\") | count"
+    },
+    {
+      "code": "Eventtable | extend CalCol=cluster(\"OtherEventhouseClusterURI\").database(\"OtherDb\").MyCalc(Col1, Col2, Col3) | take 10"
+    },
+    {
+      "code": "cluster(\"EventhouseClusterURI\").database(\"OtherDb\").MyCalc(datatable(x:string, y:string)[\"x\",\"y\"] )"
+    },
+    {
+      "code": ".create function SomeTable(tablename:string) { table(tablename)  }  "
+    },
+    {
+      "code": "cluster(\"OtherCluster\").database(\"OtherDb\").SomeTable(\"MyTable\")"
+    },
+    {
+      "code": "cluster(\"OtherEventhouseClusterURI\").database(\"OtherDb\").SomeTable(\"EventTable\")"
+    },
+    {
+      "code": ".create function GetDataPivot() { T | evaluate pivot(PivotColumn) }  "
+    },
+    {
+      "code": "cluster(\"OtherCluster\").database(\"OtherDb\").GetDataPivot()"
+    },
+    {
+      "code": "cluster(\"OtherEventhouseClusterURI\").database(\"OtherDb\").GetDataPivot()"
+    }
+  ],
+  "source_file": "cross-cluster-or-database-queries.md"
+}

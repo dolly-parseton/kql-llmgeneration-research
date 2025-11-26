@@ -1,0 +1,52 @@
+{
+  "name": "Column chart",
+  "category": "visualization",
+  "description": "The column chart visualization displays data as vertical bars, where the length of each bar represents its value. It requires a minimum of two columns in the query result, with the first column used as the x-axis and subsequent columns as y-axis values.",
+  "syntax": {
+    "pattern": "{T} | render columnchart [with (propertyName = propertyValue [, ...])]",
+    "input_type": "table",
+    "output_type": "table"
+  },
+  "parameters": [
+    {
+      "name": "T",
+      "type": "string",
+      "required": true,
+      "description": "Input table name."
+    },
+    {
+      "name": "propertyName",
+      "type": "string",
+      "required": false,
+      "description": "A comma-separated list of key-value property pairs. See supported properties."
+    },
+    {
+      "name": "propertyValue",
+      "type": "string",
+      "required": false,
+      "description": "A comma-separated list of key-value property pairs. See supported properties."
+    }
+  ],
+  "related_entities": [
+    "render operator"
+  ],
+  "common_patterns": [
+    "Used with the render operator to visualize tabular data as column charts",
+    "Supports various properties for customizing chart appearance and behavior"
+  ],
+  "examples": [
+    {
+      "code": "StormEvents\n| summarize event_count=count() by State\n| where event_count > 10\n| project State, event_count\n| render columnchart"
+    },
+    {
+      "code": "StormEvents\n| summarize\n    TotalInjuries = sum(InjuriesDirect) + sum(InjuriesIndirect),\n    TotalDeaths = sum(DeathsDirect) + sum(DeathsIndirect)\n    by bin(StartTime, 1d)\n| project StartTime, TotalInjuries, TotalDeaths\n| render columnchart with (ysplit=axes)"
+    },
+    {
+      "code": "StormEvents\n| summarize\n    TotalInjuries = sum(InjuriesDirect) + sum(InjuriesIndirect),\n    TotalDeaths = sum(DeathsDirect) + sum(DeathsIndirect)\n    by bin(StartTime, 1d)\n| project StartTime, TotalInjuries, TotalDeaths\n| render columnchart with (ysplit=panels)"
+    },
+    {
+      "code": "StormEvents\n| summarize event_count=count() by State\n| where event_count > 10\n| project State, event_count\n| render columnchart"
+    }
+  ],
+  "source_file": "visualization-columnchart.md"
+}

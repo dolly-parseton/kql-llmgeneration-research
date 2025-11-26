@@ -1,0 +1,52 @@
+// Schema for AppServicePlatformLogs
+//
+// Description:
+//   Logs generated through AppService platform for your application.
+//
+// Table Attributes:
+//   resource_types: microsoft.web/sites
+//   categories: Azure Resources
+//   solutions: LogManagement
+//   basic_log: false
+//   ingestion_time_transformation: true
+//   sample_queries: -
+//
+// Generated from Microsoft Learn documentation
+// Generated at: 2025-11-24T13:31:40.558364Z
+
+.create-merge table AppServicePlatformLogs (
+    // Activity Id to correlate events
+    ActivityId: string,
+    // The record size in bytes
+    _BilledSize: real,
+    // Application container id
+    ContainerId: string,
+    // Deployment ID of the application deployment
+    DeploymentId: string,
+    // Details of the exception
+    Exception: string,
+    // Host where the application is running
+    Host: string,
+    // Specifies whether ingesting the data is billable. When _IsBillable is `false` ingestion isn't billed to your Azure account
+    _IsBillable: string,
+    // Level of log verbosity
+    Level: string,
+    // Log message
+    Message: string,
+    // The name of the operation represented by this event.
+    OperationName: string,
+    // A unique identifier for the resource that the record is associated with
+    _ResourceId: string,
+    // The type of agent the event was collected by. For example, `OpsManager` for Windows agent, either direct connect or Operations Manager, `Linux` for all Linux agents, or `Azure` for Azure Diagnostics
+    SourceSystem: string,
+    // Stack trace for the exception
+    StackTrace: string,
+    // A unique identifier for the subscription that the record is associated with
+    _SubscriptionId: string,
+    // The Log Analytics workspace ID
+    TenantId: string,
+    // Time when event is generated
+    TimeGenerated: datetime,
+    // The name of the table
+    Type: string
+)

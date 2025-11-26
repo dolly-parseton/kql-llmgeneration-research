@@ -1,0 +1,36 @@
+{
+  "name": "toguid()",
+  "category": "scalar_function",
+  "description": "Converts a string to a `guid` scalar.",
+  "syntax": {
+    "pattern": "toguid(`*value*`)",
+    "input_type": "string",
+    "output_type": "guid"
+  },
+  "parameters": [
+    {
+      "name": "value",
+      "type": "string",
+      "required": true,
+      "description": "The value to convert to [guid](scalar-data-types/guid.md)."
+    }
+  ],
+  "related_entities": [
+    "guid",
+    "new_guid()",
+    "base64_decode_toguid()",
+    "tobool()"
+  ],
+  "common_patterns": [
+    "Converts a string to a guid scalar",
+    "Ignores properly located hyphens",
+    "Validates characters are between 0-9 or a-f",
+    "Takes first 32 characters of input"
+  ],
+  "examples": [
+    {
+      "code": "datatable(str: string)\n[\n    \"0123456789abcdef0123456789abcdef\",\n    \"0123456789ab-cdef-0123-456789abcdef\",\n    \"a string that is not a guid\"\n]\n| extend guid = toguid(str)"
+    }
+  ],
+  "source_file": "toguid-function.md"
+}

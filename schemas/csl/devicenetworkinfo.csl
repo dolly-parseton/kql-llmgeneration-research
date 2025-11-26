@@ -1,0 +1,62 @@
+// Schema for DeviceNetworkInfo
+//
+// Description:
+//   Microsoft Defender for Endpoints (MDE) device network information table. This table contains Network properties of machines, including adapters, IP and MAC addresses, as well as connected networks and domains.
+//
+// Table Attributes:
+//   resource_types: -
+//   categories: Security
+//   solutions: SecurityInsights
+//   basic_log: true
+//   ingestion_time_transformation: true
+//   sample_queries: -
+//
+// Generated from Microsoft Learn documentation
+// Generated at: 2025-11-24T13:31:40.606415Z
+
+.create-merge table DeviceNetworkInfo (
+    // The record size in bytes
+    _BilledSize: real,
+    // Networks that the adapter is connected to. Each JSON element in the array contains the network name, category (public, private or domain), a description, and a flag indicating if it is connected publicly to the internet.
+    ConnectedNetworks: dynamic,
+    // Default gateway addresses in JSON array format.
+    DefaultGateways: dynamic,
+    // Unique identifier for the device in the service.
+    DeviceId: string,
+    // Fully qualified domain name (FQDN) of the device.
+    DeviceName: string,
+    // DNS server addresses in JSON array format.
+    DnsAddresses: dynamic,
+    // JSON array containing all the IP addresses assigned to the adapter, along with their respective subnet prefix and the IP class (RFC 1918 & RFC 4291).
+    IPAddresses: dynamic,
+    // IPv4 address of the configured DHCP server.
+    IPv4Dhcp: string,
+    // IPv6 address of the configured DHCP server.
+    IPv6Dhcp: string,
+    // Specifies whether ingesting the data is billable. When _IsBillable is `false` ingestion isn't billed to your Azure account
+    _IsBillable: string,
+    // MAC address of the network adapter.
+    MacAddress: string,
+    // The machine-group which this machine is associated to. This group is used by role-based access control to determine access to the machine.
+    MachineGroup: string,
+    // Name of the network adapter.
+    NetworkAdapterName: string,
+    // Operational status of the network adapter.
+    NetworkAdapterStatus: string,
+    // Network adapter type.
+    NetworkAdapterType: string,
+    // Name of the manufacturer or vendor of the network adapter.
+    NetworkAdapterVendor: string,
+    // Event identifier based on a repeating counter. To identify unique events, this column must be used in conjunction with the DeviceName and/or Timestamp columns.
+    ReportId: long,
+    // The type of agent the event was collected by. For example, `OpsManager` for Windows agent, either direct connect or Operations Manager, `Linux` for all Linux agents, or `Azure` for Azure Diagnostics
+    SourceSystem: string,
+    // The Log Analytics workspace ID
+    TenantId: string,
+    // Date and time the event was recorded by the MDE agent on the endpoint.
+    TimeGenerated: datetime,
+    // Tunneling protocol, when the interface is used for this purpose, for example 6to4, Teredo, ISATAP, PPTP, SSTP, and SSH.
+    TunnelType: string,
+    // The name of the table
+    Type: string
+)

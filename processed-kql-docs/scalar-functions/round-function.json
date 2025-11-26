@@ -1,0 +1,36 @@
+{
+  "name": "round()",
+  "category": "scalar_function",
+  "description": "Returns the rounded number to the specified precision.",
+  "syntax": {
+    "pattern": "round( number [, precision ] )",
+    "input_type": "varies",
+    "output_type": "varies"
+  },
+  "parameters": [
+    {
+      "name": "number",
+      "type": "long or real",
+      "required": true,
+      "description": "The number to calculate the round on."
+    },
+    {
+      "name": "precision",
+      "type": "int",
+      "required": false,
+      "description": "The number of digits to round to. The default is 0."
+    }
+  ],
+  "related_entities": [
+    "bin()"
+  ],
+  "common_patterns": [
+    "Round is different from the bin() function in that the round() function rounds a number to a specific number of digits while the bin() function rounds the value to an integer multiple of a given bin size."
+  ],
+  "examples": [
+    {
+      "code": "round(2.98765, 3)   // 2.988\nround(2.15, 1)      // 2.2\nround(2.15)         // 2 // equivalent to round(2.15, 0)\nround(-50.55, -2)   // -100\nround(21.5, -1)     // 20"
+    }
+  ],
+  "source_file": "round-function.md"
+}

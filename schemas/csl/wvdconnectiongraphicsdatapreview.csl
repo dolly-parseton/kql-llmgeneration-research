@@ -1,0 +1,56 @@
+// Schema for WVDConnectionGraphicsDataPreview
+//
+// Description:
+//   Windows Virtual Desktop connection graphics data.
+//
+// Table Attributes:
+//   resource_types: microsoft.desktopvirtualization/hostpools
+//   categories: Azure Virtual Desktop
+//   solutions: LogManagement
+//   basic_log: false
+//   ingestion_time_transformation: false
+//   sample_queries: -
+//
+// Generated from Microsoft Learn documentation
+// Generated at: 2025-11-24T13:31:40.702418Z
+
+.create-merge table WVDConnectionGraphicsDataPreview (
+    // The record size in bytes
+    _BilledSize: real,
+    // The percentage of frames dropped because of slow client decoding in the second with the highest dropped frames in the last evaluated connection time interval
+    ClientSkippedFramesPercentage: int,
+    // The compressed size (bytes) of the frame with highest E2E delay in the last evaluated connection time interval
+    CompressedFrameSizeInBytes: int,
+    // The correlation ID for the activity
+    CorrelationId: string,
+    // The decoding time (milliseconds) of the frame with highest E2E delay in the last evaluated connection time interval
+    DecodingTimeOnClientInMs: int,
+    // The encoding time (milliseconds) of the frame with highest E2E delay in the last evaluated connection time interval
+    EncodingDelayOnServerInMs: int,
+    // The highest end-to-end delay (milliseconds) of the frames sent in the last evaluated connection time interval. E2E delay is the delay from the time when a frame is captured on the server until the time frame is rendered on the client
+    EndToEndDelayInMs: int,
+    // The average of estimated network bandwidth (kilobyte per second) in the last evaluated connection time interval
+    EstAvailableBandwidthKBps: int,
+    // The average of estimated network round trip times (milliseconds) in the last evaluated connection time interval
+    EstRoundTripTimeInMs: int,
+    // Specifies whether ingesting the data is billable. When _IsBillable is `false` ingestion isn't billed to your Azure account
+    _IsBillable: string,
+    // The percentage of frames dropped because of insufficient network bandwidth in the second with the highest dropped frames in the last evaluated connection time interval
+    NetworkSkippedFramesPercentage: int,
+    // The rendering time (milliseconds) of the frame with highest E2E delay in the last evaluated connection time interval
+    RenderingTimeOnClientInMs: int,
+    // A unique identifier for the resource that the record is associated with
+    _ResourceId: string,
+    // The percentage of frames dropped because server is busy in the second with the highest dropped frames in the last evaluated connection time interval
+    ServerSkippedFramesPercentage: int,
+    // The type of agent the event was collected by. For example, `OpsManager` for Windows agent, either direct connect or Operations Manager, `Linux` for all Linux agents, or `Azure` for Azure Diagnostics
+    SourceSystem: string,
+    // A unique identifier for the subscription that the record is associated with
+    _SubscriptionId: string,
+    // The Log Analytics workspace ID
+    TenantId: string,
+    // The timestamp (UTC) when the QoE event was generated on the VM
+    TimeGenerated: datetime,
+    // The name of the table
+    Type: string
+)

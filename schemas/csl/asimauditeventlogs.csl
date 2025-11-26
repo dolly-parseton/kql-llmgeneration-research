@@ -1,0 +1,274 @@
+// Schema for ASimAuditEventLogs
+//
+// Description:
+//   Microsoft Sentinel normalized audit events table. Stores events associated with the audit trail of information systems and audit trail logs system configuration activities and policy changes. Such changes are often performed by system administrators, but can also be performed by users when configuring the settings of their own applications.
+//
+// Table Attributes:
+//   resource_types: microsoft.securityinsights/auditeventnormalized
+//   categories: Security
+//   solutions: SecurityInsights
+//   basic_log: true
+//   ingestion_time_transformation: true
+//   sample_queries: -
+//
+// Generated from Microsoft Learn documentation
+// Generated at: 2025-11-24T13:31:40.560246Z
+
+.create-merge table ASimAuditEventLogs (
+    // The ID of the application that initiated the activity reported, including a process, browser, or service.
+    ActingAppId: string,
+    // The name of the application that initiated the activity reported, including a service, a URL, or a SaaS application.
+    ActingAppName: string,
+    // The type of acting application.
+    ActingAppType: string,
+    // The acting application type as reported by the reporting device.
+    ActingOriginalAppType: string,
+    // The user type as reported by the reporting device.
+    ActorOriginalUserType: string,
+    // The scope, such as Azure AD tenant, in which ActorUserId and ActorUsername are defined.
+    ActorScope: string,
+    // The scope ID, such as Azure AD tenant ID, in which ActorUserId and ActorUsername are defined.
+    ActorScopeId: string,
+    // The unique ID of the sign-in session of the Actor.
+    ActorSessionId: string,
+    // The Azure Active Directory ID of the actor.
+    ActorUserAadId: string,
+    // A machine-readable, alphanumeric, unique representation of the actor.
+    ActorUserId: string,
+    // The type of the ID stored in the ActorUserId field.
+    ActorUserIdType: string,
+    // The Actor's username, including domain information when available.
+    ActorUsername: string,
+    // The type of the Actor's username specified in ActionUsername field
+    ActorUsernameType: string,
+    // The Windows user ID (SIDs) of the actor.
+    ActorUserSid: string,
+    // The type of the Actor.
+    ActorUserType: string,
+    // Additional information, represented using key/value pairs provided by the source which do not map to ASim.
+    AdditionalFields: dynamic,
+    // The record size in bytes
+    _BilledSize: real,
+    // For reporting security systems, the action taken by the system.
+    DvcAction: string,
+    // A descriptive text associated with the device.
+    DvcDescription: string,
+    // The domain of the device reporting the event.
+    DvcDomain: string,
+    // The type of DvcDomain.
+    DvcDomainType: string,
+    // The hostname of the device on which the event occurred or which reported the event.
+    DvcFQDN: string,
+    // The hostname of the device reporting the event.
+    DvcHostname: string,
+    // The unique ID of the device on which the event occurred or which reported the event.
+    DvcId: string,
+    // The type of DvcId.
+    DvcIdType: string,
+    // The network interface on which data was captured.
+    DvcInterface: string,
+    // The IP Address of the device reporting the event.
+    DvcIpAddr: string,
+    // The MAC address of the device on which the event occurred or which reported the event.
+    DvcMacAddr: string,
+    // The original DvcAction as provided by the reporting device.
+    DvcOriginalAction: string,
+    // The operating system running on the device on which the event occurred or which reported the event.
+    DvcOs: string,
+    // The version of the operating system on the device on which the event occurred or which reported the event.
+    DvcOsVersion: string,
+    // The cloud platform scope the device belongs to. DvcScope map to a subscription ID on Azure and to an account ID on AWS.
+    DvcScope: string,
+    // The cloud platform scope ID the device belongs to. DvcScopeId map to a subscription ID on Azure and to an account ID on AWS.
+    DvcScopeId: string,
+    // The network on which the event occurred or which reported the event.
+    DvcZone: string,
+    // The number of events described by the record.
+    EventCount: int,
+    // The time (UTC) in which the event ended. If the source supports aggregation and the record represents multiple events, the time that the last event was generated. If not provided by the source record, this field aliases the TimeGenerated field.
+    EventEndTime: datetime,
+    // A general message or description.
+    EventMessage: string,
+    // The original result details provided by the source.
+    EventOriginalResultDetails: string,
+    // The original severity as provided by the reporting device.
+    EventOriginalSeverity: string,
+    // The original event subtype or ID, if provided by the source.
+    EventOriginalSubType: string,
+    // The original event type or ID, if provided by the source.
+    EventOriginalType: string,
+    // A unique ID of the original record, if provided by the source.
+    EventOriginalUid: string,
+    // The owner of the event, which is usually the department or subsidiary in which it was generated.
+    EventOwner: string,
+    // The product generating the event.
+    EventProduct: string,
+    // The version of the product generating the event.
+    EventProductVersion: string,
+    // A URL provided in the event for a resource that provides more information about the event.
+    EventReportUrl: string,
+    // The outcome of the event, represented by one of the following values: Success, Partial, Failure, NA (Not Applicable). The value may not be provided directly by the sources, in which case it is derived from other event fields, for example, the EventResultDetails field.
+    EventResult: string,
+    // Reason or details for the result reported in the EventResult field.
+    EventResultDetails: string,
+    // The version of the schema.
+    EventSchemaVersion: string,
+    // The severity of the event. Valid values are: Informational, Low, Medium, or High.
+    EventSeverity: string,
+    // The time (UTC) in which the event started. If the source supports aggregation and the record represents multiple events, the time that the first event was generated. If not provided by the source record, this field aliases the TimeGenerated field.
+    EventStartTime: datetime,
+    // Describes a subdivision of the operation reported in the EventType field.
+    EventSubType: string,
+    // Describes the operation reported by the record
+    EventType: string,
+    // The vendor of the product generating the event.
+    EventVendor: string,
+    // When authentication is performed over HTTP or HTTPS, this field's value is the user_agent HTTP header provided by the acting application when performing the authentication.
+    HttpUserAgent: string,
+    // Specifies whether ingesting the data is billable. When _IsBillable is `false` ingestion isn't billed to your Azure account
+    _IsBillable: string,
+    // The new value of Object after the operation was performed.
+    NewValue: string,
+    // The name of the object on which the operation identified by EventType is performed.
+    Object: string,
+    // The name of the object on which the operation identified by EventType is performed.
+    ObjectId: string,
+    // The type of Object.
+    ObjectType: string,
+    // The old value of Object prior to the operation.
+    OldValue: string,
+    // The operation audited as reported by the reporting device.
+    Operation: string,
+    // The object type as reported by the reporting device.
+    OriginalObjectType: string,
+    // A unique identifier for the resource that the record is associated with
+    _ResourceId: string,
+    // The name or ID of the rule associated with the inspection results.
+    RuleName: string,
+    // The number of the rule associated with the inspection results.
+    RuleNumber: int,
+    // The type of agent the event was collected by. For example, `OpsManager` for Windows agent, either direct connect or Operations Manager, `Linux` for all Linux agents, or `Azure` for Azure Diagnostics
+    SourceSystem: string,
+    // A descriptive text associated with the source device.
+    SrcDescription: string,
+    // The type of the source device.
+    SrcDeviceType: string,
+    // The domain of the source device.
+    SrcDomain: string,
+    // The type of SrcDomain.
+    SrcDomainType: string,
+    // The ID of the source device.
+    SrcDvcId: string,
+    // The type of SrcDvcId.
+    SrcDvcIdType: string,
+    // The cloud platform scope the source device belongs to. SrcDvcScope map to a subscription ID on Azure and to an account ID on AWS.
+    SrcDvcScope: string,
+    // The cloud platform scope ID the source device belongs to. SrcDvcScopeId map to a subscription ID on Azure and to an account ID on AWS.
+    SrcDvcScopeId: string,
+    // The source device hostname, including domain information when available.
+    SrcFQDN: string,
+    // The city associated with the source IP address.
+    SrcGeoCity: string,
+    // The country associated with the source IP address.
+    SrcGeoCountry: string,
+    // The latitude of the geographical coordinate associated with the source IP address.
+    SrcGeoLatitude: real,
+    // The longitude of the geographical coordinate associated with the source IP address.
+    SrcGeoLongitude: real,
+    // The region within a country associated with the source IP address.
+    SrcGeoRegion: string,
+    // The source device hostname, excluding domain information.
+    SrcHostname: string,
+    // The Source IP address from which the connection or session originated.
+    SrcIpAddr: string,
+    // The risk level associaeted with the identified Source as reported by the reporting device.
+    SrcOriginalRiskLevel: string,
+    // The Source IP port from which the connection originated.
+    SrcPortNumber: int,
+    // The risk level associated with the identified Source.
+    SrcRiskLevel: int,
+    // A unique identifier for the subscription that the record is associated with
+    _SubscriptionId: string,
+    // The ID of the application to which the event applies, including a process, browser, or service.
+    TargetAppId: string,
+    // The name of the application to which event applies, including a service, a URL, or a SaaS application.
+    TargetAppName: string,
+    // The type of the application authorizing on behalf of the Actor.
+    TargetAppType: string,
+    // A descriptive text associated with the target device.
+    TargetDescription: string,
+    // The type of the target device.
+    TargetDeviceType: string,
+    // The domain of the target device.
+    TargetDomain: string,
+    // The type of TargetDomain.
+    TargetDomainType: string,
+    // The ID of the target device.
+    TargetDvcId: string,
+    // The type of TargetDvcId.
+    TargetDvcIdType: string,
+    // The OS of the target device.
+    TargetDvcOs: string,
+    // The cloud platform scope the target device belongs to. TargetDvcScope map to a subscription ID on Azure and to an account ID on AWS.
+    TargetDvcScope: string,
+    // The cloud platform scope ID the target device belongs to. TargetDvcScopeId map to a subscription ID on Azure and to an account ID on AWS.
+    TargetDvcScopeId: string,
+    // The target device hostname, including domain information when available.
+    TargetFQDN: string,
+    // The city associated with the target IP address.
+    TargetGeoCity: string,
+    // The country associated with the target IP address.
+    TargetGeoCountry: string,
+    // The latitude of the geographical coordinate associated with the target IP address.
+    TargetGeoLatitude: real,
+    // The longitude of the geographical coordinate associated with the target IP address.
+    TargetGeoLongitude: real,
+    // The region within a country associated with the target IP address.
+    TargetGeoRegion: string,
+    // The target device hostname, excluding domain information.
+    TargetHostname: string,
+    // The Target IP address from which the connection or session originated.
+    TargetIpAddr: string,
+    // The target application type as reported by the reporting device.
+    TargetOriginalAppType: string,
+    // The risk level associated with the target, as reported by the reporting device.
+    TargetOriginalRiskLevel: string,
+    // The Target IP port from which the connection originated.
+    TargetPortNumber: int,
+    // The risk level associated with the target.
+    TargetRiskLevel: int,
+    // A URL associated with the target application.
+    TargetUrl: string,
+    // The Log Analytics workspace ID
+    TenantId: string,
+    // The category of the threat or malware identified in audit activity.
+    ThreatCategory: string,
+    // The confidence level of the threat identified, normalized to a value between 0 and a 100.
+    ThreatConfidence: int,
+    // The field for which a threat was identified.
+    ThreatField: string,
+    // The first time the IP address or domain were identified as a threat.
+    ThreatFirstReportedTime: datetime,
+    // The ID of the threat or malware identified in the audit activity.
+    ThreatId: string,
+    // An IP address or Domain for which a threat was identified.
+    ThreatIpAddr: string,
+    // True if the threat identified is considered an active threat.
+    ThreatIsActive: bool,
+    // The last time the IP address or domain were identified as a threat.
+    ThreatLastReportedTime: datetime,
+    // The name of the threat or malware identified in the audit activity.
+    ThreatName: string,
+    // The original confidence level of the threat identified, as reported by the reporting device.
+    ThreatOriginalConfidence: string,
+    // The risk level as reported by the reporting device.
+    ThreatOriginalRiskLevel: string,
+    // The risk level associated with the identified threat. The level should be a number between 0 and 100.
+    ThreatRiskLevel: int,
+    // The timestamp (UTC) reflecting the time in which the event was generated.
+    TimeGenerated: datetime,
+    // The name of the table
+    Type: string,
+    // The type of the old and new values.
+    ValueType: string
+)

@@ -1,0 +1,196 @@
+// Schema for GCPCloudRun
+//
+// Description:
+//   The GCP Cloud Run data connector provides the capability to ingest Cloud Run request logs into Microsoft Sentinel using Pub/Sub. Refer the [Cloud Run Overview](https://cloud.google.com/run/docs/logging) for more details.
+//
+// Table Attributes:
+//   resource_types: -
+//   categories: Security
+//   solutions: SecurityInsights
+//   basic_log: true
+//   ingestion_time_transformation: true
+//   sample_queries: -
+//
+// Generated from Microsoft Learn documentation
+// Generated at: 2025-11-24T13:31:40.616494Z
+
+.create-merge table GCPCloudRun (
+    // The record size in bytes
+    _BilledSize: real,
+    // The type of GCP resource (e.g., 'CloudRunService', 'CloudRunJob').
+    GCPResourceType: string,
+    // Unique identifier for the log entry.
+    InsertId: string,
+    // Specifies whether ingesting the data is billable. When _IsBillable is `false` ingestion isn't billed to your Azure account
+    _IsBillable: string,
+    // Generic labels associated with the log entry.
+    Labels: string,
+    // The name of the log from which the entry originated.
+    LogName: string,
+    // The subject identifier of the authenticated principal.
+    PayloadAuthenticationInfoPrincipalSubject: string,
+    // The name of the service account key used for authentication.
+    PayloadAuthenticationInfoServiceAccountKeyName: string,
+    // The email address of the principal (user or service account) that initiated the action.
+    PayloadAuthInfoPrincipalEmail: string,
+    // Detailed authorization information for the logged action, represented as a Dynamic (JSON) object.
+    PayloadAuthorizationInfo: dynamic,
+    // The name of the API method that was invoked.
+    PayloadMethodName: string,
+    // The base image used by the buildpack for the build process.
+    PayloadRequestBuildpackBuildBaseImage: string,
+    // Indicates whether automatic updates are enabled for the buildpack build.
+    PayloadRequestBuildpackBuildEnableAutomaticUpdates: string,
+    // The API version of the Cloud Run domain mapping in the request.
+    PayloadRequestDomainMappingApiVersion: string,
+    // The 'kind' of the Cloud Run domain mapping (e.g., 'DomainMapping').
+    PayloadRequestDomainMappingKind: string,
+    // Annotations associated with the Cloud Run domain mapping's request metadata.
+    PayloadRequestDomainMappingMetadataAnnotations: string,
+    // The name of the Cloud Run domain mapping within the request metadata.
+    PayloadRequestDomainMappingMetadataName: string,
+    // The namespace of the Cloud Run domain mapping within the request metadata.
+    PayloadRequestDomainMappingMetadataNameSpace: string,
+    // The specification details of the Cloud Run domain mapping in the request.
+    PayloadRequestDomainMappingSpec: string,
+    // The status of the Cloud Run domain mapping in the request.
+    PayloadRequestDomainMappingStatus: string,
+    // The URI of the container image used for the Cloud Run service.
+    PayloadRequestImageUri: string,
+    // The API version of the Cloud Run job in the request.
+    PayloadRequestJobApiVersion: string,
+    // The 'kind' of the Cloud Run job (e.g., 'Job').
+    PayloadRequestJobKind: string,
+    // Annotations associated with the Cloud Run job's request metadata.
+    PayloadRequestJobMetadataAnnotations: string,
+    // The name of the Cloud Run job within the request metadata.
+    PayloadRequestJobMetadataName: string,
+    // The namespace of the Cloud Run job within the request metadata.
+    PayloadRequestJobMetadataNameSpace: string,
+    // The specification details of the Cloud Run job in the request.
+    PayloadRequestJobSpec: string,
+    // The label selector used in the request, typically for filtering resources.
+    PayloadRequestLabelSelector: string,
+    // The IP address of the client that made the request.
+    PayloadrequestMetadataCallerIp: string,
+    // The user agent String provided by the caller.
+    PayloadrequestMetadatacallerSuppliedUserAgent: string,
+    // Attributes related to the destination of the request.
+    PayloadrequestMetadataDestinationAttributes: string,
+    // Authentication attributes embedded within the request.
+    PayloadrequestMetadatarequestAttributesAuth: string,
+    // The reason specified in the request attributes metadata.
+    PayloadRequestMetadataRequestAttributesReason: string,
+    // The timestamp associated with the request attributes.
+    PayloadrequestMetadatarequestAttributesTime: datetime,
+    // The name of the specific request.
+    PayloadRequestName: string,
+    // The requested policy version within the request options.
+    PayloadRequestOptionsRequestedPolicyVersion: string,
+    // The parent resource of the request.
+    PayloadRequestParent: string,
+    // The GCP region where the request originated or was processed.
+    PayloadRequestRegion: string,
+    // The resource specified in the request.
+    PayloadRequestResource: string,
+    // The API version of the Cloud Run service in the request.
+    PayloadRequestServiceApiVersion: string,
+    // The 'kind' of the Cloud Run service (e.g., 'Service').
+    PayloadRequestServiceKind: string,
+    // The name of the latest revision for the Cloud Run service in the request status.
+    PayloadRequestServiceLatestRevision: string,
+    // Annotations associated with the Cloud Run service's request metadata.
+    PayloadRequestServiceMetadataAnnotations: string,
+    // The timestamp when the Cloud Run service in the request metadata was created.
+    PayloadRequestServiceMetadataCreationTimestamp: string,
+    // The generation number of the Cloud Run service in the request metadata.
+    PayloadRequestServiceMetadataGeneration: string,
+    // Labels from the Cloud Run service metadata within the request.
+    PayloadRequestServiceMetadatalabels: string,
+    // The name of the Cloud Run service within the request metadata.
+    PayloadRequestServiceMetadataName: string,
+    // The namespace of the Cloud Run service within the request metadata.
+    PayloadRequestServiceMetadataNameSpace: string,
+    // The resource version of the Cloud Run service in the request metadata.
+    PayloadRequestServiceMetadataResourceVersion: string,
+    // The self-link URL for the Cloud Run service in the request metadata.
+    PayloadRequestServiceMetadataSelfLink: string,
+    // The unique identifier (UID) of the Cloud Run service in the request metadata.
+    PayloadRequestServiceMetadataUID: string,
+    // The observed generation of the Cloud Run service in the request status.
+    PayloadRequestServiceObservedGeneration: string,
+    // The name of the ready revision for the Cloud Run service in the request status.
+    PayloadRequestServiceReadyRevision: string,
+    // The URL of the Cloud Run service in the request status.
+    PayloadRequestServiceServiceURL: string,
+    // The specification details of the Cloud Run service in the request.
+    PayloadRequestServiceSpec: string,
+    // Conditions indicating the current state of the Cloud Run service in the request status.
+    PayloadRequestServiceStatusConditions: string,
+    // Traffic distribution settings for the Cloud Run service in the request status.
+    PayloadRequestServiceTraffic: string,
+    // The generation of the storage source used in the request.
+    PayloadRequestStorageSourceGeneration: string,
+    // The type of request made to the Cloud Run service.
+    PayloadRequestType: string,
+    // Current location(s) of the resource involved in the log entry.
+    PayloadResourceLocationCurrentLocations: string,
+    // The name of the GCP resource relevant to the log entry.
+    PayloadResourceName: string,
+    // The API version of the response from the Cloud Run service.
+    PayloadResponseApiVersion: string,
+    // The 'kind' of resource returned in the response (e.g., 'Service').
+    PayloadResponseKind: string,
+    // Annotations associated with the response metadata, typically key-value pairs.
+    PayloadResponseMetadataAnnotations: string,
+    // The timestamp when the resource in the response metadata was created.
+    PayloadResponseMetadataCreationTimestamp: string,
+    // The generation number of the resource in the response metadata.
+    PayloadResponseMetadataGeneration: string,
+    // The name of the resource within the response metadata.
+    PayloadResponseMetadataName: string,
+    // The resource version of the resource in the response metadata, indicating its state.
+    PayloadResponseMetadataResourceVersion: string,
+    // The self-link URL for the resource in the response metadata.
+    PayloadResponseMetadataSelfLink: string,
+    // The unique identifier (UID) of the resource in the response metadata.
+    PayloadResponseMetadataUID: string,
+    // The namespace of the resource within the response.
+    PayloadResponseNameSpace: string,
+    // Labels from the service metadata within the response.
+    PayloadResponseServiceMetadatalabels: string,
+    // The specification details of the resource in the response.
+    PayloadResponseSpec: string,
+    // The status of the operation or resource in the response.
+    PayloadResponseStatus: string,
+    // The type of response received from the Cloud Run service.
+    PayloadResponseType: string,
+    // The name of the GCP service involved in the log entry.
+    PayloadServiceName: string,
+    // The type of payload contained within the log entry.
+    PayloadType: string,
+    // The timestamp when the log entry was received by Log Analytics.
+    ReceiveTimestamp: datetime,
+    // The name of the associated Cloud Run configuration.
+    ResourceLabelsConfigurationName: string,
+    // The name of the associated Cloud Run job.
+    ResourceLabelsJobName: string,
+    // The GCP location of the Cloud Run resource.
+    ResourceLabelslocation: string,
+    // The GCP project ID where the Cloud Run resource resides.
+    ResourceLabelsProjectId: string,
+    // The name of the associated Cloud Run revision.
+    ResourceLabelsRevisionName: string,
+    // The name of the associated Cloud Run service.
+    ResourceLabelsServiceName: string,
+    // The severity level of the log entry (e.g., INFO, WARNING, ERROR).
+    Severity: string,
+    // The type of agent the event was collected by. For example, `OpsManager` for Windows agent, either direct connect or Operations Manager, `Linux` for all Linux agents, or `Azure` for Azure Diagnostics
+    SourceSystem: string,
+    // The Log Analytics workspace ID
+    TenantId: string,
+    // The timestamp when the log entry was originally generated in GCP.
+    TimeGenerated: datetime,
+    // The name of the table
+    Type: string
+)

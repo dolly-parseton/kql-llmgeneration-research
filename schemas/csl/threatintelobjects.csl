@@ -1,0 +1,50 @@
+// Schema for ThreatIntelObjects
+//
+// Description:
+//   Threat Intelligence Generic STIX Object Table.
+//
+// Table Attributes:
+//   resource_types: microsoft.securityinsights/threatintelligence
+//   categories: Security
+//   solutions: SecurityInsights
+//   basic_log: true
+//   ingestion_time_transformation: true
+//   sample_queries: -
+//
+// Generated from Microsoft Learn documentation
+// Generated at: 2025-11-24T13:31:40.690303Z
+
+.create-merge table ThreatIntelObjects (
+    // The type specifc fields that Sentinel adds. Contains the TLPLevel: white, green, amber, or red.
+    AdditionalFields: dynamic,
+    // The tenant that submitted the STIX object.
+    AzureTenantId: string,
+    // The record size in bytes
+    _BilledSize: real,
+    // All object properties, formatted according to STIX specification (<https://docs.oasis-open.org/cti/stix/v2.1/os/stix-v2.1-os.pdf>).
+    Data: dynamic,
+    // A value that uniquely identifies the STIX object. This value is usable with Sentinel APIs.
+    Id: string,
+    // Specifies whether ingesting the data is billable. When _IsBillable is `false` ingestion isn't billed to your Azure account
+    _IsBillable: string,
+    // A value that indicates whether the data was deleted from Sentinel or not.
+    IsDeleted: bool,
+    // The component that last updated the record.
+    LastUpdateMethod: string,
+    // A unique identifier for the resource that the record is associated with
+    _ResourceId: string,
+    // The type of agent the event was collected by. For example, `OpsManager` for Windows agent, either direct connect or Operations Manager, `Linux` for all Linux agents, or `Azure` for Azure Diagnostics
+    SourceSystem: string,
+    // The name of this STIX Object.
+    StixType: string,
+    // A unique identifier for the subscription that the record is associated with
+    _SubscriptionId: string,
+    // The Log Analytics workspace ID
+    TenantId: string,
+    // The time of STIX object ingestion.
+    TimeGenerated: datetime,
+    // The name of the table
+    Type: string,
+    // The workspace that submitted the STIX object.
+    WorkspaceId: string
+)

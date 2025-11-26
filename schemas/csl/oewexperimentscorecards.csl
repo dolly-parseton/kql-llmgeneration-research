@@ -1,0 +1,50 @@
+// Schema for OEWExperimentScorecards
+//
+// Description:
+//   Experimet scorecard metadata and insights.
+//
+// Table Attributes:
+//   resource_types: microsoft.onlineexperimentation/workspaces
+//   categories: Applications
+//   solutions: LogManagement
+//   basic_log: false
+//   ingestion_time_transformation: true
+//   sample_queries: true
+//
+// Generated from Microsoft Learn documentation
+// Generated at: 2025-11-24T13:31:40.666038Z
+
+.create-merge table OEWExperimentScorecards (
+    // The Id of the allocation used for the feature evaluation.
+    AllocationId: string,
+    // The end name of the scorecard analysis.
+    AnalysisEndTime: datetime,
+    // The start time of the scorecard analysis.
+    AnalysisStartTime: datetime,
+    // The record size in bytes
+    _BilledSize: real,
+    // The fully qualified Id of the feature.
+    FeatureFlagReference: string,
+    // The name of the feature.
+    FeatureName: string,
+    // Scorecard-level Insights derived from the analysis results in JSON format.
+    Insights: dynamic,
+    // Specifies whether ingesting the data is billable. When _IsBillable is `false` ingestion isn't billed to your Azure account
+    _IsBillable: string,
+    // The name of the label for the feature (if exists).
+    Label: string,
+    // A unique identifier for the resource that the record is associated with
+    _ResourceId: string,
+    // The Id of the experiment scorecard.
+    ScorecardId: string,
+    // The type of agent the event was collected by. For example, `OpsManager` for Windows agent, either direct connect or Operations Manager, `Linux` for all Linux agents, or `Azure` for Azure Diagnostics
+    SourceSystem: string,
+    // A unique identifier for the subscription that the record is associated with
+    _SubscriptionId: string,
+    // The Log Analytics workspace ID
+    TenantId: string,
+    // The timestamp when the scorecard results were ingested.
+    TimeGenerated: datetime,
+    // The name of the table
+    Type: string
+)

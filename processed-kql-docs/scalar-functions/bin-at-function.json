@@ -1,0 +1,56 @@
+{
+  "name": "bin_at()",
+  "category": "scalar_function",
+  "description": "Returns the value rounded down to the nearest bin size, which is aligned to a fixed reference point. In contrast to the bin() function, where the point of alignment is predefined, bin_at() allows you to define a fixed point for alignment.",
+  "syntax": {
+    "pattern": "bin_at (value, bin_size, fixed_point)",
+    "input_type": "varies",
+    "output_type": "varies"
+  },
+  "parameters": [
+    {
+      "name": "value",
+      "type": "int, long, real, timespan, or datetime",
+      "required": true,
+      "description": "The value to round."
+    },
+    {
+      "name": "bin_size",
+      "type": "int, long, real, or timespan",
+      "required": true,
+      "description": "The size of each bin."
+    },
+    {
+      "name": "fixed_point",
+      "type": "int, long, real, timespan, or datetime",
+      "required": true,
+      "description": "A constant of the same type as value, which is used as a fixed reference point."
+    }
+  ],
+  "related_entities": [
+    "bin()"
+  ],
+  "common_patterns": [
+    "Allows custom alignment point for binning operations",
+    "Supports datetime and timespan types with appropriate bin_size constraints",
+    "Returns nearest multiple of bin_size below value that aligns to fixed_point"
+  ],
+  "examples": [
+    {
+      "code": "print bin_at(6.5, 2.5, 7)"
+    },
+    {
+      "code": "print bin_at(time(1h), 1d, 12h)"
+    },
+    {
+      "code": "print bin_at(datetime(2017-05-15 10:20:00.0), 1d, datetime(1970-01-01 12:00:00.0))"
+    },
+    {
+      "code": "print bin_at(datetime(2017-05-17 10:20:00.0), 7d, datetime(2017-06-04 00:00:00.0))"
+    },
+    {
+      "code": "datatable(Date:datetime, NumOfEvents:int)[\ndatetime(2018-02-24T15:14),3,\ndatetime(2018-02-24T15:24),4,\ndatetime(2018-02-23T16:14),4,\ndatetime(2018-02-23T17:29),4,\ndatetime(2018-02-26T15:14),5]\n| summarize TotalEvents=sum(NumOfEvents) by bin_at(Date, 1d, datetime(2018-02-24 15:14:00.0000000)) "
+    }
+  ],
+  "source_file": "bin-at-function.md"
+}

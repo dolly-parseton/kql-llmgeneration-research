@@ -1,0 +1,34 @@
+// Schema for MAWindowsCurrencyAssessmentDailyCounts
+//
+// Description:
+//   Attribute | Value
+//
+// Table Attributes:
+//   resource_types: -
+//   categories: Desktop Analytics
+//   solutions: Microsoft365Analytics
+//   basic_log: false
+//   ingestion_time_transformation: false
+//   sample_queries: -
+//
+// Generated from Microsoft Learn documentation
+// Generated at: 2025-11-24T13:31:40.638543Z
+
+.create-merge table MAWindowsCurrencyAssessmentDailyCounts (
+    AggregationTime: datetime,
+    // The record size in bytes
+    _BilledSize: real,
+    BuildId: int,
+    BuildVersion: string,
+    DeviceCount: int,
+    FeatureCurrencyLegend: string,
+    // Specifies whether ingesting the data is billable. When _IsBillable is `false` ingestion isn't billed to your Azure account
+    _IsBillable: string,
+    ReleaseVersion: string,
+    SecurityComplianceLegend: string,
+    ServicingChannel: string,
+    SnapshotTime: datetime,
+    TimeGenerated: datetime,
+    // The name of the table
+    Type: string
+)

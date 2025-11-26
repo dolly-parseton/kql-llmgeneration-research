@@ -1,0 +1,47 @@
+// Schema for Syslog
+//
+// Description:
+//   Syslog events on Linux computers using the Log Analytics agent.
+//
+// Table Attributes:
+//   resource_types: microsoft.operationalinsights/workspaces,
+//
+// Generated from Microsoft Learn documentation
+// Generated at: 2025-11-24T13:31:40.689449Z
+
+.create-merge table Syslog (
+    // The record size in bytes
+    _BilledSize: real,
+    // Name of the system on which the collector agent is installed.
+    CollectorHostName: string,
+    // Computer from which the event originated.
+    Computer: string,
+    // Date and time that the event was generated.
+    EventTime: datetime,
+    // The part of the system that generated the message.
+    Facility: string,
+    // IP address of the system from which the message originated. Depending on network configuration/topology, this may have a blank or placeholder value, especially when the message originates from a remote device.
+    HostIP: string,
+    // Name of the system from which the message originated.
+    HostName: string,
+    // Specifies whether ingesting the data is billable. When _IsBillable is `false` ingestion isn't billed to your Azure account
+    _IsBillable: string,
+    // ID of the process that generated the message.
+    ProcessID: int,
+    // Name of the process that generated the message.
+    ProcessName: string,
+    // A unique identifier for the resource that the record is associated with
+    _ResourceId: string,
+    // Severity level of the event.
+    SeverityLevel: string,
+    // The type of agent the event was collected by. For example, `OpsManager` for Windows agent, either direct connect or Operations Manager, `Linux` for all Linux agents, or `Azure` for Azure Diagnostics
+    SourceSystem: string,
+    // A unique identifier for the subscription that the record is associated with
+    _SubscriptionId: string,
+    // Text of the message.
+    SyslogMessage: string,
+    // Date and time the record was created.
+    TimeGenerated: datetime,
+    // The name of the table
+    Type: string
+)

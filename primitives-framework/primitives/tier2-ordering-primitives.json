@@ -1,0 +1,444 @@
+{
+  "$comment": "Tier 2 Ordering Primitives - Result ordering and limiting operators",
+  "primitives": [
+
+    {
+      "primitive_id": "sort.ascending",
+      "operator": "sort",
+      "description": "Sort results in ascending order by column",
+      "type_variant": "ordering",
+      "semantic_variant": "ascending",
+      "complexity": "simple",
+      "input_requirements": {
+        "required_columns": [
+          {
+            "slot": "sort_col",
+            "types": ["any"],
+            "description": "Column to sort by"
+          }
+        ],
+        "optional_columns": [],
+        "required_values": [],
+        "optional_values": []
+      },
+      "output_schema": {
+        "result": "Same columns, reordered by sort_col ascending"
+      },
+      "kql_template": "| sort by {sort_col} asc",
+      "scalar_functions": [],
+      "examples": [
+        {
+          "description": "Sort events by time (oldest first)",
+          "bound_to_schema": {
+            "table": "SecurityEvent",
+            "columns": {
+              "TimeGenerated": "datetime"
+            }
+          },
+          "bindings": {
+            "sort_col": "TimeGenerated"
+          },
+          "kql": "SecurityEvent\n| where TimeGenerated >= ago(1h)\n| sort by TimeGenerated asc"
+        },
+        {
+          "description": "Sort users alphabetically",
+          "bound_to_schema": {
+            "table": "SigninLogs",
+            "columns": {
+              "UserPrincipalName": "string"
+            }
+          },
+          "bindings": {
+            "sort_col": "UserPrincipalName"
+          },
+          "kql": "SigninLogs\n| summarize count() by UserPrincipalName\n| sort by UserPrincipalName asc"
+        }
+      ],
+      "tags": ["sort", "order", "ascending"],
+      "usage_frequency": "high",
+      "notes": "Ascending order (smallest/earliest first). Alternative syntax: 'order by {col} asc'. Default if direction not specified."
+    },
+
+    {
+      "primitive_id": "sort.descending",
+      "operator": "sort",
+      "description": "Sort results in descending order by column",
+      "type_variant": "ordering",
+      "semantic_variant": "descending",
+      "complexity": "simple",
+      "input_requirements": {
+        "required_columns": [
+          {
+            "slot": "sort_col",
+            "types": ["any"],
+            "description": "Column to sort by"
+          }
+        ],
+        "optional_columns": [],
+        "required_values": [],
+        "optional_values": []
+      },
+      "output_schema": {
+        "result": "Same columns, reordered by sort_col descending"
+      },
+      "kql_template": "| sort by {sort_col} desc",
+      "scalar_functions": [],
+      "examples": [
+        {
+          "description": "Sort by count (highest first)",
+          "bound_to_schema": {
+            "table": "SecurityEvent",
+            "columns": {
+              "Computer": "string"
+            }
+          },
+          "bindings": {
+            "sort_col": "EventCount"
+          },
+          "kql": "SecurityEvent\n| summarize EventCount = count() by Computer\n| sort by EventCount desc"
+        },
+        {
+          "description": "Sort events by time (most recent first)",
+          "bound_to_schema": {
+            "table": "SecurityEvent",
+            "columns": {
+              "TimeGenerated": "datetime"
+            }
+          },
+          "bindings": {
+            "sort_col": "TimeGenerated"
+          },
+          "kql": "SecurityEvent\n| where TimeGenerated >= ago(24h)\n| sort by TimeGenerated desc"
+        }
+      ],
+      "tags": ["sort", "order", "descending"],
+      "usage_frequency": "very_high",
+      "notes": "Descending order (largest/latest first). Most common for showing top results. Alternative syntax: 'order by {col} desc'."
+    },
+
+    {
+      "primitive_id": "sort.multi_column",
+      "operator": "sort",
+      "description": "Sort results by multiple columns with specified order for each",
+      "type_variant": "ordering",
+      "semantic_variant": "multi_column",
+      "complexity": "moderate",
+      "input_requirements": {
+        "required_columns": [
+          {
+            "slot": "sort_col1",
+            "types": ["any"],
+            "description": "Primary sort column"
+          },
+          {
+            "slot": "sort_col2",
+            "types": ["any"],
+            "description": "Secondary sort column"
+          }
+        ],
+        "optional_columns": [
+          {
+            "slot": "sort_col3",
+            "types": ["any"],
+            "description": "Additional sort column (repeatable)"
+          }
+        ],
+        "required_values": [
+          {
+            "slot": "direction1",
+            "type": "string",
+            "examples": ["asc", "desc"],
+            "description": "Sort direction for first column"
+          },
+          {
+            "slot": "direction2",
+            "type": "string",
+            "examples": ["asc", "desc"],
+            "description": "Sort direction for second column"
+          }
+        ],
+        "optional_values": []
+      },
+      "output_schema": {
+        "result": "Same columns, reordered by sort columns in priority order"
+      },
+      "kql_template": "| sort by {sort_col1} {direction1}, {sort_col2} {direction2}",
+      "scalar_functions": [],
+      "examples": [
+        {
+          "description": "Sort by computer, then by time within each computer",
+          "bound_to_schema": {
+            "table": "SecurityEvent",
+            "columns": {
+              "Computer": "string",
+              "TimeGenerated": "datetime"
+            }
+          },
+          "bindings": {
+            "sort_col1": "Computer",
+            "direction1": "asc",
+            "sort_col2": "TimeGenerated",
+            "direction2": "desc"
+          },
+          "kql": "SecurityEvent\n| where TimeGenerated >= ago(1h)\n| sort by Computer asc, TimeGenerated desc"
+        }
+      ],
+      "tags": ["sort", "order", "multi-column"],
+      "usage_frequency": "moderate",
+      "notes": "First column is primary sort, subsequent columns break ties. Each column can have independent direction."
+    },
+
+    {
+      "primitive_id": "top.by_measure",
+      "operator": "top",
+      "description": "Return top N rows sorted by column (combines sort + take)",
+      "type_variant": "limiting",
+      "semantic_variant": "by_measure",
+      "complexity": "simple",
+      "input_requirements": {
+        "required_columns": [
+          {
+            "slot": "sort_col",
+            "types": ["numeric", "datetime"],
+            "description": "Column to determine top results"
+          }
+        ],
+        "optional_columns": [],
+        "required_values": [
+          {
+            "slot": "count",
+            "type": "int",
+            "examples": [10, 100, 1000],
+            "description": "Number of rows to return"
+          }
+        ],
+        "optional_values": []
+      },
+      "output_schema": {
+        "result": "Top N rows by sort_col"
+      },
+      "kql_template": "| top {count} by {sort_col}",
+      "scalar_functions": [],
+      "examples": [
+        {
+          "description": "Get top 10 computers by event count",
+          "bound_to_schema": {
+            "table": "SecurityEvent",
+            "columns": {
+              "Computer": "string"
+            }
+          },
+          "bindings": {
+            "count": 10,
+            "sort_col": "EventCount"
+          },
+          "kql": "SecurityEvent\n| where TimeGenerated >= ago(24h)\n| summarize EventCount = count() by Computer\n| top 10 by EventCount desc"
+        },
+        {
+          "description": "Get 5 most recent sign-ins",
+          "bound_to_schema": {
+            "table": "SigninLogs",
+            "columns": {
+              "TimeGenerated": "datetime"
+            }
+          },
+          "bindings": {
+            "count": 5,
+            "sort_col": "TimeGenerated"
+          },
+          "kql": "SigninLogs\n| top 5 by TimeGenerated desc"
+        }
+      ],
+      "tags": ["top", "limit", "sort"],
+      "usage_frequency": "moderate",
+      "notes": "Default is descending. More efficient than 'sort | take' for large datasets. Use 'top 10 by col asc' for ascending."
+    },
+
+    {
+      "primitive_id": "take.limit",
+      "operator": "take",
+      "description": "Limit results to first N rows (no guaranteed order without prior sort)",
+      "type_variant": "limiting",
+      "semantic_variant": "limit",
+      "complexity": "simple",
+      "input_requirements": {
+        "required_columns": [],
+        "optional_columns": [],
+        "required_values": [
+          {
+            "slot": "count",
+            "type": "int",
+            "examples": [10, 100, 1000],
+            "description": "Maximum number of rows to return"
+          }
+        ],
+        "optional_values": []
+      },
+      "output_schema": {
+        "result": "First N rows (arbitrary order unless preceded by sort)"
+      },
+      "kql_template": "| take {count}",
+      "scalar_functions": [],
+      "examples": [
+        {
+          "description": "Sample 100 security events",
+          "bound_to_schema": {
+            "table": "SecurityEvent"
+          },
+          "bindings": {
+            "count": 100
+          },
+          "kql": "SecurityEvent\n| where TimeGenerated >= ago(1h)\n| take 100"
+        },
+        {
+          "description": "Get first 10 after sorting by count",
+          "bound_to_schema": {
+            "table": "SecurityEvent",
+            "columns": {
+              "Computer": "string"
+            }
+          },
+          "bindings": {
+            "count": 10
+          },
+          "kql": "SecurityEvent\n| summarize count() by Computer\n| sort by count_ desc\n| take 10"
+        }
+      ],
+      "tags": ["take", "limit", "sample"],
+      "usage_frequency": "moderate",
+      "notes": "Alternative syntax: 'limit N'. Order not guaranteed unless preceded by sort. Use for sampling or limiting result size."
+    },
+
+    {
+      "primitive_id": "distinct.all_columns",
+      "operator": "distinct",
+      "description": "Remove duplicate rows considering all columns",
+      "type_variant": "deduplication",
+      "semantic_variant": "all_columns",
+      "complexity": "simple",
+      "input_requirements": {
+        "required_columns": [],
+        "optional_columns": [],
+        "required_values": [],
+        "optional_values": []
+      },
+      "output_schema": {
+        "result": "Unique rows (all columns)"
+      },
+      "kql_template": "| distinct *",
+      "scalar_functions": [],
+      "examples": [
+        {
+          "description": "Get unique security events",
+          "bound_to_schema": {
+            "table": "SecurityEvent"
+          },
+          "bindings": {},
+          "kql": "SecurityEvent\n| where TimeGenerated >= ago(1h)\n| project Computer, EventID, Account\n| distinct *"
+        }
+      ],
+      "tags": ["distinct", "deduplication", "unique"],
+      "usage_frequency": "low",
+      "notes": "Removes duplicates based on all columns. Less common than distinct by specific columns."
+    },
+
+    {
+      "primitive_id": "distinct.by_columns",
+      "operator": "distinct",
+      "description": "Return unique values for specified columns",
+      "type_variant": "deduplication",
+      "semantic_variant": "by_columns",
+      "complexity": "simple",
+      "input_requirements": {
+        "required_columns": [
+          {
+            "slot": "col1",
+            "types": ["any"],
+            "description": "First column to deduplicate by"
+          }
+        ],
+        "optional_columns": [
+          {
+            "slot": "col2",
+            "types": ["any"],
+            "description": "Additional columns (repeatable)"
+          }
+        ],
+        "required_values": [],
+        "optional_values": []
+      },
+      "output_schema": {
+        "result": "Unique combinations of specified columns"
+      },
+      "kql_template": "| distinct {col1}, {col2}",
+      "scalar_functions": [],
+      "examples": [
+        {
+          "description": "Get list of unique computers",
+          "bound_to_schema": {
+            "table": "SecurityEvent",
+            "columns": {
+              "Computer": "string"
+            }
+          },
+          "bindings": {
+            "col1": "Computer"
+          },
+          "kql": "SecurityEvent\n| where TimeGenerated >= ago(24h)\n| distinct Computer"
+        },
+        {
+          "description": "Get unique computer-account pairs",
+          "bound_to_schema": {
+            "table": "SecurityEvent",
+            "columns": {
+              "Computer": "string",
+              "Account": "string"
+            }
+          },
+          "bindings": {
+            "col1": "Computer",
+            "col2": "Account"
+          },
+          "kql": "SecurityEvent\n| where TimeGenerated >= ago(1h)\n| distinct Computer, Account"
+        }
+      ],
+      "tags": ["distinct", "deduplication", "unique", "list"],
+      "usage_frequency": "high",
+      "notes": "Most common distinct usage. Returns unique combinations of specified columns. Often used before joins to deduplicate."
+    }
+
+  ],
+  "metadata": {
+    "version": "1.0.0",
+    "tier": "tier2",
+    "category": "ordering_limiting",
+    "description": "Tier 2 ordering and limiting primitives - sort, top, take, and distinct operators",
+    "total_primitives": 7,
+    "based_on_analysis": "Ordering operator usage from 14,291 analytics rules",
+    "operator_usage": {
+      "sort": "10.4% (1,486 files) - Order results",
+      "top": "4.9% (703 files) - Sorted top N",
+      "take": "4.5% (643 files) - Limit N rows",
+      "distinct": "4.1% (580 files) - Unique values"
+    },
+    "key_differences": {
+      "sort_vs_top": "sort orders all rows, top returns only N sorted rows (more efficient)",
+      "sort_vs_order": "Synonyms in KQL - both work identically",
+      "take_vs_limit": "Synonyms in KQL - both work identically",
+      "top_vs_sort_take": "top is optimized single operator, sort|take is two separate operations"
+    },
+    "common_patterns": {
+      "top_results": "Use 'top N by col' for best N results",
+      "sampling": "Use 'take N' for arbitrary sample",
+      "pagination": "Use 'sort | take N' after 'skip' for pagination",
+      "deduplication": "Use 'distinct col' for unique list before joins"
+    },
+    "performance_tips": [
+      "Use top instead of sort | take when only need top N",
+      "distinct before join reduces data volume",
+      "take without sort gives arbitrary rows (fast for sampling)",
+      "Multi-column sort: earlier columns have higher priority"
+    ],
+    "cumulative_coverage": "Combined with other Tier 2 primitives, targeting 80-90% reconstruction coverage"
+  }
+}

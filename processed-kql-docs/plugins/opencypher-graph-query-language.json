@@ -1,0 +1,55 @@
+{
+  "name": "openCypher (preview)",
+  "category": "plugin",
+  "description": "openCypher is an open-source graph query language that can be run on KQL graph semantics, using a declarative syntax with ASCII-art style pattern matching for intuitive expression of complex graph patterns and relationships.",
+  "syntax": {
+    "pattern": "openCypher",
+    "input_type": "varies",
+    "output_type": "varies"
+  },
+  "parameters": [],
+  "related_entities": [
+    "graph-operators.md",
+    "make-graph-operator.md",
+    "graph-match-operator.md",
+    "tutorials/your-first-graph.md",
+    "graph-function.md"
+  ],
+  "common_patterns": [
+    "openCypher queries must start with a MATCH statement",
+    "Uses ASCII-art style syntax where nodes are represented in parentheses () and relationships in square brackets [] with arrows --> or <-- to indicate direction",
+    "Supports pattern matching with labels using :Label syntax",
+    "Uses variable length paths [*1..3] for hop-based traversals",
+    "Supports aggregation and grouping operations"
+  ],
+  "examples": [
+    {
+      "code": ".create-or-alter function G_doc() {\n    let nodes = datatable(id:string, lbl:string, name:string, properties:dynamic)\n    [\n        \"p1\",\"Person\",\"Alice\",dynamic({\"age\": 25}),\n        \"p2\",\"Person\",\"Bob\",dynamic({\"age\": 30}),\n        \"p3\",\"Person\",\"Carol\",dynamic({\"age\": 28}),\n        \"p4\",\"Person\",\"David\",dynamic({\"age\": 35}),\n        \"p5\",\"Person\",\"Emma\",dynamic({\"age\": 26}),\n        \"c1\",\"Company\",\"TechCorp\",,\n        \"c2\",\"Company\",\"DataSoft\",,\n        \"c3\",\"Company\",\"CloudInc\",,\n        \"ct1\",\"City\",\"Seattle\",,\n        \"ct2\",\"City\",\"Portland\",,\n        \"ct3\",\"City\",\"San Francisco\",\n    ];\n    let edges = datatable(source:string, target:string, lbl:string, since:int)\n    [\n        \"p1\",\"c1\",\"works_at\",2020,\n        \"p2\",\"c1\",\"works_at\",2022,\n        \"p3\",\"c2\",\"works_at\",2023,\n        \"p4\",\"c3\",\"works_at\",2021,\n        \"p5\",\"c1\",\"works_at\",2024,\n        \"p1\",\"ct1\",\"located_at\",2019,\n        \"p2\",\"ct1\",\"located_at\",2021,\n        \"p3\",\"ct2\",\"located_at\",2022,\n        \"p4\",\"ct3\",\"located_at\",2020,\n        \"p5\",\"ct2\",\"located_at\",2023,\n        \"c1\",\"ct1\",\"located_at\",2015,\n        \"c2\",\"ct2\",\"located_at\",2018,\n        \"c3\",\"ct3\",\"located_at\",2017,\n        \"p1\",\"p2\",\"knows\",2019,\n        \"p2\",\"p3\",\"knows\",2021,\n        \"p3\",\"p4\",\"knows\",2022,\n        \"p4\",\"p5\",\"knows\",2023,\n        \"p1\",\"p4\",\"likes\",2020,\n        \"p4\",\"p1\",\"likes\",2020,\n        \"p5\",\"p2\",\"likes\",2022\n    ];\n    edges\n    | make-graph source --> target with nodes on id\n}"
+    },
+    {
+      "code": "#crp query_language=opencypher"
+    },
+    {
+      "code": "#crp query_graph_reference=G_doc()"
+    },
+    {
+      "code": "#crp query_graph_label_name=lbl"
+    },
+    {
+      "code": "MATCH (n)-[e]->(n2)\nRETURN COUNT(*) as CNT"
+    },
+    {
+      "code": "MATCH (p:Person)-[e]->(target)\nRETURN p.name, target.name, e.lbl\nORDER BY p.name, target.name\nLIMIT 2"
+    },
+    {
+      "code": "MATCH (person:Person)\nWHERE person.properties.age > 25\nRETURN person.name, person.properties.age\nORDER BY person.name"
+    },
+    {
+      "code": "MATCH (center)-[*1..3]->(connected:Person)\nWHERE center.name = 'Alice'\nRETURN DISTINCT connected.name\nORDER BY connected.name"
+    },
+    {
+      "code": "MATCH (person:Person)-[:works_at]->(company:Company)\nRETURN company.name AS Company, COUNT(person) AS EmployeeCount\nORDER BY EmployeeCount DESC"
+    }
+  ],
+  "source_file": "opencypher-graph-query-language.md"
+}

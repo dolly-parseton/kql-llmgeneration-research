@@ -1,0 +1,35 @@
+{
+  "name": "ipv4_is_in_range()",
+  "category": "scalar_function",
+  "description": "Checks if IPv4 string address is in IPv4-prefix notation range.",
+  "syntax": {
+    "pattern": "ipv4_is_in_range(`Ipv4Address`, `Ipv4Range`)",
+    "input_type": "string",
+    "output_type": "bool"
+  },
+  "parameters": [
+    {
+      "name": "Ipv4Address",
+      "type": "string",
+      "required": true,
+      "description": "An expression representing an IPv4 address."
+    },
+    {
+      "name": "Ipv4Range",
+      "type": "string",
+      "required": true,
+      "description": "An IPv4 range or list of IPv4 ranges written with IP-prefix notation."
+    }
+  ],
+  "related_entities": [
+    "ipv4_is_in_range",
+    "ipv4_to_int"
+  ],
+  "common_patterns": [],
+  "examples": [
+    {
+      "code": "datatable(ip_address:string, ip_range:string)\n[\n '192.168.1.1',    '192.168.1.1',       // Equal IPs\n '192.168.1.1',    '192.168.1.255/24',  // 24 bit IP-prefix is used for comparison\n]\n| extend result = ipv4_is_in_range(ip_address, ip_range)"
+    }
+  ],
+  "source_file": "ipv4-is-in-range-function.md"
+}

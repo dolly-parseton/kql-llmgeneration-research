@@ -1,0 +1,60 @@
+{
+  "name": "percentilew(), percentilesw()",
+  "category": "aggregation_function",
+  "description": "The `percentilew()` function calculates a weighted estimate for the specified nearest-rank percentile of the population defined by *expr*. `percentilesw()` works similarly to `percentilew()`. However, `percentilesw()` can calculate multiple weighted percentile values at once, which is more efficient than calculating each weighted percentile value separately.",
+  "syntax": {
+    "pattern": "percentilew(`expr`, `weightExpr`, `percentile`)",
+    "input_type": "table",
+    "output_type": "table"
+  },
+  "parameters": [
+    {
+      "name": "expr",
+      "type": "string",
+      "required": true,
+      "description": "The expression to use for aggregation calculation."
+    },
+    {
+      "name": "weightExpr",
+      "type": "long",
+      "required": true,
+      "description": "The weight to give each value."
+    },
+    {
+      "name": "percentile",
+      "type": "real",
+      "required": true,
+      "description": "A constant that specifies the percentile."
+    },
+    {
+      "name": "percentiles",
+      "type": "real",
+      "required": true,
+      "description": "One or more comma-separated percentiles."
+    }
+  ],
+  "related_entities": [
+    "percentiles()",
+    "avg function"
+  ],
+  "common_patterns": [
+    "Weighted percentiles calculate percentiles in a dataset by giving each value in the input dataset a weight",
+    "Each value is considered to be repeated a number of times equal to its weight, which is then used to calculate the percentile",
+    "percentilesw() can calculate multiple weighted percentile values at once"
+  ],
+  "examples": [
+    {
+      "code": "let latencyTable = datatable (ReqCount:long, LatencyBucket:long) \n[ \n    8, 10, \n    6, 20, \n    3, 30, \n    1, 40 \n];\nlatencyTable"
+    },
+    {
+      "code": "let latencyTable = datatable (ReqCount:long, LatencyBucket:long) \n[ \n    8, 10, \n    6, 20, \n    3, 30, \n    1, 40 \n];\nlatencyTable\n| summarize percentilesw(LatencyBucket, ReqCount, 50, 75, 99.9)"
+    },
+    {
+      "code": "let latencyTable = datatable (ReqCount:long, LatencyBucket:long) \n[ \n    8, 10, \n    6, 20, \n    3, 30, \n    1, 40 \n];\nlatencyTable\n| summarize percentilesw_array(LatencyBucket, ReqCount, 50, 75, 99.9)"
+    },
+    {
+      "code": "let latencyTable = datatable (ReqCount:long, LatencyBucket:long) \n[ \n    8, 10, \n    6, 20, \n    3, 30, \n    1, 40 \n];\nlatencyTable\n| summarize percentilesw_array(LatencyBucket, ReqCount, dynamic([50, 75, 99.9]))"
+    }
+  ],
+  "source_file": "percentilesw-aggregation-function.md"
+}

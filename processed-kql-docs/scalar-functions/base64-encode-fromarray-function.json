@@ -1,0 +1,36 @@
+{
+  "name": "base64_encode_fromarray()",
+  "category": "scalar_function",
+  "description": "Encodes a base64 string from a bytes array.",
+  "syntax": {
+    "pattern": "base64_encode_fromarray(`base64_string_decoded_as_a_byte_array`)",
+    "input_type": "dynamic",
+    "output_type": "string"
+  },
+  "parameters": [
+    {
+      "name": "base64_string_decoded_as_a_byte_array",
+      "type": "dynamic",
+      "required": true,
+      "description": "The bytes (integer) array to be encoded into a base64 string."
+    }
+  ],
+  "related_entities": [
+    "base64_decode_tostring()",
+    "base64_encode_tostring()",
+    "base64_decode_toarray()"
+  ],
+  "common_patterns": [
+    "Encodes a bytes array into a base64 string",
+    "Returns null when encoding invalid UTF-8 byte arrays"
+  ],
+  "examples": [
+    {
+      "code": "let bytes_array = toscalar(print base64_decode_toarray(\"S3VzdG8=\"));\nprint decoded_base64_string = base64_encode_fromarray(bytes_array)"
+    },
+    {
+      "code": "let empty_bytes_array = toscalar(print base64_decode_toarray(\"U3RyaW5n0KHR0tGA0L7Rh9C60LA\"));\nprint empty_string = base64_encode_fromarray(empty_bytes_array)"
+    }
+  ],
+  "source_file": "base64-encode-fromarray-function.md"
+}

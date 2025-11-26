@@ -1,0 +1,214 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://kql-training-data/schemas/composition-rule.schema.json",
+  "title": "KQL Composition Rule",
+  "description": "Schema for defining how primitives compose into query patterns",
+  "type": "object",
+  "required": [
+    "composition_id",
+    "description",
+    "pattern_type",
+    "primitives_used",
+    "template",
+    "examples"
+  ],
+  "properties": {
+    "composition_id": {
+      "type": "string",
+      "description": "Unique identifier for this composition pattern",
+      "pattern": "^[a-z_]+\\.[a-z_]+$",
+      "examples": [
+        "filter_aggregate_order",
+        "multi_aggregation",
+        "join_with_preagg"
+      ]
+    },
+    "description": {
+      "type": "string",
+      "description": "What this composition pattern achieves",
+      "minLength": 10
+    },
+    "pattern_type": {
+      "type": "string",
+      "description": "Category of composition pattern",
+      "enum": [
+        "sequential",
+        "multi_operation",
+        "multi_aggregation",
+        "join_composition",
+        "temporal_binning",
+        "union_composition"
+      ]
+    },
+    "primitives_used": {
+      "type": "array",
+      "description": "Primitives that compose in this pattern",
+      "minItems": 2,
+      "items": {
+        "type": "object",
+        "required": ["primitive_type", "order"],
+        "properties": {
+          "primitive_type": {
+            "type": "string",
+            "description": "Type or specific primitive ID",
+            "examples": ["where.*", "where.temporal.relative_past", "summarize.count"]
+          },
+          "order": {
+            "type": "integer",
+            "description": "Order in the composition (1-based)",
+            "minimum": 1
+          },
+          "cardinality": {
+            "type": "string",
+            "description": "How many of this primitive type",
+            "enum": ["one", "one_or_more", "zero_or_more", "exactly_n"],
+            "default": "one"
+          },
+          "optional": {
+            "type": "boolean",
+            "description": "Whether this primitive is optional in the pattern",
+            "default": false
+          }
+        }
+      }
+    },
+    "constraints": {
+      "type": "object",
+      "description": "Constraints on how primitives can compose",
+      "properties": {
+        "type_compatibility": {
+          "type": "array",
+          "description": "Type compatibility rules",
+          "items": {
+            "type": "object",
+            "properties": {
+              "source_primitive": {"type": "string"},
+              "target_primitive": {"type": "string"},
+              "column_requirements": {"type": "string"}
+            }
+          }
+        },
+        "ordering_rules": {
+          "type": "array",
+          "description": "Ordering constraints",
+          "items": {
+            "type": "object",
+            "properties": {
+              "before": {"type": "string"},
+              "after": {"type": "string"},
+              "reason": {"type": "string"}
+            }
+          }
+        },
+        "shared_bindings": {
+          "type": "object",
+          "description": "Bindings that must be shared across primitives",
+          "properties": {
+            "columns": {
+              "type": "array",
+              "items": {"type": "string"}
+            },
+            "values": {
+              "type": "array",
+              "items": {"type": "string"}
+            }
+          }
+        }
+      }
+    },
+    "template": {
+      "type": "string",
+      "description": "KQL template showing composition structure"
+    },
+    "variants": {
+      "type": "array",
+      "description": "Alternative implementations of same logical pattern",
+      "items": {
+        "type": "object",
+        "required": ["variant_id", "description", "template"],
+        "properties": {
+          "variant_id": {
+            "type": "string",
+            "description": "Identifier for this variant"
+          },
+          "description": {
+            "type": "string",
+            "description": "When to use this variant"
+          },
+          "template": {
+            "type": "string",
+            "description": "KQL template for this variant"
+          },
+          "use_case": {
+            "type": "string",
+            "description": "Specific scenarios where this variant is preferred"
+          }
+        }
+      }
+    },
+    "examples": {
+      "type": "array",
+      "description": "Concrete examples of this composition",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": ["description", "primitives_applied", "kql"],
+        "properties": {
+          "description": {
+            "type": "string",
+            "description": "What this example demonstrates"
+          },
+          "bound_to_schema": {
+            "type": "object",
+            "description": "Schema context for this example",
+            "properties": {
+              "table": {"type": "string"},
+              "tables": {
+                "type": "object",
+                "additionalProperties": {"type": "string"}
+              }
+            }
+          },
+          "primitives_applied": {
+            "type": "array",
+            "description": "Specific primitives used with bindings",
+            "items": {
+              "type": "object",
+              "required": ["primitive_id", "bindings"],
+              "properties": {
+                "primitive_id": {"type": "string"},
+                "bindings": {"type": "object"}
+              }
+            }
+          },
+          "kql": {
+            "type": "string",
+            "description": "Complete KQL query"
+          }
+        }
+      }
+    },
+    "complexity": {
+      "type": "string",
+      "description": "Complexity level of this composition",
+      "enum": ["simple", "moderate", "complex", "very_complex"],
+      "default": "moderate"
+    },
+    "frequency": {
+      "type": "string",
+      "description": "How common this pattern is in analytics rules",
+      "enum": ["very_common", "common", "moderate", "rare"],
+      "default": "moderate"
+    },
+    "tags": {
+      "type": "array",
+      "description": "Tags for categorizing this pattern",
+      "items": {"type": "string"},
+      "default": []
+    },
+    "notes": {
+      "type": "string",
+      "description": "Additional notes about this composition"
+    }
+  }
+}

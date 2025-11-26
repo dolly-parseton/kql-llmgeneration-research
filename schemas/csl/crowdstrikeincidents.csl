@@ -1,0 +1,88 @@
+// Schema for CrowdStrikeIncidents
+//
+// Description:
+//   The CrowdStrikeIncidents table contains logs from the CrowdStrike Incidents API that have been ingested into Microsoft Sentinel.
+//
+// Table Attributes:
+//   resource_types: -
+//   categories: Security
+//   solutions: SecurityInsights
+//   basic_log: true
+//   ingestion_time_transformation: true
+//   sample_queries: true
+//
+// Generated from Microsoft Learn documentation
+// Generated at: 2025-11-24T13:31:40.588895Z
+
+.create-merge table CrowdStrikeIncidents (
+    // ID of the user assigned to the incident.
+    AssignedTo: string,
+    // Name of the user assigned to handle the incident.
+    AssignedToName: string,
+    // The record size in bytes
+    _BilledSize: real,
+    // Customer ID in the CrowdStrike platform.
+    Cid: string,
+    // Timestamp when the incident was created.
+    Created: datetime,
+    // Detailed description of the incident.
+    Description: string,
+    // Current state of email notifications for the incident.
+    EmailState: string,
+    // Timestamp when the incident was closed or resolved.
+    End: datetime,
+    // Timeline of events associated with the incident.
+    EventsHistogram: dynamic,
+    // Severity score assigned to the incident.
+    FineScore: int,
+    // List of IDs used to group related incidents.
+    GroupingIds: dynamic,
+    // List of host IDs involved in the incident.
+    HostIds: dynamic,
+    // Detailed information about affected hosts.
+    Hosts: dynamic,
+    // Unique identifier for the incident.
+    IncidentId: string,
+    // Numerical identifier for the type of incident.
+    IncidentType: int,
+    // Specifies whether ingesting the data is billable. When _IsBillable is `false` ingestion isn't billed to your Azure account
+    _IsBillable: string,
+    // List of host IDs associated with Lightweight Mode.
+    LmHostIds: dynamic,
+    // Indicates if the number of Lightweight Mode hosts was capped.
+    LmHostsCapped: bool,
+    // List of host IDs associated with LMRA (Lightweight Mode Remote Access).
+    LmraHostIds: dynamic,
+    // Indicates if the number of LMRA hosts was capped.
+    LmraHostsCapped: bool,
+    // Types of Lightweight Mode configurations.
+    LmTypes: int,
+    // Timestamp when the incident was last modified.
+    ModifiedTimestamp: datetime,
+    // Name or title of the incident.
+    Name: string,
+    // List of attacker objectives identified in the incident.
+    Objectives: dynamic,
+    // The type of agent the event was collected by. For example, `OpsManager` for Windows agent, either direct connect or Operations Manager, `Linux` for all Linux agents, or `Azure` for Azure Diagnostics
+    SourceSystem: string,
+    // Timestamp when the incident started.
+    Start: datetime,
+    // Current state of the incident.
+    State: string,
+    // Numerical status code of the incident.
+    Status: int,
+    // List of MITRE ATT&CK tactics identified in the incident.
+    Tactics: dynamic,
+    // Custom tags associated with the incident.
+    Tags: dynamic,
+    // List of MITRE ATT&CK techniques identified in the incident.
+    Techniques: dynamic,
+    // The Log Analytics workspace ID
+    TenantId: string,
+    // The timestamp (UTC) when the incident data was ingested.
+    TimeGenerated: datetime,
+    // The name of the table
+    Type: string,
+    // List of users involved in or affected by the incident.
+    Users: dynamic
+)

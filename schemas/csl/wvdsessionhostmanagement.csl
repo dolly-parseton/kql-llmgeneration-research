@@ -1,0 +1,66 @@
+// Schema for WVDSessionHostManagement
+//
+// Description:
+//   Windows Virtual Desktop session host management data.
+//
+// Table Attributes:
+//   resource_types: microsoft.desktopvirtualization/hostpools
+//   categories: Azure Virtual Desktop
+//   solutions: LogManagement
+//   basic_log: false
+//   ingestion_time_transformation: false
+//   sample_queries: -
+//
+// Generated from Microsoft Learn documentation
+// Generated at: 2025-11-24T13:31:40.703895Z
+
+.create-merge table WVDSessionHostManagement (
+    // The record size in bytes
+    _BilledSize: real,
+    // Information about the client that initiated the update (portal, Powershell etc.).
+    ClientType: string,
+    // The correlation ID for the activity.
+    CorrelationId: string,
+    // The policy for cleaning up session hosts that have failed provisioning.
+    FailedSessionHostCleanupPolicy: string,
+    // The instance count before the operation. For an update operation, FromInstanceCount and ToInstanceCount are the same value.
+    FromInstanceCount: int,
+    // The version of SHC before the operation (that session hosts are moving from; can be looked up with new SHC table). For a provisioning operation, it is the same as the ToSessionHostConfiguration.
+    FromSessionHostConfigVer: string,
+    // Specifies whether ingesting the data is billable. When _IsBillable is `false` ingestion isn't billed to your Azure account
+    _IsBillable: string,
+    // The policy for creating a test canary session host before creating the rest of the requested session hosts.
+    ProvisioningCanaryPolicy: string,
+    // The status of the current update/provisioning operation.
+    ProvisioningStatus: string,
+    // The type of operation (provisioning, update).
+    ProvisioningType: string,
+    // A unique identifier for the resource that the record is associated with
+    _ResourceId: string,
+    // When the session host update is scheduled, the scheduled time.
+    ScheduledDateTime: string,
+    // The time zone that updates and provisioning happen in.
+    ScheduledDateTimeZone: string,
+    // The type of agent the event was collected by. For example, `OpsManager` for Windows agent, either direct connect or Operations Manager, `Linux` for all Linux agents, or `Azure` for Azure Diagnostics
+    SourceSystem: string,
+    // A unique identifier for the subscription that the record is associated with
+    _SubscriptionId: string,
+    // The Log Analytics workspace ID
+    TenantId: string,
+    // The timestamp (UTC) of the event.
+    TimeGenerated: datetime,
+    // The instance count after the operation. For an update operation, FromInstanceCount and ToInstanceCount are the same value.
+    ToInstanceCount: int,
+    // The version of SHC after the operation (that session hosts are moving to; can be looked up with new SHC table). For a provisioning operation, is the same as the FromSessionHostConfiguration is.
+    ToSessionHostConfigVer: string,
+    // The name of the table
+    Type: string,
+    // Property indicates whether the original VM should be deleted after the update.
+    UpdateDeleteOriginalVm: bool,
+    // The maximum number of virtual machines that might become unavailable during the session host update operation.
+    UpdateMaxVmsRemoved: int,
+    // The method that is used for the session host update operation (e.g.: VmRecreate).
+    UpdateMethod: string,
+    // The window of allowable time for an update to start in minutes.
+    UpdateStartWindowInMinutes: int
+)

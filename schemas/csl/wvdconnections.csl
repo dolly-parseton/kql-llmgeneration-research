@@ -1,0 +1,84 @@
+// Schema for WVDConnections
+//
+// Description:
+//   Windows Virtual Desktop Connection Activity.
+//
+// Table Attributes:
+//   resource_types: microsoft.desktopvirtualization/hostpools
+//   categories: Azure Virtual Desktop
+//   solutions: LogManagement
+//   basic_log: false
+//   ingestion_time_transformation: true
+//   sample_queries: true
+//
+// Generated from Microsoft Learn documentation
+// Generated at: 2025-11-24T13:31:40.702909Z
+
+.create-merge table WVDConnections (
+    // The AAD tenant Id of the user.
+    AadTenantId: string,
+    // The record size in bytes
+    _BilledSize: real,
+    // The OS of the client that is connecting (if available).
+    ClientOS: string,
+    // The remote IP address from the client side.
+    ClientSideIPAddress: string,
+    // The type of the client that is connecting (if available).
+    ClientType: string,
+    // The version of the client that is connecting (if available).
+    ClientVersion: string,
+    // The type of connection - either RAIL (RemoteApp Integrated Locally) or Desktop.
+    ConnectionType: string,
+    // The activity Id.
+    CorrelationId: string,
+    // The region of the WVD Gateway for the server side user connection.
+    GatewayRegion: string,
+    // Specifies whether ingesting the data is billable. When _IsBillable is `false` ingestion isn't billed to your Azure account
+    _IsBillable: string,
+    // True if the client side of this connection used a private link endpoint during orchestration.
+    IsClientPrivateLink: string,
+    // True if the session host side of this connection used a private link endpoint during orchestration.
+    IsSessionHostPrivateLink: string,
+    // The predecessor Correlation Id of the connection, if the current connection is an auto-reconnect.
+    PredecessorConnectionId: string,
+    // The alias of the app that the user attempted to connect to.
+    ResourceAlias: string,
+    // A unique identifier for the resource that the record is associated with
+    _ResourceId: string,
+    // The version of the WVD Agent running on the machine where the user connection was orchestrated.
+    SessionHostAgentVersion: string,
+    // The Azure VM Id of the machine where the user connection was orchestrated.
+    SessionHostAzureVmId: string,
+    // The IP address of the machine where the user connection was orchestrated.
+    SessionHostIPAddress: string,
+    // The type of the domain join for the Session Host - either DomainJoined, HybridAzureADJoined or AzureADJoined.
+    SessionHostJoinType: string,
+    // The FQDN of the machine where the user connection was orchestrated.
+    SessionHostName: string,
+    // The OS SKU description of the machine where the user connection was orchestrated.
+    SessionHostOSDescription: string,
+    // The OS version of the machine where the user connection was orchestrated.
+    SessionHostOSVersion: string,
+    // The type of session host pool - either SharedDesktop or PersonalDesktop.
+    SessionHostPoolType: string,
+    // The Session Id of WVD RDP Stack running on the machine where the user connection was orchestrated.
+    SessionHostSessionId: string,
+    // The version of the WVD RDP Stack running on the machine where the user connection was orchestrated.
+    SessionHostSxSStackVersion: string,
+    // The type of agent the event was collected by. For example, `OpsManager` for Windows agent, either direct connect or Operations Manager, `Linux` for all Linux agents, or `Azure` for Azure Diagnostics
+    SourceSystem: string,
+    // The state of the connection.
+    State: string,
+    // A unique identifier for the subscription that the record is associated with
+    _SubscriptionId: string,
+    // The Log Analytics workspace ID
+    TenantId: string,
+    // The timestamp (UTC) of the event.
+    TimeGenerated: datetime,
+    // The type of transport used by the RDP connection: Shortpath, TURN, Websocket.
+    TransportType: string,
+    // The name of the table
+    Type: string,
+    // The user who initiated the connection.
+    UserName: string
+)

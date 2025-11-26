@@ -1,0 +1,38 @@
+{
+  "name": "print",
+  "category": "tabular_operator",
+  "description": "Outputs a single row with one or more scalar expression results as columns.",
+  "syntax": {
+    "pattern": "print [*ColumnName =] *ScalarExpression [, ...]",
+    "input_type": "table",
+    "output_type": "table"
+  },
+  "parameters": [
+    {
+      "name": "ColumnName",
+      "type": "string",
+      "required": false,
+      "description": "The name to assign to the output column."
+    },
+    {
+      "name": "ScalarExpression",
+      "type": "string",
+      "required": true,
+      "description": "The expression to evaluate."
+    }
+  ],
+  "related_entities": [],
+  "common_patterns": [
+    "Used to output scalar expressions as columns in a single-row table",
+    "Can be used to display computed values or concatenated strings"
+  ],
+  "examples": [
+    {
+      "code": "print 0 + 1 + 2 + 3 + 4 + 5, x = \"Wow!\""
+    },
+    {
+      "code": "print banner=strcat(\"Hello\", \", \", \"World!\")"
+    }
+  ],
+  "source_file": "print-operator.md"
+}

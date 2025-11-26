@@ -1,0 +1,44 @@
+{
+  "name": "startofweek()",
+  "category": "scalar_function",
+  "description": "Returns the start of the week containing the date, shifted by an offset, if provided. Start of the week is considered to be a Sunday.",
+  "syntax": {
+    "pattern": "startofweek(`date` [`,` `offset` ])",
+    "input_type": "datetime",
+    "output_type": "datetime"
+  },
+  "parameters": [
+    {
+      "name": "date",
+      "type": "datetime",
+      "required": true,
+      "description": "The date for which to find the start of week."
+    },
+    {
+      "name": "offset",
+      "type": "int",
+      "required": false,
+      "description": "The number of weeks to offset from the input date. The default is 0.",
+      "constraints": {
+        "default": 0
+      }
+    }
+  ],
+  "related_entities": [
+    "dayofweek function",
+    "endofweek function",
+    "week_of_year function",
+    "ago function",
+    "bin function"
+  ],
+  "common_patterns": [],
+  "examples": [
+    {
+      "code": "range offset from -1 to 1 step 1\n| project weekStart = startofweek(datetime(2017-01-01 10:10:17), offset) "
+    },
+    {
+      "code": "let startofweekFromMonday = (dateArg: datetime) {\n    datetime_add('day', 1, startofweek(datetime_add('day', -1, dateArg)))\n};\nlet data=datatable(Date: datetime, day: string)\n[\ndatetime(2025, 6, 14), \"Saturday\",\ndatetime(2025, 6, 15), \"Sunday\",\ndatetime(2025, 6, 16), \"Monday\",\ndatetime(2025, 6, 17), \"Tuesday\"\n];\ndata \n| extend MondayWeek=startofweekFromMonday(Date)"
+    }
+  ],
+  "source_file": "startofweek-function.md"
+}

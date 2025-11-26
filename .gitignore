@@ -1,0 +1,48 @@
+# .NET Build Outputs
+bin/
+obj/
+*.user
+*.suo
+*.userosscache
+*.sln.docstates
+
+# .NET Core
+project.lock.json
+project.fragment.lock.json
+artifacts/
+
+# Visual Studio / Rider
+.vs/
+.idea/
+*.swp
+*.swo
+*~
+
+# MacOS
+.DS_Store
+.AppleDouble
+.LSOverride
+
+# Generated Schemas (loaded from Log Analytics)
+# Keep csl/ directory - these are useful and don't exist elsewhere
+schemas/html/
+schemas/md/
+schemas/manifest.json
+schemas/test_schema.csl
+
+# Generated Training Data
+training-output/*
+!training-output/.gitkeep
+
+# Logs and temporary files
+logs.txt
+*.log
+
+# Environment and credentials
+.env
+*.credentials
+*.secrets
+
+# Test outputs
+test-results/
+coverage/

@@ -1,0 +1,88 @@
+// Schema for MicrosoftGraphActivityLogs
+//
+// Description:
+//   Microsoft Graph Activity Logs provide details of API requests made to Microsoft Graph for resources in the tenant.
+//
+// Table Attributes:
+//   resource_types: -
+//   categories: Audit, Security
+//   solutions: LogManagement
+//   basic_log: true
+//   ingestion_time_transformation: true
+//   sample_queries: true
+//
+// Generated from Microsoft Learn documentation
+// Generated at: 2025-11-24T13:31:40.655112Z
+
+.create-merge table MicrosoftGraphActivityLogs (
+    // The Azure AD tenant ID.
+    AadTenantId: string,
+    // The API version of the event.
+    ApiVersion: string,
+    // The identifier for the application.
+    AppId: string,
+    // Reserved for future use.
+    ATContent: string,
+    // Reserved for future use.
+    ATContentH: string,
+    // Reserved for future use.
+    ATContentP: string,
+    // The record size in bytes
+    _BilledSize: real,
+    // Indicates how the client was authenticated. For a public client, the value is 0. If client ID and client secret are used, the value is 1. If a client certificate was used for authentication, the value is 2.
+    ClientAuthMethod: int,
+    // Optional. The client request identifier when sent. If no client request identifier is sent, the value will be equal to the operation identifier.
+    ClientRequestId: string,
+    // The identifier of the device from which the authentication request originated.
+    DeviceId: string,
+    // The duration of the request in milliseconds.
+    DurationMs: int,
+    // The identity provider that authenticated the subject of the token.
+    IdentityProvider: string,
+    // The IP address of the client from where the request occurred.
+    IPAddress: string,
+    // Specifies whether ingesting the data is billable. When _IsBillable is `false` ingestion isn't billed to your Azure account
+    _IsBillable: string,
+    // The name of the region that served the request.
+    Location: string,
+    // The identifier for the batch. For non-batched requests, this will be unique per request. For batched requests, this will be the same for all requests in the batch.
+    OperationId: string,
+    // The identifier representing the request.
+    RequestId: string,
+    // The HTTP method of the event.
+    RequestMethod: string,
+    // The URI of the request.
+    RequestUri: string,
+    // The size of the response in Bytes.
+    ResponseSizeBytes: int,
+    // The HTTP response status code for the event.
+    ResponseStatusCode: int,
+    // The roles in token claims.
+    Roles: string,
+    // The scopes in token claims.
+    Scopes: string,
+    // The identifier of the servicePrincipal making the request.
+    ServicePrincipalId: string,
+    // The unique identifier for the authentication session.
+    SessionId: string,
+    // The identifier representing the sign-in activitys.
+    SignInActivityId: string,
+    // The type of agent the event was collected by. For example, `OpsManager` for Windows agent, either direct connect or Operations Manager, `Linux` for all Linux agents, or `Azure` for Azure Diagnostics
+    SourceSystem: string,
+    // The Log Analytics workspace ID
+    TenantId: string,
+    // The date and time the request was received.
+    TimeGenerated: datetime,
+    // The timestamp the token was issued at.
+    TokenIssuedAt: datetime,
+    // The name of the table
+    Type: string,
+    // The unique token identifier of the API call used to make the audited change.
+    UniqueTokenId: string,
+    // The user agent information related to request.
+    UserAgent: string,
+    // The identifier of the user making the request.
+    UserId: string,
+    // Denotes the tenant-wide roles assigned to this user.
+    Wids: string
+)

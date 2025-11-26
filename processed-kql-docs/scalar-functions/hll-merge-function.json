@@ -1,0 +1,45 @@
+{
+  "name": "hll_merge()",
+  "category": "scalar_function",
+  "description": "Merges HLL results. This is the scalar version of the aggregate version hll_merge().",
+  "syntax": {
+    "pattern": "hll_merge( hll, hll2, [ hll3, ... ] )",
+    "input_type": "string",
+    "output_type": "string"
+  },
+  "parameters": [
+    {
+      "name": "hll",
+      "type": "string",
+      "required": true,
+      "description": "The column name containing HLL value to merge. The function expects between 2-64 arguments."
+    },
+    {
+      "name": "hll2",
+      "type": "string",
+      "required": true,
+      "description": "The column name containing HLL value to merge. The function expects between 2-64 arguments."
+    },
+    {
+      "name": "hll3",
+      "type": "string",
+      "required": false,
+      "description": "The column name containing HLL value to merge. The function expects between 2-64 arguments."
+    }
+  ],
+  "related_entities": [
+    "hll_merge() (aggregation function)",
+    "hll() (aggregation function)",
+    "hll_if() (aggregation function)"
+  ],
+  "common_patterns": [
+    "Merges HLL results from multiple columns",
+    "Used with hll() and hll_if() functions"
+  ],
+  "examples": [
+    {
+      "code": "range x from 1 to 10 step 1 \n| extend y = x + 10\n| summarize hll_x = hll(x), hll_y = hll(y)\n| project merged = hll_merge(hll_x, hll_y)\n| project dcount_hll(merged)"
+    }
+  ],
+  "source_file": "hll-merge-function.md"
+}

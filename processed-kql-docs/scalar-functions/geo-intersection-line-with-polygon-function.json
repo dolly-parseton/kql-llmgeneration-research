@@ -1,0 +1,56 @@
+{
+  "name": "geo_intersection_line_with_polygon()",
+  "category": "scalar_function",
+  "description": "Calculates the intersection of a line or a multiline with a polygon or a multipolygon.",
+  "syntax": {
+    "pattern": "geo_intersection_line_with_polygon(`lineString`, `polygon`)",
+    "input_type": "varies",
+    "output_type": "dynamic"
+  },
+  "parameters": [
+    {
+      "name": "lineString",
+      "type": "dynamic",
+      "required": true,
+      "description": "A LineString or MultiLineString in the GeoJSON format."
+    },
+    {
+      "name": "polygon",
+      "type": "dynamic",
+      "required": true,
+      "description": "A Polygon or MultiPolygon in the GeoJSON format."
+    }
+  ],
+  "related_entities": [
+    "geo_line_densify()",
+    "geo_polygon_densify()"
+  ],
+  "common_patterns": [
+    "Input line or polygon edges are straight cartesian lines, consider using geo_line_densify() or geo_polygon_densify() to convert planar edges to geodesics",
+    "Use literal LineString or MultiLineString for better performance"
+  ],
+  "examples": [
+    {
+      "code": "let lineString = dynamic({\"type\":\"LineString\",\"coordinates\":[[-73.985195,40.788275],[-73.974552,40.779761]]});\nlet polygon = dynamic({\"type\":\"Polygon\",\"coordinates\":[[[-73.9712905883789,40.78580561168767],[-73.98004531860352,40.775276834803655],[-73.97000312805176,40.77852663535664],[-73.9712905883789,40.78580561168767]]]});\nprint intersection = geo_intersection_line_with_polygon(lineString, polygon)"
+    },
+    {
+      "code": "let lineString = dynamic({\"type\":\"LineString\",\"coordinates\":[[-110.522, 39.198],[-91.428, 40.880]]});\nlet polygon = dynamic({\"type\":\"Polygon\",\"coordinates\":[[[-90.263,36.738],[-102.041,45.274],[-109.335,36.527],[-90.263,36.738]],[[-100.393,41.705],[-103.139,38.925],[-97.558,39.113],[-100.393,41.705]]]});\nprint intersection = geo_intersection_line_with_polygon(lineString, polygon)"
+    },
+    {
+      "code": "let lineString = dynamic({\"type\":\"LineString\",\"coordinates\":[[1, 1],[2, 2]]});\nlet polygon = dynamic({\"type\":\"Polygon\",\"coordinates\":[[[-73.9712905883789,40.78580561168767],[-73.98004531860352,40.775276834803655],[-73.97000312805176,40.77852663535664],[-73.9712905883789,40.78580561168767]]]});\nprint intersection = geo_intersection_line_with_polygon(lineString, polygon)"
+    },
+    {
+      "code": "let area_of_interest = dynamic({\"type\":\"Polygon\",\"coordinates\":[[[-73.95768642425537,40.80065354924362],[-73.9582872390747,40.80089719667298],[-73.95869493484497,40.80050736035672],[-73.9580512046814,40.80019873831593],[-73.95768642425537,40.80065354924362]]]});\nNY_Manhattan_Roads\n| project name = features.properties.Label, road = features.geometry\n| project name, intersection = geo_intersection_line_with_polygon(road, area_of_interest)\n| where array_length(intersection.geometries) != 0"
+    },
+    {
+      "code": "let area_of_interest = dynamic({\"type\":\"LineString\",\"coordinates\":[[-73.97159099578857,40.794513338780895],[-73.96738529205322,40.792758888618756],[-73.96978855133057,40.789769718601505]]});\nUS_Counties\n| project name = features.properties.NAME, county = features.geometry\n| project name, intersection = geo_intersection_line_with_polygon(area_of_interest, county)\n| where array_length(intersection.geometries) != 0"
+    },
+    {
+      "code": "let lineString = dynamic({\"type\":\"LineString\",\"coordinates\":[[-73.985195,40.788275]]});\nlet polygon = dynamic({\"type\":\"Polygon\",\"coordinates\":[[[-73.95768642425537,40.80065354924362],[-73.9582872390747,40.80089719667298],[-73.95869493484497,40.80050736035672],[-73.9580512046814,40.80019873831593],[-73.95768642425537,40.80065354924362]]]});\nprint is_invalid = isnull(geo_intersection_2lines(lineString, polygon))"
+    },
+    {
+      "code": "let lineString = dynamic({\"type\":\"LineString\",\"coordinates\":[[-73.97159099578857,40.794513338780895],[-73.96738529205322,40.792758888618756],[-73.96978855133057,40.789769718601505]]});\nlet polygon = dynamic({\"type\":\"Polygon\",\"coordinates\":[]});\nprint is_invalid = isnull(geo_intersection_2lines(lineString, polygon))"
+    }
+  ],
+  "source_file": "geo-intersection-line-with-polygon-function.md"
+}

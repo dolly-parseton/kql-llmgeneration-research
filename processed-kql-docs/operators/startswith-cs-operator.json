@@ -1,0 +1,43 @@
+{
+  "name": "startswith_cs operator",
+  "category": "tabular_operator",
+  "description": "Filters a record set for data with a case-sensitive string starting sequence.",
+  "syntax": {
+    "pattern": "*T* | where *col* startswith_cs (*expression*)",
+    "input_type": "table",
+    "output_type": "table"
+  },
+  "parameters": [
+    {
+      "name": "T",
+      "type": "string",
+      "required": true,
+      "description": "The tabular input to filter."
+    },
+    {
+      "name": "col",
+      "type": "string",
+      "required": true,
+      "description": "The column used to filter."
+    },
+    {
+      "name": "expression",
+      "type": "string",
+      "required": true,
+      "description": "The expression by which to filter."
+    }
+  ],
+  "related_entities": [
+    "startswith"
+  ],
+  "common_patterns": [
+    "case-sensitive string filtering",
+    "performance tips for string operations"
+  ],
+  "examples": [
+    {
+      "code": "StormEvents\n| summarize event_count=count() by State\n| where State startswith_cs \"I\"\n| where event_count > 2000\n| project State, event_count"
+    }
+  ],
+  "source_file": "startswith-cs-operator.md"
+}

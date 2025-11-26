@@ -1,0 +1,58 @@
+// Schema for DeviceBehaviorInfo
+//
+// Description:
+//   Microsoft Defender for Endpoints (MDE) behaviors table. Contains information about behaviors, which in the context of Microsoft 365 Defender refers to a conclusion or insight based on one or more raw events, which can provide analysts more context in investigations.
+//
+// Table Attributes:
+//   resource_types: -
+//   categories: Security
+//   solutions: LogManagement
+//   basic_log: true
+//   ingestion_time_transformation: false
+//   sample_queries: -
+//
+// Generated from Microsoft Learn documentation
+// Generated at: 2025-11-24T13:31:40.601728Z
+
+.create-merge table DeviceBehaviorInfo (
+    // Unique identifier for the account in Azure AD.
+    AccountObjectId: string,
+    // User principal name (UPN) of the account.
+    AccountUpn: string,
+    // Type of activity that triggered the event. Associated with specific MITRE ATT&CK techniques.
+    ActionType: string,
+    // Additional information about the entity or event.
+    AdditionalFields: string,
+    // MITRE ATT&CK techniques associated with the activity that triggered the alert. Defined by the MITRE ATT&CK Matrix for Enterprise.
+    AttackTechniques: string,
+    // Unique identifier for the behavior.
+    BehaviorId: string,
+    // The record size in bytes
+    _BilledSize: real,
+    // Types of threat indicator or breach activity identified by the alert. Defined by the MITRE ATT&CK Matrix for Enterprise.
+    Categories: string,
+    // Products or services that provided information for the behavior.
+    DataSources: string,
+    // Description of the behavior.
+    Description: string,
+    // Detection technology or sensor that identified the notable component or activity.
+    DetectionSource: string,
+    // Unique identifier for the device in the service.
+    DeviceId: string,
+    // Date and time of the last activity related to the behavior.
+    EndTime: datetime,
+    // Specifies whether ingesting the data is billable. When _IsBillable is `false` ingestion isn't billed to your Azure account
+    _IsBillable: string,
+    // Product or service that provided the alert information.
+    ServiceSource: string,
+    // The type of agent the event was collected by. For example, `OpsManager` for Windows agent, either direct connect or Operations Manager, `Linux` for all Linux agents, or `Azure` for Azure Diagnostics
+    SourceSystem: string,
+    // Date and time of the first activity related to the behavior.
+    StartTime: datetime,
+    // The Log Analytics workspace ID
+    TenantId: string,
+    // Date and time when the record was generated.
+    TimeGenerated: datetime,
+    // The name of the table
+    Type: string
+)

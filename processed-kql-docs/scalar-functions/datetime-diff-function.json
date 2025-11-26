@@ -1,0 +1,41 @@
+{
+  "name": "datetime_diff",
+  "category": "scalar_function",
+  "description": "Calculates the number of the specified periods between two datetime values.",
+  "syntax": {
+    "pattern": "datetime_diff(`period`, `datetime1`, `datetime2`)",
+    "input_type": "varies",
+    "output_type": "int"
+  },
+  "parameters": [
+    {
+      "name": "period",
+      "type": "string",
+      "required": true,
+      "description": "The measurement of time used to calculate the return value. See possible values."
+    },
+    {
+      "name": "datetime1",
+      "type": "datetime",
+      "required": true,
+      "description": "The left-hand side of the subtraction equation."
+    },
+    {
+      "name": "datetime2",
+      "type": "datetime",
+      "required": true,
+      "description": "The right-hand side of the subtraction equation."
+    }
+  ],
+  "related_entities": [],
+  "common_patterns": [
+    "Calculates the number of specified time periods between two datetime values",
+    "Returns integer representing the amount of periods in the subtraction result"
+  ],
+  "examples": [
+    {
+      "code": "print\nyear = datetime_diff('year',datetime(2017-01-01),datetime(2000-12-31)),\nquarter = datetime_diff('quarter',datetime(2017-07-01),datetime(2017-03-30)),\nmonth = datetime_diff('month',datetime(2017-01-01),datetime(2015-12-30)),\nweek = datetime_diff('week',datetime(2017-10-29 00:00),datetime(2017-09-30 23:59)),\nday = datetime_diff('day',datetime(2017-10-29 00:00),datetime(2017-09-30 23:59)),\nhour = datetime_diff('hour',datetime(2017-10-31 01:00),datetime(2017-10-30 23:59)),\nminute = datetime_diff('minute',datetime(2017-10-30 23:05:01),datetime(2017-10-30 23:00:59)),\nsecond = datetime_diff('second',datetime(2017-10-30 23:00:10.100),datetime(2017-10-30 23:00:00.900)),\nmillisecond = datetime_diff('millisecond',datetime(2017-10-30 23:00:00.200100),datetime(2017-10-30 23:00:00.100900)),\nmicrosecond = datetime_diff('microsecond',datetime(2017-10-30 23:00:00.1009001),datetime(2017-10-30 23:00:00.1008009)),\nnanosecond = datetime_diff('nanosecond',datetime(2017-10-30 23:00:00.0000000),datetime(2017-10-30 23:00:00.0000007))"
+    }
+  ],
+  "source_file": "datetime-diff-function.md"
+}

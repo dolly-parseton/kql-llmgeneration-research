@@ -1,0 +1,80 @@
+{
+  "name": "Cross-cluster join",
+  "category": "tabular_operator",
+  "description": "A cross-cluster join involves joining data from datasets that reside in different clusters. The query can be executed in three possible locations: local cluster, left cluster, and right cluster.",
+  "syntax": {
+    "pattern": "cluster(*ClusterName*).database(*DatabaseName*).*LeftTable* | ... | join [ hint.remote=*Strategy* ] ( cluster(*ClusterName*).database(*DatabaseName*).*RightTable* | ... ) on *Conditions*",
+    "input_type": "table",
+    "output_type": "table"
+  },
+  "parameters": [
+    {
+      "name": "LeftTable",
+      "type": "string",
+      "required": true,
+      "description": "The left table or tabular expression whose rows are to be merged. Denoted as $left."
+    },
+    {
+      "name": "Strategy",
+      "type": "string",
+      "required": false,
+      "description": "Determines the cluster on which to execute the join. Supported values are: left, right, local, and auto.",
+      "constraints": {
+        "allowed_values": [
+          "left",
+          "right",
+          "local",
+          "auto"
+        ]
+      }
+    },
+    {
+      "name": "ClusterName",
+      "type": "string",
+      "required": false,
+      "description": "If the data for the join resides outside of the local cluster, use the cluster() function to specify the cluster."
+    },
+    {
+      "name": "DatabaseName",
+      "type": "string",
+      "required": false,
+      "description": "If the data for the join resides outside of the local database context, use the database() function to specify the database."
+    },
+    {
+      "name": "RightTable",
+      "type": "string",
+      "required": true,
+      "description": "The right table or tabular expression whose rows are to be merged. Denoted as $right."
+    },
+    {
+      "name": "Conditions",
+      "type": "string",
+      "required": true,
+      "description": "Determines how rows from LeftTable are matched with rows from RightTable. If the columns you want to match have the same name in both tables, use the syntax ON ColumnName. Otherwise, use the syntax ON $left.LeftColumn == $right.RightColumn. To specify multiple conditions, you can either use the \"and\" keyword or separate them with commas. If you use commas, the conditions are evaluated using the \"and\" logical operator."
+    }
+  ],
+  "related_entities": [
+    "join operator",
+    "Cross-cluster or cross-database queries"
+  ],
+  "common_patterns": [
+    "The join remoting hint is ignored if the hinted strategy isn't applicable to the join operation",
+    "By default, the auto strategy determines where the cross-cluster join is executed based on whether one of the tables is hosted in the local cluster",
+    "For optimal performance, we recommend running the query on the cluster that contains the largest table"
+  ],
+  "examples": [
+    {
+      "code": "    T | ... | join (cluster(\"B\").database(\"DB\").T2 | ...) on Col1\n    "
+    },
+    {
+      "code": "    cluster(\"B\").database(\"DB\").T | ... | join (cluster(\"C\").database(\"DB2\").T2 | ...) on Col1\n    "
+    },
+    {
+      "code": "T | ... | join (cluster(\"B\").database(\"DB\").T2 | ...) on Col1"
+    },
+    {
+      "code": "T | ... | join hint.remote=right (cluster(\"B\").database(\"DB\").T2 | ...) on Col1"
+    }
+  ],
+  "source_file": "join-cross-cluster.md"
+}

@@ -1,0 +1,45 @@
+{
+  "name": "strrep()",
+  "category": "scalar_function",
+  "description": "Replicates a string the number of times specified.",
+  "syntax": {
+    "pattern": "strrep(`value`, multiplier, [ delimiter ])",
+    "input_type": "string",
+    "output_type": "string"
+  },
+  "parameters": [
+    {
+      "name": "value",
+      "type": "string",
+      "required": true,
+      "description": "The string to replicate."
+    },
+    {
+      "name": "multiplier",
+      "type": "int",
+      "required": true,
+      "description": "The amount of times to replicate the string. Must be a value from 1 to 67108864.",
+      "constraints": {
+        "min": 1,
+        "max": 67108864
+      }
+    },
+    {
+      "name": "delimiter",
+      "type": "string",
+      "required": false,
+      "description": "The delimeter used to separate the string replications. The default delimiter is an empty string."
+    }
+  ],
+  "related_entities": [],
+  "common_patterns": [
+    "If value or delimiter isn't a string, they'll be forcibly converted to string.",
+    "If multiplier is more than the maximal allowed value of 1024, the input string will be repeated 1024 times."
+  ],
+  "examples": [
+    {
+      "code": "print from_str = strrep('ABC', 2), from_int = strrep(123,3,'.'), from_time = strrep(3s,2,' ')"
+    }
+  ],
+  "source_file": "strrep-function.md"
+}

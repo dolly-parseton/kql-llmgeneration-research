@@ -1,0 +1,50 @@
+// Schema for SynapseDXSucceededIngestion
+//
+// Description:
+//   Succeeded ingestion operations logs provide information about successfully completed ingest operations. Logs include data source details that together with `Failed ingestion operations` logs can be used for tracking the process of ingestion of each data source. Ingestion logs are supported for queued ingestion to the ingestion endpoint using SDKs, data connections, and connectors
+//
+// Table Attributes:
+//   resource_types: microsoft.synapse/workspaces
+//   categories: Azure Resources
+//   solutions: LogManagement
+//   basic_log: false
+//   ingestion_time_transformation: true
+//   sample_queries: -
+//
+// Generated from Microsoft Learn documentation
+// Generated at: 2025-11-24T13:31:40.686592Z
+
+.create-merge table SynapseDXSucceededIngestion (
+    // The record size in bytes
+    _BilledSize: real,
+    // The name of the database holding the target table
+    Database: string,
+    // The ingestion source ID
+    IngestionSourceId: string,
+    // Azure blob storage URI
+    IngestionSourcePath: string,
+    // Specifies whether ingesting the data is billable. When _IsBillable is `false` ingestion isn't billed to your Azure account
+    _IsBillable: string,
+    // The ingestion's operation ID
+    OperationId: string,
+    // A unique identifier for the resource that the record is associated with
+    _ResourceId: string,
+    // Final state of this data ingestion operation like 'Succeeded'
+    ResultType: string,
+    // The ingestion's activity ID
+    RootActivityId: string,
+    // The type of agent the event was collected by. For example, `OpsManager` for Windows agent, either direct connect or Operations Manager, `Linux` for all Linux agents, or `Azure` for Azure Diagnostics
+    SourceSystem: string,
+    // A unique identifier for the subscription that the record is associated with
+    _SubscriptionId: string,
+    // The time this ingest operation ended successfully
+    SucceededOn: datetime,
+    // The name of the target table the data is ingested into
+    Table: string,
+    // The Log Analytics workspace ID
+    TenantId: string,
+    // The time (UTC) when this event was generated
+    TimeGenerated: datetime,
+    // The name of the table
+    Type: string
+)

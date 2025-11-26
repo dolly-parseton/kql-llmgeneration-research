@@ -1,0 +1,30 @@
+{
+  "name": "isnan()",
+  "category": "scalar_function",
+  "description": "Returns whether the input is a Not-a-Number (NaN) value.",
+  "syntax": {
+    "pattern": "isnan(`*number*`)",
+    "input_type": "scalar",
+    "output_type": "bool"
+  },
+  "parameters": [
+    {
+      "name": "number",
+      "type": "scalar",
+      "required": true,
+      "description": "The value to check if NaN."
+    }
+  ],
+  "related_entities": [
+    "isnull()",
+    "isfinite()",
+    "isinf()"
+  ],
+  "common_patterns": [],
+  "examples": [
+    {
+      "code": "range x from -1 to 1 step 1\n| extend y = (-1*x) \n| extend div = 1.0*x/y\n| extend isnan=isnan(div)"
+    }
+  ],
+  "source_file": "isnan-function.md"
+}

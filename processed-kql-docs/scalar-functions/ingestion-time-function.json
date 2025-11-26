@@ -1,0 +1,27 @@
+{
+  "name": "ingestion_time",
+  "category": "scalar_function",
+  "description": "Returns the approximate datetime in UTC format indicating when the current record was ingested. This function must be used in the context of a table or a materialized view. If IngestionTime policy was not enabled when the data was ingested, the function returns null values.",
+  "syntax": {
+    "pattern": "ingestion_time()",
+    "input_type": "varies",
+    "output_type": "datetime"
+  },
+  "parameters": [],
+  "related_entities": [
+    "materialized view",
+    "IngestionTime policy",
+    "database cursors"
+  ],
+  "common_patterns": [
+    "Must be used in table or materialized view context",
+    "Returns null when IngestionTime policy not enabled",
+    "Value is approximate and may not guarantee ordering"
+  ],
+  "examples": [
+    {
+      "code": "T\n| extend ingestionTime = ingestion_time() | top 10 by ingestionTime"
+    }
+  ],
+  "source_file": "ingestion-time-function.md"
+}

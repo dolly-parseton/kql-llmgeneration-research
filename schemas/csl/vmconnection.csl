@@ -1,0 +1,101 @@
+// Schema for VMConnection
+//
+// Description:
+//   Traffic for inbound and outbound connections to and from monitored computers.
+//
+// Table Attributes:
+//   resource_types: microsoft.compute/virtualmachines,
+//
+// Generated from Microsoft Learn documentation
+// Generated at: 2025-11-24T13:31:40.697290Z
+
+.create-merge table VMConnection (
+    // Unique agent GUID for the agent reporting data on the server.
+    AgentId: string,
+    // The record size in bytes
+    _BilledSize: real,
+    // Total number of bytes that have been received during the reporting time window.
+    BytesReceived: long,
+    // Total number of bytes that have been sent during the reporting time window.
+    BytesSent: long,
+    // Name of the server from the ServiceMapComputer_CL table.
+    Computer: string,
+    // Values are 0 - 100.
+    Confidence: string,
+    // Unique Id for the connection record.
+    ConnectionId: string,
+    // Description of the observed threat.
+    Description: string,
+    // IP address of the destination.
+    DestinationIp: string,
+    // Port number of the destination.
+    DestinationPort: int,
+    // Direction of the connection value is inbound or outbound
+    Direction: string,
+    // The first time the provider reported the indicator.
+    FirstReportedDateTime: string,
+    // Threat indicator detected. Possible values are Botnet C2 CryptoMining Darknet DDos MaliciousUrl Malware Phishing Proxy PUA Watchlist.
+    IndicatorThreatType: string,
+    // The last time the indicator was seen by Interflow.
+    IsActive: string,
+    // Specifies whether ingesting the data is billable. When _IsBillable is `false` ingestion isn't billed to your Azure account
+    _IsBillable: string,
+    // Indicates indicators are deactivated with True or False value.
+    LastReportedDateTime: string,
+    // Number of physical network connections that have been established during the reporting time window.
+    LinksEstablished: long,
+    // Number of physical network connections that have failed during the reporting time window. This information is currently available only for outbound connections.
+    LinksFailed: long,
+    // Number of physical network connections that were open at the end of the reporting time window.
+    LinksLive: long,
+    // Number of physical network connections that have been terminated during the reporting time window.
+    LinksTerminated: long,
+    // FQDN of the computer.
+    Machine: string,
+    // Remote IP address.
+    MaliciousIp: string,
+    // Identity of process or groups of processes initiating or accepting the connection.
+    Process: string,
+    // Unique identifier for the process in the ServiceMapProcess_CL table.
+    ProcessName: string,
+    // Protocol used for the connection. Only possible value is tcp.
+    Protocol: string,
+    // A classification of the remote endpoint based on its ip and dns names and the corresponding Azure service.
+    RemoteClassification: string,
+    // Name of the country or region hosting RemoteIp.
+    RemoteCountry: string,
+    // A JSON array of canonical names that came back from the DNS server. For example when using traffic manager you issue a question to foo.trafficmanage.net and get a canonical name as something.myservice.com together with an ip address.
+    RemoteDnsCanonicalNames: string,
+    // A JSON array of DNS questions (lookups) that were performed on the machine and resolved to the RemoteIp listed in the record.
+    RemoteDnsQuestions: string,
+    // The IP address of the remote end of a connection is included in the RemoteIp property. For inbound connections RemoteIp is the same as SourceIp while for outbound connections it is the same as DestinationIp.
+    RemoteIp: string,
+    // Geolocation latitude. An example would be 47.68.
+    RemoteLatitude: real,
+    // Geolocation longitude. An example would be -122.12.
+    RemoteLongitude: real,
+    // A unique identifier for the resource that the record is associated with
+    _ResourceId: string,
+    // Number of responses observed during the reporting time window.
+    Responses: long,
+    // Largest response time observed during the reporting time window in milliseconds. If no value the property is blank.
+    ResponseTimeMax: long,
+    // Smallest response time observed during the reporting time windowin milliseconds. If no value the property is blank.
+    ResponseTimeMin: long,
+    // Sum of all response times observed during the reporting time window in milliseconds. If no value the property is blank.
+    ResponseTimeSum: long,
+    // Possible values are 0 - 5 where 5 is the most severe and 0 is not severe at all. Default value is 3.
+    Severity: int,
+    // IP address of the source.
+    SourceIp: string,
+    // The type of agent the event was collected by. For example, `OpsManager` for Windows agent, either direct connect or Operations Manager, `Linux` for all Linux agents, or `Azure` for Azure Diagnostics
+    SourceSystem: string,
+    // A unique identifier for the subscription that the record is associated with
+    _SubscriptionId: string,
+    // Date and time the record was created.
+    TimeGenerated: datetime,
+    // Traffic Light Protocol (TLP) Level. Possible values are White Green Amber Red.
+    TLPLevel: string,
+    // The name of the table
+    Type: string
+)

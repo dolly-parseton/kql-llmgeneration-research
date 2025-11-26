@@ -1,0 +1,44 @@
+// Schema for AGSGrafanaUsageInsightsEvents
+//
+// Description:
+//   Usage insights events for an instance of Azure Managed Workspace for Grafana.
+//
+// Table Attributes:
+//   resource_types: microsoft.dashboard/grafana
+//   categories: Azure Resources, Audit
+//   solutions: LogManagement
+//   basic_log: false
+//   ingestion_time_transformation: true
+//   sample_queries: -
+//
+// Generated from Microsoft Learn documentation
+// Generated at: 2025-11-24T13:31:40.542606Z
+
+.create-merge table AGSGrafanaUsageInsightsEvents (
+    // The record size in bytes
+    _BilledSize: real,
+    // The category of the log record.
+    Category: string,
+    // The usage insights details
+    Details: dynamic,
+    // Specifies whether ingesting the data is billable. When _IsBillable is `false` ingestion isn't billed to your Azure account
+    _IsBillable: string,
+    // The severity level of the log record.
+    Level: string,
+    // The location (region) the Azure Managed Grafana instance was accessed in.
+    Location: string,
+    // The Grafana operation associated with the log record.
+    OperationName: string,
+    // A unique identifier for the resource that the record is associated with
+    _ResourceId: string,
+    // The type of agent the event was collected by. For example, `OpsManager` for Windows agent, either direct connect or Operations Manager, `Linux` for all Linux agents, or `Azure` for Azure Diagnostics
+    SourceSystem: string,
+    // A unique identifier for the subscription that the record is associated with
+    _SubscriptionId: string,
+    // The Log Analytics workspace ID
+    TenantId: string,
+    // Timestamp (UTC) when the log record was generated.
+    TimeGenerated: datetime,
+    // The name of the table
+    Type: string
+)

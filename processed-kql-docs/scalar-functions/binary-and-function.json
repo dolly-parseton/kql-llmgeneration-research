@@ -1,0 +1,35 @@
+{
+  "name": "binary_and",
+  "category": "scalar_function",
+  "description": "Performs a bitwise AND operation on two values.",
+  "syntax": {
+    "pattern": "binary_and(`value1`, `value2`)",
+    "input_type": "varies",
+    "output_type": "long"
+  },
+  "parameters": [
+    {
+      "name": "value1",
+      "type": "long",
+      "required": true,
+      "description": "The left-hand value of the bitwise AND operation."
+    },
+    {
+      "name": "value2",
+      "type": "long",
+      "required": true,
+      "description": "The right-hand value of the bitwise AND operation."
+    }
+  ],
+  "related_entities": [],
+  "common_patterns": [],
+  "examples": [
+    {
+      "code": "print result = binary_and(6, 3)"
+    },
+    {
+      "code": "2"
+    }
+  ],
+  "source_file": "binary-and-function.md"
+}

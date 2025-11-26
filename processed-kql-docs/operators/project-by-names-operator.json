@@ -1,0 +1,54 @@
+{
+  "name": "project-by-names operator",
+  "category": "tabular_operator",
+  "description": "Select and reorder a subset of columns from the input table by their names, dynamic arrays, or name patterns.",
+  "syntax": {
+    "pattern": "*T* | project-by-names *ColumnSpecifier* [, ...]",
+    "input_type": "table",
+    "output_type": "table"
+  },
+  "parameters": [
+    {
+      "name": "T",
+      "type": "string",
+      "required": true,
+      "description": "The tabular input from which to remove columns."
+    },
+    {
+      "name": "ColumnSpecifier",
+      "type": "string",
+      "required": true,
+      "description": "The name of the column, dynamic array of column names, or column wildcard pattern to keep and reorder."
+    }
+  ],
+  "related_entities": [
+    "project-away operator",
+    "project-keep operator",
+    "project-rename operator"
+  ],
+  "common_patterns": [
+    "Keep and reorder specific columns",
+    "Keep columns using a dynamic array",
+    "Keep columns using column name patterns",
+    "Lookup and keeping lookup columns using a dynamic array",
+    "Ignore nonexisting columns"
+  ],
+  "examples": [
+    {
+      "code": "datatable(Name:string, Age:int, City:string, Country:string) \n['Peter', 39, 'New York', 'USA']\n| project-by-names \"Name\", \"City\""
+    },
+    {
+      "code": "datatable(Name:string, Age:int, City:string, Country:string) \n['Peter', 39, 'New York', 'USA']\n| project-by-names dynamic([\"Name\", \"Country\"])"
+    },
+    {
+      "code": "datatable(Name:string, Age:int, City:string, Country:string) \n['Peter', 39, 'New York', 'USA']\n| project-by-names \"C*\""
+    },
+    {
+      "code": "let LookupTable = \n    datatable(Name:string, Age:int, City:string, Country:string)\n    ['Peter', 39, 'New York', 'USA']; \nlet LookupColumns = (Source:(Name:string), lookup_columns: dynamic) { \n    Source \n    | lookup LookupTable on Name\n    | project-by-names column_names_of(Source), lookup_columns\n};\ndatatable(Name:string, Data:string)\n['Peter', 'Source-data']\n| invoke LookupColumns(dynamic(['Country']))"
+    },
+    {
+      "code": "let LookupTable = \n    datatable(Name:string, Age:int, City:string, Country:string)\n    ['Peter', 39, 'New York', 'USA']; \nlet LookupColumns = (Source:(Name:string), lookup_columns: dynamic) { \n    Source \n    | lookup LookupTable on Name\n    | project-by-names column_names_of(Source), lookup_columns\n};\ndatatable(Name:string, Data:string)\n['Peter', 'Source-data']\n| invoke LookupColumns(dynamic(['Country', 'NonExistent']))"
+    }
+  ],
+  "source_file": "project-by-names-operator.md"
+}

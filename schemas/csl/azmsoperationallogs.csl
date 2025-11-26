@@ -1,0 +1,41 @@
+// Schema for AZMSOperationalLogs
+//
+// Description:
+//   Captures all management operations that are performed on the Azure Event Hubs/Azure Service Bus namespace and its entities.
+//
+// Table Attributes:
+//   resource_types: microsoft.servicebus/namespaces,
+//
+// Generated from Microsoft Learn documentation
+// Generated at: 2025-11-24T13:31:40.575542Z
+
+.create-merge table AZMSOperationalLogs (
+    // Internal ID, used to identify the specified activity.
+    ActivityId: string,
+    // The record size in bytes
+    _BilledSize: real,
+    // The caller of operation (the Azure portal or management client).
+    Caller: string,
+    // The name of management operation which is executed within Service Bus.
+    EventName: string,
+    // The operation properties.
+    EventProperties: dynamic,
+    // Specifies whether ingesting the data is billable. When _IsBillable is `false` ingestion isn't billed to your Azure account
+    _IsBillable: string,
+    // Event provider name. Possible values: eventhub, relay, and servicebus.
+    Provider: string,
+    // A unique identifier for the resource that the record is associated with
+    _ResourceId: string,
+    // The type of agent the event was collected by. For example, `OpsManager` for Windows agent, either direct connect or Operations Manager, `Linux` for all Linux agents, or `Azure` for Azure Diagnostics
+    SourceSystem: string,
+    // The operation status.
+    Status: string,
+    // A unique identifier for the subscription that the record is associated with
+    _SubscriptionId: string,
+    // The Log Analytics workspace ID
+    TenantId: string,
+    // The log generation time (UTC).
+    TimeGenerated: datetime,
+    // The name of the table
+    Type: string
+)

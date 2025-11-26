@@ -1,0 +1,27 @@
+// Schema for MAOfficeSuiteInstance
+//
+// Description:
+//   Attribute | Value
+//
+// Table Attributes:
+//   resource_types: -
+//   categories: Desktop Analytics
+//   solutions: Microsoft365Analytics
+//   basic_log: false
+//   ingestion_time_transformation: false
+//   sample_queries: -
+//
+// Generated from Microsoft Learn documentation
+// Generated at: 2025-11-24T13:31:40.637899Z
+
+.create-merge table MAOfficeSuiteInstance (
+    // The record size in bytes
+    _BilledSize: real,
+    DeviceId: string,
+    // Specifies whether ingesting the data is billable. When _IsBillable is `false` ingestion isn't billed to your Azure account
+    _IsBillable: string,
+    OfficeAppId: string,
+    TimeGenerated: datetime,
+    // The name of the table
+    Type: string
+)

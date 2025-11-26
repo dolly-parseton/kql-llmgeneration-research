@@ -1,0 +1,46 @@
+// Schema for NGXSecurityLogs
+//
+// Description:
+//   NGINX security logs captured by NGINXaaS.
+//
+// Table Attributes:
+//   resource_types: nginx.nginxplus/nginxdeployments
+//   categories: Azure Resources
+//   solutions: LogManagement
+//   basic_log: true
+//   ingestion_time_transformation: true
+//   sample_queries: true
+//
+// Generated from Microsoft Learn documentation
+// Generated at: 2025-11-24T13:31:40.661913Z
+
+.create-merge table NGXSecurityLogs (
+    // The record size in bytes
+    _BilledSize: real,
+    // The facility of log records from syslog as defined in RFC 3164.Facility can be one of kern, user, mail, daemon, auth, intern, lpr, news, uucp, clock, authpriv, ftp, ntp, audit, alert, cron, local0..local7. Default is local7.
+    Facility: string,
+    // The file path where log records come from.
+    FilePath: string,
+    // Specifies whether ingesting the data is billable. When _IsBillable is `false` ingestion isn't billed to your Azure account
+    _IsBillable: string,
+    // The location (region) the NGINX instance was accessed in.
+    Location: string,
+    // The message of the log record.
+    Message: string,
+    // A unique identifier for the resource that the record is associated with
+    _ResourceId: string,
+    // The severity of log records from syslog as defined in RFC 3164.
+    Severity: string,
+    // The type of agent the event was collected by. For example, `OpsManager` for Windows agent, either direct connect or Operations Manager, `Linux` for all Linux agents, or `Azure` for Azure Diagnostics
+    SourceSystem: string,
+    // A unique identifier for the subscription that the record is associated with
+    _SubscriptionId: string,
+    // The tag of log records from syslog.
+    Tag: string,
+    // The Log Analytics workspace ID
+    TenantId: string,
+    // Timestamp (UTC) when the log record was generated.
+    TimeGenerated: datetime,
+    // The name of the table
+    Type: string
+)

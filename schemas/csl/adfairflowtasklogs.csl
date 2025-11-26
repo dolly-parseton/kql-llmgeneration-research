@@ -1,0 +1,50 @@
+// Schema for ADFAirflowTaskLogs
+//
+// Description:
+//   ADF Airflow task logs
+//
+// Table Attributes:
+//   resource_types: -
+//   categories: -
+//   solutions: LogManagement
+//   basic_log: false
+//   ingestion_time_transformation: true
+//   sample_queries: -
+//
+// Generated from Microsoft Learn documentation
+// Generated at: 2025-11-24T13:31:40.531821Z
+
+.create-merge table ADFAirflowTaskLogs (
+    // The record size in bytes
+    _BilledSize: real,
+    // The category of the log that belongs to Airflow application.
+    Category: string,
+    // The correlation id of the event.
+    CorrelationId: string,
+    // The dag ID of the Airflow task run.
+    DagId: string,
+    // The name of the Data factory.
+    DataFactoryName: string,
+    // The name of the Integration runtime.
+    IntegrationRuntimeName: string,
+    // Specifies whether ingesting the data is billable. When _IsBillable is `false` ingestion isn't billed to your Azure account
+    _IsBillable: string,
+    // The application log of the Airflow event.
+    Message: string,
+    // The name of the operation represented by this event.
+    OperationName: string,
+    // A unique identifier for the resource that the record is associated with
+    _ResourceId: string,
+    // The type of agent the event was collected by. For example, `OpsManager` for Windows agent, either direct connect or Operations Manager, `Linux` for all Linux agents, or `Azure` for Azure Diagnostics
+    SourceSystem: string,
+    // A unique identifier for the subscription that the record is associated with
+    _SubscriptionId: string,
+    // The task ID of the Airflow task run.
+    TaskId: string,
+    // The Log Analytics workspace ID
+    TenantId: string,
+    // The timestamp (UTC) of the log.
+    TimeGenerated: datetime,
+    // The name of the table
+    Type: string
+)

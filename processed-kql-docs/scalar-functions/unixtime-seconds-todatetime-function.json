@@ -1,0 +1,30 @@
+{
+  "name": "unixtime_seconds_todatetime()",
+  "category": "scalar_function",
+  "description": "Converts unix-epoch seconds to UTC datetime.",
+  "syntax": {
+    "pattern": "unixtime_seconds_todatetime(`*seconds*`)",
+    "input_type": "real",
+    "output_type": "datetime"
+  },
+  "parameters": [
+    {
+      "name": "seconds",
+      "type": "real",
+      "required": true,
+      "description": "The epoch timestamp in seconds. A `datetime` value that occurs before the epoch time (1970-01-01 00:00:00) has a negative timestamp value."
+    }
+  ],
+  "related_entities": [
+    "unixtime_milliseconds_todatetime()",
+    "unixtime_microseconds_todatetime()",
+    "unixtime_nanoseconds_todatetime()"
+  ],
+  "common_patterns": [],
+  "examples": [
+    {
+      "code": "print date_time = unixtime_seconds_todatetime(1546300800)"
+    }
+  ],
+  "source_file": "unixtime-seconds-todatetime-function.md"
+}

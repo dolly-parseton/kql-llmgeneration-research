@@ -1,0 +1,44 @@
+{
+  "name": "!hassuffix_cs operator",
+  "category": "scalar_function",
+  "description": "Filters a record set for data that doesn't have a case-sensitive ending string. !hassuffix_cs returns true if there is no term inside string column ending with the specified string expression.",
+  "syntax": {
+    "pattern": "*T* | where *column* !hassuffix_cs (*expression*)",
+    "input_type": "table",
+    "output_type": "table"
+  },
+  "parameters": [
+    {
+      "name": "T",
+      "type": "string",
+      "required": true,
+      "description": "The tabular input whose records are to be filtered."
+    },
+    {
+      "name": "column",
+      "type": "string",
+      "required": true,
+      "description": "The column by which to filter."
+    },
+    {
+      "name": "expression",
+      "type": "scalar",
+      "required": true,
+      "description": "The scalar or literal expression for which to search."
+    }
+  ],
+  "related_entities": [
+    "hassuffix_cs",
+    "!endswith_cs"
+  ],
+  "common_patterns": [
+    "Used to filter records where a string column does not end with a specific suffix",
+    "Case-sensitive string matching"
+  ],
+  "examples": [
+    {
+      "code": "StormEvents\n| summarize event_count=count() by State\n| where State !hassuffix_cs \"AS\"\n| where event_count > 2000\n| project State, event_count"
+    }
+  ],
+  "source_file": "not-hassuffix-cs-operator.md"
+}

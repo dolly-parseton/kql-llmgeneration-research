@@ -1,0 +1,62 @@
+{
+  "name": "SQL to Kusto Query Language cheat sheet",
+  "category": "other",
+  "description": "A reference guide for translating SQL queries into Kusto Query Language (KQL) syntax, showing equivalent queries and helping users understand KQL concepts.",
+  "syntax": {
+    "pattern": "",
+    "input_type": "",
+    "output_type": ""
+  },
+  "parameters": [],
+  "related_entities": [
+    "tabular-expression-statements",
+    "project-operator",
+    "take-operator",
+    "isnotnull-function",
+    "ago-function",
+    "between-operator",
+    "has-operator",
+    "startswith-operator",
+    "matches-regex-operator",
+    "summarize-operator",
+    "avg-aggregation-function",
+    "distinct-operator",
+    "count-aggregation-function",
+    "dcount-aggregation-function",
+    "alias-statement",
+    "strcat-function",
+    "sort-operator",
+    "top-operator",
+    "union-operator",
+    "join-operator",
+    "toscalar-function",
+    "where-operator"
+  ],
+  "common_patterns": [
+    "SQL queries can be translated to KQL by prefacing with '-- explain'",
+    "KQL uses 'project' instead of 'SELECT'",
+    "KQL uses 'take' instead of 'SELECT TOP'",
+    "KQL uses 'where isnotnull(resultCode)' instead of 'WHERE resultCode IS NOT NULL'",
+    "KQL uses 'ago(1d)' instead of 'getdate()-1'",
+    "KQL uses 'where type has \"blob\"' instead of 'type like \"%blob%\"'",
+    "KQL uses 'where type startswith \"Azure\"' instead of 'type like \"Azure%\"'",
+    "KQL uses 'where success == False' instead of '!(success)'",
+    "KQL uses 'summarize avg(duration) by name' instead of 'SELECT name, AVG(duration) GROUP BY name'",
+    "KQL uses 'distinct name, type' instead of 'SELECT DISTINCT name, type'",
+    "KQL uses 'summarize dcount(type) by name' for approximate distinct counting",
+    "KQL uses 'summarize AvgD = avg(duration) by Name=operationName' for column aliases",
+    "KQL uses 'extend session=strcat(sessionid, \" \", session_title)' for string concatenation",
+    "KQL uses 'sort by timestamp asc nulls last' instead of 'ORDER BY timestamp ASC'",
+    "KQL uses 'top 100 by Count desc' instead of 'SELECT TOP 100 name, COUNT(*) ORDER BY Count DESC'",
+    "KQL uses 'union dependencies, exceptions' for UNION operations",
+    "KQL uses 'join kind = leftouter' for LEFT OUTER JOIN",
+    "KQL uses 'toscalar' for subquery results",
+    "KQL uses 'where Count > 3' instead of 'HAVING COUNT(*) > 3'"
+  ],
+  "examples": [
+    {
+      "code": "--\nexplain\nSELECT COUNT_BIG(*) as C FROM StormEvents "
+    }
+  ],
+  "source_file": "sql-cheat-sheet.md"
+}

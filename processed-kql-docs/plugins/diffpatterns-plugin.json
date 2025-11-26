@@ -1,0 +1,73 @@
+{
+  "name": "diffpatterns plugin",
+  "category": "plugin",
+  "description": "Compares two datasets of the same structure and finds patterns of discrete attributes (dimensions) that characterize differences between the two datasets. The plugin is invoked with the [`evaluate`](evaluate-operator.md) operator.",
+  "syntax": {
+    "pattern": "T | evaluate diffpatterns(`SplitColumn`, SplitValueA, SplitValueB [, WeightColumn, Threshold, MaxDimensions, CustomWildcard, ...])",
+    "input_type": "table",
+    "output_type": "table"
+  },
+  "parameters": [
+    {
+      "name": "SplitColumn",
+      "type": "string",
+      "required": true,
+      "description": "The column name that tells the algorithm how to split the query into datasets. According to the specified values for the *SplitValueA* and *SplitValueB* arguments, the algorithm splits the query into two datasets, “A” and “B”, and analyzes the differences between them. As such, the split column must have at least two distinct values."
+    },
+    {
+      "name": "SplitValueA",
+      "type": "string",
+      "required": true,
+      "description": "A string representation of one of the values in the *SplitColumn* that was specified. All the rows that have this value in their *SplitColumn* considered as dataset “A”."
+    },
+    {
+      "name": "SplitValueB",
+      "type": "string",
+      "required": true,
+      "description": "A string representation of one of the values in the *SplitColumn* that was specified. All the rows that have this value in their *SplitColumn* considered as dataset “B”."
+    },
+    {
+      "name": "WeightColumn",
+      "type": "string",
+      "required": false,
+      "description": "The column used to consider each row in the input according to the specified weight. Must be a name of a numeric column, such as `int`, `long`, `real`. By default each row has a weight of '1'. To use the default value, input the tilde: `~`. A common usage of a weight column is to take into account sampling or bucketing/aggregation of the data that is already embedded into each row.\\<br\\/><br/>Example: `T | extend splitColumn= iff(request_responseCode == 200, \"Success\" , \"Failure\") | evaluate diffpatterns(splitColumn, \"Success\",\"Failure\", sample_Count)`"
+    },
+    {
+      "name": "Threshold",
+      "type": "real",
+      "required": false,
+      "description": "A real in the range of 0.015 to 1. This value sets the minimal pattern ratio difference between the two sets. The default is 0.05. To use the default value, input the tilde: `~`.<br/><br/>Example:  `T | extend splitColumn = iff(request-responseCode == 200, \"Success\" , \"Failure\") | evaluate diffpatterns(splitColumn, \"Success\",\"Failure\", \"~\", 0.04)`",
+      "constraints": {
+        "min": 0.015,
+        "max": 1
+      }
+    },
+    {
+      "name": "MaxDimensions",
+      "type": "int",
+      "required": false,
+      "description": "Sets the maximum number of uncorrelated dimensions per result pattern. By specifying a limit, you decrease the query runtime. The default is unlimited. To use the default value, input the tilde: `~`.<br/><br/>Example:  `T | extend splitColumn = iff(request-responseCode == 200, \"Success\" , \"Failure\") | evaluate diffpatterns(splitColumn, \"Success\",\"Failure\", \"~\", \"~\", 3)`"
+    },
+    {
+      "name": "CustomWildcard",
+      "type": "string",
+      "required": false,
+      "description": "Sets the wildcard value for a specific type in the result table that will indicate that the current pattern doesn't have a restriction on this column. The default is null, except for string columns for which the default is an empty string. If the default is a viable value in the data, a different wildcard value should be used. For example, `*`. To use the default value, input the tilde: `~`.<br/><br/>Example: `T | extend splitColumn = iff(request-responseCode == 200, \"Success\" , \"Failure\") | evaluate diffpatterns(splitColumn, \"Success\",\"Failure\", \"~\", \"~\", \"~\", int(-1), double(-1), long(0), datetime(1900-1-1))`"
+    }
+  ],
+  "related_entities": [
+    "evaluate",
+    "where",
+    "project"
+  ],
+  "common_patterns": [
+    "Use [where](where-operator.md) and [project](project-operator.md) in the input pipe to reduce the data to just what you're interested in.",
+    "When you find an interesting row, you might want to drill into it further by adding its specific values to your `where` filter."
+  ],
+  "examples": [
+    {
+      "code": "StormEvents \n| where monthofyear(StartTime) == 5\n| extend Damage = iff(DamageCrops + DamageProperty > 0 , 1 , 0)\n| project State , EventType , Source , Damage, DamageCrops\n| evaluate diffpatterns(Damage, \"0\", \"1\" )"
+    }
+  ],
+  "source_file": "diffpatterns-plugin.md"
+}

@@ -1,0 +1,66 @@
+{
+  "name": "geo_point_to_s2cell()",
+  "category": "scalar_function",
+  "description": "Calculates the S2 cell token string value of a geographic location. S2 cell can be a useful geospatial clustering tool. An S2 cell is a cell on a spherical surface and it has geodesic edges. S2 cells are part of a hierarchy dividing up the Earth's surface.",
+  "syntax": {
+    "pattern": "geo_point_to_s2cell(`longitude`, latitude, [ level ])",
+    "input_type": "varies",
+    "output_type": "string"
+  },
+  "parameters": [
+    {
+      "name": "longitude",
+      "type": "real",
+      "required": true,
+      "description": "Geospatial coordinate, longitude value in degrees. Valid value is a real number and in the range [-180, +180]."
+    },
+    {
+      "name": "latitude",
+      "type": "real",
+      "required": true,
+      "description": "Geospatial coordinate, latitude value in degrees. Valid value is a real number and in the range [-90, +90]."
+    },
+    {
+      "name": "level",
+      "type": "int",
+      "required": false,
+      "description": "Defines the requested cell level. Supported values are in the range [0, 30]. If unspecified, the default value `11` is used.",
+      "constraints": {
+        "min": 0,
+        "max": 30,
+        "default": 11
+      }
+    }
+  ],
+  "related_entities": [
+    "geo_s2cell_to_central_point()",
+    "geo_point_to_geohash()",
+    "geo_point_to_h3cell()"
+  ],
+  "common_patterns": [
+    "Calculates S2 cell token from longitude and latitude coordinates",
+    "Supports optional level parameter for specifying cell hierarchy level",
+    "Returns empty result for invalid coordinates or levels"
+  ],
+  "examples": [
+    {
+      "code": "StormEvents\n| project BeginLon, BeginLat\n| summarize by hash=geo_point_to_s2cell(BeginLon, BeginLat, 5)\n| project geo_s2cell_to_central_point(hash)\n| render scatterchart with (kind=map)"
+    },
+    {
+      "code": "print s2cell = geo_point_to_s2cell(-80.195829, 25.802215, 8)"
+    },
+    {
+      "code": "datatable(location_id:string, longitude:real, latitude:real)\n[\n  \"A\", 10.1234, 53,\n  \"B\", 10.3579, 53,\n  \"C\", 10.6842, 53,\n]\n| summarize count = count(),                                        // items per group count\n            locations = make_list(location_id)                      // items in the group\n            by s2cell = geo_point_to_s2cell(longitude, latitude, 8) // s2 cell of the group"
+    },
+    {
+      "code": "print s2cell = geo_point_to_s2cell(300,1,8)"
+    },
+    {
+      "code": "print s2cell = geo_point_to_s2cell(1,1,35)"
+    },
+    {
+      "code": "print s2cell = geo_point_to_s2cell(1,1,int(null))"
+    }
+  ],
+  "source_file": "geo-point-to-s2cell-function.md"
+}

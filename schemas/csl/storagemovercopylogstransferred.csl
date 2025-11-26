@@ -1,0 +1,48 @@
+// Schema for StorageMoverCopyLogsTransferred
+//
+// Description:
+//   The result logs generated during the execution of Storage Mover job runs where the transfer result is 'Transferred'. The logs include the details of the scanned items and their transfer result.
+//
+// Table Attributes:
+//   resource_types: microsoft.storagemover/storagemovers
+//   categories: Azure Resources
+//   solutions: LogManagement
+//   basic_log: true
+//   ingestion_time_transformation: true
+//   sample_queries: -
+//
+// Generated from Microsoft Learn documentation
+// Generated at: 2025-11-24T13:31:40.684118Z
+
+.create-merge table StorageMoverCopyLogsTransferred (
+    // The record size in bytes
+    _BilledSize: real,
+    // The error description and any additional details if available.
+    Details: string,
+    // The file size in bytes (if available). Only applicable when item type is File.
+    FileSize: long,
+    // Specifies whether ingesting the data is billable. When _IsBillable is `false` ingestion isn't billed to your Azure account
+    _IsBillable: string,
+    // Relative path of the item from the migration source, and target root directories.
+    ItemPath: string,
+    // Type of the item, either 'F' for file, or 'D' for directory.
+    ItemType: string,
+    // Unique name of the job run which generated this log.
+    JobRunName: string,
+    // A unique identifier for the resource that the record is associated with
+    _ResourceId: string,
+    // The type of agent the event was collected by. For example, `OpsManager` for Windows agent, either direct connect or Operations Manager, `Linux` for all Linux agents, or `Azure` for Azure Diagnostics
+    SourceSystem: string,
+    // The storage mover status code.
+    StatusCode: string,
+    // A unique identifier for the subscription that the record is associated with
+    _SubscriptionId: string,
+    // The Log Analytics workspace ID
+    TenantId: string,
+    // Time in UTC when the log was generated on the Storage Mover agent.
+    TimeGenerated: datetime,
+    // The final transfer result of the item. One of: Excluded, Failed, Transferred, NoCopyNecessary, Unsupported.
+    TransferResult: string,
+    // The name of the table
+    Type: string
+)

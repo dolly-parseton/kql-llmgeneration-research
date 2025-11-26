@@ -1,0 +1,82 @@
+// Schema for AEWExperimentScorecardMetricPairs
+//
+// Description:
+//   Detailed experiment results including metric comparisons and any metric-level derived insights.
+//
+// Table Attributes:
+//   resource_types: microsoft.experimentation/experimentworkspaces
+//   categories: Applications
+//   solutions: LogManagement
+//   basic_log: true
+//   ingestion_time_transformation: true
+//   sample_queries: true
+//
+// Generated from Microsoft Learn documentation
+// Generated at: 2025-11-24T13:31:40.539091Z
+
+.create-merge table AEWExperimentScorecardMetricPairs (
+    // The record size in bytes
+    _BilledSize: real,
+    // The sample count of the control variant.
+    ControlCount: long,
+    // The metric value for the control variant.
+    ControlMetricValue: real,
+    // The normalized metric value for the control variant. Used by metric comparisons, which accounts for unequal traffic allocation.
+    ControlMetricValueNormalized: real,
+    // The standard error (StandardDeviation / sqrt(Count)) of the metric for the control variant.
+    ControlStandardErrorNormalized: real,
+    // The Id of the control variant.
+    ControlVariant: string,
+    // Desirable direction for the metric. Possible values: Increase, Decrease, Neutral
+    DesiredDirection: string,
+    // Metric-level Insights derived from the analysis results in JSON format.
+    Insights: dynamic,
+    // Specifies whether ingesting the data is billable. When _IsBillable is `false` ingestion isn't billed to your Azure account
+    _IsBillable: string,
+    // The description of the metric.
+    MetricDescription: string,
+    // The display name of the metric.
+    MetricDisplayName: string,
+    // The ETag of the metric.
+    MetricETag: string,
+    // The Id of the metric.
+    MetricId: string,
+    // The metric kind. Possible values include EventCount, UserCount, EventRate, UserRate, Sum, Average, Percentile.
+    MetricKind: string,
+    // The lifecycle stage of the metric. Possible values include Active, Inactive
+    MetricLifecycle: string,
+    // Metric tags in the form of string array.
+    MetricTags: dynamic,
+    // The version of the metric.
+    MetricVersion: string,
+    // The P-Value of the comparison. Used to indicate if the difference between the variants is significant.
+    PValue: real,
+    // The relative difference of the comparison based on TreatmentMetricValueNormalized and ControlMetricValueNormalized.
+    RelativeDifference: real,
+    // A unique identifier for the resource that the record is associated with
+    _ResourceId: string,
+    // The Id of the experiment scorecard.
+    ScorecardId: string,
+    // The type of agent the event was collected by. For example, `OpsManager` for Windows agent, either direct connect or Operations Manager, `Linux` for all Linux agents, or `Azure` for Azure Diagnostics
+    SourceSystem: string,
+    // A unique identifier for the subscription that the record is associated with
+    _SubscriptionId: string,
+    // The Log Analytics workspace ID
+    TenantId: string,
+    // The timestamp when the scorecard results were ingested.
+    TimeGenerated: datetime,
+    // The sample count of the treatment variant.
+    TreatmentCount: long,
+    // The effect of the treatment variant on the metric. Possible values: Zero samples, Too few samples, Inconclusive, Changed, Improved, Degraded.
+    TreatmentEffect: string,
+    // The metric value for the treatment variant.
+    TreatmentMetricValue: real,
+    // The normalized metric value for the treatment variant. Used by metric comparisons, which accounts for unequal traffic allocation.
+    TreatmentMetricValueNormalized: real,
+    // The standard error (StandardDeviation / sqrt(Count)) of the metric for the control variant.
+    TreatmentStandardErrorNormalized: real,
+    // The Id of the treatment variant.
+    TreatmentVariant: string,
+    // The name of the table
+    Type: string
+)

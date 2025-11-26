@@ -1,0 +1,35 @@
+{
+  "name": "series_greater_equals()",
+  "category": "aggregation_function",
+  "description": "Calculates the element-wise greater or equals (>=) logic operation of two numeric series inputs.",
+  "syntax": {
+    "pattern": "series_greater_equals(`*series1*`, *series2*)",
+    "input_type": "dynamic",
+    "output_type": "dynamic"
+  },
+  "parameters": [
+    {
+      "name": "series1",
+      "type": "dynamic",
+      "required": true,
+      "description": "The first array of numeric values to be element-wise compared."
+    },
+    {
+      "name": "series2",
+      "type": "dynamic",
+      "required": true,
+      "description": "The second array of numeric values to be element-wise compared."
+    }
+  ],
+  "related_entities": [
+    "series_stats()",
+    "series_stats_dynamic()"
+  ],
+  "common_patterns": [],
+  "examples": [
+    {
+      "code": "print s1 = dynamic([1,2,4]), s2 = dynamic([4,2,1])\n| extend s1_greater_equals_s2 = series_greater_equals(s1, s2)"
+    }
+  ],
+  "source_file": "series-greater-equals-function.md"
+}

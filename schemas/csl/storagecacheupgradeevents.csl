@@ -1,0 +1,44 @@
+// Schema for StorageCacheUpgradeEvents
+//
+// Description:
+//   Logs for Azure HPC Cache firmware upgrade events.
+//
+// Table Attributes:
+//   resource_types: microsoft.storagecache/caches
+//   categories: Azure Resources
+//   solutions: LogManagement
+//   basic_log: false
+//   ingestion_time_transformation: true
+//   sample_queries: true
+//
+// Generated from Microsoft Learn documentation
+// Generated at: 2025-11-24T13:31:40.683135Z
+
+.create-merge table StorageCacheUpgradeEvents (
+    // The firmware version for upgrade, if available.
+    AvailableFirmwareVersion: string,
+    // The record size in bytes
+    _BilledSize: real,
+    // Unique identifier to be used to correlate logs, if available.
+    CorrelationId: string,
+    // The firmware version currently running.
+    CurrentFirmwareVersion: string,
+    // The description of the upgrade event.
+    Description: string,
+    // Specifies whether ingesting the data is billable. When _IsBillable is `false` ingestion isn't billed to your Azure account
+    _IsBillable: string,
+    // The region of the resource associated with the event.
+    Location: string,
+    // A unique identifier for the resource that the record is associated with
+    _ResourceId: string,
+    // The type of agent the event was collected by. For example, `OpsManager` for Windows agent, either direct connect or Operations Manager, `Linux` for all Linux agents, or `Azure` for Azure Diagnostics
+    SourceSystem: string,
+    // A unique identifier for the subscription that the record is associated with
+    _SubscriptionId: string,
+    // The Log Analytics workspace ID
+    TenantId: string,
+    // Timestamp (UTC) when the log was created.
+    TimeGenerated: datetime,
+    // The name of the table
+    Type: string
+)

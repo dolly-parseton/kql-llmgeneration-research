@@ -1,0 +1,37 @@
+{
+  "name": "endofmonth()",
+  "category": "scalar_function",
+  "description": "Returns a datetime representing the end of the month for the given date value.",
+  "syntax": {
+    "pattern": "endofmonth(`date` [, `offset`]`)",
+    "input_type": "datetime",
+    "output_type": "datetime"
+  },
+  "parameters": [
+    {
+      "name": "date",
+      "type": "datetime",
+      "required": true,
+      "description": "The date used to find the end of the month."
+    },
+    {
+      "name": "offset",
+      "type": "int",
+      "required": false,
+      "description": "The number of offset months from date. Default is 0."
+    }
+  ],
+  "related_entities": [
+    "startofmonth function",
+    "endofday function",
+    "endofweek function",
+    "endofyear function"
+  ],
+  "common_patterns": [],
+  "examples": [
+    {
+      "code": "  range offset from -1 to 1 step 1\n | project monthEnd = endofmonth(datetime(2017-01-01 10:10:17), offset) "
+    }
+  ],
+  "source_file": "endofmonth-function.md"
+}

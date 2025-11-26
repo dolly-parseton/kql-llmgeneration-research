@@ -1,0 +1,60 @@
+// Schema for HDInsightSparkSQLExecutionEvents
+//
+// Description:
+//   Spark SQL Execution Events.
+//
+// Table Attributes:
+//   resource_types: microsoft.hdinsight/clusters
+//   categories: Azure Resources
+//   solutions: LogManagement
+//   basic_log: false
+//   ingestion_time_transformation: true
+//   sample_queries: -
+//
+// Generated from Microsoft Learn documentation
+// Generated at: 2025-11-24T13:31:40.626651Z
+
+.create-merge table HDInsightSparkSQLExecutionEvents (
+    // The application ID of the application producing the record.
+    ApplicationId: string,
+    // The record size in bytes
+    _BilledSize: real,
+    // The DNS name of the cluster running the Spark SQL execution.
+    ClusterDnsName: string,
+    // The tenant ID of the cluster running the Spark SQL execution.
+    ClusterTenantId: string,
+    // The time (UTC) the Spark SQL execution ended.
+    EndTime: datetime,
+    // The ID of the Spark SQL execution.
+    ExecutionId: string,
+    // The FQDN of the host.
+    Host: string,
+    // The IP Address of the node running the Spark SQL execution.
+    IpAddress: string,
+    // Specifies whether ingesting the data is billable. When _IsBillable is `false` ingestion isn't billed to your Azure account
+    _IsBillable: string,
+    // The description of the Physical/Logical plan of the Spark SQL execution.
+    PhysicalPlanDescription: string,
+    // The region of the cluster running the Spark SQL execution.
+    Region: string,
+    // A unique identifier for the resource that the record is associated with
+    _ResourceId: string,
+    // The type of node running the Spark SQL execution.
+    Role: string,
+    // The type of agent the event was collected by. For example, `OpsManager` for Windows agent, either direct connect or Operations Manager, `Linux` for all Linux agents, or `Azure` for Azure Diagnostics
+    SourceSystem: string,
+    // Json object containing information on the Spark SQL execution.
+    SparkPlanInfo: string,
+    // The time (UTC) the Spark SQL execution started.
+    StartTime: datetime,
+    // A unique identifier for the subscription that the record is associated with
+    _SubscriptionId: string,
+    // The Log Analytics workspace ID
+    TenantId: string,
+    // The timestamp (UTC) of when the log was generated.
+    TimeGenerated: datetime,
+    // The name of the table
+    Type: string,
+    // The subscription ID of the cluster running the Spark SQL execution.
+    UserSubscriptionId: string
+)

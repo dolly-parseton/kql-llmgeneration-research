@@ -1,0 +1,45 @@
+{
+  "name": "Pie chart",
+  "category": "visualization",
+  "description": "The pie chart visualization displays data as slices of a pie, showing the composition and proportions of categories out of a total. It requires a minimum of two columns in the query result, with the first column used as the color axis and other columns determining slice sizes.",
+  "syntax": {
+    "pattern": "{T} | render piechart [with (propertyName = propertyValue [, ...])]",
+    "input_type": "table",
+    "output_type": "table"
+  },
+  "parameters": [
+    {
+      "name": "T",
+      "type": "string",
+      "required": true,
+      "description": "Input table name."
+    },
+    {
+      "name": "propertyName",
+      "type": "string",
+      "required": false,
+      "description": "A comma-separated list of key-value property pairs. See supported properties."
+    },
+    {
+      "name": "propertyValue",
+      "type": "string",
+      "required": false,
+      "description": "A comma-separated list of key-value property pairs. See supported properties."
+    }
+  ],
+  "related_entities": [
+    "render operator"
+  ],
+  "common_patterns": [
+    "Used in context of render operator",
+    "Requires minimum two columns in query result",
+    "First column used as color axis",
+    "Other columns used for slice sizes"
+  ],
+  "examples": [
+    {
+      "code": "StormEvents\n| summarize statecount=count() by State\n| sort by statecount \n| limit 10\n| render piechart with(title=\"Storm Events by State\")"
+    }
+  ],
+  "source_file": "visualization-piechart.md"
+}

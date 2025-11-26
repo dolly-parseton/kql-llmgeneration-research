@@ -1,0 +1,26 @@
+{
+  "name": "series_magnitude()",
+  "category": "scalar_function",
+  "description": "Calculates the magnitude of series elements. This is equivalent to the square root of the dot product of the series with itself.",
+  "syntax": {
+    "pattern": "series_magnitude(`*series*`)",
+    "input_type": "dynamic",
+    "output_type": "real"
+  },
+  "parameters": [
+    {
+      "name": "series",
+      "type": "dynamic",
+      "required": true,
+      "description": "Array of numeric values."
+    }
+  ],
+  "related_entities": [],
+  "common_patterns": [],
+  "examples": [
+    {
+      "code": "print arr=dynamic([1,2,3,4]) \n| extend series_magnitude=series_magnitude(arr)"
+    }
+  ],
+  "source_file": "series-magnitude-function.md"
+}

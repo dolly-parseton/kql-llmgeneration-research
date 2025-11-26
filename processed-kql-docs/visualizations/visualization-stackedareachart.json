@@ -1,0 +1,47 @@
+{
+  "name": "Stacked area chart",
+  "category": "visualization",
+  "description": "The stacked area chart visual shows a continuous relationship. This visual is similar to the Area chart, but shows the area under each element of a series. The first column of the query should be numeric and is used as the x-axis. Other numeric columns are the y-axes. Unlike line charts, area charts also visually represent volume.",
+  "syntax": {
+    "pattern": "*T* | render stackedareachart [with (propertyName = propertyValue [, ...])]",
+    "input_type": "table",
+    "output_type": "table"
+  },
+  "parameters": [
+    {
+      "name": "T",
+      "type": "string",
+      "required": true,
+      "description": "Input table name."
+    },
+    {
+      "name": "propertyName",
+      "type": "string",
+      "required": false,
+      "description": "A comma-separated list of key-value property pairs. See supported properties."
+    },
+    {
+      "name": "propertyValue",
+      "type": "string",
+      "required": false,
+      "description": "A comma-separated list of key-value property pairs. See supported properties."
+    }
+  ],
+  "related_entities": [
+    "render operator",
+    "bin() function",
+    "summarize operator"
+  ],
+  "common_patterns": [
+    "Used in the context of the render operator",
+    "First column is numeric and used as x-axis",
+    "Other numeric columns are y-axes",
+    "Visualizes volume change among different datasets"
+  ],
+  "examples": [
+    {
+      "code": "nyc_taxi\n| summarize count() by passenger_count, bin(pickup_datetime, 2d)\n| render stackedareachart with (xcolumn=pickup_datetime, series=passenger_count)"
+    }
+  ],
+  "source_file": "visualization-stackedareachart.md"
+}

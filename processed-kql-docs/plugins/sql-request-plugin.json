@@ -1,0 +1,65 @@
+{
+  "name": "sql_request",
+  "category": "plugin",
+  "description": "The sql_request plugin sends a SQL query to an Azure SQL Server network endpoint and returns the results. If more than one rowset is returned by SQL, only the first one is used.",
+  "syntax": {
+    "pattern": "evaluate sql_request (ConnectionString, SqlQuery [, SqlParameters [, Options]]) [: OutputSchema]",
+    "input_type": "varies",
+    "output_type": "table"
+  },
+  "parameters": [
+    {
+      "name": "ConnectionString",
+      "type": "string",
+      "required": true,
+      "description": "The connection string that points at the SQL Server network endpoint. See valid methods of authentication and how to specify the network endpoint."
+    },
+    {
+      "name": "SqlQuery",
+      "type": "string",
+      "required": true,
+      "description": "The query that is to be executed against the SQL endpoint. The query must return one or more row sets, but only the first one is made available for the rest of the Kusto query."
+    },
+    {
+      "name": "SqlParameters",
+      "type": "dynamic",
+      "required": false,
+      "description": "A property bag of key-value pairs to pass as parameters along with the query."
+    },
+    {
+      "name": "Options",
+      "type": "dynamic",
+      "required": false,
+      "description": "A property bag of key-value pairs to pass more advanced settings along with the query. Currently, only token can be set, to pass a caller-provided Microsoft Entra access token that is forwarded to the SQL endpoint for authentication."
+    },
+    {
+      "name": "OutputSchema",
+      "type": "string",
+      "required": false,
+      "description": "The names and types for the expected columns of the sql_request plugin output. Use the following syntax: (ColumnName : ColumnType [, ...] )."
+    }
+  ],
+  "related_entities": [
+    "evaluate"
+  ],
+  "common_patterns": [
+    "The plugin is invoked with the evaluate operator",
+    "Specifying the OutputSchema is highly recommended",
+    "Connection strings and queries that include confidential information should be obfuscated"
+  ],
+  "examples": [
+    {
+      "code": "evaluate sql_request(\n  'Server=tcp:contoso.database.windows.net,1433;'\n    'Authentication=\"Active Directory Integrated\";'\n    'Initial Catalog=Fabrikam;',\n  'select * from [dbo].[Table]') : (Id:long, Name:string)\n| where Id > 0\n| project Name"
+    },
+    {
+      "code": "evaluate sql_request(\n  'Server=tcp:contoso.database.windows.net,1433;'\n    'Initial Catalog=Fabrikam;'\n    h'User ID=USERNAME;'\n    h'Password=PASSWORD;',\n  'select * from [dbo].[Table]') : (Id:long, Name:string)\n| where Id > 0\n| project Name"
+    },
+    {
+      "code": "evaluate sql_request(\n  'Server=tcp:contoso.database.windows.net,1433;'\n    'Authentication=\"Active Directory Integrated\";'\n    'Initial Catalog=Fabrikam;',\n  'select *, @param0 as dt from [dbo].[Table]',\n  dynamic({'param0': datetime(2020-01-01 16:47:26.7423305)})) : (Id:long, Name:string, dt: datetime)\n| where Id > 0\n| project Name"
+    },
+    {
+      "code": "evaluate sql_request(\n  'Server=tcp:contoso.database.windows.net,1433;'\n    'Initial Catalog=Fabrikam;'\n    h'User ID=USERNAME;'\n    h'Password=PASSWORD;',\n  'select * from [dbo].[Table]')\n| where Id > 0\n| project Name"
+    }
+  ],
+  "source_file": "sql-request-plugin.md"
+}

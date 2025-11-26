@@ -1,0 +1,35 @@
+{
+  "name": "min",
+  "category": "aggregation_function",
+  "description": "Finds the minimum value of the expression in the table.",
+  "syntax": {
+    "pattern": "min (expr)",
+    "input_type": "table",
+    "output_type": "varies"
+  },
+  "parameters": [
+    {
+      "name": "expr",
+      "type": "string",
+      "required": true,
+      "description": "The expression for which the minimum value is determined."
+    }
+  ],
+  "related_entities": [
+    "arg_min",
+    "max",
+    "avg",
+    "percentile",
+    "min-of"
+  ],
+  "common_patterns": [
+    "Used within summarize operator to find minimum value across table",
+    "Returns minimum value of specified expression"
+  ],
+  "examples": [
+    {
+      "code": "StormEvents\n| summarize FirstEvent=min(StartTime)"
+    }
+  ],
+  "source_file": "min-aggregation-function.md"
+}

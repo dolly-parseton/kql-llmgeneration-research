@@ -1,0 +1,71 @@
+// Schema for VMProcess
+//
+// Description:
+//   Process data for servers collected by the Service Map and VM Insights solutions using the Dependency agent and Log analytics agent.
+//
+// Table Attributes:
+//   resource_types: microsoft.compute/virtualmachines,
+//
+// Generated from Microsoft Learn documentation
+// Generated at: 2025-11-24T13:31:40.697508Z
+
+.create-merge table VMProcess (
+    // Unique ID for the dependency agent installed on the server.
+    AgentId: string,
+    // The record size in bytes
+    _BilledSize: real,
+    // The command line
+    CommandLine: string,
+    // The name of the company
+    CompanyName: string,
+    // The name of the computer.
+    Computer: string,
+    // The process description
+    Description: string,
+    // The friendly display name of the process
+    DisplayName: string,
+    // The name of the process executable
+    ExecutableName: string,
+    // The path to the executable file
+    ExecutablePath: string,
+    // The file version
+    FileVersion: string,
+    // The first PID in the process pool
+    FirstPid: int,
+    // The process group name for the process
+    Group: string,
+    // The internal name
+    InternalName: string,
+    // Specifies whether ingesting the data is billable. When _IsBillable is `false` ingestion isn't billed to your Azure account
+    _IsBillable: string,
+    // The machine name of the server.
+    Machine: string,
+    // The name of the process.
+    Process: string,
+    // The name of the product
+    ProductName: string,
+    // The product version
+    ProductVersion: string,
+    // A unique identifier for the resource that the record is associated with
+    _ResourceId: string,
+    // The role of the process.
+    Role: string,
+    // A list of services associated with the process.
+    Services: dynamic,
+    // The type of agent the event was collected by. For example, `OpsManager` for Windows agent, either direct connect or Operations Manager, `Linux` for all Linux agents, or `Azure` for Azure Diagnostics
+    SourceSystem: string,
+    // The process pool start time
+    StartTime: datetime,
+    // A unique identifier for the subscription that the record is associated with
+    _SubscriptionId: string,
+    // Date and time the record was created.
+    TimeGenerated: datetime,
+    // The name of the table
+    Type: string,
+    // The domain under which the process is executing
+    UserDomain: string,
+    // The account under which the process is executing
+    UserName: string,
+    // The working directory
+    WorkingDirectory: string
+)

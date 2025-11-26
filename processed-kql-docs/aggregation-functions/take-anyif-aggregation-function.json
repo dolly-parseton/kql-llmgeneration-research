@@ -1,0 +1,41 @@
+{
+  "name": "take_anyif",
+  "category": "aggregation_function",
+  "description": "Returns the value of an arbitrarily selected record for which the predicate is 'true'.",
+  "syntax": {
+    "pattern": "take_anyif(` expr`,` predicate` )",
+    "input_type": "varies",
+    "output_type": "varies"
+  },
+  "parameters": [
+    {
+      "name": "expr",
+      "type": "string",
+      "required": true,
+      "description": "The expression used for selecting a record."
+    },
+    {
+      "name": "predicate",
+      "type": "string",
+      "required": true,
+      "description": "Indicates which records may be considered for evaluation."
+    }
+  ],
+  "related_entities": [
+    "take_any",
+    "arg_max",
+    "arg_min"
+  ],
+  "common_patterns": [
+    "Arbitrarily selects one record for each group in a summarize operator in records for which the predicate is 'true'",
+    "The function returns the value of an expression over each such record",
+    "Useful when you want to get a sample value of one column per value of the compound group key, subject to some predicate that is true",
+    "If such a value is present, the function attempts to return a non-null/non-empty value"
+  ],
+  "examples": [
+    {
+      "code": "StormEvents\n| summarize take_anyif(EventType, EventNarrative has 'strong wind')"
+    }
+  ],
+  "source_file": "take-anyif-aggregation-function.md"
+}

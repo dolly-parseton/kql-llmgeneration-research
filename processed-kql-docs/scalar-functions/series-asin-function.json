@@ -1,0 +1,26 @@
+{
+  "name": "series_asin()",
+  "category": "scalar_function",
+  "description": "Calculates the element-wise arcsine function of the numeric series input.",
+  "syntax": {
+    "pattern": "series_asin(`*series*`)",
+    "input_type": "dynamic",
+    "output_type": "dynamic"
+  },
+  "parameters": [
+    {
+      "name": "series",
+      "type": "dynamic",
+      "required": true,
+      "description": "An array of numeric values over which the arcsine function is applied."
+    }
+  ],
+  "related_entities": [],
+  "common_patterns": [],
+  "examples": [
+    {
+      "code": "print arr = dynamic([-1,0,1])\n| extend arr_asin = series_asin(arr)"
+    }
+  ],
+  "source_file": "series-asin-function.md"
+}

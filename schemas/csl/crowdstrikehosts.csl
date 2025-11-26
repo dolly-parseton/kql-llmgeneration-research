@@ -1,0 +1,210 @@
+// Schema for CrowdStrikeHosts
+//
+// Description:
+//   The CrowdStrikeHosts table contains logs from the CrowdStrike Hosts API that have been ingested into Microsoft Sentinel.
+//
+// Table Attributes:
+//   resource_types: -
+//   categories: Security
+//   solutions: SecurityInsights
+//   basic_log: true
+//   ingestion_time_transformation: true
+//   sample_queries: -
+//
+// Generated from Microsoft Learn documentation
+// Generated at: 2025-11-24T13:31:40.588645Z
+
+.create-merge table CrowdStrikeHosts (
+    // Flags indicating the load status of the CrowdStrike agent.
+    AgentLoadFlags: string,
+    // Local time of the system where the agent is installed.
+    AgentLocalTime: string,
+    // Version of the installed CrowdStrike agent.
+    AgentVersion: string,
+    // Version of the base operating system image.
+    BaseImageVersion: string,
+    // The record size in bytes
+    _BilledSize: real,
+    // Manufacturer of the system BIOS.
+    BiosManufacturer: string,
+    // Version of the system BIOS.
+    BiosVersion: string,
+    // Operating system build number.
+    BuildNumber: string,
+    // Type of system chassis (numerical identifier).
+    ChassisType: string,
+    // Description of the system chassis type.
+    ChassisTypeDesc: string,
+    // Cid the CrowdStrike platform.
+    Cid: string,
+    // Base configuration ID for the CrowdStrike agent.
+    ConfigIdBase: string,
+    // Build configuration ID for the CrowdStrike agent.
+    ConfigIdBuild: string,
+    // Platform-specific configuration ID for the CrowdStrike agent.
+    ConfigIdPlatform: string,
+    // IP address used by the host to connect to CrowdStrike cloud.
+    ConnectionIp: string,
+    // MAC address of the network interface used for CrowdStrike connection.
+    ConnectionMacAddress: string,
+    // Unique identifier for the CPU architecture and features.
+    CpuSignature: string,
+    // Manufacturer of the CPU.
+    CpuVendor: string,
+    // IP address of the default network gateway.
+    DefaultGatewayIp: string,
+    // Type of CrowdStrike agent deployment on the host.
+    DeploymentType: string,
+    // Status of detection suppression rules applied to the host.
+    DetectionSuppressionStatus: string,
+    // Unique identifier for the device in CrowdStrike platform.
+    DeviceId: string,
+    // List of security policies applied to the device.
+    DevicePolicies: dynamic,
+    // Email address associated with the host or primary user.
+    Email: string,
+    // External IP address of the host.
+    ExternalIp: string,
+    // Status of filesystem containment feature for the host.
+    FilesystemContainmentStatus: string,
+    // Timestamp of the first user login on the host.
+    FirstLoginTimestamp: string,
+    // Timestamp when the host was first seen by CrowdStrike.
+    FirstSeen: string,
+    // Hash identifier for the host's group membership.
+    GroupHash: string,
+    // List of security groups the host belongs to.
+    Groups: dynamic,
+    // Indicates if the host is hidden from normal visibility.
+    HostHiddenStatus: string,
+    // Network hostname of the system.
+    Hostname: string,
+    // UTC time offset for the host's timezone.
+    HostUtcOffset: string,
+    // Cloud instance identifier (if applicable).
+    InstanceId: string,
+    // Level of internet exposure for the host.
+    InternetExposure: string,
+    // Specifies whether ingesting the data is billable. When _IsBillable is `false` ingestion isn't billed to your Azure account
+    _IsBillable: string,
+    // Git version of the Kubernetes cluster deployment.
+    K8sClusterGitVersion: string,
+    // Unique identifier for the Kubernetes cluster.
+    K8sClusterId: string,
+    // Version of the Kubernetes cluster.
+    K8sClusterVersion: string,
+    // Version of the operating system kernel.
+    KernelVersion: string,
+    // Timestamp of the most recent user login.
+    LastLoginTimestamp: string,
+    // User ID of the last user to log in.
+    LastLoginUid: string,
+    // Username of the last user to log in.
+    LastLoginUser: string,
+    // Security identifier (SID) of the last user to log in.
+    LastLoginUserSid: string,
+    // Timestamp of the last system reboot.
+    LastReboot: string,
+    // Timestamp when the host was last seen active by CrowdStrike.
+    LastSeen: string,
+    // Operating mode of the CrowdStrike sensor on Linux systems.
+    LinuxSensorMode: string,
+    // Local/Internal IP address of the host.
+    LocalIp: string,
+    // Primary MAC address of the host.
+    MacAddress: string,
+    // Domain name the machine is joined to.
+    MachineDomain: string,
+    // Major version number of the operating system.
+    MajorVersion: string,
+    // List of applications managed by CrowdStrike on the host.
+    ManagedApps: dynamic,
+    // Additional metadata about the host.
+    Meta: dynamic,
+    // Timestamp when agent migration was completed.
+    MigrationCompletedTime: string,
+    // Minor version number of the operating system.
+    MinorVersion: string,
+    // Timestamp when the host record was last modified.
+    ModifiedTimestamp: string,
+    // Custom notes or annotations about the host.
+    Notes: dynamic,
+    // Build number of the operating system.
+    OsBuild: string,
+    // Product name of the operating system.
+    OsProductName: string,
+    // Version string of the operating system.
+    OsVersion: string,
+    // Organizational Unit information for the host.
+    Ou: dynamic,
+    // Unique identifier for the platform type.
+    PlatformId: string,
+    // Name of the platform.
+    PlatformName: string,
+    // Kubernetes pod annotations associated with the host.
+    PodAnnotations: dynamic,
+    // IPv4 address of the Kubernetes pod host.
+    PodHostIp4: string,
+    // IPv6 address of the Kubernetes pod host.
+    PodHostIp6: string,
+    // Hostname of the Kubernetes pod.
+    PodHostname: string,
+    // Unique identifier for the Kubernetes pod.
+    PodId: string,
+    // IPv4 address assigned to the Kubernetes pod.
+    PodIp4: string,
+    // IPv6 address assigned to the Kubernetes pod.
+    PodIp6: string,
+    // Labels assigned to the Kubernetes pod.
+    PodLabels: dynamic,
+    // Name of the Kubernetes pod.
+    PodName: string,
+    // Kubernetes namespace where the pod is deployed.
+    PodNamespace: string,
+    // Name of the Kubernetes service account used by the pod.
+    PodServiceAccountName: string,
+    // Memory pointer size of the system architecture (32/64 bit).
+    PointerSize: string,
+    // List of all security policies applied to the host.
+    Policies: dynamic,
+    // Type of product or system (numerical identifier).
+    ProductType: string,
+    // Description of the product or system type.
+    ProductTypeDesc: string,
+    // Current provisioning status of the host.
+    ProvisionStatus: string,
+    // Indicates if the host is running in reduced functionality mode.
+    ReducedFunctionalityMode: string,
+    // Group identifier for software release management.
+    ReleaseGroup: string,
+    // State of Real Time Response functionality.
+    RtrState: string,
+    // System serial number from BIOS/hardware.
+    SerialNumber: string,
+    // Major version of installed service pack.
+    ServicePackMajor: string,
+    // Minor version of installed service pack.
+    ServicePackMinor: string,
+    // Cloud service provider hosting the system.
+    ServiceProvider: string,
+    // Account identifier from the cloud service provider.
+    ServiceProviderAccountId: string,
+    // Name of the site where the host is located.
+    SiteName: string,
+    // The type of agent the event was collected by. For example, `OpsManager` for Windows agent, either direct connect or Operations Manager, `Linux` for all Linux agents, or `Azure` for Azure Diagnostics
+    SourceSystem: string,
+    // Current operational status of the host.
+    Status: string,
+    // Manufacturer of the system hardware.
+    SystemManufacturer: string,
+    // Product name or model of the system.
+    SystemProductName: string,
+    // Custom tags assigned to the host.
+    Tags: dynamic,
+    // The Log Analytics workspace ID
+    TenantId: string,
+    // The timestamp (UTC) when the host data was ingested.
+    TimeGenerated: datetime,
+    // The name of the table
+    Type: string
+)

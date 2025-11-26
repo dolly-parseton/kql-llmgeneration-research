@@ -1,0 +1,29 @@
+{
+  "name": "log10()",
+  "category": "scalar_function",
+  "description": "Returns the common (base-10) logarithm of the input.",
+  "syntax": {
+    "pattern": "log10(`number`)",
+    "input_type": "real",
+    "output_type": "real"
+  },
+  "parameters": [
+    {
+      "name": "number",
+      "type": "real",
+      "required": true,
+      "description": "The number for which to calculate the base-10 logarithm."
+    }
+  ],
+  "related_entities": [
+    "log()",
+    "log2()"
+  ],
+  "common_patterns": [],
+  "examples": [
+    {
+      "code": "print result=log10(5)"
+    }
+  ],
+  "source_file": "log10-function.md"
+}

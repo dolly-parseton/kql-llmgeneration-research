@@ -1,0 +1,35 @@
+{
+  "name": "binary_shift_left()",
+  "category": "scalar_function",
+  "description": "Performs a binary shift left operation on a pair of numbers.",
+  "syntax": {
+    "pattern": "binary_shift_left(`value`,`shift`)",
+    "input_type": "varies",
+    "output_type": "int"
+  },
+  "parameters": [
+    {
+      "name": "value",
+      "type": "int",
+      "required": true,
+      "description": "The value to shift left."
+    },
+    {
+      "name": "shift",
+      "type": "int",
+      "required": true,
+      "description": "The number of bits to shift left."
+    }
+  ],
+  "related_entities": [],
+  "common_patterns": [
+    "Returns binary shift left operation on a pair of numbers: value << (shift%64)",
+    "If n is negative, a NULL value is returned"
+  ],
+  "examples": [
+    {
+      "code": "binary_shift_left(1,2)"
+    }
+  ],
+  "source_file": "binary-shift-left-function.md"
+}

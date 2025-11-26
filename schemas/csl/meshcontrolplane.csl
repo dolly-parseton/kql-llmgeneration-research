@@ -1,0 +1,44 @@
+// Schema for MeshControlPlane
+//
+// Description:
+//   Istiod logs of AppLink operations.
+//
+// Table Attributes:
+//   resource_types: microsoft.applink/applinks/applinksmembers
+//   categories: Azure Resources, Containers
+//   solutions: LogManagement
+//   basic_log: true
+//   ingestion_time_transformation: false
+//   sample_queries: true
+//
+// Generated from Microsoft Learn documentation
+// Generated at: 2025-11-24T13:31:40.641374Z
+
+.create-merge table MeshControlPlane (
+    // The record size in bytes
+    _BilledSize: real,
+    // Service log category describing the service logging the message.
+    Category: string,
+    // Container name emitting this audit event.
+    Container: string,
+    // Specifies whether ingesting the data is billable. When _IsBillable is `false` ingestion isn't billed to your Azure account
+    _IsBillable: string,
+    // Level (Fatal, Error, Warning, Info, Debug) of the log message.
+    Level: string,
+    // Log message body.
+    Message: string,
+    // Name of the pod emitting this audit event.
+    PodName: string,
+    // A unique identifier for the resource that the record is associated with
+    _ResourceId: string,
+    // The type of agent the event was collected by. For example, `OpsManager` for Windows agent, either direct connect or Operations Manager, `Linux` for all Linux agents, or `Azure` for Azure Diagnostics
+    SourceSystem: string,
+    // A unique identifier for the subscription that the record is associated with
+    _SubscriptionId: string,
+    // The Log Analytics workspace ID
+    TenantId: string,
+    // Event generation time.
+    TimeGenerated: datetime,
+    // The name of the table
+    Type: string
+)

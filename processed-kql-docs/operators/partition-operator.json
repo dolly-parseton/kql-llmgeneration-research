@@ -1,0 +1,106 @@
+{
+  "name": "partition operator",
+  "category": "tabular_operator",
+  "description": "The partition operator partitions the records of its input table into multiple subtables according to values in a key column. The operator runs a subquery on each subtable, and produces a single output table that is the union of the results of all subqueries.",
+  "syntax": {
+    "pattern": "{T} | partition [ hint.strategy={Strategy} ] [ {Hints} ] by {Column} ( {TransformationSubQuery} )",
+    "input_type": "table",
+    "output_type": "table"
+  },
+  "parameters": [
+    {
+      "name": "T",
+      "type": "string",
+      "required": true,
+      "description": "The input tabular source."
+    },
+    {
+      "name": "Strategy",
+      "type": "string",
+      "required": false,
+      "description": "The value legacy, shuffle, or native. This hint defines the execution strategy of the partition operator.\\/\\n If no strategy is specified, the legacy strategy is used. For more information, see Strategies."
+    },
+    {
+      "name": "Column",
+      "type": "string",
+      "required": true,
+      "description": "The name of a column in T whose values determine how to partition the input tabular source."
+    },
+    {
+      "name": "TransformationSubQuery",
+      "type": "string",
+      "required": true,
+      "description": "A tabular transformation expression. The source is implicitly the subtables produced by partitioning the records of T. Each subtable is homogenous on the value of Column.\\n\\nThe expression must provide only one tabular result and shouldn't have other types of statements, such as let statements."
+    },
+    {
+      "name": "SubQueryWithSource",
+      "type": "string",
+      "required": true,
+      "description": "A tabular expression that includes its own tabular source, such as a table reference. This syntax is only supported with the legacy strategy. The subquery can only reference the key column, Column, from T. To reference the column, use the syntax toscalar(Column).\\n\\nThe expression must provide only one tabular result and shouldn't have other types of statements, such as let statements."
+    },
+    {
+      "name": "Hints",
+      "type": "string",
+      "required": false,
+      "description": "Zero or more space-separated parameters in the form of: HintName = Value that control the behavior of the operator. See the supported hints per strategy type."
+    }
+  ],
+  "related_entities": [
+    "count-operator-md",
+    "distinct-operator-md",
+    "extend-operator-md",
+    "make-series-operator-md",
+    "mv-apply-operator-md",
+    "mv-expand-operator-md",
+    "parse-operator-md",
+    "parse-where-operator-md",
+    "project-operator-md",
+    "project-away-operator-md",
+    "project-keep-operator-md",
+    "project-rename-operator-md",
+    "project-reorder-operator-md",
+    "reduce-operator-md",
+    "sample-operator-md",
+    "sample-distinct-operator-md",
+    "scan-operator-md",
+    "search-operator-md",
+    "serialize-operator-md",
+    "sort-operator-md",
+    "summarize-operator-md",
+    "take-operator-md",
+    "top-operator-md",
+    "top-hitters-operator-md",
+    "top-nested-operator-md",
+    "where-operator-md",
+    "fork-operator-md",
+    "join-operator-md",
+    "union-operator-md",
+    "externaldata-operator-md",
+    "evaluate-operator-md",
+    "as-operator-md"
+  ],
+  "common_patterns": [
+    "partition operator with native strategy for thousands of distinct values",
+    "partition operator with shuffle strategy for millions of distinct values",
+    "partition operator with legacy strategy for up to 64 partitions",
+    "using partition operator with hints like hint.shufflekey, hint.materialized, hint.concurrency, hint.spread"
+  ],
+  "examples": [
+    {
+      "code": "StormEvents\n| where State startswith 'W'\n| partition hint.strategy=native by State \n    (\n    summarize Events=count(), Injuries=sum(InjuriesDirect) by EventType, State\n    | top 3 by Events \n    ) "
+    },
+    {
+      "code": "StormEvents\n| where State startswith 'W'\n| partition hint.strategy = native by State\n    (\n    summarize TotalInjueries = sum(InjuriesDirect) by EventType\n    | top 2 by TotalInjueries\n    )"
+    },
+    {
+      "code": "StormEvents\n| partition hint.strategy=shuffle by EpisodeId\n    (\n    top 3 by DamageProperty\n    | project EpisodeId, State, DamageProperty\n    )\n| count"
+    },
+    {
+      "code": "range x from 1 to 2 step 1\n| partition hint.strategy=legacy by x {StormEvents | where x == InjuriesIndirect}\n| count "
+    },
+    {
+      "code": "T\n| partition by Dim\n(\n    as Partition\n    | extend MetricPct = Metric * 100.0 / toscalar(Partition | summarize sum(Metric))\n)"
+    }
+  ],
+  "source_file": "partition-operator.md"
+}

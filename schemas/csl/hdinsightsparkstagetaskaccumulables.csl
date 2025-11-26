@@ -1,0 +1,62 @@
+// Schema for HDInsightSparkStageTaskAccumulables
+//
+// Description:
+//   Spark Stage Task Accumulables.
+//
+// Table Attributes:
+//   resource_types: microsoft.hdinsight/clusters
+//   categories: Azure Resources
+//   solutions: LogManagement
+//   basic_log: false
+//   ingestion_time_transformation: true
+//   sample_queries: -
+//
+// Generated from Microsoft Learn documentation
+// Generated at: 2025-11-24T13:31:40.627031Z
+
+.create-merge table HDInsightSparkStageTaskAccumulables (
+    // The application ID of the application producing the record.
+    ApplicationId: string,
+    // The record size in bytes
+    _BilledSize: real,
+    // The DNS name of the cluster where the metric was collected.
+    ClusterDnsName: string,
+    // The tenant ID of the cluster where the metric was collected.
+    ClusterTenantId: string,
+    // The name of the entity being described.
+    Entity: string,
+    // The ID of the entity.
+    EntityId: string,
+    // The FQDN of the host where the metric was collected.
+    Host: string,
+    // The IP Address of the node where the metric was collected.
+    IpAddress: string,
+    // Specifies whether ingesting the data is billable. When _IsBillable is `false` ingestion isn't billed to your Azure account
+    _IsBillable: string,
+    // The ID of the metric.
+    MetricId: string,
+    // The name of the metric.
+    MetricName: string,
+    // The value of the metric.
+    MetricValue: long,
+    // The ID of the parent entity.
+    ParentId: string,
+    // The region of the cluster where the metric was collected.
+    Region: string,
+    // A unique identifier for the resource that the record is associated with
+    _ResourceId: string,
+    // The type of node where the metric was collected.
+    Role: string,
+    // The type of agent the event was collected by. For example, `OpsManager` for Windows agent, either direct connect or Operations Manager, `Linux` for all Linux agents, or `Azure` for Azure Diagnostics
+    SourceSystem: string,
+    // A unique identifier for the subscription that the record is associated with
+    _SubscriptionId: string,
+    // The Log Analytics workspace ID
+    TenantId: string,
+    // The timestamp (UTC) of when the log was generated.
+    TimeGenerated: datetime,
+    // The name of the table
+    Type: string,
+    // The subscription ID of the cluster where the metric was collected.
+    UserSubscriptionId: string
+)

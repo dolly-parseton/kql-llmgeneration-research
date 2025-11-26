@@ -1,0 +1,50 @@
+// Schema for REDConnectionEvents
+//
+// Description:
+//   Logs the connection events when client connects to redis enterprise database.
+//
+// Table Attributes:
+//   resource_types: microsoft.cache/redisenterprise
+//   categories: Azure Resources, Audit
+//   solutions: LogManagement
+//   basic_log: true
+//   ingestion_time_transformation: true
+//   sample_queries: true
+//
+// Generated from Microsoft Learn documentation
+// Generated at: 2025-11-24T13:31:40.674377Z
+
+.create-merge table REDConnectionEvents (
+    // The record size in bytes
+    _BilledSize: real,
+    // The Redis client IP address.
+    ClientIp: string,
+    // Unique connection ID assigned by Redis.
+    ConnectionId: long,
+    // The unix timestamp (number of seconds since January 1, 1970) when the event happened in UTC. This can be converted to datetime format using function unixtime_seconds_todatetime in log analytics workspace.
+    EventEpochTime: long,
+    // Results of an authentication request as a status code (only applicable for authentication event).
+    EventStatus: int,
+    // Type of connection event(new_conn/auth/close_conn).
+    EventType: string,
+    // Specifies whether ingesting the data is billable. When _IsBillable is `false` ingestion isn't billed to your Azure account
+    _IsBillable: string,
+    // The location (i.e. region) of the Azure Cache for Redis Enterprise instance that was accessed.
+    Location: string,
+    // The Redis operation associated with the log record.
+    OperationName: string,
+    // The Redis client private link IPv6 address (if applicable).
+    PrivateLinkIPv6: string,
+    // A unique identifier for the resource that the record is associated with
+    _ResourceId: string,
+    // The type of agent the event was collected by. For example, `OpsManager` for Windows agent, either direct connect or Operations Manager, `Linux` for all Linux agents, or `Azure` for Azure Diagnostics
+    SourceSystem: string,
+    // A unique identifier for the subscription that the record is associated with
+    _SubscriptionId: string,
+    // The Log Analytics workspace ID
+    TenantId: string,
+    // The timestamp (UTC) when event audit log was captured.
+    TimeGenerated: datetime,
+    // The name of the table
+    Type: string
+)

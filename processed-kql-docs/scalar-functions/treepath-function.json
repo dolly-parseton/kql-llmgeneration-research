@@ -1,0 +1,32 @@
+{
+  "name": "treepath()",
+  "category": "scalar_function",
+  "description": "Enumerates all the path expressions that identify leaves in a dynamic object.",
+  "syntax": {
+    "pattern": "treepath(`*object*`)",
+    "input_type": "dynamic",
+    "output_type": "array"
+  },
+  "parameters": [
+    {
+      "name": "object",
+      "type": "dynamic",
+      "required": true,
+      "description": "A dynamic property bag object for which to enumerate the path expressions."
+    }
+  ],
+  "related_entities": [],
+  "common_patterns": [],
+  "examples": [
+    {
+      "code": "treepath(parse_json('{\"a\":\"b\", \"c\":123}'))"
+    },
+    {
+      "code": "treepath(parse_json('{\"prop1\":[1,2,3,4], \"prop2\":\"value2\"}'))"
+    },
+    {
+      "code": "treepath(parse_json('{\"listProperty\":[100,200,300,\"abcde\",{\"x\":\"y\"}]}'))"
+    }
+  ],
+  "source_file": "treepath-function.md"
+}

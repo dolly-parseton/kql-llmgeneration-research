@@ -1,0 +1,40 @@
+// Schema for WorkloadDiagnosticLogs
+//
+// Description:
+//   Diagnostic logs from the Workload Monitoring data collection services running on the Monitoring VM. Includes logs from wli and ms-telegraf services. Used to troubleshoot configuration or data collection issues.
+//
+// Table Attributes:
+//   resource_types: -
+//   categories: Workloads, Azure Monitor
+//   solutions: LogManagement
+//   basic_log: false
+//   ingestion_time_transformation: true
+//   sample_queries: true
+//
+// Generated from Microsoft Learn documentation
+// Generated at: 2025-11-24T13:31:40.700829Z
+
+.create-merge table WorkloadDiagnosticLogs (
+    // The record size in bytes
+    _BilledSize: real,
+    // The category of the log.
+    Category: string,
+    // Name of the Computer generating the log.
+    Computer: string,
+    // Specifies whether ingesting the data is billable. When _IsBillable is `false` ingestion isn't billed to your Azure account
+    _IsBillable: string,
+    // The message of the log entry.
+    Message: string,
+    // The type of agent the event was collected by. For example, `OpsManager` for Windows agent, either direct connect or Operations Manager, `Linux` for all Linux agents, or `Azure` for Azure Diagnostics
+    SourceSystem: string,
+    // The status of the record. Example: Error, Warning, etc.
+    Status: string,
+    // Dimensions or other metatata about the record. For example may contain the Monitoring profile ID the log entry is about.
+    Tags: dynamic,
+    // The Log Analytics workspace ID
+    TenantId: string,
+    // The timestamp of when the log was generated.
+    TimeGenerated: datetime,
+    // The name of the table
+    Type: string
+)

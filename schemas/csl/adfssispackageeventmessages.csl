@@ -1,0 +1,78 @@
+// Schema for ADFSSISPackageEventMessages
+//
+// Description:
+//   ADF SSIS package execution event messages
+//
+// Table Attributes:
+//   resource_types: microsoft.datafactory/factories
+//   categories: -
+//   solutions: LogManagement
+//   basic_log: false
+//   ingestion_time_transformation: true
+//   sample_queries: -
+//
+// Generated from Microsoft Learn documentation
+// Generated at: 2025-11-24T13:31:40.533653Z
+
+.create-merge table ADFSSISPackageEventMessages (
+    // The record size in bytes
+    _BilledSize: real,
+    // The name of the log that belongs to
+    Category: string,
+    // correlation id
+    CorrelationId: string,
+    // Data factory name
+    DataFactoryName: string,
+    // Event message guid
+    EventMessageGuid: string,
+    // Event name
+    EventName: string,
+    // Execution path
+    ExecutionPath: string,
+    // Extended info id
+    ExtendedInfoId: long,
+    // Integration runtime name
+    IntegrationRuntimeName: string,
+    // Specifies whether ingesting the data is billable. When _IsBillable is `false` ingestion isn't billed to your Azure account
+    _IsBillable: string,
+    // Verbosity level of log
+    Level: string,
+    // Event message
+    Message: string,
+    // Message code
+    MessageCode: int,
+    // Message source id
+    MessageSourceId: string,
+    // Message source name
+    MessageSourceName: string,
+    // Message source type
+    MessageSourceType: int,
+    // Message time
+    MessageTime: datetime,
+    // Message type
+    MessageType: int,
+    // Operation id
+    OperationId: long,
+    // The name of the operation represented by this event
+    OperationName: string,
+    // Package name
+    PackageName: string,
+    // Package path
+    PackagePath: string,
+    // A unique identifier for the resource that the record is associated with
+    _ResourceId: string,
+    // The type of agent the event was collected by. For example, `OpsManager` for Windows agent, either direct connect or Operations Manager, `Linux` for all Linux agents, or `Azure` for Azure Diagnostics
+    SourceSystem: string,
+    // Subcomponent name
+    SubcomponentName: string,
+    // A unique identifier for the subscription that the record is associated with
+    _SubscriptionId: string,
+    // The Log Analytics workspace ID
+    TenantId: string,
+    // Thread id
+    ThreadId: int,
+    // The timestamp (UTC) of the log
+    TimeGenerated: datetime,
+    // The name of the table
+    Type: string
+)

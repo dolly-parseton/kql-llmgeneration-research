@@ -1,0 +1,51 @@
+{
+  "name": "ipv4_is_match()",
+  "category": "scalar_function",
+  "description": "Matches two IPv4 strings. The two IPv4 strings are parsed and compared while accounting for the combined IP-prefix mask calculated from argument prefixes, and the optional `prefix` argument.",
+  "syntax": {
+    "pattern": "ipv4_is_match(`*ip1*`,`*ip2*`[,`*prefix*`])",
+    "input_type": "string",
+    "output_type": "bool"
+  },
+  "parameters": [
+    {
+      "name": "ip1",
+      "type": "string",
+      "required": true,
+      "description": "An expression representing an IPv4 address. IPv4 strings can be masked using IP-prefix notation."
+    },
+    {
+      "name": "ip2",
+      "type": "string",
+      "required": true,
+      "description": "An expression representing an IPv4 address. IPv4 strings can be masked using IP-prefix notation."
+    },
+    {
+      "name": "prefix",
+      "type": "int",
+      "required": false,
+      "description": "An integer from 0 to 32 representing the number of most-significant bits that are taken into account.",
+      "constraints": {
+        "min": 0,
+        "max": 32
+      }
+    }
+  ],
+  "related_entities": [
+    "equals operator",
+    "ipv4_is_match function"
+  ],
+  "common_patterns": [
+    "IP-prefix notation is used for comparison",
+    "When matching against an IPv4 address that's not a range, we recommend using the equals operator (==), for better performance."
+  ],
+  "examples": [
+    {
+      "code": "\n**Output**\n\n|print_0|\n|---|\n|true |\n\n### IPv4 comparison equality - IP-prefix notation specified inside the IPv4 strings\n\n:::moniker range=\"azure-data-explorer\"\n> [!div class=\"nextstepaction\"]\n> <a href=\"https://dataexplorer.azure.com/clusters/help/databases/Samples?query=H4sIAAAAAAAAA51Quw6CQBDs+YrtkAQ57gSjJpYWdvbGkAMO3YTHeXcYCj/eTbCAUOlssclkZ3YypXQ0ea1WqHlmncH2fhhXCKjFnAq8qwc+34uIb3cRj2I/BMKSITAGp2cvazhf7EzEmUjoasKINP3KSCQSyNGRaq2NqnAAtNBbVULVGSi6RkuDtmvnloscZDm++duSbeJFyt8tb94b1OBUW4JRtq8dHKnWV5KhzRrpisek92nhwQew+y1lmQEAAA==\" target=\"_blank\">Run the query</a>\n::: moniker-end"
+    },
+    {
+      "code": "\n**Output**\n\n|ip1_string|ip2_string|result|\n|---|---|---|\n|192.168.1.0|192.168.1.0|true|\n|192.168.1.1/24|192.168.1.255|true|\n|192.168.1.1|192.168.1.255/24|true|\n|192.168.1.1/30|192.168.1.255/24|true|\n\n### IPv4 comparison equality - IP-prefix notation specified inside the IPv4 strings and an additional argument of the `ipv4_is_match()` function\n\n:::moniker range=\"azure-data-explorer\"\n> [!div class=\"nextstepaction\"]\n> <a href=\"https://dataexplorer.azure.com/clusters/help/databases/Samples?query=H4sIAAAAAAAAA52QvQrCMBCA9z7FbbVQWxNT0YIP4OYuUvqT1oM2CUkqHXx4g1WIOundcPANH8fXlNZt1fMFKlIYq1F0+XxiQEU/kdK8xSnvpeii4BRASHY0IZttQhISxuDGI6sHWZMY0tQdqNDC4bicHYAGRsMbaKWGWg6q1GikeFemlDmHR2iWOfBUUvaH8uvLWUnZT8pzcAM+WS4a0NyMvYW9y3VlBZpiKG198Xr6IV8FozvG3oupeQEAAA==\" target=\"_blank\">Run the query</a>\n::: moniker-end"
+    }
+  ],
+  "source_file": "ipv4-is-match-function.md"
+}

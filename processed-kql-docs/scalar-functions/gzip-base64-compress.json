@@ -1,0 +1,29 @@
+{
+  "name": "gzip_compress_to_base64_string",
+  "category": "scalar_function",
+  "description": "Performs gzip compression and encodes the result to base64.",
+  "syntax": {
+    "pattern": "gzip_compress_to_base64_string(`*string*`)",
+    "input_type": "string",
+    "output_type": "string"
+  },
+  "parameters": [
+    {
+      "name": "string",
+      "type": "string",
+      "required": true,
+      "description": "The value to be compressed and base64 encoded. The function accepts only one argument."
+    }
+  ],
+  "related_entities": [
+    "gzip_decompress_from_base64_string()",
+    "zlib_compress_to_base64_string()"
+  ],
+  "common_patterns": [],
+  "examples": [
+    {
+      "code": "print res = gzip_compress_to_base64_string(\"1234567890qwertyuiop\")"
+    }
+  ],
+  "source_file": "gzip-base64-compress.md"
+}

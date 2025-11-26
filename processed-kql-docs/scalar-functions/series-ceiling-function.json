@@ -1,0 +1,26 @@
+{
+  "name": "series_ceiling()",
+  "category": "scalar_function",
+  "description": "Calculates the element-wise ceiling function of the numeric series input.",
+  "syntax": {
+    "pattern": "series_ceiling(`*series*`)",
+    "input_type": "dynamic",
+    "output_type": "dynamic"
+  },
+  "parameters": [
+    {
+      "name": "series",
+      "type": "dynamic",
+      "required": true,
+      "description": "An array of numeric values over which the ceiling function is applied."
+    }
+  ],
+  "related_entities": [],
+  "common_patterns": [],
+  "examples": [
+    {
+      "code": "print s = dynamic([-1.5,1,2.5])\n| extend s_ceiling = series_ceiling(s)"
+    }
+  ],
+  "source_file": "series-ceiling-function.md"
+}

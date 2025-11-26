@@ -1,0 +1,104 @@
+{
+  "name": "shuffle query",
+  "category": "other",
+  "description": "The shuffle query is a semantic-preserving transformation used with a set of operators that support the shuffle strategy. Depending on the data involved, querying with the shuffle strategy can yield better performance by sharing data load across cluster nodes.",
+  "syntax": {
+    "pattern": "T | DataExpression | join hint.strategy = shuffle (DataExpression)\",\"]\",",
+    "input_type": "table",
+    "output_type": "table"
+  },
+  "parameters": [
+    {
+      "name": "T",
+      "type": "string",
+      "required": true,
+      "description": "The tabular source whose data is to be processed by the operator."
+    },
+    {
+      "name": "DataExpression",
+      "type": "string",
+      "required": false,
+      "description": "An implicit or explicit tabular transformation expression."
+    },
+    {
+      "name": "Query",
+      "type": "string",
+      "required": false,
+      "description": "A transformation expression run on the records of T."
+    },
+    {
+      "name": "key",
+      "type": "string",
+      "required": false,
+      "description": "Use a join key, summarize key, make-series key or partition key."
+    },
+    {
+      "name": "SubQuery",
+      "type": "string",
+      "required": false,
+      "description": "A transformation expression."
+    }
+  ],
+  "related_entities": [
+    "join",
+    "summarize",
+    "make-series",
+    "partition"
+  ],
+  "common_patterns": [
+    "hint.strategy = shuffle",
+    "hint.shufflekey = <key>",
+    "hint.num_partitions = total_partitions"
+  ],
+  "examples": [
+    {
+      "code": "StormEvents\n| summarize hint.strategy = shuffle count(), avg(InjuriesIndirect) by State\n| count "
+    },
+    {
+      "code": "StormEvents\n| where State has \"West\"\n| where EventType has \"Flood\"\n| join hint.strategy=shuffle \n    (\n    StormEvents\n    | where EventType has \"Hail\"\n    | project EpisodeId, State, DamageProperty\n    )\n    on State\n| count"
+    },
+    {
+      "code": "StormEvents\n| where State has \"North\"\n| make-series hint.shufflekey = State sum(DamageProperty) default = 0 on StartTime in range(datetime(2007-01-01 00:00:00.0000000), datetime(2007-01-31 23:59:00.0000000), 15d) by State"
+    },
+    {
+      "code": "StormEvents\n| partition hint.strategy=shuffle by EpisodeId\n(\n    top 3 by DamageProperty\n    | project EpisodeId, State, DamageProperty\n)\n| count"
+    },
+    {
+      "code": "StormEvents\n| where StartTime > datetime(2007-01-01 00:00:00.0000000)\n| join kind = inner hint.strategy=shuffle (StormEvents | where DamageCrops > 62000000) on EpisodeId, EventId\n| count"
+    },
+    {
+      "code": "StormEvents\n| where StartTime > datetime(2007-01-01 00:00:00.0000000)\n| join kind = inner hint.shufflekey = EpisodeId hint.shufflekey = EventId (StormEvents | where DamageCrops > 62000000) on EpisodeId, EventId"
+    },
+    {
+      "code": "StormEvents\n| where StartTime > datetime(2007-01-01 00:00:00.0000000)\n| summarize count() by EpisodeId, EventId\n| join kind = inner hint.strategy=shuffle (StormEvents | where DamageCrops > 62000000) on EpisodeId, EventId"
+    },
+    {
+      "code": "StormEvents\n| where StartTime > datetime(2007-01-01 00:00:00.0000000)\n| summarize count() by EpisodeId, EventId\n| join kind = inner hint.shufflekey=EpisodeId (StormEvents | where DamageCrops > 62000000) on EpisodeId, EventId"
+    },
+    {
+      "code": "orders\n| summarize arg_max(o_orderdate, o_totalprice) by o_custkey \n| where o_totalprice < 1000\n| count"
+    },
+    {
+      "code": "orders\n| summarize hint.strategy = shuffle arg_max(o_orderdate, o_totalprice) by o_custkey \n| where o_totalprice < 1000\n| count"
+    },
+    {
+      "code": "lineitem \n| summarize hint.strategy = shuffle dcount(l_comment), dcount(l_shipdate) by l_partkey \n| consume"
+    },
+    {
+      "code": "lineitem \n| summarize hint.strategy = shuffle hint.num_partitions = 10 dcount(l_comment), dcount(l_shipdate) by l_partkey \n| consume"
+    },
+    {
+      "code": "customer\n| join\n    orders\non $left.c_custkey == $right.o_custkey\n| summarize sum(c_acctbal) by c_nationkey"
+    },
+    {
+      "code": "customer\n| join\n    hint.strategy = shuffle orders\non $left.c_custkey == $right.o_custkey\n| summarize sum(c_acctbal) by c_nationkey"
+    },
+    {
+      "code": "lineitem\n| summarize dcount(l_comment), dcount(l_shipdate) by l_partkey\n| join\n    hint.shufflekey = l_partkey   part\non $left.l_partkey == $right.p_partkey\n| consume"
+    },
+    {
+      "code": "lineitem\n| summarize dcount(l_comment), dcount(l_shipdate) by l_partkey\n| join\n    hint.shufflekey = l_partkey  hint.num_partitions = 10    part\non $left.l_partkey == $right.p_partkey\n| consume"
+    }
+  ],
+  "source_file": "shuffle-query.md"
+}

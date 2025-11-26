@@ -1,0 +1,28 @@
+{
+  "name": "merge_tdigest()",
+  "category": "scalar_function",
+  "description": "Merges tdigest results (scalar version of the aggregate version tdigest_merge()).",
+  "syntax": {
+    "pattern": "merge_tdigest(`exprs`)",
+    "input_type": "varies",
+    "output_type": "dynamic"
+  },
+  "parameters": [
+    {
+      "name": "exprs",
+      "type": "dynamic",
+      "required": true,
+      "description": "One or more comma-separated column references that have the tdigest values to be merged."
+    }
+  ],
+  "related_entities": [
+    "tdigest_merge()"
+  ],
+  "common_patterns": [],
+  "examples": [
+    {
+      "code": "range x from 1 to 10 step 1 \n| extend y = x + 10\n| summarize tdigestX = tdigest(x), tdigestY = tdigest(y)\n| project merged = merge_tdigest(tdigestX, tdigestY)\n| project percentile_tdigest(merged, 100, typeof(long))"
+    }
+  ],
+  "source_file": "merge-tdigest-function.md"
+}

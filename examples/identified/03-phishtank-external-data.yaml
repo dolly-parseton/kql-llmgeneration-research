@@ -1,0 +1,9 @@
+source: ./sources/kql_queries/KQL/KQL-Effective-Use/15-kql-Phishing-db-hunting.md
+type: KQL_QUERY
+query: |-
+  // URLs case calculation for every 8 hours
+  externaldata(phish_id:string, url:string, phish_detail_url:string, submission_time:datetime, verified:string, verification_time:datetime, online:string, target:string)[@'http://data.phishtank.com/data/online-valid.csv'] with (format='csv', ignorefirstrecord = true)
+  | summarize URLs = count() by bin(verification_time, 8h)
+metadata:
+  starting_line: 39
+  num_lines: 3

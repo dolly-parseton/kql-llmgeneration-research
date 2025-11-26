@@ -1,0 +1,41 @@
+// Schema for KubeMonAgentEvents
+//
+// Description:
+//   Table that stores events from the Kubernetes cluster monitoring agent [Azure Monitor Agent]
+//
+// Table Attributes:
+//   resource_types: microsoft.containerservice/managedclusters,
+//
+// Generated from Microsoft Learn documentation
+// Generated at: 2025-11-24T13:31:40.631476Z
+
+.create-merge table KubeMonAgentEvents (
+    // The record size in bytes
+    _BilledSize: real,
+    // Category of the event. For example: container.azm.ms/promscraping, container.azm.ms/configmap.
+    Category: string,
+    // ID of the kubernetes cluster from which the event was sourced
+    ClusterId: string,
+    // ID of the kubernetes cluster from which the event was sourced
+    ClusterName: string,
+    // Computer/node name in the cluster for which the event applies. If not, computer/node name of sourcing computer
+    Computer: string,
+    // Specifies whether ingesting the data is billable. When _IsBillable is `false` ingestion isn't billed to your Azure account
+    _IsBillable: string,
+    // Event level for the event. [Error, Warning, Info]
+    Level: string,
+    // Event message.
+    Message: string,
+    // A unique identifier for the resource that the record is associated with
+    _ResourceId: string,
+    // The type of agent the event was collected by. For example, `OpsManager` for Windows agent, either direct connect or Operations Manager, `Linux` for all Linux agents, or `Azure` for Azure Diagnostics
+    SourceSystem: string,
+    // A unique identifier for the subscription that the record is associated with
+    _SubscriptionId: string,
+    // Dimensions/properties for the event
+    Tags: string,
+    // Date and time the record was created.
+    TimeGenerated: datetime,
+    // The name of the table
+    Type: string
+)

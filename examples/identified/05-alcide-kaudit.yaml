@@ -1,0 +1,8 @@
+source: ./sources/analytics_rules/Azure-Sentinel/DataConnectors/alcide_kaudit.json
+type: ANALYTICS_RULE
+query: |-
+  alcide_kaudit_activity_1_CL
+  | where resource_type_s  == "secrets"
+  | summarize count() by resource_namespace_s
+metadata:
+  field_path: .sampleQueries[1].query

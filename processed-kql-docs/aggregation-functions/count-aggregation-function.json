@@ -1,0 +1,27 @@
+{
+  "name": "count()",
+  "category": "aggregation_function",
+  "description": "Counts the number of records per summarization group, or total if summarization is done without grouping.",
+  "syntax": {
+    "pattern": "count()",
+    "input_type": "varies",
+    "output_type": "long"
+  },
+  "parameters": [],
+  "related_entities": [
+    "countif()",
+    "countof()",
+    "count_distinct()",
+    "bin_at()"
+  ],
+  "common_patterns": [
+    "Used within summarize operator to count records per group",
+    "Returns a count of records in each summarization group"
+  ],
+  "examples": [
+    {
+      "code": "StormEvents\n| summarize Count=count() by State"
+    }
+  ],
+  "source_file": "count-aggregation-function.md"
+}

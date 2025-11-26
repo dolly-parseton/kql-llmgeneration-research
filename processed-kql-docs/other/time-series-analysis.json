@@ -1,0 +1,71 @@
+{
+  "name": "Time Series Analysis",
+  "category": "other",
+  "description": "Time series analysis with KQL, from creating time series to advanced anomaly detection and trend analysis for monitoring solutions.",
+  "syntax": {
+    "pattern": "",
+    "input_type": "",
+    "output_type": ""
+  },
+  "parameters": [],
+  "related_entities": [
+    "make-series",
+    "series_fir",
+    "series_iir",
+    "series_fit_line",
+    "series_fit_2lines",
+    "series_periods_detect",
+    "series_periods_validate",
+    "series_subtract"
+  ],
+  "common_patterns": [
+    "Creating time series with make-series operator",
+    "Analyzing time series with filtering functions",
+    "Performing regression analysis on time series",
+    "Detecting seasonality in time series",
+    "Applying element-wise operations on time series",
+    "Running anomaly detection at scale on thousands of time series"
+  ],
+  "examples": [
+    {
+      "code": "demo_make_series1 | take 10 "
+    },
+    {
+      "code": "let min_t = toscalar(demo_make_series1 | summarize min(TimeStamp));\nlet max_t = toscalar(demo_make_series1 | summarize max(TimeStamp));\ndemo_make_series1\n| make-series num=count() default=0 on TimeStamp from min_t to max_t step 1h by OsVer\n| render timechart "
+    },
+    {
+      "code": "let min_t = toscalar(demo_make_series1 | summarize min(TimeStamp));\nlet max_t = toscalar(demo_make_series1 | summarize max(TimeStamp));\ndemo_make_series1\n| make-series num=count() default=0 on TimeStamp from min_t to max_t step 1h by OsVer\n| extend ma_num=series_fir(num, repeat(1, 5), true, true)\n| render timechart"
+    },
+    {
+      "code": "demo_series2\n| extend series_fit_2lines(y), series_fit_line(y)\n| render linechart with(xcolumn=x)"
+    },
+    {
+      "code": "demo_series3\n| render timechart "
+    },
+    {
+      "code": "demo_series3\n| project (periods, scores) = series_periods_detect(num, 0., 14d/2h, 2) //to detect the periods in the time series\n| mv-expand periods, scores\n| extend days=2h*todouble(periods)/1d"
+    },
+    {
+      "code": "let min_t = toscalar(demo_make_series1 | summarize min(TimeStamp));\nlet max_t = toscalar(demo_make_series1 | summarize max(TimeStamp));\ndemo_make_series1\n| make-series num=count() default=0 on TimeStamp from min_t to max_t step 1h by OsVer\n| extend ma_num=series_fir(num, repeat(1, 5), true, true)\n| extend residual_num=series_subtract(num, ma_num) //to calculate residual time series\n| where OsVer == \"Windows 10\"   // filter on Win 10 to visualize a cleaner chart \n| render timechart"
+    },
+    {
+      "code": "demo_many_series1\n| take 4 "
+    },
+    {
+      "code": "demo_many_series1\n| summarize num=count(), min_t=min(TIMESTAMP), max_t=max(TIMESTAMP) "
+    },
+    {
+      "code": "let min_t = toscalar(demo_many_series1 | summarize min(TIMESTAMP));  \nlet max_t = toscalar(demo_many_series1 | summarize max(TIMESTAMP));  \ndemo_many_series1\n| make-series reads=avg(DataRead) on TIMESTAMP from min_t to max_t step 1h\n| render timechart with(ymin=0) "
+    },
+    {
+      "code": "demo_many_series1\n| summarize by Loc, Op, DB\n| count"
+    },
+    {
+      "code": "let min_t = toscalar(demo_many_series1 | summarize min(TIMESTAMP));  \nlet max_t = toscalar(demo_many_series1 | summarize max(TIMESTAMP));  \ndemo_many_series1\n| make-series reads=avg(DataRead) on TIMESTAMP from min_t to max_t step 1h by Loc, Op, DB\n| extend (rsquare, slope) = series_fit_line(reads)\n| top 2 by slope asc \n| render timechart with(title='Service Traffic Outage for 2 instances (out of 18339)')"
+    },
+    {
+      "code": "let min_t = toscalar(demo_many_series1 | summarize min(TIMESTAMP));  \nlet max_t = toscalar(demo_many_series1 | summarize max(TIMESTAMP));  \ndemo_many_series1\n| make-series reads=avg(DataRead) on TIMESTAMP from min_t to max_t step 1h by Loc, Op, DB\n| extend (rsquare, slope) = series_fit_line(reads)\n| top 2 by slope asc\n| project Loc, Op, DB, slope "
+    }
+  ],
+  "source_file": "time-series-analysis.md"
+}

@@ -1,0 +1,72 @@
+{
+  "name": "geo_point_in_circle()",
+  "category": "scalar_function",
+  "description": "Calculates whether the geospatial coordinates are inside a circle on Earth.",
+  "syntax": {
+    "pattern": "geo_point_in_circle(`p_longitude`, p_latitude, pc_longitude, pc_latitude, c_radius)",
+    "input_type": "varies",
+    "output_type": "bool"
+  },
+  "parameters": [
+    {
+      "name": "p_longitude",
+      "type": "real",
+      "required": true,
+      "description": "Geospatial coordinate longitude value in degrees. Valid value is a real number and in the range [-180, +180]."
+    },
+    {
+      "name": "p_latitude",
+      "type": "real",
+      "required": true,
+      "description": "Geospatial coordinate latitude value in degrees. Valid value is a real number and in the range [-90, +90]."
+    },
+    {
+      "name": "pc_longitude",
+      "type": "real",
+      "required": true,
+      "description": "Circle center geospatial coordinate longitude value in degrees. Valid value is a real number and in the range [-180, +180]."
+    },
+    {
+      "name": "pc_latitude",
+      "type": "real",
+      "required": true,
+      "description": "circle center geospatial coordinate latitude value in degrees. Valid value is a real number and in the range [-90, +90]."
+    },
+    {
+      "name": "c_radius",
+      "type": "real",
+      "required": true,
+      "description": "Circle radius in meters. Valid value must be positive."
+    }
+  ],
+  "related_entities": [],
+  "common_patterns": [
+    "The function determines if a point is within a circular area defined by center coordinates and radius",
+    "Input coordinates are interpreted using the WGS-84 coordinate reference system",
+    "The function returns true if point is inside circle, false if outside, and null for invalid inputs"
+  ],
+  "examples": [
+    {
+      "code": "datatable(longitude:real, latitude:real, place:string)\n[\n    real(-122.317404), 47.609119, 'Seattle',                   // In circle \n    real(-123.497688), 47.458098, 'Olympic National Forest',   // In exterior of circle  \n    real(-122.201741), 47.677084, 'Kirkland',                  // In circle\n    real(-122.443663), 47.247092, 'Tacoma',                    // In exterior of circle\n    real(-122.121975), 47.671345, 'Redmond',                   // In circle\n]\n| where geo_point_in_circle(longitude, latitude, -122.317404, 47.609119, 18000)\n| project place"
+    },
+    {
+      "code": "StormEvents\n| project BeginLon, BeginLat, EventType\n| where geo_point_in_circle(BeginLon, BeginLat, real(-81.3891), 28.5346, 1000 * 100)\n| summarize count() by EventType, hash = geo_point_to_s2cell(BeginLon, BeginLat)\n| project geo_s2cell_to_central_point(hash), EventType, count_\n| render piechart with (kind=map) // map pie rendering available in Kusto Explorer desktop"
+    },
+    {
+      "code": "nyc_taxi\n| project pickup_longitude, pickup_latitude\n| where geo_point_in_circle( pickup_longitude, pickup_latitude, real(-73.9928), 40.7429, 10)\n| summarize by hash = geo_point_to_s2cell(pickup_longitude, pickup_latitude, 22)\n| project geo_s2cell_to_central_point(hash)\n| render scatterchart with (kind = map)"
+    },
+    {
+      "code": "print in_circle = geo_point_in_circle(-122.143564, 47.535677, -122.100896, 47.527351, 3500)"
+    },
+    {
+      "code": "print in_circle = geo_point_in_circle(-122.137575, 47.630683, -122.100896, 47.527351, 3500)"
+    },
+    {
+      "code": "print in_circle = geo_point_in_circle(200, 1, 1, 1, 1)"
+    },
+    {
+      "code": "print in_circle = geo_point_in_circle(1, 1, 1, 1, -1)"
+    }
+  ],
+  "source_file": "geo-point-in-circle-function.md"
+}

@@ -1,0 +1,45 @@
+{
+  "name": "format_datetime()",
+  "category": "scalar_function",
+  "description": "Formats a datetime according to the provided format.",
+  "syntax": {
+    "pattern": "format_datetime(`date`, `format`)",
+    "input_type": "datetime",
+    "output_type": "string"
+  },
+  "parameters": [
+    {
+      "name": "date",
+      "type": "datetime",
+      "required": true,
+      "description": "The value to format."
+    },
+    {
+      "name": "format",
+      "type": "string",
+      "required": true,
+      "description": "The output format comprised of one or more of the supported format elements."
+    }
+  ],
+  "related_entities": [
+    "datetime_utc_to_local_function",
+    "datetime_local_to_utc_function"
+  ],
+  "common_patterns": [
+    "format_datetime() function is used to format datetime values according to custom format patterns",
+    "supports various format specifiers for day, hour, minute, second, month, and year components",
+    "supports different precision levels for fractional seconds (f through fffffff)"
+  ],
+  "examples": [
+    {
+      "code": "let dt = datetime(2017-01-29 09:00:05);\nprint \nv1=format_datetime(dt,'yy-MM-dd [HH:mm:ss]')"
+    },
+    {
+      "code": "let dt = datetime(2017-01-29 09:00:05);\nprint \nv2=format_datetime(dt, 'yyyy-M-dd [H:mm:ss]')"
+    },
+    {
+      "code": "let dt = datetime(2017-01-29 09:00:05);\nprint \nv3=format_datetime(dt, 'yy-MM-dd [hh:mm:ss tt]')"
+    }
+  ],
+  "source_file": "format-datetime-function.md"
+}

@@ -1,0 +1,35 @@
+{
+  "name": "preview plugin",
+  "category": "plugin",
+  "description": "Returns a table with up to the specified number of rows from the input record set, and the total number of records in the input record set.",
+  "syntax": {
+    "pattern": "*T* | evaluate preview(*NumberOfRows*)",
+    "input_type": "table",
+    "output_type": "table"
+  },
+  "parameters": [
+    {
+      "name": "T",
+      "type": "string",
+      "required": true,
+      "description": "The table to preview."
+    },
+    {
+      "name": "NumberOfRows",
+      "type": "int",
+      "required": true,
+      "description": "The number of rows to preview from the table."
+    }
+  ],
+  "related_entities": [],
+  "common_patterns": [
+    "Using additional operators after the preview plugin results in a query failure",
+    "The preview plugin should be the last operator of the query because it returns two result tables"
+  ],
+  "examples": [
+    {
+      "code": "StormEvents | evaluate preview(5)"
+    }
+  ],
+  "source_file": "preview-plugin.md"
+}

@@ -1,0 +1,34 @@
+{
+  "name": "row_rank_min()",
+  "category": "window_function",
+  "description": "Returns the current row's minimal rank in a serialized row set. The rank is the minimal row number that the current row's Term appears in.",
+  "syntax": {
+    "pattern": "row_rank_min ( *Term* )",
+    "input_type": "varies",
+    "output_type": "long"
+  },
+  "parameters": [
+    {
+      "name": "Term",
+      "type": "string",
+      "required": true,
+      "description": "An expression indicating the value to consider for the rank. The rank is the minimal row number for Term."
+    },
+    {
+      "name": "restart",
+      "type": "bool",
+      "required": false,
+      "description": "Indicates when the numbering is to be restarted to the StartingIndex value. The default is false."
+    }
+  ],
+  "related_entities": [
+    "window_functions"
+  ],
+  "common_patterns": [],
+  "examples": [
+    {
+      "code": "datatable (Airport:string, Airline:string, Departures:long)\n[\n  \"SEA\", \"LH\", 3,\n  \"SEA\", \"LY\", 100,\n  \"SEA\", \"UA\", 3,\n  \"SEA\", \"BA\", 2,\n  \"SEA\", \"EL\", 3\n]\n| sort by Departures asc\n| extend Rank=row_rank_min(Departures)"
+    }
+  ],
+  "source_file": "row-rank-min-function.md"
+}

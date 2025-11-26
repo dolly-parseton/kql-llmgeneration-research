@@ -1,0 +1,38 @@
+{
+  "name": "convert_mass",
+  "category": "scalar_function",
+  "description": "Converts a mass value from one unit to another.",
+  "syntax": {
+    "pattern": "convert_mass(`value`,`from`,`to`)",
+    "input_type": "varies",
+    "output_type": "real"
+  },
+  "parameters": [
+    {
+      "name": "value",
+      "type": "real",
+      "required": true,
+      "description": "The value to be converted."
+    },
+    {
+      "name": "from",
+      "type": "string",
+      "required": true,
+      "description": "The unit to convert from. For possible values, see Conversion units."
+    },
+    {
+      "name": "to",
+      "type": "string",
+      "required": true,
+      "description": "The unit to convert to. For possible values, see Conversion units."
+    }
+  ],
+  "related_entities": [],
+  "common_patterns": [],
+  "examples": [
+    {
+      "code": "print result = convert_mass(1.2, 'Kilogram', 'Pound')"
+    }
+  ],
+  "source_file": "convert-mass-function.md"
+}

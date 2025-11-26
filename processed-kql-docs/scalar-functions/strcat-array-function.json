@@ -1,0 +1,38 @@
+{
+  "name": "strcat_array()",
+  "category": "scalar_function",
+  "description": "Creates a concatenated string of array values using a specified delimiter.",
+  "syntax": {
+    "pattern": "strcat_array(`array`, `delimiter`)",
+    "input_type": "dynamic",
+    "output_type": "string"
+  },
+  "parameters": [
+    {
+      "name": "array",
+      "type": "dynamic",
+      "required": true,
+      "description": "An array of values to be concatenated."
+    },
+    {
+      "name": "delimeter",
+      "type": "string",
+      "required": true,
+      "description": "The value used to concatenate the values in array."
+    }
+  ],
+  "related_entities": [],
+  "common_patterns": [
+    "Concatenates array elements with a specified delimiter",
+    "Supports custom delimiters including quotes"
+  ],
+  "examples": [
+    {
+      "code": "print str = strcat_array(dynamic([1, 2, 3]), \"->\")"
+    },
+    {
+      "code": "print str = strcat_array(dynamic([1, 2, 3]), '\"')"
+    }
+  ],
+  "source_file": "strcat-array-function.md"
+}

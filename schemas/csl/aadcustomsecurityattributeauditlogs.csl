@@ -1,0 +1,76 @@
+// Schema for AADCustomSecurityAttributeAuditLogs
+//
+// Description:
+//   Non-interactive Azure Active Directory sign-in logs from user.
+//
+// Table Attributes:
+//   resource_types: -
+//   categories: Audit, Security
+//   solutions: LogManagement
+//   basic_log: false
+//   ingestion_time_transformation: true
+//   sample_queries: true
+//
+// Generated from Microsoft Learn documentation
+// Generated at: 2025-11-24T13:31:40.517154Z
+
+.create-merge table AADCustomSecurityAttributeAuditLogs (
+    // Type of the operation. Possible values are Add Update Delete and Other.
+    AADOperationType: string,
+    // ID of the AAD tenant.
+    AADTenantId: string,
+    // Date and time the activity was performed in UTC.
+    ActivityDateTime: datetime,
+    // Activity name or the operation name.
+    ActivityDisplayName: string,
+    // Indicates additional details on the activity. Can have any string as a key or value.
+    AdditionalDetails: dynamic,
+    // The record size in bytes
+    _BilledSize: real,
+    // IP address of caller.
+    CallerIpAddress: string,
+    // ID to provide audit trail.
+    CorrelationId: string,
+    // The duration of the operation in milliseconds.
+    DurationMs: long,
+    // Unique ID representing the audit activity.
+    Id: string,
+    // The identity from the token that was presented when you made the request. It can be a user account, system account, or service principal.
+    Identity: string,
+    // User or app initiated the activity.
+    InitiatedBy: dynamic,
+    // Specifies whether ingesting the data is billable. When _IsBillable is `false` ingestion isn't billed to your Azure account
+    _IsBillable: string,
+    // The severity level of the event.
+    Level: string,
+    // The region of the resource emitting the event.
+    Location: string,
+    // Service that initiated the activity.
+    LoggedByService: string,
+    // Name of the operation.
+    OperationName: string,
+    // The REST API version that's requested by the client.
+    OperationVersion: string,
+    // Result of the activity. Possible values are: success failure timeout unknownFutureValue.
+    Result: string,
+    // Provides the error description for the audit operation.
+    ResultDescription: string,
+    // Describes cause of failure or timeout results.
+    ResultReason: string,
+    // Contains the error code, if any, for the audit operation.
+    ResultSignature: string,
+    // The result of the audit operation can be Success or Failure.
+    ResultType: string,
+    // The type of agent the event was collected by. For example, `OpsManager` for Windows agent, either direct connect or Operations Manager, `Linux` for all Linux agents, or `Azure` for Azure Diagnostics
+    SourceSystem: string,
+    // Indicates information on which resource was changed due to the activity.
+    TargetResources: dynamic,
+    // The Log Analytics workspace ID
+    TenantId: string,
+    // The date and time of the event in UTC.
+    TimeGenerated: datetime,
+    // The name of the table
+    Type: string,
+    // User agent of initiator.
+    UserAgent: string
+)

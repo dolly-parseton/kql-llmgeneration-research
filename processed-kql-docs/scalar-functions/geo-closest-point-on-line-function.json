@@ -1,0 +1,51 @@
+{
+  "name": "geo_closest_point_on_line",
+  "category": "scalar_function",
+  "description": "Calculates a point on a line or a multiline, which is closest to a given point on Earth.",
+  "syntax": {
+    "pattern": "geo_closest_point_on_line(`longitude`,`latitude`,`lineString`)",
+    "input_type": "varies",
+    "output_type": "dynamic"
+  },
+  "parameters": [
+    {
+      "name": "longitude",
+      "type": "real",
+      "required": true,
+      "description": "The geospatial coordinate longitude value in degrees. A valid value is in the range [-180, +180]."
+    },
+    {
+      "name": "latitude",
+      "type": "real",
+      "required": true,
+      "description": "The geospatial coordinate latitude value in degrees. A valid value is in the range [-90, +90]."
+    },
+    {
+      "name": "lineString",
+      "type": "dynamic",
+      "required": true,
+      "description": "A line or multiline in the [GeoJSON format](https://tools.ietf.org/html/rfc7946)."
+    }
+  ],
+  "related_entities": [
+    "geo_line_densify",
+    "geo_distance_point_to_line"
+  ],
+  "common_patterns": [
+    "The geospatial coordinates are interpreted as represented by the WGS-84 coordinate reference system.",
+    "The geodetic datum used to measure distance on Earth is a sphere. Line edges are geodesics on the sphere.",
+    "If input line edges are straight cartesian lines, consider using geo_line_densify() in order to convert planar edges to geodesics."
+  ],
+  "examples": [
+    {
+      "code": "print point_on_line = geo_closest_point_on_line(-115.199625, 36.210419, dynamic({ \"type\":\"LineString\",\"coordinates\":[[-115.115385,36.229195],[-115.136995,36.200366],[-115.140252,36.192470],[-115.143558,36.188523],[-115.144076,36.181954],[-115.154662,36.174483],[-115.166431,36.176388],[-115.183289,36.175007],[-115.192612,36.176736],[-115.202485,36.173439],[-115.225355,36.174365]]}))"
+    },
+    {
+      "code": "print isnull(geo_closest_point_on_line(1,1, dynamic({ \"type\":\"LineString\"})))"
+    },
+    {
+      "code": "print result = isnull(geo_closest_point_on_line(300, 3, dynamic({ \"type\":\"LineString\",\"coordinates\":[[1,1],[2,2]]})))"
+    }
+  ],
+  "source_file": "geo-closest-point-on-line-function.md"
+}

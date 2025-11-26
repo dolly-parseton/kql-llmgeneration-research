@@ -1,0 +1,66 @@
+// Schema for ACSEmailStatusUpdateOperational
+//
+// Description:
+//   Email Communication Services logs for message and recipient delivery status update operations.
+//
+// Table Attributes:
+//   resource_types: microsoft.communication/communicationservices
+//   categories: Azure Resources
+//   solutions: LogManagement
+//   basic_log: false
+//   ingestion_time_transformation: true
+//   sample_queries: true
+//
+// Generated from Microsoft Learn documentation
+// Generated at: 2025-11-24T13:31:40.528879Z
+
+.create-merge table ACSEmailStatusUpdateOperational (
+    // The record size in bytes
+    _BilledSize: real,
+    // The log category of the event. Logs with the same log category and resource type will have the same properties fields.
+    Category: string,
+    // The ID for correlated events. This value is populated with the MessageID returned by Email send requests and can be used to identify correlated events between Email Operational tables.
+    CorrelationId: string,
+    // The terminal status of a message. If the recipientId is null, this value represents whether or not the Azure Communication Email Service was able to deliver the message to email providers. If the recipientId is present, this will be the per-recipient status. There should be one event for each recipient.
+    DeliveryStatus: string,
+    // The enhanced SMTP status code returned from the recipient email server (if available).
+    EnhancedSmtpStatusCode: string,
+    // Verbatim error message for the given SMTP or EnhancedSmtp status code.
+    FailureMessage: string,
+    // Failure reason for the given SMTP or EnhancedSmtp status code.
+    FailureReason: string,
+    // The internet message id of the recipient.
+    InternetMessageId: string,
+    // Specifies whether ingesting the data is billable. When _IsBillable is `false` ingestion isn't billed to your Azure account
+    _IsBillable: string,
+    // Signifies whether a delivery failure was due to a permanent or temporary issue. IsHardBounce == true means a permanent mailbox issue preventing emails from being delivered.
+    IsHardBounce: string,
+    // The location the request was processed.
+    Location: string,
+    // The operation associated with log record.
+    OperationName: string,
+    // The API-version associated with the operation or version of the operation (if there is no API version).
+    OperationVersion: string,
+    // The email address of the recipient who received the message.
+    RecipientId: string,
+    // The mail server host name of recipient.
+    RecipientMailServerHostName: string,
+    // A unique identifier for the resource that the record is associated with
+    _ResourceId: string,
+    // The domain portion of the SenderAddress used in sending emails.
+    SenderDomain: string,
+    // The username portion of the SenderAddress used in sending emails.
+    SenderUsername: string,
+    // The SMTP status code returned from the recipient email server in response to a send mail request.
+    SmtpStatusCode: string,
+    // The type of agent the event was collected by. For example, `OpsManager` for Windows agent, either direct connect or Operations Manager, `Linux` for all Linux agents, or `Azure` for Azure Diagnostics
+    SourceSystem: string,
+    // A unique identifier for the subscription that the record is associated with
+    _SubscriptionId: string,
+    // The Log Analytics workspace ID
+    TenantId: string,
+    // The timestamp (UTC) of when the log was generated.
+    TimeGenerated: datetime,
+    // The name of the table
+    Type: string
+)

@@ -1,0 +1,43 @@
+{
+  "name": "hasprefix operator",
+  "category": "tabular_operator",
+  "description": "Filters a record set for data with a case-insensitive starting string.",
+  "syntax": {
+    "pattern": "{T} | where {Column} hasprefix ({Expression})",
+    "input_type": "table",
+    "output_type": "table"
+  },
+  "parameters": [
+    {
+      "name": "T",
+      "type": "string",
+      "required": true,
+      "description": "The tabular input whose records are to be filtered."
+    },
+    {
+      "name": "Column",
+      "type": "string",
+      "required": true,
+      "description": "The column used to filter."
+    },
+    {
+      "name": "Expression",
+      "type": "string",
+      "required": true,
+      "description": "The expression for which to search."
+    }
+  ],
+  "related_entities": [
+    "hasprefix_cs"
+  ],
+  "common_patterns": [
+    "For best performance, use strings of three characters or more",
+    "hasprefix searches for indexed terms, where a term is three or more characters"
+  ],
+  "examples": [
+    {
+      "code": "StormEvents\n| summarize event_count=count() by State\n| where State hasprefix \"la\"\n| project State, event_count"
+    }
+  ],
+  "source_file": "hasprefix-operator.md"
+}

@@ -1,0 +1,28 @@
+{
+  "name": "monthofyear()",
+  "category": "scalar_function",
+  "description": "Returns the integer number from 1-12 representing the month number of the given year.",
+  "syntax": {
+    "pattern": "monthofyear(`*date*`)",
+    "input_type": "datetime",
+    "output_type": "int"
+  },
+  "parameters": [
+    {
+      "name": "date",
+      "type": "datetime",
+      "required": true,
+      "description": "The date for which to find the month number."
+    }
+  ],
+  "related_entities": [
+    "getmonth()"
+  ],
+  "common_patterns": [],
+  "examples": [
+    {
+      "code": "print result=monthofyear(datetime(\"2015-12-14\"))"
+    }
+  ],
+  "source_file": "monthofyear-function.md"
+}

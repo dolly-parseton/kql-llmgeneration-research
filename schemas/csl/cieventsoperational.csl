@@ -1,0 +1,106 @@
+// Schema for CIEventsOperational
+//
+// Description:
+//   Events generated using the service, for example GET requests or the execution events of a workflow.
+//
+// Table Attributes:
+//   resource_types: microsoft.d365customerinsights/instances
+//   categories: Azure Resources
+//   solutions: LogManagement
+//   basic_log: false
+//   ingestion_time_transformation: true
+//   sample_queries: true
+//
+// Generated from Microsoft Learn documentation
+// Generated at: 2025-11-24T13:31:40.582765Z
+
+.create-merge table CIEventsOperational (
+    // Contains AffectedEntities, MessageCode and entityCount.
+    AdditionalInformation: string,
+    // The audience for which the accessToken was requested for.
+    Audience: string,
+    // The record size in bytes
+    _BilledSize: real,
+    // Caller IP address, if the operation corresponds to an API call that would come from an entity with a publicly available IP address.
+    CallerIPAddress: string,
+    // Azure Active Directory ObjectId of the caller.
+    CallerObjectId: string,
+    // Log category of the event. Either Operational or Audit. All POST/PUT/PATCH/DELETE HTTP Requests are tagged with Audit, everything else with Operational.
+    Category: string,
+    // Claims of the user or app JSON web token (JWT). Claim properties vary per organization and the Azure Active Directory configuration.
+    Claims: string,
+    // The ID for the correlated events. Can be used to identify correlated events between multiple tables.
+    CorrelationId: string,
+    // Duration of the operation in milliseconds.
+    DurationMs: long,
+    // Specifies the date and time that the workflow job ended (UTC)
+    EndTime: datetime,
+    // Error Message with more details.
+    Error: string,
+    // The type of the event. Either ApiEvent or WorkflowEvent
+    EventType: string,
+    // User friendly Name of the Export or the Entity which is processed.
+    FriendlyName: string,
+    // Depending on the OperationType in can be: the guid of the export configuration, the guid of the Enrichment, the Entity Name.
+    Identifier: string,
+    // Customer Insights instance ID.
+    InstanceId: string,
+    // Specifies whether ingesting the data is billable. When _IsBillable is `false` ingestion isn't billed to your Azure account
+    _IsBillable: string,
+    // Severity level of the event, is one of: Informational, Warning or Error.
+    Level: string,
+    // HTTP method: GET/POST/PUT/PATCH/HEAD
+    Method: string,
+    // Name of the operation represented by this event. {OperationType}.[WorkFlow
+    OperationName: string,
+    // Success for HTTP Status code < 400, ClientError for HTTP Status code < 500, Error for HTTP Status >= 500.
+    OperationStatus: string,
+    // Identifier of the operation.
+    OperationType: string,
+    // URI indicating where a fetch originates from or unknown.
+    Origin: string,
+    // Relative path of the request.
+    Path: string,
+    // Required roles to do the operation. Admin role is allowed to do all operations.
+    RequiredRoles: string,
+    // A unique identifier for the resource that the record is associated with
+    _ResourceId: string,
+    // Sub status of the event. If the operation corresponds to a REST API call, it's the HTTP status code.
+    ResultSignature: string,
+    // Status of the event. Running, Skipped, Successful, Failure.
+    ResultType: string,
+    // The type of agent the event was collected by. For example, `OpsManager` for Windows agent, either direct connect or Operations Manager, `Linux` for all Linux agents, or `Azure` for Azure Diagnostics
+    SourceSystem: string,
+    // Specifies the date and time that the workflow job was started (UTC)
+    StartTime: datetime,
+    // Workflow events only. The Azure Active Directory objectId of the user who triggered the workflow, see also properties.workflowSubmissionKinds.
+    SubmittedBy: string,
+    // Specifies the date and time that the workflow job was submitted (UTC)
+    SubmittedTime: datetime,
+    // A unique identifier for the subscription that the record is associated with
+    _SubscriptionId: string,
+    // Workflow only. Number of tasks the Workflow triggers.
+    TasksCount: int,
+    // The Log Analytics workspace ID
+    TenantId: string,
+    // Timestamp of the event (UTC).
+    TimeGenerated: datetime,
+    // The name of the table
+    Type: string,
+    // Absolute request URI.
+    Uri: string,
+    // Browser agent sending the request or unknown.
+    UserAgent: string,
+    // The UserPrincipalName is the Azure AD username for the user accounts.
+    UserPrincipalName: string,
+    // Assigned role for the user or app.
+    UserRole: string,
+    // Identifier of the workflow run. All Workflow and Tasks events within the workflow execution have the same workflowJobId.
+    WorkflowJobId: string,
+    // Running, Successful.
+    WorkflowStatus: string,
+    // OnDemand or Scheduled.
+    WorkflowSubmissionKind: string,
+    // Full or incremental refresh.
+    WorkflowType: string
+)

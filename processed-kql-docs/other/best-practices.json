@@ -1,0 +1,43 @@
+{
+  "name": "Best practices for Kusto Query Language queries",
+  "category": "other",
+  "description": "This article describes best practices for optimizing Kusto Query Language queries, focusing on performance improvements and efficient data processing techniques.",
+  "syntax": {
+    "pattern": "",
+    "input_type": "",
+    "output_type": ""
+  },
+  "parameters": [],
+  "related_entities": [
+    "where operator",
+    "datetime data type",
+    "has operator",
+    "contains operator",
+    "case-sensitive operators",
+    "materialize() function",
+    "summarize operator",
+    "join operator",
+    "lookup operator",
+    "parse operator",
+    "extract function",
+    "table() function",
+    "shuffle-query",
+    "broadcast-join",
+    "materialized views"
+  ],
+  "common_patterns": [
+    "Reduce data processing by using where operator",
+    "Use unqualified names for local entities",
+    "Use datetime data type instead of long",
+    "Prefer has over contains for token matching",
+    "Use case-sensitive operators when possible",
+    "Filter on table columns rather than calculated columns",
+    "Apply datetime filters first for efficient indexing",
+    "Use materialize() for repeated expressions",
+    "Use hint.shufflekey for high cardinality group by operations",
+    "Select smaller table as left side in join operations",
+    "Use materialized views for commonly used aggregations"
+  ],
+  "examples": [],
+  "source_file": "best-practices.md"
+}

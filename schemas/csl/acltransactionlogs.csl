@@ -1,0 +1,42 @@
+// Schema for ACLTransactionLogs
+//
+// Description:
+//   Logs related to transactions.
+//
+// Table Attributes:
+//   resource_types: microsoft.confidentialledger/ledgers
+//   categories: Azure Resources, Audit
+//   solutions: LogManagement
+//   basic_log: true
+//   ingestion_time_transformation: false
+//   sample_queries: true
+//
+// Generated from Microsoft Learn documentation
+// Generated at: 2025-11-24T13:31:40.523906Z
+
+.create-merge table ACLTransactionLogs (
+    // The record size in bytes
+    _BilledSize: real,
+    // The file name that generated the log message.
+    File: string,
+    // Specifies whether ingesting the data is billable. When _IsBillable is `false` ingestion isn't billed to your Azure account
+    _IsBillable: string,
+    // An error or informational message indicating if the service processed the request.
+    Level: string,
+    // The Azure datacenter region where the pod is deployed.
+    Location: string,
+    // The Log message.
+    Message: string,
+    // A unique identifier for the resource that the record is associated with
+    _ResourceId: string,
+    // The type of agent the event was collected by. For example, `OpsManager` for Windows agent, either direct connect or Operations Manager, `Linux` for all Linux agents, or `Azure` for Azure Diagnostics
+    SourceSystem: string,
+    // A unique identifier for the subscription that the record is associated with
+    _SubscriptionId: string,
+    // The Log Analytics workspace ID
+    TenantId: string,
+    // Date and time the record was created.
+    TimeGenerated: datetime,
+    // The name of the table
+    Type: string
+)

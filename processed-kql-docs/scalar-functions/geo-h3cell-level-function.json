@@ -1,0 +1,35 @@
+{
+  "name": "geo_h3cell_level()",
+  "category": "scalar_function",
+  "description": "Calculates the H3 cell resolution. Read more about H3 Cell.",
+  "syntax": {
+    "pattern": "geo_h3cell_level(`h3cell`)",
+    "input_type": "string",
+    "output_type": "int"
+  },
+  "parameters": [
+    {
+      "name": "h3cell",
+      "type": "string",
+      "required": true,
+      "description": "An H3 Cell token value as it was calculated by geo_point_to_h3cell().",
+      "constraints": {}
+    }
+  ],
+  "related_entities": [
+    "geo_point_to_h3cell()"
+  ],
+  "common_patterns": [],
+  "examples": [
+    {
+      "code": "print cell_res = geo_h3cell_level('862a1072fffffff')"
+    },
+    {
+      "code": "print cell_res = geo_h3cell_level(geo_point_to_h3cell(1,1,10))"
+    },
+    {
+      "code": "print invalid_res = isnull(geo_h3cell_level('abc'))"
+    }
+  ],
+  "source_file": "geo-h3cell-level-function.md"
+}

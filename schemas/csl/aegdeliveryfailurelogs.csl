@@ -1,0 +1,39 @@
+// Schema for AegDeliveryFailureLogs
+//
+// Description:
+//   Azure Event Grid - event delivery failure logs.
+//
+// Table Attributes:
+//   resource_types: microsoft.eventgrid/topics,
+//
+// Generated from Microsoft Learn documentation
+// Generated at: 2025-11-24T13:31:40.537909Z
+
+.create-merge table AegDeliveryFailureLogs (
+    // The record size in bytes
+    _BilledSize: real,
+    // Log category name.
+    Category: string,
+    // Name of the event subscription.
+    EventSubscriptionName: string,
+    // Specifies whether ingesting the data is billable. When _IsBillable is `false` ingestion isn't billed to your Azure account
+    _IsBillable: string,
+    // Log message for the user.
+    Message: string,
+    // Name of the operation.
+    OperationName: string,
+    // A unique identifier for the resource that the record is associated with
+    _ResourceId: string,
+    // The type of agent the event was collected by. For example, `OpsManager` for Windows agent, either direct connect or Operations Manager, `Linux` for all Linux agents, or `Azure` for Azure Diagnostics
+    SourceSystem: string,
+    // Name of the sub resource.
+    SubResourceName: string,
+    // A unique identifier for the subscription that the record is associated with
+    _SubscriptionId: string,
+    // The Log Analytics workspace ID
+    TenantId: string,
+    // Time when log was generated.
+    TimeGenerated: datetime,
+    // The name of the table
+    Type: string
+)

@@ -1,0 +1,130 @@
+// Schema for SQLSecurityAuditEvents
+//
+// Description:
+//   Azure Synapse SQL Audit Log.
+//
+// Table Attributes:
+//   resource_types: microsoft.synapse/workspaces
+//   categories: Azure Resources
+//   solutions: LogManagement
+//   basic_log: false
+//   ingestion_time_transformation: true
+//   sample_queries: -
+//
+// Generated from Microsoft Learn documentation
+// Generated at: 2025-11-24T13:31:40.682004Z
+
+.create-merge table SQLSecurityAuditEvents (
+    // ID of the audit action.
+    ActionId: string,
+    // The name of the audit action.
+    ActionName: string,
+    // Unique information that only applies to a single event is returned as XML.
+    AdditionalInformation: string,
+    // Number of rows affected by the executed statement.
+    AffectedRows: long,
+    // Name of client application which executed the statement that caused the audit event.
+    ApplicationName: string,
+    // The audit logs schema version.
+    AuditSchemaVersion: int,
+    // The record size in bytes
+    _BilledSize: real,
+    // The category of the log.
+    Category: string,
+    // The type of auditable entity that the audit occurs on.
+    ClassType: string,
+    // The description of the class type.
+    ClassTypeDescription: string,
+    // Source IP of the client application
+    ClientIp: string,
+    // Client TLS version
+    ClientTlsVersion: int,
+    // ID of the connection in the server.
+    ConnectionId: string,
+    // The database context in which the action occurred.
+    DatabaseName: string,
+    // ID of the database user context that the action is performed in.
+    DatabasePrincipalId: int,
+    // Current user.
+    DatabasePrincipalName: string,
+    // Information types and sensitivity labels returned by the audited query, based on the classified columns in the database.
+    DataSensitivityInformation: string,
+    // Query execution duration in milliseconds.
+    DurationMs: long,
+    // unique Guid identifying each audit event.
+    EventId: string,
+    // The time (UTC) the event was fired at.
+    EventTime: datetime,
+    // The host name.
+    HostName: string,
+    // Specifies whether ingesting the data is billable. When _IsBillable is `false` ingestion isn't billed to your Azure account
+    _IsBillable: string,
+    // Flag indicating if this is a column level permission.
+    IsColumnPermission: bool,
+    // Boolean indicating whether this was generated from a server level audit or database level audit.
+    IsServerLevelAudit: bool,
+    // Logical server name.
+    LogicalServerName: string,
+    // The ID of the entity on which the audit occurred.
+    ObjectId: int,
+    // The name of the entity on which the audit occurred.
+    ObjectName: string,
+    // In some actions, this is the permissions that were grant, denied, or revoked.
+    PermissionBitmask: string,
+    // Resource group of the SQL resoruce.
+    ResourceGroup: string,
+    // A unique identifier for the resource that the record is associated with
+    _ResourceId: string,
+    // Number of rows returned in the result set.
+    ResponseRows: long,
+    // The schema context in which the action occurred.
+    SchemaName: string,
+    // The type of auditable entity that the audit occurs on.
+    SecurableClassType: string,
+    // Unique identifier.
+    SequenceGroupId: string,
+    // Tracks the sequence of records within a single audit record that was too large to fit in the write buffer for audits.
+    SequenceNumber: int,
+    // ID of the login context that the action is performed in.
+    ServerPrincipalId: int,
+    // Current login. Is nullable.
+    ServerPrincipalName: string,
+    // Current login SID.
+    ServerPrincipalSid: string,
+    // The Session context key value content. provided as an XML.
+    SessionContext: string,
+    // ID of the session on which the event occurred.
+    SessionId: int,
+    // Server principal for session. Is nullable. Returns the identity of the original login which was connected to the instance of SQL Server in case there were explicit or implicit context switches.
+    SessionServerPrincipalName: string,
+    // The type of agent the event was collected by. For example, `OpsManager` for Windows agent, either direct connect or Operations Manager, `Linux` for all Linux agents, or `Azure` for Azure Diagnostics
+    SourceSystem: string,
+    // TSQL statement if it exists.
+    Statement: string,
+    // A unique identifier for the subscription that the record is associated with
+    _SubscriptionId: string,
+    // Indicates whether the action that triggered the event succeeded. Is not nullable. For all events other than login events, this only reports whether the permission check succeeded or failed, not the operation.
+    Succeeded: bool,
+    // The database principal the GRANT/DENY/REVOKE operation is performed on.
+    TargetDatabasePrincipalId: int,
+    // Target user of action.
+    TargetDatabasePrincipalName: string,
+    // Server principal that the GRANT/DENY/REVOKE operation is performed on.
+    TargetServerPrincipalId: int,
+    // Target login of action.
+    TargetServerPrincipalName: string,
+    // SID of target login.
+    TargetServerPrincipalSid: string,
+    // The Log Analytics workspace ID
+    TenantId: string,
+    // The timestamp (UTC) of when the log was generated.
+    TimeGenerated: datetime,
+    // Unique identifier to identify multiple audit events in one transaction.
+    TransactionId: long,
+    // The name of the table
+    Type: string,
+    // User defined event id passed as an argument to sp_audit_write.
+    UserDefinedEventId: int,
+    // Used to record any extra information the user wants to record in audit log by using the sp_audit_write stored procedure.
+    UserDefinedInformation: string
+)

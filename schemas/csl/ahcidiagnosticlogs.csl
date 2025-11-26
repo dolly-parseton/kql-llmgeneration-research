@@ -1,0 +1,42 @@
+// Schema for AHCIDiagnosticLogs
+//
+// Description:
+//   Actionable logs generated from your Interoperability application.
+//
+// Table Attributes:
+//   resource_types: microsoft.healthcareinterop/workspaces
+//   categories: Azure Resources
+//   solutions: LogManagement
+//   basic_log: true
+//   ingestion_time_transformation: false
+//   sample_queries: true
+//
+// Generated from Microsoft Learn documentation
+// Generated at: 2025-11-24T13:31:40.543364Z
+
+.create-merge table AHCIDiagnosticLogs (
+    // The record size in bytes
+    _BilledSize: real,
+    // Correlation ID associated with the log entry.
+    CorrelationId: string,
+    // Specifies whether ingesting the data is billable. When _IsBillable is `false` ingestion isn't billed to your Azure account
+    _IsBillable: string,
+    // Type of the log entry.
+    LogType: string,
+    // Description of the log entry.
+    Message: string,
+    // The operation stage of the service from which the log entry was generated.
+    OperationName: string,
+    // A unique identifier for the resource that the record is associated with
+    _ResourceId: string,
+    // The type of agent the event was collected by. For example, `OpsManager` for Windows agent, either direct connect or Operations Manager, `Linux` for all Linux agents, or `Azure` for Azure Diagnostics
+    SourceSystem: string,
+    // A unique identifier for the subscription that the record is associated with
+    _SubscriptionId: string,
+    // The Log Analytics workspace ID
+    TenantId: string,
+    // Time (UTC) when the log was created.
+    TimeGenerated: datetime,
+    // The name of the table
+    Type: string
+)

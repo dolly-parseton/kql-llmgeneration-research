@@ -1,0 +1,66 @@
+{
+  "name": "geo_angle()",
+  "category": "scalar_function",
+  "description": "Calculates clockwise angle in radians between two lines on Earth. The first line is [point1, point2] and the second line is [point2, point3].",
+  "syntax": {
+    "pattern": "geo_angle(`p1_longitude`,`p1_latitude`,`p2_longitude`,`p2_latitude`,`p3_longitude`,`p3_latitude`)",
+    "input_type": "varies",
+    "output_type": "real"
+  },
+  "parameters": [
+    {
+      "name": "p1_longitude",
+      "type": "real",
+      "required": true,
+      "description": "The longitude value in degrees of the first geospatial coordinate. A valid value is in the range [-180, +180]."
+    },
+    {
+      "name": "p1_latitude",
+      "type": "real",
+      "required": true,
+      "description": "The latitude value in degrees of the first geospatial coordinate. A valid value is in the range [-90, +90]."
+    },
+    {
+      "name": "p2_longitude",
+      "type": "real",
+      "required": true,
+      "description": "The longitude value in degrees of the second geospatial coordinate. A valid value is in the range [-180, +180]."
+    },
+    {
+      "name": "p2_latitude",
+      "type": "real",
+      "required": true,
+      "description": "The latitude value in degrees of the second geospatial coordinate. A valid value is in the range [-90, +90]."
+    },
+    {
+      "name": "p3_longitude",
+      "type": "real",
+      "required": true,
+      "description": "The longitude value in degrees of the second geospatial coordinate. A valid value is in the range [-180, +180]."
+    },
+    {
+      "name": "p3_latitude",
+      "type": "real",
+      "required": true,
+      "description": "The latitude value in degrees of the second geospatial coordinate. A valid value is in the range [-90, +90]."
+    }
+  ],
+  "related_entities": [],
+  "common_patterns": [
+    "Calculates angle between two lines on Earth",
+    "Uses WGS-84 coordinate reference system",
+    "Returns null for invalid coordinates or antipodal points"
+  ],
+  "examples": [
+    {
+      "code": "print angle_in_radians = geo_angle(0, 10, 0,5, 3,-10)"
+    },
+    {
+      "code": "let angle_in_radians = geo_angle(0, 10, 0,5, 3,-10);\nprint angle_in_degrees = degrees(angle_in_radians)"
+    },
+    {
+      "code": "print is_null = isnull(geo_angle(0, 10, 0, 10, 3, -10))"
+    }
+  ],
+  "source_file": "geo-angle-function.md"
+}

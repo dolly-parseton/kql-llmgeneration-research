@@ -1,0 +1,92 @@
+// Schema for GCPFirewallLogs
+//
+// Description:
+//   The Google Cloud Platform (GCP) firewall logs, enable you to capture network inbound and outbound activity to monitor access and detect potential threats across Google Cloud Platform (GCP) resources.
+//
+// Table Attributes:
+//   resource_types: -
+//   categories: Security
+//   solutions: SecurityInsights
+//   basic_log: true
+//   ingestion_time_transformation: true
+//   sample_queries: -
+//
+// Generated from Microsoft Learn documentation
+// Generated at: 2025-11-24T13:31:40.617778Z
+
+.create-merge table GCPFirewallLogs (
+    // The Action that of the firewall rule.
+    Action: string,
+    // The record size in bytes
+    _BilledSize: real,
+    // the IP address of the target device or service that incoming or outgoing network traffic is trying to reach.
+    DestIp: string,
+    // the Port of the target device or service that incoming or outgoing network traffic is trying to reach.
+    DestPort: string,
+    // The direction of that the firewall rule applies.
+    Direction: string,
+    // the final action taken on network traffic that matches a given rule.
+    Disposition: string,
+    // The identifier of the type associated with this resource, such as 'pubsub_subscription'.
+    GCPResourceType: string,
+    // Optional. Providing a unique identifier for the log entry allows Logging to remove duplicate entries with the same timestamp and insertId in a single query result.
+    InsertId: string,
+    // the project ID associated with the instance that was involved in the firewall rule event.
+    InstanceProjectId: string,
+    // the region associated with the instance that was involved in the firewall rule event.
+    InstanceRegion: string,
+    // the virtual machine name associated with the instance that was involved in the firewall rule event.
+    InstanceVmName: string,
+    // the zone associated with the instance that was involved in the firewall rule event.
+    InstanceZone: string,
+    // The information regarding the rule port and protocol.
+    IpPortInfo: dynamic,
+    // Specifies whether ingesting the data is billable. When _IsBillable is `false` ingestion isn't billed to your Azure account
+    _IsBillable: string,
+    // Information including a suffix identifying the log sub-type (e.g., admin activity, system access, data access) and where in the hierarchy the request was made.
+    LogName: string,
+    // The priority of the rule.
+    Priority: string,
+    // The identifier of the Google Cloud Platform (GCP) project associated with this resource, such as 'my-project'.
+    ProjectId: string,
+    // the protocol of the target device or service that incoming or outgoing network traffic is trying to reach.
+    Protocol: string,
+    // The rule that triggered the log.
+    Referance: string,
+    // The city name based on the resource location.
+    RemoteLocationCity: string,
+    // The continent name based on the resource location.
+    RemoteLocationContinent: string,
+    // The country name based on the resource location.
+    RemoteLocationCountry: string,
+    // The region name based on the resource location.
+    RemoteLocationRegion: string,
+    // The resource location information.
+    ResourceLocation: string,
+    // The resource subnetwork name.
+    ResourceSubnetworkName: string,
+    // The range of the ip addresses that the rule applied to.
+    SourceRange: dynamic,
+    // The type of agent the event was collected by. For example, `OpsManager` for Windows agent, either direct connect or Operations Manager, `Linux` for all Linux agents, or `Azure` for Azure Diagnostics
+    SourceSystem: string,
+    // the IP address of the source device or service that incoming or outgoing network traffic is trying to reach.
+    SrcIp: string,
+    // the Port of the source device or service that incoming or outgoing network traffic is trying to reach.
+    SrcPort: string,
+    // The resource subnetwork id.
+    SubnetworkId: string,
+    // The Log Analytics workspace ID
+    TenantId: string,
+    // The time the log entry was received by logging.
+    TimeGenerated: datetime,
+    // The time the event described by the log entry occurred.
+    Timestamp: datetime,
+    // The name of the table
+    Type: string,
+    // The name of the Virtual Private Network(VPC) where the firewall rule applied.
+    VpcName: string,
+    // The project id of the Virtual Private Network(VPC) where the firewall rule applied.
+    VpcProjectId: string,
+    // The Subnetnetwork name of the Virtual Private Network(VPC) where the firewall rule applied.
+    VpcSubnetworkName: string
+)

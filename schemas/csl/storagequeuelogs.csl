@@ -1,0 +1,118 @@
+// Schema for StorageQueueLogs
+//
+// Description:
+//   Storage Queue Service Logs Schema
+//
+// Table Attributes:
+//   resource_types: microsoft.storage/storageaccounts
+//   categories: Azure Resources
+//   solutions: LogManagement
+//   basic_log: true
+//   ingestion_time_transformation: true
+//   sample_queries: -
+//
+// Generated from Microsoft Learn documentation
+// Generated at: 2025-11-24T13:31:40.684511Z
+
+.create-merge table StorageQueueLogs (
+    // The name of the storage account.
+    AccountName: string,
+    // The hash of authentication token.
+    AuthenticationHash: string,
+    // The type of authentication that was used to make the request.
+    AuthenticationType: string,
+    // Detailed policy information used to authorize the request.
+    AuthorizationDetails: dynamic,
+    // The record size in bytes
+    _BilledSize: real,
+    // The IP address of the requester, including the port number.
+    CallerIpAddress: string,
+    // The category of requested operation.
+    Category: string,
+    // The x-ms-client-request-id header value of the request.
+    ClientRequestId: string,
+    // A semicolon-separated list of key-value pairs that represent a condition.
+    ConditionsUsed: string,
+    // The value of the Content-Length header for the request sent to the storage service.
+    ContentLengthHeader: long,
+    // The ID that is used to correlate logs across resources.
+    CorrelationId: string,
+    // The total time, expressed in milliseconds, to perform the requested operation. This includes the time to read the incoming request, and to send the response to the requester.
+    DurationMs: real,
+    // The ETag identifier for the returned object, in quotes.
+    Etag: string,
+    // Specifies whether ingesting the data is billable. When _IsBillable is `false` ingestion isn't billed to your Azure account
+    _IsBillable: string,
+    // The Last Modified Time (LMT) for the returned object. This field is empty for operations that can return multiple objects.
+    LastModifiedTime: datetime,
+    // The location of storage account.
+    Location: string,
+    // Records the metric response for correlation between metrics and logs.
+    MetricResponseType: string,
+    // The key of the requested object, in quotes.
+    ObjectKey: string,
+    // The number of each logged operation that is involved in the request. This count starts with an index of 0. Some requests require more than one operation, such as a request to copy a blob. Most requests perform only one operation.
+    OperationCount: int,
+    // The type of REST operation that was performed.
+    OperationName: string,
+    // The storage service version that was specified when the request was made. This is equivalent to the value of the x-ms-version header.
+    OperationVersion: string,
+    // The protocol that is used in the operation.
+    Protocol: string,
+    // The Referer header value.
+    ReferrerHeader: string,
+    // The size of the request packets, expressed in bytes, that are read by the storage service. If a request is unsuccessful, this value might be empty.
+    RequestBodySize: long,
+    // The Open Authorization (OAuth) application ID that is used as the requester.
+    RequesterAppId: string,
+    // The OAuth audience of the request.
+    RequesterAudience: string,
+    // The OAuth object ID of the requester.
+    RequesterObjectId: string,
+    // The OAuth tenant ID of identity.
+    RequesterTenantId: string,
+    // The OAuth token issuer.
+    RequesterTokenIssuer: string,
+    // The User Principal Names of requestor.
+    RequesterUpn: string,
+    // The size of the request header expressed in bytes. If a request is unsuccessful, this value might be empty.
+    RequestHeaderSize: long,
+    // The value of either the Content-MD5 header or the x-ms-content-md5 header in the request. The MD5 hash value specified in this field represents the content in the request.
+    RequestMd5: string,
+    // A unique identifier for the resource that the record is associated with
+    _ResourceId: string,
+    // The size of the response packets written by the storage service, in bytes. If a request is unsuccessful, this value may be empty.
+    ResponseBodySize: long,
+    // The size of the response header expressed in bytes. If a request is unsuccessful, this value might be empty.
+    ResponseHeaderSize: long,
+    // The value of the MD5 hash calculated by the storage service.
+    ResponseMd5: string,
+    // Records any violations in the request SAS token as per the SAS policy set in the storage account. Ex: longer SAS token duration specified than allowed per SAS policy
+    SasExpiryStatus: string,
+    // The schema version of the log.
+    SchemaVersion: string,
+    // The total time expressed in milliseconds to perform the requested operation. This value doesn't include network latency (the time to read the incoming request and send the response to the requester).
+    ServerLatencyMs: real,
+    // The service associated with this request.
+    ServiceType: string,
+    // The type of agent the event was collected by. For example, `OpsManager` for Windows agent, either direct connect or Operations Manager, `Linux` for all Linux agents, or `Azure` for Azure Diagnostics
+    SourceSystem: string,
+    // The HTTP status code for the request. If the request is interrupted, this value might be set to Unknown.
+    StatusCode: string,
+    // The status of the requested operation.
+    StatusText: string,
+    // A unique identifier for the subscription that the record is associated with
+    _SubscriptionId: string,
+    // The Log Analytics workspace ID
+    TenantId: string,
+    // The Universal Time Coordinated (UTC) time when the request was received by storage.
+    TimeGenerated: datetime,
+    // The TLS version used in the connection of request.
+    TlsVersion: string,
+    // The name of the table
+    Type: string,
+    // Uniform resource identifier that is requested.
+    Uri: string,
+    // The User-Agent header value, in quotes.
+    UserAgentHeader: string
+)

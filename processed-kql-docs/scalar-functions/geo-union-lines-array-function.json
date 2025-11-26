@@ -1,0 +1,40 @@
+{
+  "name": "geo_union_lines_array()",
+  "category": "scalar_function",
+  "description": "Calculates the union of lines or multilines on Earth.",
+  "syntax": {
+    "pattern": "geo_union_lines_array(`*lineStrings*`)",
+    "input_type": "dynamic",
+    "output_type": "dynamic"
+  },
+  "parameters": [
+    {
+      "name": "lineStrings",
+      "type": "dynamic",
+      "required": true,
+      "description": "An array of lines or multilines in the GeoJSON format."
+    }
+  ],
+  "related_entities": [
+    "geo_line_densify_function"
+  ],
+  "common_patterns": [
+    "Performs geospatial union on line strings or multiline strings",
+    "Input coordinates are interpreted as WGS-84",
+    "Polygon edges are geodesics on the sphere",
+    "LineString coordinates array must contain at least two entries",
+    "Coordinates [longitude, latitude] must be valid where longitude is a real number in the range [-180, +180] and latitude is a real number in the range [-90, +90]"
+  ],
+  "examples": [
+    {
+      "code": "datatable(lines:dynamic)\n[\n    dynamic({\"type\":\"LineString\",\"coordinates\":[[-73.95683884620665,40.80502891480884],[-73.95633727312088,40.8057171711177],[-73.95489156246185,40.80510200431311]]}),\n    dynamic({\"type\":\"LineString\",\"coordinates\":[[-73.95633727312088,40.8057171711177],[-73.95489156246185,40.80510200431311],[-73.95537436008453,40.804413741624515]]}),\n    dynamic({\"type\":\"LineString\",\"coordinates\":[[-73.95633727312088,40.8057171711177],[-73.95489156246185,40.80510200431311]]})\n]\n| summarize lines_arr = make_list(lines)\n| project lines_union = geo_union_lines_array(lines_arr)"
+    },
+    {
+      "code": "datatable(line1:dynamic, line2:dynamic)\n[\n    dynamic({\"type\":\"LineString\",\"coordinates\":[[-73.95683884620665,40.80502891480884],[-73.95633727312088,40.8057171711177],[-73.95489156246185,40.80510200431311]]}), dynamic({\"type\":\"LineString\",\"coordinates\":[[-73.95633727312088,40.8057171711177],[-73.95489156246185,40.80510200431311],[-73.95537436008453,40.804413741624515]]})\n]\n| project lines_arr = pack_array(line1, line2)\n| project lines_union = geo_union_lines_array(lines_arr)"
+    },
+    {
+      "code": "datatable(lines:dynamic)\n[\n    dynamic({\"type\":\"LineString\",\"coordinates\":[[-73.95683884620665,40.80502891480884],[-73.95633727312088,40.8057171711177],[-73.95489156246185,40.80510200431311]]}),\n    dynamic({\"type\":\"LineString\",\"coordinates\":[[1, 1]]})\n]\n| summarize lines_arr = make_list(lines)\n| project invalid_union = isnull(geo_union_lines_array(lines_arr))"
+    }
+  ],
+  "source_file": "geo-union-lines-array-function.md"
+}

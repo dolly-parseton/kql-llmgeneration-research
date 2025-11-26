@@ -1,0 +1,25 @@
+{
+  "name": "extent_id()",
+  "category": "scalar_function",
+  "description": "Provides a unique identifier for the data shard (\"extent\") containing the current record at the time the query was run. Applying this function to calculated data that isn't attached to a data shard returns an empty guid (all zeros).",
+  "syntax": {
+    "pattern": "extent_id()",
+    "input_type": "varies",
+    "output_type": "guid"
+  },
+  "parameters": [],
+  "related_entities": [
+    "extentid"
+  ],
+  "common_patterns": [
+    "The function returns a guid that identifies the data shard containing the current record",
+    "Returns empty guid (all zeros) for calculated data not attached to a data shard",
+    "Value is not guaranteed to remain stable over time due to background data grooming operations"
+  ],
+  "examples": [
+    {
+      "code": "T\n| where Timestamp > ago(1h)\n| where ActivityId == 'dd0595d4-183e-494e-b88e-54c52fe90e5a'\n| extend eid=extent_id()\n| summarize by eid"
+    }
+  ],
+  "source_file": "extent-id-function.md"
+}

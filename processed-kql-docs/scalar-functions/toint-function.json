@@ -1,0 +1,36 @@
+{
+  "name": "toint()",
+  "category": "scalar_function",
+  "description": "Converts the input to an integer value (signed 32-bit) number representation.",
+  "syntax": {
+    "pattern": "toint(`*value*`)",
+    "input_type": "scalar",
+    "output_type": "int"
+  },
+  "parameters": [
+    {
+      "name": "value",
+      "type": "scalar",
+      "required": true,
+      "description": "The value to convert to an integer."
+    }
+  ],
+  "related_entities": [
+    "int",
+    "todecimal()",
+    "tostring()"
+  ],
+  "common_patterns": [
+    "Converts string to integer",
+    "Truncates decimal values to integer portion"
+  ],
+  "examples": [
+    {
+      "code": "print toint(\"123\") == 123\n|project Integer = print_0"
+    },
+    {
+      "code": "print toint(2.3)\n|project Integer = print_0"
+    }
+  ],
+  "source_file": "toint-function.md"
+}

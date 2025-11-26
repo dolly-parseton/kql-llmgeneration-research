@@ -1,0 +1,68 @@
+// Schema for MicrosoftServicePrincipalSignInLogs
+//
+// Description:
+//   Microsoft applications' service principal sign-in logs.
+//
+// Table Attributes:
+//   resource_types: -
+//   categories: Audit, Security
+//   solutions: LogManagement
+//   basic_log: true
+//   ingestion_time_transformation: false
+//   sample_queries: -
+//
+// Generated from Microsoft Learn documentation
+// Generated at: 2025-11-24T13:31:40.655839Z
+
+.create-merge table MicrosoftServicePrincipalSignInLogs (
+    // Unique GUID representing the app ID in Entra ID.
+    AppId: string,
+    // The tenant identifier of the owner of the application in Entra ID.
+    AppOwnerTenantId: string,
+    // The record size in bytes
+    _BilledSize: real,
+    // Category of the sign-in event
+    Category: string,
+    // ID to provide sign-in trail
+    CorrelationId: string,
+    // Datetime of the sign-in activity.
+    CreatedDateTime: datetime,
+    // The duration of the operation in milliseconds
+    DurationMs: long,
+    // Specifies whether ingesting the data is billable. When _IsBillable is `false` ingestion isn't billed to your Azure account
+    _IsBillable: string,
+    // For sign-ins, this value is always Sign-in activity
+    OperationName: string,
+    // The REST API version that's requested by the client
+    OperationVersion: string,
+    // Name of the resource that was authenticated to
+    ResourceDisplayName: string,
+    // Resource group for the logs
+    ResourceGroup: string,
+    // ID of the resource that was authenticated to
+    ResourceIdentity: string,
+    // The tenant ID of the owner of the resource being authenticated to
+    ResourceOwnerTenantId: string,
+    // Service Principal Id of the resource
+    ResourceServicePrincipalId: string,
+    // The result of the sign-in. Can be either success or failure
+    ResultSignature: string,
+    // Key id of the service principal that initiated the sign-in
+    ServicePrincipalCredentialKeyId: string,
+    // Thumbprint of the service principal that initiated the sign-in
+    ServicePrincipalCredentialThumbprint: string,
+    // ID of the service principal who initiated the sign-in
+    ServicePrincipalId: string,
+    // Service Principal Name of the service principal who initiated the sign-in
+    ServicePrincipalName: string,
+    // The type of agent the event was collected by. For example, `OpsManager` for Windows agent, either direct connect or Operations Manager, `Linux` for all Linux agents, or `Azure` for Azure Diagnostics
+    SourceSystem: string,
+    // The Log Analytics workspace ID
+    TenantId: string,
+    // The date and time of the event in UTC
+    TimeGenerated: datetime,
+    // For sign-ins, this value is always MicrosoftServicePrincipalSignInLogs
+    Type: string,
+    // Unique token identifier for the request
+    UniqueTokenIdentifier: string
+)

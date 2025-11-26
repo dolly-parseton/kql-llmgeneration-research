@@ -1,0 +1,26 @@
+{
+  "name": "erfc()",
+  "category": "scalar_function",
+  "description": "Provides the complementary error function of the input.",
+  "syntax": {
+    "pattern": "erfc(`x`)",
+    "input_type": "real",
+    "output_type": "real"
+  },
+  "parameters": [
+    {
+      "name": "x",
+      "type": "real",
+      "required": true,
+      "description": "The value for which to calculate the function."
+    }
+  ],
+  "related_entities": [],
+  "common_patterns": [],
+  "examples": [
+    {
+      "code": "range x from -3 to 3 step 1\n| extend erf_x = erfc(x)"
+    }
+  ],
+  "source_file": "erfc-function.md"
+}

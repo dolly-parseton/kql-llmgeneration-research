@@ -1,0 +1,64 @@
+// Schema for PurviewScanStatusLogs
+//
+// Description:
+//   Status of the scan on the data sources.
+//
+// Table Attributes:
+//   resource_types: microsoft.purview/accounts
+//   categories: Azure Resources
+//   solutions: LogManagement
+//   basic_log: false
+//   ingestion_time_transformation: true
+//   sample_queries: -
+//
+// Generated from Microsoft Learn documentation
+// Generated at: 2025-11-24T13:31:40.674029Z
+
+.create-merge table PurviewScanStatusLogs (
+    // Number of assets classified from the scan.
+    AssetsClassified: long,
+    // Number of assets discovered from the scan.
+    AssetsDiscovered: long,
+    // The record size in bytes
+    _BilledSize: real,
+    // Log type category.
+    Category: string,
+    // The ID for correlated events. Can be used to identify correlated events between multiple tables.
+    CorrelationId: string,
+    // Name of the data source where the scan is run.
+    DataSourceName: string,
+    // Type of data source where the scan is run. For example: AzureDataExplorer, SQLServer etc.
+    DataSourceType: string,
+    // Error detail while running the scan.
+    ErrorDetails: string,
+    // Specifies whether ingesting the data is billable. When _IsBillable is `false` ingestion isn't billed to your Azure account
+    _IsBillable: string,
+    // Log level of message (INFO, WARN, ERROR, etc.).
+    LogLevel: string,
+    // The operation associated with log record.
+    OperationName: string,
+    // A unique identifier for the resource that the record is associated with
+    _ResourceId: string,
+    // Result of the scan at the current state. For example: Throttled, Queued etc.
+    ResultType: string,
+    // Run Type of the scan. For example: Manual, Scheduled etc.
+    RunType: string,
+    // Name of the scan associated with the scan status log event.
+    ScanName: string,
+    // Time spent by this scan waiting in the queue.
+    ScanQueueTimeInSeconds: long,
+    // Guid of the Scan Result.
+    ScanResultId: string,
+    // Total time to complete the scan.
+    ScanTotalRunTimeInSeconds: long,
+    // The type of agent the event was collected by. For example, `OpsManager` for Windows agent, either direct connect or Operations Manager, `Linux` for all Linux agents, or `Azure` for Azure Diagnostics
+    SourceSystem: string,
+    // A unique identifier for the subscription that the record is associated with
+    _SubscriptionId: string,
+    // The Log Analytics workspace ID
+    TenantId: string,
+    // The timestamp (UTC) when the log was generated.
+    TimeGenerated: datetime,
+    // The name of the table
+    Type: string
+)

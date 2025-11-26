@@ -1,0 +1,82 @@
+// Schema for AWSNetworkFirewallFlow
+//
+// Description:
+//   The AWS Platform Firewall Flow logs, ingested from Sentinel's connector, enabling real-time analysis and correlation with other security data sources like Detection alerts, firewall events network traffic logs, and more.
+//
+// Table Attributes:
+//   resource_types: -
+//   categories: Security
+//   solutions: SecurityInsights
+//   basic_log: true
+//   ingestion_time_transformation: true
+//   sample_queries: -
+//
+// Generated from Microsoft Learn documentation
+// Generated at: 2025-11-24T13:31:40.570087Z
+
+.create-merge table AWSNetworkFirewallFlow (
+    // Indicates whether the ACK flag is set in the TCP packet (true/false).
+    Ack: bool,
+    // The application layer protocol detected (e.g., HTTP, HTTPS, DNS).
+    AppProto: string,
+    // The AWS Availability Zone where the firewall instance is located.
+    AvailabilityZone: string,
+    // The record size in bytes
+    _BilledSize: real,
+    // The destination IP address of the packet.
+    DestIp: string,
+    // The destination port to which the packet was sent.
+    DestPort: string,
+    // Indicates whether the ECN flag is set in the TCP packet (true/false).
+    Ecn: bool,
+    // The epoch timestamp of when the event occurred.
+    EventTimestamp: string,
+    // The type of event recorded (e.g., flow, alert, drop, pass).
+    EventType: string,
+    // Indicates whether the FIN flag is set in the TCP packet (true/false).
+    Fin: bool,
+    // The name of the AWS Network Firewall instance generating the log.
+    FirewallName: string,
+    // A unique identifier for the network flow related to this event.
+    FlowId: string,
+    // Specifies whether ingesting the data is billable. When _IsBillable is `false` ingestion isn't billed to your Azure account
+    _IsBillable: string,
+    // The duration of the network flow in seconds.
+    NetFlowAge: string,
+    // The total number of bytes transferred in the network flow.
+    NetFlowBytes: string,
+    // The timestamp when the network flow ended.
+    NetFlowEnd: datetime,
+    // The maximum Time-to-Live (TTL) observed in the network flow.
+    NetFlowMaxttl: string,
+    // The minimum Time-to-Live (TTL) observed in the network flow.
+    NetFlowMinttl: string,
+    // The number of packets in the network flow.
+    NetFlowPkts: string,
+    // The timestamp when the network flow started.
+    NetFlowStart: datetime,
+    // The protocol used (e.g., TCP, UDP, ICMP).
+    Proto: string,
+    // Indicates whether the PSH flag is set in the TCP packet (true/false).
+    Psh: bool,
+    // Indicates whether the RST flag is set in the TCP packet (true/false).
+    Rst: bool,
+    // The type of agent the event was collected by. For example, `OpsManager` for Windows agent, either direct connect or Operations Manager, `Linux` for all Linux agents, or `Azure` for Azure Diagnostics
+    SourceSystem: string,
+    // The source IP address of the packet that triggered the event.
+    SrcIp: string,
+    // The source port from which the packet originated.
+    SrcPort: string,
+    // Indicates whether the SYN flag is set in the TCP packet (true/false).
+    Syn: bool,
+    // The TCP flags observed in the packet
+    TCPFlags: string,
+    // The Log Analytics workspace ID
+    TenantId: string,
+    // The timestamp when the log entry was created in AWS Network Firewall.
+    TimeGenerated: datetime,
+    // The exact timestamp when the event was captured.
+    Timestamp: datetime,
+    // The name of the table
+    Type: string
+)

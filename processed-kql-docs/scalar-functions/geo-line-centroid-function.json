@@ -1,0 +1,42 @@
+{
+  "name": "geo_line_centroid()",
+  "category": "scalar_function",
+  "description": "Calculates the centroid of a line or a multiline on Earth.",
+  "syntax": {
+    "pattern": "geo_line_centroid(`lineString`)",
+    "input_type": "dynamic",
+    "output_type": "dynamic"
+  },
+  "parameters": [
+    {
+      "name": "lineString",
+      "type": "dynamic",
+      "required": true,
+      "description": "A LineString or MultiLineString in the GeoJSON format."
+    }
+  ],
+  "related_entities": [
+    "geo_line_densify"
+  ],
+  "common_patterns": [
+    "The function interprets geospatial coordinates as represented by the WGS-84 coordinate reference system.",
+    "Line edges are geodesics on the sphere.",
+    "If input line edges are straight cartesian lines, consider using geo_line_densify() in order to convert planar edges to geodesics.",
+    "If input is a multiline and contains more than one line, the result will be the centroid of lines union."
+  ],
+  "examples": [
+    {
+      "code": "let line = dynamic({\"type\":\"LineString\",\"coordinates\":[[-73.95796, 40.80042], [-73.97317, 40.764486]]});\nprint centroid = geo_line_centroid(line);"
+    },
+    {
+      "code": "let line = dynamic({\"type\":\"LineString\",\"coordinates\":[[-73.95807266235352,40.800426144169315],[-73.94966125488281,40.79691751000055],[-73.97317886352539,40.764486356930334],[-73.98210525512695,40.76786669510221],[-73.96004676818848,40.7980870753293]]});\nprint centroid = geo_line_centroid(line)\n| project lng = centroid.coordinates[0]"
+    },
+    {
+      "code": "let line = dynamic({\"type\":\"MultiLineString\",\"coordinates\":[[[-73.95798683166502,40.800556090021466],[-73.98193359375,40.76819171855746]],[[-73.94940376281738,40.79691751000055],[-73.97317886352539,40.76435634049001]]]});\nprint centroid = geo_line_centroid(line)\n| render scatterchart with (kind = map)"
+    },
+    {
+      "code": "print is_bad_line = isnull(geo_line_centroid(dynamic({\"type\":\"LineString\",\"coordinates\":[[1, 1]]})))"
+    }
+  ],
+  "source_file": "geo-line-centroid-function.md"
+}

@@ -1,0 +1,31 @@
+{
+  "name": "distinct",
+  "category": "tabular_operator",
+  "description": "Produces a table with the distinct combination of the provided columns of the input table.",
+  "syntax": {
+    "pattern": "*T* | distinct *ColumnName*[,*ColumnName2*, ...]",
+    "input_type": "table",
+    "output_type": "table"
+  },
+  "parameters": [
+    {
+      "name": "ColumnName",
+      "type": "string",
+      "required": true,
+      "description": "The column name to search for distinct values."
+    }
+  ],
+  "related_entities": [
+    "summarize",
+    "shuffle strategy"
+  ],
+  "common_patterns": [
+    "The distinct operator supports providing an asterisk '*' as the group key to denote all columns, which is helpful for wide tables."
+  ],
+  "examples": [
+    {
+      "code": "StormEvents\n| where InjuriesDirect > 45\n| distinct State, EventType"
+    }
+  ],
+  "source_file": "distinct-operator.md"
+}

@@ -1,0 +1,40 @@
+{
+  "name": "ago()",
+  "category": "scalar_function",
+  "description": "Subtracts the given timespan from the current UTC time. Like now(), if you use ago() multiple times in a single query statement, the current UTC time being referenced is the same across all uses.",
+  "syntax": {
+    "pattern": "ago({*timespan*})",
+    "input_type": "varies",
+    "output_type": "datetime"
+  },
+  "parameters": [
+    {
+      "name": "timespan",
+      "type": "timespan",
+      "required": true,
+      "description": "The interval to subtract from the current UTC clock time now(). For a full list of possible timespan values, see timespan literals."
+    }
+  ],
+  "related_entities": [
+    "timespan",
+    "totimespan",
+    "make-timespan",
+    "startofday",
+    "startofweek",
+    "startofmonth",
+    "startofyear",
+    "endofday",
+    "endofweek",
+    "endofmonth",
+    "endofyear"
+  ],
+  "common_patterns": [
+    "Used to filter data within a specific time range by subtracting a timespan from current UTC time"
+  ],
+  "examples": [
+    {
+      "code": "T | where Timestamp > ago(1h)"
+    }
+  ],
+  "source_file": "ago-function.md"
+}

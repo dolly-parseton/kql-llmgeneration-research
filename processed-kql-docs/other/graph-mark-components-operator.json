@@ -1,0 +1,58 @@
+{
+  "name": "graph-mark-components operator",
+  "category": "other",
+  "description": "The `graph-mark-components` operator finds all connected components of a graph and marks each node with a component identifier.",
+  "syntax": {
+    "pattern": "G | graph-mark-components [kind = Kind] [with_component_id = ComponentId]",
+    "input_type": "table",
+    "output_type": "table"
+  },
+  "parameters": [
+    {
+      "name": "G",
+      "type": "table",
+      "required": true,
+      "description": "The graph source."
+    },
+    {
+      "name": "Kind",
+      "type": "string",
+      "required": false,
+      "description": "The connected component kind, either `weak` (default) or `strong`. A weak component is a set of nodes connected by a path, ignoring the direction of edges. A strong component is a set of nodes connected in both directions, considering the edges' directions.",
+      "constraints": {
+        "allowed_values": [
+          "weak",
+          "strong"
+        ],
+        "default": "weak"
+      }
+    },
+    {
+      "name": "ComponentId",
+      "type": "string",
+      "required": false,
+      "description": "The property name that denotes the component identifier. The default property name is `ComponentId`.",
+      "constraints": {
+        "default": "ComponentId"
+      }
+    }
+  ],
+  "related_entities": [
+    "make-graph operator",
+    "graph-match operator",
+    "graph-to-table operator"
+  ],
+  "common_patterns": [
+    "Used with make-graph operator to identify connected components",
+    "Marks each node with a component identifier"
+  ],
+  "examples": [
+    {
+      "code": "let ChildOf = datatable(child:string, parent:string) \n[ \n  \"Alice\", \"Bob\",  \n  \"Carol\", \"Alice\",  \n  \"Carol\", \"Dave\",  \n  \"Greg\", \"Alice\",  \n  \"Greg\", \"Dave\",  \n  \"Howard\", \"Alice\",  \n  \"Howard\", \"Dave\",  \n  \"Eve\", \"Frank\",  \n  \"Frank\", \"Mallory\",\n  \"Eve\", \"Kirk\",\n]; \nChildOf \n| make-graph child --> parent with_node_id=name\n| graph-mark-components with_component_id = family\n| graph-to-table nodes"
+    },
+    {
+      "code": "let ChildOf = datatable(child:string, parent:string) \n[ \n  \"Alice\", \"Bob\",  \n  \"Carol\", \"Alice\",  \n  \"Carol\", \"Dave\",  \n  \"Greg\", \"Alice\",  \n  \"Greg\", \"Dave\",  \n  \"Howard\", \"Alice\",  \n  \"Howard\", \"Dave\",  \n  \"Eve\", \"Frank\",  \n  \"Frank\", \"Mallory\",\n  \"Eve\", \"Kirk\",\n]; \nChildOf \n| make-graph child --> parent with_node_id=name\n| graph-mark-components with_component_id = family\n| graph-match (descendant)-[childOf*1..5]->(ancestor)\n  project name = ancestor.name, lineage = map(childOf, child), family = ancestor.family\n| summarize (generations, name) = arg_max(array_length(lineage),name) by family"
+    }
+  ],
+  "source_file": "graph-mark-components-operator.md"
+}

@@ -1,0 +1,74 @@
+// Schema for AppPlatformIngressLogs
+//
+// Description:
+//   Azure Spring Cloud ingress logs, currently it is nginx access logs.
+//
+// Table Attributes:
+//   resource_types: microsoft.appplatform/spring
+//   categories: Azure Resources
+//   solutions: LogManagement
+//   basic_log: false
+//   ingestion_time_transformation: true
+//   sample_queries: -
+//
+// Generated from Microsoft Learn documentation
+// Generated at: 2025-11-24T13:31:40.555914Z
+
+.create-merge table AppPlatformIngressLogs (
+    // The record size in bytes
+    _BilledSize: real,
+    // Number of bytes sent to a client, not counting the response header
+    BodyBytesSent: string,
+    // The host name of the log
+    Host: string,
+    // Value of the referer header
+    HttpReferer: string,
+    // Value of user-agent header
+    HttpUserAgent: string,
+    // Specifies whether ingesting the data is billable. When _IsBillable is `false` ingestion isn't billed to your Azure account
+    _IsBillable: string,
+    // The name of the operation represented by this event
+    OperationName: string,
+    // Name of the alternative upstream server. The format is upstream-<namespace>-<service name>-<service port>
+    ProxyAlternativeUpstreamName: string,
+    // Name of the upstream server. The format is upstream-<namespace>-<service name>-<service port>
+    ProxyUpstreamName: string,
+    // The source IP address of the client
+    RemoteAddr: string,
+    // User name supplied with the basic authentication
+    RemoteUser: string,
+    // The randomly generated ID of the request
+    ReqId: string,
+    // Full original request line
+    Request: string,
+    // Request headers end with 'id' or 'ID'
+    RequestHeaders: string,
+    // Request length in bytes (including request line, header, and request body)
+    RequestLength: string,
+    // Time in seconds with millisecond resolution elapsed since the first bytes were read from the client
+    RequestTime: real,
+    // A unique identifier for the resource that the record is associated with
+    _ResourceId: string,
+    // The type of agent the event was collected by. For example, `OpsManager` for Windows agent, either direct connect or Operations Manager, `Linux` for all Linux agents, or `Azure` for Azure Diagnostics
+    SourceSystem: string,
+    // Response status
+    Status: string,
+    // A unique identifier for the subscription that the record is associated with
+    _SubscriptionId: string,
+    // The Log Analytics workspace ID
+    TenantId: string,
+    // The timestamp (UTC) when the log is collected by Azure Spring Cloud
+    TimeGenerated: datetime,
+    // Local time in the common log format
+    TimeLocal: string,
+    // The name of the table
+    Type: string,
+    // The IP address and port (or the path to the domain socket) of the upstream server. If several servers were contacted during request processing, their addresses are separated by commas
+    UpstreamAddr: string,
+    // The length in bytes of the response obtained from the upstream server
+    UpstreamResponseLength: string,
+    // Time spent on receiving the response from the upstream server, the time is kept in seconds with millisecond resolution
+    UpstreamResponseTime: string,
+    // Status code of the response obtained from the upstream server
+    UpstreamStatus: string
+)

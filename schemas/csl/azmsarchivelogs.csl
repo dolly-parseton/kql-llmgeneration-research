@@ -1,0 +1,54 @@
+// Schema for AZMSArchiveLogs
+//
+// Description:
+//   Captures information about Event Hubs capture operations, specifically, logs related to capture errors.
+//
+// Table Attributes:
+//   resource_types: microsoft.eventhub/namespaces
+//   categories: Azure Resources, Audit
+//   solutions: LogManagement
+//   basic_log: true
+//   ingestion_time_transformation: true
+//   sample_queries: -
+//
+// Generated from Microsoft Learn documentation
+// Generated at: 2025-11-24T13:31:40.574405Z
+
+.create-merge table AZMSArchiveLogs (
+    // Internal ID, used for tracking.
+    ActivityId: string,
+    // The possible values: ArchiveFlushWriter, DestinationInit.
+    ArchiveStep: string,
+    // The record size in bytes
+    _BilledSize: real,
+    // The duration of failure (in Milliseconds).
+    DurationMs: int,
+    // The Event Hubs full name(includes namespace name).
+    EventhubName: string,
+    // The number of occurrence of failures.
+    Failures: int,
+    // Specifies whether ingesting the data is billable. When _IsBillable is `false` ingestion isn't billed to your Azure account
+    _IsBillable: string,
+    // Error message.
+    Message: string,
+    // The Event Hubs partition being written to.
+    PartitionId: int,
+    // Event provider name. Possible values: eventhub, relay, and servicebus.
+    Provider: string,
+    // A unique identifier for the resource that the record is associated with
+    _ResourceId: string,
+    // The type of agent the event was collected by. For example, `OpsManager` for Windows agent, either direct connect or Operations Manager, `Linux` for all Linux agents, or `Azure` for Azure Diagnostics
+    SourceSystem: string,
+    // A unique identifier for the subscription that the record is associated with
+    _SubscriptionId: string,
+    // The description of the task that failed.
+    TaskName: string,
+    // The Log Analytics workspace ID
+    TenantId: string,
+    // The event generation time (UTC).
+    TimeGenerated: datetime,
+    // Internal ID, used for tracking.
+    TrackingId: string,
+    // The name of the table
+    Type: string
+)

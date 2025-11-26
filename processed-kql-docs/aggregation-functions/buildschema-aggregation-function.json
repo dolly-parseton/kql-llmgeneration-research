@@ -1,0 +1,32 @@
+{
+  "name": "buildschema",
+  "category": "aggregation_function",
+  "description": "Builds the minimal schema that admits all values of DynamicExpr.",
+  "syntax": {
+    "pattern": "buildschema (DynamicExpr)",
+    "input_type": "table",
+    "output_type": "dynamic"
+  },
+  "parameters": [
+    {
+      "name": "DynamicExpr",
+      "type": "dynamic",
+      "required": true,
+      "description": "Expression used for the aggregation calculation."
+    }
+  ],
+  "related_entities": [
+    "getschema operator",
+    "infer_storage_schema plugin"
+  ],
+  "common_patterns": [
+    "Used with dynamic expressions to extract schema information",
+    "Handles mixed types in arrays and nested objects"
+  ],
+  "examples": [
+    {
+      "code": "datatable(value: dynamic) [\n    dynamic({\"x\":1, \"y\":3.5}),\n    dynamic({\"x\":\"somevalue\", \"z\":[1, 2, 3]}),\n    dynamic({\"y\":{\"w\":\"zzz\"}, \"t\":[\"aa\", \"bb\"], \"z\":[\"foo\"]})\n]\n| summarize buildschema(value)"
+    }
+  ],
+  "source_file": "buildschema-aggregation-function.md"
+}

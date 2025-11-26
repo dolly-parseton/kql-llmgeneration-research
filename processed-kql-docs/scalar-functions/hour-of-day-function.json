@@ -1,0 +1,26 @@
+{
+  "name": "hourofday()",
+  "category": "scalar_function",
+  "description": "Returns the integer number representing the hour number of the given date.",
+  "syntax": {
+    "pattern": "hourofday(`*date*`)",
+    "input_type": "datetime",
+    "output_type": "int"
+  },
+  "parameters": [
+    {
+      "name": "date",
+      "type": "datetime",
+      "required": true,
+      "description": "The date for which to return the hour number."
+    }
+  ],
+  "related_entities": [],
+  "common_patterns": [],
+  "examples": [
+    {
+      "code": "print hour=hourofday(datetime(2015-12-14 18:54))"
+    }
+  ],
+  "source_file": "hour-of-day-function.md"
+}

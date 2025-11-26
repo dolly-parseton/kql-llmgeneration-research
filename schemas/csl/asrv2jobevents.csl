@@ -1,0 +1,64 @@
+// Schema for ASRv2JobEvents
+//
+// Description:
+//   This table contains records of Azure Site Recovery v2 (ASRv2) jobs such as replication, migration, etc., with key details for monitoring and diagnostics, such as protected item's information, duration, status, description and so on. Whenever an ASRv2 job is completed (i.e., succeeded or failed), a corresponding record for the job is sent to this table. You can view history of ASRv2 jobs by querying this table over a larger time range, provided your workspace has the required retention configured.
+//
+// Table Attributes:
+//   resource_types: microsoft.datareplication/replicationvaults
+//   categories: Audit
+//   solutions: LogManagement
+//   basic_log: true
+//   ingestion_time_transformation: true
+//   sample_queries: -
+//
+// Generated from Microsoft Learn documentation
+// Generated at: 2025-11-24T13:31:40.565400Z
+
+.create-merge table ASRv2JobEvents (
+    // The affected object Id.
+    AffectedObjectId: string,
+    // The affected object name.
+    AffectedObjectName: string,
+    // The affected object type.
+    AffectedObjectType: string,
+    // The record size in bytes
+    _BilledSize: real,
+    // The category of the log.
+    Category: string,
+    // The correlation Id of the event.
+    CorrelationId: string,
+    // The operation end time.
+    EndTime: datetime,
+    // Whether the operation has critical errors logged.
+    HasErrors: bool,
+    // Whether the operation has informational messages logged.
+    HasInformation: bool,
+    // Whether the operation has warnings logged.
+    HasWarnings: bool,
+    // Specifies whether ingesting the data is billable. When _IsBillable is `false` ingestion isn't billed to your Azure account
+    _IsBillable: string,
+    // The description for the event.
+    Message: string,
+    // The name of the operation.
+    OperationName: string,
+    // A unique identifier for the resource that the record is associated with
+    _ResourceId: string,
+    // The type of agent the event was collected by. For example, `OpsManager` for Windows agent, either direct connect or Operations Manager, `Linux` for all Linux agents, or `Azure` for Azure Diagnostics
+    SourceSystem: string,
+    // The operation start time.
+    StartTime: datetime,
+    // The operation state.
+    State: string,
+    // A unique identifier for the subscription that the record is associated with
+    _SubscriptionId: string,
+    // The Log Analytics workspace ID
+    TenantId: string,
+    // The timestamp (UTC) when the log was generated.
+    TimeGenerated: datetime,
+    // The duration of the operation in milliseconds.
+    TimeTaken: real,
+    // The name of the table
+    Type: string,
+    // The version for the event properties.
+    Version: string
+)

@@ -1,0 +1,34 @@
+// Schema for OTelTraces
+//
+// Description:
+//   Traces emitted by an OpenTelemetry source.
+//
+// Table Attributes:
+//   resource_types: microsoft.operationalinsights/workspaces
+//   categories: Applications
+//   solutions: LogManagement
+//   basic_log: true
+//   ingestion_time_transformation: false
+//   sample_queries: -
+//
+// Generated from Microsoft Learn documentation
+// Generated at: 2025-11-24T13:31:40.669018Z
+
+.create-merge table OTelTraces (
+    // The record size in bytes
+    _BilledSize: real,
+    // Specifies whether ingesting the data is billable. When _IsBillable is `false` ingestion isn't billed to your Azure account
+    _IsBillable: string,
+    // A unique identifier for the resource that the record is associated with
+    _ResourceId: string,
+    // The type of agent the event was collected by. For example, `OpsManager` for Windows agent, either direct connect or Operations Manager, `Linux` for all Linux agents, or `Azure` for Azure Diagnostics
+    SourceSystem: string,
+    // A unique identifier for the subscription that the record is associated with
+    _SubscriptionId: string,
+    // The Log Analytics workspace ID
+    TenantId: string,
+    // Date and time when the span began.
+    TimeGenerated: datetime,
+    // The name of the table
+    Type: string
+)

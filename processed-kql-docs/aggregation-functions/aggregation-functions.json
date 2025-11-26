@@ -1,0 +1,18 @@
+{
+  "name": "Aggregation Functions",
+  "category": "aggregation_function",
+  "description": "Learn how to use aggregation functions to perform calculations on a set of values and return a single value.",
+  "syntax": {
+    "pattern": "",
+    "input_type": "varies",
+    "output_type": "varies"
+  },
+  "parameters": [],
+  "related_entities": [
+    "summarize operator",
+    "scalar functions"
+  ],
+  "common_patterns": [],
+  "examples": [],
+  "source_file": "aggregation-functions.md"
+}

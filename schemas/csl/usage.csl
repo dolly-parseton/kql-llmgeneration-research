@@ -1,0 +1,62 @@
+// Schema for Usage
+//
+// Description:
+//   Hourly usage data for each table in the workspace.
+//
+// Table Attributes:
+//   resource_types: -
+//   categories: Azure Monitor
+//   solutions: LogManagement
+//   basic_log: false
+//   ingestion_time_transformation: false
+//   sample_queries: true
+//
+// Generated from Microsoft Learn documentation
+// Generated at: 2025-11-24T13:31:40.695451Z
+
+.create-merge table Usage (
+    // Deprecated
+    AvgLatencyInSeconds: real,
+    // Deprecated
+    BatchesCapped: long,
+    // Deprecated
+    BatchesOutsideSla: long,
+    // Deprecated
+    BatchesWithinSla: long,
+    // The record size in bytes
+    _BilledSize: real,
+    // Deprecated
+    Computer: string,
+    // Table that usage is being reported about.
+    DataType: string,
+    // End time of the one hour aggregation window.
+    EndTime: datetime,
+    // Logical flag to indicate whether we bill for this data record.
+    IsBillable: bool,
+    // Specifies whether ingesting the data is billable. When _IsBillable is `false` ingestion isn't billed to your Azure account
+    _IsBillable: string,
+    // Deprecated
+    LinkedMeterId: string,
+    // Deprecated
+    LinkedResourceUri: string,
+    // GUID of the meter used for billing.
+    MeterId: string,
+    // Size of data in Mbytes.
+    Quantity: real,
+    // Value is alwais Mbytes.
+    QuantityUnit: string,
+    // The URI of the workspace. This will be same for all records in this table in workspace.
+    ResourceUri: string,
+    // Solution about which usage is being reported.
+    Solution: string,
+    // The type of agent the event was collected by. For example, `OpsManager` for Windows agent, either direct connect or Operations Manager, `Linux` for all Linux agents, or `Azure` for Azure Diagnostics
+    SourceSystem: string,
+    // Start time of the 1 hour aggregation window (same as TimeGenerated).
+    StartTime: datetime,
+    // Date and time the record was created.
+    TimeGenerated: datetime,
+    // Deprecated
+    TotalBatches: long,
+    // The name of the table
+    Type: string
+)

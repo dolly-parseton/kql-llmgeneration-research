@@ -1,0 +1,44 @@
+{
+  "name": "extend",
+  "category": "tabular_operator",
+  "description": "Creates calculated columns and appends them to the result set.",
+  "syntax": {
+    "pattern": "*T* | extend [*ColumnName* | (`*ColumnName*[`,` ...]`) `=`] *Expression* [`,` ...]",
+    "input_type": "table",
+    "output_type": "table"
+  },
+  "parameters": [
+    {
+      "name": "T",
+      "type": "string",
+      "required": true,
+      "description": "Tabular input to extend."
+    },
+    {
+      "name": "ColumnName",
+      "type": "string",
+      "required": false,
+      "description": "Name of the column to add or update."
+    },
+    {
+      "name": "Expression",
+      "type": "string",
+      "required": true,
+      "description": "Calculation to perform over the input."
+    }
+  ],
+  "related_entities": [
+    "project-rename-operator"
+  ],
+  "common_patterns": [
+    "Creates calculated columns and appends them to the result set",
+    "If ColumnName is omitted, the output column name of Expression is automatically generated",
+    "If Expression returns more than one column, a list of column names can be specified in parentheses"
+  ],
+  "examples": [
+    {
+      "code": "StormEvents\n| project EndTime, StartTime\n| extend Duration = EndTime - StartTime"
+    }
+  ],
+  "source_file": "extend-operator.md"
+}

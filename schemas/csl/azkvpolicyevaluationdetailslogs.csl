@@ -1,0 +1,54 @@
+// Schema for AZKVPolicyEvaluationDetailsLogs
+//
+// Description:
+//   Contains details of Azure Policy Evaluation including the outcome and details of what checks were performed.
+//
+// Table Attributes:
+//   resource_types: microsoft.keyvault/vaults
+//   categories: Azure Resources, Audit
+//   solutions: LogManagement
+//   basic_log: true
+//   ingestion_time_transformation: true
+//   sample_queries: -
+//
+// Generated from Microsoft Learn documentation
+// Generated at: 2025-11-24T13:31:40.574035Z
+
+.create-merge table AZKVPolicyEvaluationDetailsLogs (
+    // The record size in bytes
+    _BilledSize: real,
+    // Time it took to service the REST API request, in milliseconds. This does not include the network latency, so the time you measure on the client side might not match this time
+    DurationMs: int,
+    // Details of evaluation
+    EvaluationDetails: dynamic,
+    // Specifies whether ingesting the data is billable. When _IsBillable is `false` ingestion isn't billed to your Azure account
+    _IsBillable: string,
+    // Is Compliance check enabled
+    IsComplianceCheck: bool,
+    // Name of the object
+    ObjectName: string,
+    // Type of object
+    ObjectType: string,
+    // Name of the operation
+    OperationName: string,
+    // Information that varies based on the operation (operationName). In most cases, this field contains client information (the user agent string passed by the client), the exact REST API request URI, and the HTTP status code. In addition, when an object is returned as a result of a request (for example, KeyCreate or VaultGet), it also contains the key URI (as id), vault URI, or secret URI
+    Properties: dynamic,
+    // A unique identifier for the resource that the record is associated with
+    _ResourceId: string,
+    // Additional description about the result, when available
+    ResultDescription: string,
+    // HTTP status of the request/response
+    ResultSignature: string,
+    // Result of the REST API request
+    ResultType: string,
+    // The type of agent the event was collected by. For example, `OpsManager` for Windows agent, either direct connect or Operations Manager, `Linux` for all Linux agents, or `Azure` for Azure Diagnostics
+    SourceSystem: string,
+    // A unique identifier for the subscription that the record is associated with
+    _SubscriptionId: string,
+    // The Log Analytics workspace ID
+    TenantId: string,
+    // Timestamp (in UTC) when operation occured.
+    TimeGenerated: datetime,
+    // The name of the table
+    Type: string
+)

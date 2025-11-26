@@ -1,0 +1,102 @@
+// Schema for NetworkAccessConnectionEvents
+//
+// Description:
+//   This table is part of Identity and Network Access, which contains Network Traffic Connection Events. These logs can be leveraged for security, and traffic management, as well as to monitor users experience.
+//
+// Table Attributes:
+//   resource_types: -
+//   categories: Security, Network, IT & Management Tools
+//   solutions: LogManagement
+//   basic_log: true
+//   ingestion_time_transformation: true
+//   sample_queries: -
+//
+// Generated from Microsoft Learn documentation
+// Generated at: 2025-11-24T13:31:40.659678Z
+
+.create-merge table NetworkAccessConnectionEvents (
+    // The version of the agent connecting.
+    AgentVersion: string,
+    // Destination Application ID accessed in Azure AD during the transaction.
+    AppId: string,
+    // The record size in bytes
+    _BilledSize: real,
+    // The name of the client device making the connection.
+    ClientDeviceName: string,
+    // Unique identifier representing the connection this traffic log was initiated from.
+    ConnectionId: string,
+    // The destination device hostname, including domain information when available.
+    DestinationFqdn: string,
+    // The IP address of the connection or session destination.
+    DestinationIp: string,
+    // The destination IP port.
+    DestinationPort: int,
+    // Device type the transaction originated from. Client, Branch.
+    DeviceCategory: string,
+    // The ID of the source device as reported in the record.
+    DeviceId: string,
+    // The client connecting operating system type.
+    DeviceOperatingSystem: string,
+    // The client connecting operating system version.
+    DeviceOperatingSystemVersion: string,
+    // The type of the connection event.
+    EventType: string,
+    // The process initiating the traffic transaction.
+    InitiatingProcessName: string,
+    // Specifies whether ingesting the data is billable. When _IsBillable is `false` ingestion isn't billed to your Azure account
+    _IsBillable: string,
+    // Represents if the connection was triggered by Intelligent Local Access.
+    IsLocal: bool,
+    // The network protocol, IPv6 or IPv4.
+    NetworkProtocol: string,
+    // Region where the request was processed by the backend service.
+    PopProcessingRegion: string,
+    // The ID from which traffic was sent or received, providing visibility into the origin of the traffic.
+    RemoteNetworkId: string,
+    // The Remote Network IP address from which the connection or session originated.
+    RemoteNetworkSourceIp: string,
+    // The ID of the security policy within the security profile.
+    SecurityPolicyId: string,
+    // The name of the security policy within the security profile.
+    SecurityPolicyName: string,
+    // The version of the security policy within the security profile.
+    SecurityPolicyVersion: string,
+    // The ID of the security profile that blocked the connection.
+    SecurityProfileId: string,
+    // The name of the security profile that blocked the connection.
+    SecurityProfileName: string,
+    // The version of the security profile that blocked the connection.
+    SecurityProfileVersion: string,
+    // The ID of the rule that determined the action.
+    SecurityRuleId: string,
+    // The IP address from which the connection or session originated.
+    SourceIp: string,
+    // The IP port from which the connection originated.
+    SourcePort: int,
+    // The private IP address from which the connection or session originated.
+    SourcePrivateIp: string,
+    // The type of agent the event was collected by. For example, `OpsManager` for Windows agent, either direct connect or Operations Manager, `Linux` for all Linux agents, or `Azure` for Azure Diagnostics
+    SourceSystem: string,
+    // The Log Analytics workspace ID
+    TenantId: string,
+    // The date and time (UTC) that the event was generated.
+    TimeGenerated: datetime,
+    // The expiry date of the access token used to access the private access application.
+    Token3PExpiry: datetime,
+    // The issued date of the access token used to access the private access application.
+    Token3PIssuedAt: datetime,
+    // The unique token identifier of the access token used to access the private access application.
+    Token3PUniqueId: string,
+    // The validity date of the access token used to access the private access application.
+    Token3PValidFrom: datetime,
+    // The type of the target destination traffic.
+    TrafficType: string,
+    // The IP protocol used by the connection or session as listed in IANA protocol assignment.
+    TransportProtocol: string,
+    // The name of the table
+    Type: string,
+    // A machine-readable, alphanumeric, unique representation of the source user.
+    UserId: string,
+    // The source username, including domain information when available.
+    UserPrincipalName: string
+)

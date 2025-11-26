@@ -1,0 +1,35 @@
+{
+  "name": "pack_array()",
+  "category": "scalar_function",
+  "description": "Packs all input values into a dynamic array.",
+  "syntax": {
+    "pattern": "pack_array(value1, [ value2, ... ])",
+    "input_type": "varies",
+    "output_type": "dynamic"
+  },
+  "parameters": [
+    {
+      "name": "value1...valueN",
+      "type": "string",
+      "required": true,
+      "description": "Input expressions to be packed into a dynamic array."
+    },
+    {
+      "name": "The wildcard `*`",
+      "type": "string",
+      "required": false,
+      "description": "Providing the wildcard `*` packs all input columns into a dynamic array."
+    }
+  ],
+  "related_entities": [],
+  "common_patterns": [],
+  "examples": [
+    {
+      "code": "range x from 1 to 3 step 1\n| extend y = x * 2\n| extend z = y * 2\n| project pack_array(x, y, z)"
+    },
+    {
+      "code": "range x from 1 to 3 step 1\n| extend y = tostring(x * 2)\n| extend z = (x * 2) * 1s\n| project pack_array(x, y, z)"
+    }
+  ],
+  "source_file": "pack-array-function.md"
+}

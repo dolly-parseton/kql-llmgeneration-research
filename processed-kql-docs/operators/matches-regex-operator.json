@@ -1,0 +1,44 @@
+{
+  "name": "matches regex operator",
+  "category": "tabular_operator",
+  "description": "Filters a record set based on a case-sensitive regular expression value.",
+  "syntax": {
+    "pattern": "{T} | where {col} matches regex ({expression})",
+    "input_type": "table",
+    "output_type": "table"
+  },
+  "parameters": [
+    {
+      "name": "T",
+      "type": "string",
+      "required": true,
+      "description": "The tabular input whose records are to be filtered."
+    },
+    {
+      "name": "col",
+      "type": "string",
+      "required": true,
+      "description": "The column by which to filter."
+    },
+    {
+      "name": "expression",
+      "type": "scalar",
+      "required": true,
+      "description": "The regular expression regex.md used to filter. The maximum number of regex groups is 16. For more information about the regex syntax supported by Kusto, see regular expression."
+    }
+  ],
+  "related_entities": [
+    "regex",
+    "datatypes string operators"
+  ],
+  "common_patterns": [
+    "Used to filter records based on case-sensitive regex pattern matching",
+    "Applies to tabular input with string column filtering"
+  ],
+  "examples": [
+    {
+      "code": "StormEvents\n| summarize event_count=count() by State\n| where State matches regex \"K.*S\"\n| where event_count > 10\n| project State, event_count"
+    }
+  ],
+  "source_file": "matches-regex-operator.md"
+}

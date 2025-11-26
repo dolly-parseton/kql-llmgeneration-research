@@ -1,0 +1,41 @@
+{
+  "name": "node_degree_out",
+  "category": "scalar_function",
+  "description": "The node_degree_out() function calculates the out-degree, or number of outgoing edges, from a node in a directed graph.",
+  "syntax": {
+    "pattern": "node_degree_out([node])",
+    "input_type": "varies",
+    "output_type": "int"
+  },
+  "parameters": [
+    {
+      "name": "node",
+      "type": "string",
+      "required": true,
+      "description": "The reference to a graph node variable in a graph pattern. No parameters should be passed when used inside all(), any() and map() graph functions, in conjunction with inner_nodes()."
+    }
+  ],
+  "related_entities": [
+    "graph-match",
+    "graph-shortest-paths",
+    "all-graph-function",
+    "any-graph-function",
+    "map-graph-function",
+    "inner-nodes-graph-function",
+    "node-degree-in"
+  ],
+  "common_patterns": [
+    "Used with graph-match and graph-shortest-paths operators",
+    "Calculates out-degree from a node in directed graph",
+    "Used inside all(), any(), and map() functions with inner_nodes()"
+  ],
+  "examples": [
+    {
+      "code": "// Locations table (nodes)\nlet Locations = datatable(LocationName: string, LocationType: string) [\n    \"New York\", \"City\",\n    \"San Francisco\", \"City\",\n    \"Chicago\", \"City\",\n    \"Los Angeles\", \"City\",\n    \"Seattle\", \"Warehouse\"\n];\n// Routes table (edges)\nlet Routes = datatable(OriginLocationID: string, DestinationLocationID: string, TransportMode: string) [\n    \"New York\", \"San Francisco\", \"Truck\",\n    \"New York\", \"Chicago\", \"Train\",\n    \"San Francisco\", \"Los Angeles\", \"Truck\",\n    \"Chicago\", \"Seattle\", \"Train\",\n    \"Los Angeles\", \"New York\", \"Truck\",\n    \"Seattle\", \"San Francisco\", \"Train\"\n];\nRoutes\n| make-graph OriginLocationID --> DestinationLocationID with Locations on LocationName\n| graph-match (src)-[route*1..2]->(dest)\nproject src.LocationName, \n        dest.LocationName, \n        node_degree_out(src),\n        route_TransportModes = map(route, TransportMode),\n        route_nodes_degree_out = map(inner_nodes(route), node_degree_out())"
+    },
+    {
+      "code": "let employees = datatable(name:string, age:long)\n[\n\"Alice\", 32,\n\"Bob\", 31,\n\"Eve\", 27,\n\"Joe\", 29,\n\"Chris\", 45,\n\"Alex\", 35,\n\"Ben\", 23,\n\"Richard\", 39,\n\"Jim\", 42,\n];\nlet reports = datatable(employee:string, manager:string)\n[\n\"Bob\", \"Alice\",\n\"Chris\", \"Alice\",\n\"Eve\", \"Bob\",\n\"Ben\", \"Chris\",\n\"Joe\", \"Alice\",\n\"Richard\", \"Bob\",\n\"Alice\", \"Jim\"\n];\nreports\n| make-graph employee --> manager with employees on name\n| graph-match (manager)<-[reports]-(employee)\nwhere node_degree_out(manager) == 0\nproject manager.name, employee.name, di_m=node_degree_in(manager), do_m=node_degree_out(manager), di_e=node_degree_in(employee), do_e=node_degree_out(employee)"
+    }
+  ],
+  "source_file": "node-degree-out.md"
+}

@@ -1,0 +1,52 @@
+{
+  "name": "series_cosine_similarity()",
+  "category": "aggregation_function",
+  "description": "Calculate the cosine similarity of two numerical vectors. The function takes two numeric series as input, and calculates their cosine similarity.",
+  "syntax": {
+    "pattern": "series_cosine_similarity(`series1`, `series2`, [`magnitude1`, [`magnitude2`]])",
+    "input_type": "dynamic",
+    "output_type": "real"
+  },
+  "parameters": [
+    {
+      "name": "series1",
+      "type": "dynamic",
+      "required": true,
+      "description": "Input array with numeric data."
+    },
+    {
+      "name": "series2",
+      "type": "dynamic",
+      "required": true,
+      "description": "Input array with numeric data."
+    },
+    {
+      "name": "magnitude1",
+      "type": "real",
+      "required": false,
+      "description": "Optional magnitude of the first vector. The magnitude is the square root of the dot product of the vector with itself. If the magnitude isn't provided, it will be calculated."
+    },
+    {
+      "name": "magnitude2",
+      "type": "real",
+      "required": false,
+      "description": "Optional magnitude of the second vector. The magnitude is the square root of the dot product of the vector with itself. If the magnitude isn't provided, it will be calculated."
+    }
+  ],
+  "related_entities": [
+    "ai_embeddings plugin (preview)"
+  ],
+  "common_patterns": [
+    "Input arrays with numeric data",
+    "Cosine similarity calculation",
+    "Truncation of longer series to match shorter series length",
+    "Non-numeric elements are ignored",
+    "Empty arrays result in null"
+  ],
+  "examples": [
+    {
+      "code": "datatable(s1:dynamic, s2:dynamic)\n[\n    dynamic([0.1,0.2,0.1,0.2]), dynamic([0.11,0.2,0.11,0.21]),\n    dynamic([0.1,0.2,0.1,0.2]), dynamic([1,2,3,4]),\n]\n| extend cosine_similarity=series_cosine_similarity(s1, s2)"
+    }
+  ],
+  "source_file": "series-cosine-similarity-function.md"
+}

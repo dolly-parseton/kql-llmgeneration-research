@@ -1,0 +1,44 @@
+{
+  "name": "geo_s2cell_neighbors()",
+  "category": "scalar_function",
+  "description": "Calculates S2 cell neighbors.",
+  "syntax": {
+    "pattern": "geo_s2cell_neighbors(`s2cell`)",
+    "input_type": "string",
+    "output_type": "array"
+  },
+  "parameters": [
+    {
+      "name": "s2cell",
+      "type": "string",
+      "required": true,
+      "description": "S2 cell token value as it was calculated by geo_point_to_s2cell(). The S2 cell token maximum string length is 16 characters."
+    }
+  ],
+  "related_entities": [
+    "geo_point_to_s2cell()"
+  ],
+  "common_patterns": [
+    "Calculates S2 cell neighbors for a given S2 cell token",
+    "Returns an array of neighbor S2 cell tokens",
+    "Handles invalid S2 cell tokens by returning null"
+  ],
+  "examples": [
+    {
+      "code": "print neighbors = geo_s2cell_neighbors('89c259')"
+    },
+    {
+      "code": "let s2cell = '89c259';\nprint cells = array_concat(pack_array(s2cell), geo_s2cell_neighbors(s2cell))"
+    },
+    {
+      "code": "let s2cell = '89c259';\nprint cells = array_concat(pack_array(s2cell), geo_s2cell_neighbors(s2cell))\n| mv-expand cells to typeof(string)\n| project polygons = geo_s2cell_to_polygon(cells)\n| summarize arr = make_list(polygons)\n| project geojson = bag_pack(\"type\", \"Feature\",\"geometry\", bag_pack(\"type\", \"GeometryCollection\", \"geometries\", arr), \"properties\", bag_pack(\"name\", \"polygons\"))"
+    },
+    {
+      "code": "let s2cell = '89c259';\nprint cells = array_concat(pack_array(s2cell), geo_s2cell_neighbors(s2cell))\n| mv-expand cells to typeof(string)\n| project polygons = geo_s2cell_to_polygon(cells)\n| summarize arr = make_list(polygons)\n| project polygon = geo_union_polygons_array(arr)"
+    },
+    {
+      "code": "print invalid = isnull(geo_s2cell_neighbors('a'))"
+    }
+  ],
+  "source_file": "geo-s2cell-neighbors-function.md"
+}

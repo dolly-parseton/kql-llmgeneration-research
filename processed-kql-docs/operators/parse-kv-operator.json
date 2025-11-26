@@ -1,0 +1,94 @@
+{
+  "name": "parse-kv operator",
+  "category": "tabular_operator",
+  "description": "Extracts structured information from a string expression and represents the information in a key/value form. The operator supports three extraction modes: specified delimiter, non-specified delimiter, and regex-based extraction.",
+  "syntax": {
+    "pattern": "T | parse-kv Expression as (KeysList) with (pair_delimiter = PairDelimiter , kv_delimiter = KvDelimiter , quote = QuoteChars ... , escape = EscapeChar ...) | T | parse-kv Expression as (KeysList) with (quote = QuoteChars ... , escape = EscapeChar ...) | T | parse-kv Expression as (KeysList) with (regex = RegexPattern))",
+    "input_type": "table",
+    "output_type": "table"
+  },
+  "parameters": [
+    {
+      "name": "Expression",
+      "type": "string",
+      "required": true,
+      "description": "The expression from which to extract key values."
+    },
+    {
+      "name": "KeysList",
+      "type": "string",
+      "required": true,
+      "description": "A comma-separated list of key names and their value data types. The order of the keys doesn't have to match the order in which they appear in the text."
+    },
+    {
+      "name": "PairDelimiter",
+      "type": "string",
+      "required": false,
+      "description": "A delimiter that separates key value pairs from each other."
+    },
+    {
+      "name": "KvDelimiter",
+      "type": "string",
+      "required": false,
+      "description": "A delimiter that separates keys from values."
+    },
+    {
+      "name": "QuoteChars",
+      "type": "string",
+      "required": false,
+      "description": "A one- or two-character string literal representing opening and closing quotes that key name or the extracted value may be wrapped with. The parameter can be repeated to specify a separate set of opening/closing quotes."
+    },
+    {
+      "name": "EscapeChar",
+      "type": "string",
+      "required": false,
+      "description": "A one-character string literal describing a character that may be used for escaping special characters in a quoted value. The parameter can be repeated if multiple escape characters are used."
+    },
+    {
+      "name": "RegexPattern",
+      "type": "string",
+      "required": false,
+      "description": "A regular expression containing two capturing groups exactly. The first group represents the key name, and the second group represents the key value."
+    }
+  ],
+  "related_entities": [
+    "regex"
+  ],
+  "common_patterns": [
+    "Extraction with well-defined delimiters using comma and colon as separators",
+    "Extraction with quoted values using quote parameter",
+    "Extraction in greedy mode to handle unquoted values containing delimiters",
+    "Extraction with no well-defined delimiters using non-alphanumeric characters as delimiters",
+    "Regex-based extraction using capturing groups for key and value"
+  ],
+  "examples": [
+    {
+      "code": "print str=\"ThreadId:458745723, Machine:Node001, Text: The service is up, Level: Info\"\n| parse-kv str as (Text: string, ThreadId:long, Machine: string) with (pair_delimiter=',', kv_delimiter=':')\n| project-away str"
+    },
+    {
+      "code": "print str='src=10.1.1.123 dst=10.1.1.124 bytes=125 failure=\"connection aborted\" \"event time\"=2021-01-01T10:00:54'\n| parse-kv str as (['event time']:datetime, src:string, dst:string, bytes:long, failure:string) with (pair_delimiter=' ', kv_delimiter='=', quote='\"')\n| project-away str"
+    },
+    {
+      "code": "print str='src=10.1.1.123 dst=10.1.1.124 bytes=125 failure=(connection aborted) (event time)=(2021-01-01 10:00:54)'\n| parse-kv str as (['event time']:datetime, src:string, dst:string, bytes:long, failure:string) with (pair_delimiter=' ', kv_delimiter='=', quote='()')\n| project-away str"
+    },
+    {
+      "code": "print str='src=10.1.1.123 dst=10.1.1.124 bytes=125 failure=\"the remote host sent \\\\\"bye!\\\\\"\" time=2021-01-01T10:00:54'\n| parse-kv str as (['time']:datetime, src:string, dst:string, bytes:long, failure:string) with (pair_delimiter=' ', kv_delimiter='=', quote='\"', escape='\\\\')\n| project-away str"
+    },
+    {
+      "code": "print str='name=John Doe phone=555 5555 city=New York'\n| parse-kv str as (name:string, phone:string, city:string) with (pair_delimiter=' ', kv_delimiter='=')\n| project-away str"
+    },
+    {
+      "code": "print str='name=John Doe phone=555 5555 city=New York'\n| parse-kv str as (name:string, phone:string, city:string) with (pair_delimiter=' ', kv_delimiter='=', greedy=true)\n| project-away str"
+    },
+    {
+      "code": "print str=\"2021-01-01T10:00:34 [INFO] ThreadId:458745723, Machine:Node001, Text: Started\"\n| parse-kv str as (Text: string, ThreadId:long, Machine: string)\n| project-away str"
+    },
+    {
+      "code": "print str=\"2021-01-01T10:00:34 [INFO] ThreadId:458745723, Machine:Node001, Text: 'The service \\\\' is up'\"\n| parse-kv str as (Text: string, ThreadId:long, Machine: string) with (quote=\"'\", escape='\\\\')\n| project-away str"
+    },
+    {
+      "code": "print str=@'[\"referer url: https://hostname.com/redirect?dest=/?h=1234\", \"request url: https://hostname.com/?h=1234\", \"advertiser id: 24fefbca-cf27-4d62-a623-249c2ad30c73\"]'\n| parse-kv str as (['referer url']:string, ['request url']:string, ['advertiser id']: guid) with (regex=@'\"([\\w ]+)\\s*:\\s*([^\"]*)\"')\n| project-away str"
+    }
+  ],
+  "source_file": "parse-kv-operator.md"
+}

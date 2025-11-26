@@ -1,0 +1,64 @@
+// Schema for ADXJournal
+//
+// Description:
+//   Azure Data Explorer journal (metadata operations).
+//
+// Table Attributes:
+//   resource_types: microsoft.kusto/clusters
+//   categories: Azure Resources
+//   solutions: LogManagement
+//   basic_log: false
+//   ingestion_time_transformation: true
+//   sample_queries: -
+//
+// Generated from Microsoft Learn documentation
+// Generated at: 2025-11-24T13:31:40.536737Z
+
+.create-merge table ADXJournal (
+    // The record size in bytes
+    _BilledSize: real,
+    // The executed control command that triggered the metadata change
+    ChangeCommand: string,
+    // The client request ID
+    CorrelationId: string,
+    // The name of the database changed following the event
+    DatabaseName: string,
+    // The entity container name (entity=column, container=table), or the database name
+    EntityContainerName: string,
+    // The entity name that the operation was executed on, before the change
+    EntityName: string,
+    // The new metadata version (DB/cluster) following the change
+    EntityVersion: string,
+    // The metadata change event name
+    Event: string,
+    // Specifies whether ingesting the data is billable. When _IsBillable is `false` ingestion isn't billed to your Azure account
+    _IsBillable: string,
+    // The timestamp (UTC) at which the metadata operation completed
+    OperationTimestamp: datetime,
+    // The state of the entity (entity properties) before the change
+    OriginalEntityState: string,
+    // The version of the entity (entity properties) before the change
+    OriginalEntityVersion: string,
+    // The principal (user/app) that executed the control command
+    Principal: string,
+    // A unique identifier for the resource that the record is associated with
+    _ResourceId: string,
+    // The root activity ID of the operation that caused the metadata change (for example: 1234ab0c-567d-8c9e-0123-456789fg012h)
+    RootActivityId: string,
+    // The type of agent the event was collected by. For example, `OpsManager` for Windows agent, either direct connect or Operations Manager, `Linux` for all Linux agents, or `Azure` for Azure Diagnostics
+    SourceSystem: string,
+    // A unique identifier for the subscription that the record is associated with
+    _SubscriptionId: string,
+    // The Log Analytics workspace ID
+    TenantId: string,
+    // The time (UTC) at which this log was sent to Log Analytics
+    TimeGenerated: datetime,
+    // The name of the table
+    Type: string,
+    // The new entity name after the change
+    UpdatedEntityName: string,
+    // The new state after the change
+    UpdatedEntityState: string,
+    // The user that executed the control command
+    User: string
+)

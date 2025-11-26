@@ -1,0 +1,29 @@
+{
+  "name": "log2()",
+  "category": "scalar_function",
+  "description": "Returns the base-2 logarithm of the input.",
+  "syntax": {
+    "pattern": "log2(`number`)",
+    "input_type": "real",
+    "output_type": "real"
+  },
+  "parameters": [
+    {
+      "name": "number",
+      "type": "real",
+      "required": true,
+      "description": "The number for which to calculate the base-2 logarithm."
+    }
+  ],
+  "related_entities": [
+    "log()",
+    "log10()"
+  ],
+  "common_patterns": [],
+  "examples": [
+    {
+      "code": "print result=log2(5)"
+    }
+  ],
+  "source_file": "log2-function.md"
+}

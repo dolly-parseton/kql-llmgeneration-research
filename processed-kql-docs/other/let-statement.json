@@ -1,0 +1,67 @@
+{
+  "name": "Let statement",
+  "category": "other",
+  "description": "The `let` statement is used to set a variable name equal to an expression or a function, or to create views. It is useful for breaking up complex expressions into multiple parts, defining constants outside of the query body for readability, and defining a variable once and using it multiple times within a query.",
+  "syntax": {
+    "pattern": "let Name = Expression",
+    "input_type": "varies",
+    "output_type": "varies"
+  },
+  "parameters": [
+    {
+      "name": "Name",
+      "type": "string",
+      "required": true,
+      "description": "The variable name. You can escape the name with brackets. For example, [\"Name with spaces\"]."
+    },
+    {
+      "name": "Expression",
+      "type": "string",
+      "required": true,
+      "description": "An expression with a scalar or tabular result. For example, an expression with a scalar result would be let one=1;, and an expression with a tabular result would be let RecentLog = Logs  | where Timestamp > ago(1h)."
+    }
+  ],
+  "related_entities": [
+    "toscalar-function",
+    "materialize-function"
+  ],
+  "common_patterns": [
+    "Breaking up complex expressions into multiple parts",
+    "Defining constants outside of the query body",
+    "Defining a variable once and using it multiple times within a query",
+    "Using nested let statements where innermost statement applies"
+  ],
+  "examples": [
+    {
+      "code": "let threshold = 50;\nlet region = \"West\";\ndatatable(Name:string, Score:int, Region:string)\n[\n    \"Alice\", 45, \"West\",\n    \"Bob\", 60, \"East\",\n    \"Charlie\", 55, \"West\",\n    \"Dana\", 70, \"North\"\n]\n| where Score > threshold and Region == region"
+    },
+    {
+      "code": "let ['some number'] = 20;\nrange y from 0 to ['some number'] step 5"
+    },
+    {
+      "code": "let MultiplyByN = (val:long, n:long) { val * n };\nrange x from 1 to 5 step 1 \n| extend result = MultiplyByN(x, 5)"
+    },
+    {
+      "code": "let TrimOnes = (s:string) { trim(\"1\", s) };\nrange x from 10 to 15 step 1 \n| extend result = TrimOnes(tostring(x))"
+    },
+    {
+      "code": "let foo1 = (_start:long, _end:long, _step:long) { range x from _start to _end step _step};\nlet foo2 = (_step:long) { foo1(1, 100, _step)};\nfoo2(2) | count"
+    },
+    {
+      "code": "let Range10 = view () { range MyColumn from 1 to 10 step 1 };\nlet Range20 = view () { range MyColumn from 1 to 20 step 1 };\nsearch MyColumn == 5"
+    },
+    {
+      "code": "let TotalEventsbyLocation = StormEvents\n| summarize TotalCount = count() by Location = BeginLocation;\nlet materializedScope = StormEvents\n| summarize by EventType, Location = EndLocation;\nlet cachedResult = materialize(materializedScope);\ncachedResult\n| project EventType, Location\n| join kind = inner\n(\n    cachedResult\n    | project EventType, Location\n)\non EventType\n| where Location != \"\"\n| summarize EventCount = count() by Location\n| join kind = inner\n    TotalEventsbyLocation\non $left.Location == $right.Location\n| project Location, EventCount, TotalCount, Percentage = EventCount * 100.0 / TotalCount"
+    },
+    {
+      "code": "let start_time = ago(5h); \nlet end_time = start_time + 2h; \nT | where Time > start_time and Time < end_time | ..."
+    },
+    {
+      "code": "let StateState=(T: (State: string)) { T | extend s_s=strcat(State, State) };\nStormEvents\n| invoke StateState()\n| project State, s_s"
+    },
+    {
+      "code": "let CountRecordsInTable=(T: (*)) { T | count };\nStormEvents | invoke CountRecordsInTable()"
+    }
+  ],
+  "source_file": "let-statement.md"
+}

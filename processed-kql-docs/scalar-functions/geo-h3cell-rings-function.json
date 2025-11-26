@@ -1,0 +1,59 @@
+{
+  "name": "geo_h3cell_rings()",
+  "category": "scalar_function",
+  "description": "Calculates the H3 cell Rings. Read more about H3 Cell.",
+  "syntax": {
+    "pattern": "geo_h3cell_rings(`h3cell`, `distance`)",
+    "input_type": "varies",
+    "output_type": "dynamic"
+  },
+  "parameters": [
+    {
+      "name": "h3cell",
+      "type": "string",
+      "required": true,
+      "description": "An H3 Cell token value as it was calculated by geo_point_to_h3cell().",
+      "constraints": {}
+    },
+    {
+      "name": "distance",
+      "type": "int",
+      "required": true,
+      "description": "Defines the maximum ring distance from given cell. Valid distance is in range [0, 142].",
+      "constraints": {
+        "min": 0,
+        "max": 142
+      }
+    }
+  ],
+  "related_entities": [
+    "geo_point_to_h3cell()",
+    "geo_h3cell_neighbors()"
+  ],
+  "common_patterns": [
+    "Produces rings up to specified distance",
+    "Returns ordered array of ring arrays",
+    "Handles pentagonal distortion by potentially omitting cells"
+  ],
+  "examples": [
+    {
+      "code": "print rings = geo_h3cell_rings('861f8894fffffff', 2)"
+    },
+    {
+      "code": "print neighbors = geo_h3cell_rings('861f8894fffffff', 1)[1]"
+    },
+    {
+      "code": "print rings = geo_h3cell_rings('861f8894fffffff', 1)\n| mv-apply rings on \n(\n  summarize cells = make_list(rings)\n)"
+    },
+    {
+      "code": "print rings = geo_h3cell_rings('861f8894fffffff', 1)\n| mv-apply rings on \n(\n  summarize make_list(rings)\n)\n| mv-expand list_rings to typeof(string)\n| project polygon = geo_h3cell_to_polygon(list_rings)\n| summarize polygon_lst = make_list(polygon)\n| project geojson = bag_pack(\n    \"type\", \"Feature\",\n    \"geometry\", bag_pack(\"type\", \"GeometryCollection\", \"geometries\", polygon_lst),\n    \"properties\", bag_pack(\"name\", \"H3 polygons collection\"))"
+    },
+    {
+      "code": "print is_null = isnull(geo_h3cell_rings('abc', 3))"
+    },
+    {
+      "code": "print is_null = isnull(geo_h3cell_rings('861f8894fffffff', 150))"
+    }
+  ],
+  "source_file": "geo-h3cell-rings-function.md"
+}

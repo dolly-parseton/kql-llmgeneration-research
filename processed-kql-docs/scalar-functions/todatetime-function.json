@@ -1,0 +1,39 @@
+{
+  "name": "todatetime()",
+  "category": "scalar_function",
+  "description": "Converts the input to a datetime scalar value. If the conversion is successful, the result is a datetime value. Else, the result is null.",
+  "syntax": {
+    "pattern": "todatetime(`*value*`)",
+    "input_type": "varies",
+    "output_type": "datetime"
+  },
+  "parameters": [
+    {
+      "name": "value",
+      "type": "scalar",
+      "required": true,
+      "description": "The value to convert to datetime."
+    }
+  ],
+  "related_entities": [
+    "make-datetime",
+    "scalar-functions",
+    "datetime",
+    "datetime-add",
+    "datetime-timespan-arithmetic",
+    "totimespan"
+  ],
+  "common_patterns": [
+    "Converts string representations of dates and times to datetime values",
+    "Use datetime literals instead of todatetime() when possible"
+  ],
+  "examples": [
+    {
+      "code": "print todatetime(\"2015-12-31 23:59:59.9\")"
+    },
+    {
+      "code": "print todatetime('12-02-2022') == datetime('12-02-2022')"
+    }
+  ],
+  "source_file": "todatetime-function.md"
+}

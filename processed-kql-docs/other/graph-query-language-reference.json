@@ -1,0 +1,82 @@
+{
+  "name": "Graph Query Language (GQL) Reference",
+  "category": "other",
+  "description": "Reference for Graph Query Language (GQL) including fundamentals, functions, operators, and technical concepts. GQL is built on mathematical graph theory concepts that provide a solid foundation for querying graph data.",
+  "syntax": {
+    "pattern": "",
+    "input_type": "",
+    "output_type": ""
+  },
+  "parameters": [],
+  "related_entities": [
+    "Graph Query Language (GQL) overview",
+    "GQL query patterns, examples, and use cases",
+    "Graph operators overview",
+    "make-graph operator",
+    "graph-match operator",
+    "Tutorial: Create your first graph",
+    "Graph functions reference"
+  ],
+  "common_patterns": [
+    "GQL uses declarative syntax to describe graph patterns",
+    "Node patterns use parentheses with optional labels and variables",
+    "Edge patterns use arrows to define direction and relationship types",
+    "Path patterns support variable-length hops with bounds",
+    "Match modes control reuse of graph elements across pattern variables",
+    "Path modes filter results based on repetition constraints"
+  ],
+  "examples": [
+    {
+      "code": "(n)              -- Any node\n(n:Person)       -- Node with Person label  \n(n:Person&City)  -- Node with Person AND City label\n(:Person)        -- Person node, don't bind variable"
+    },
+    {
+      "code": "-[e]->                -- Directed outgoing edge, any label\n-[e:works_at]->       -- Directed edge, works_at label\n-[e:knows|likes]->    -- knows OR likes edge\n<-[e]-                -- Directed incoming edge\n-[e]-                 -- Undirected (any direction)"
+    },
+    {
+      "code": ":Person&Company                  -- Both Person AND Company labels\n:Person|Company                  -- Person OR Company labels\n:!Company                        -- NOT Company label\n:(Person|!Company)&City          -- Complex expressions with parentheses"
+    },
+    {
+      "code": "(a)-[e1]->(b)-[e2]->(c)              -- 2-hop path\n(a)-[e]->{2,4}(b)                    -- 2 to 4 hops\n(a)-[e]->{1,}(b)                     -- 1 or more hops\n(a)-[:knows|likes]->{1,3}(b)         -- 1-3 hops via knows/likes\np=()-[:works_at]->()                 -- Binding a path variable"
+    },
+    {
+      "code": "(a)->(b), (a)->(c)               -- Multiple edges from same node\n(a)->(b)<-(c), (b)->(d)          -- Non-linear structures"
+    },
+    {
+      "code": "MATCH (a)-[r1]->(b)-[r2]->(c)\n-- r1 and r2 must be different edges\n-- a, b, c can be the same or different nodes"
+    },
+    {
+      "code": "MATCH REPEATABLE ELEMENTS (a)-[r1]->(b)-[r2]->(c)\n-- r1 and r2 can be the same edge\n-- a, b, c can be the same or different nodes"
+    },
+    {
+      "code": "MATCH WALK (a)-[]->{1,3}(b)\n-- Allows paths with repeating nodes and edges"
+    },
+    {
+      "code": "MATCH TRAIL (a)-[]->{1,3}(b)\n-- No edge can appear twice in the same path\n-- Nodes may repeat"
+    },
+    {
+      "code": "MATCH ACYCLIC (a)-[]->{1,3}(b)\n-- No node can appear twice in the same path\n-- Prevents cycles entirely"
+    },
+    {
+      "code": "MATCH SIMPLE (a)-[]->{1,3}(b)\n-- No node repetition except first/last can match\n-- Currently not supported in implementation"
+    },
+    {
+      "code": "-- Default (WALK with DIFFERENT EDGES)\nMATCH (n)-[]->(m)\nRETURN n, m\n\n-- Explicit WALK mode\nMATCH WALK (n)-[]->(m)\nRETURN n, m\n\n-- TRAIL mode - no repeating edges\nMATCH TRAIL (n)-[]->{1,3}(m)\nRETURN n, m\n\n-- ACYCLIC mode - no repeating nodes\nMATCH ACYCLIC (n)-[]->{1,3}(m)\nRETURN n, m"
+    },
+    {
+      "code": "-- DIFFERENT EDGES with WALK (default)\nMATCH DIFFERENT EDGES WALK (n)-[]->(m)\nRETURN n, m\n\n-- REPEATABLE ELEMENTS with WALK\nMATCH REPEATABLE ELEMENTS WALK (n)-[]->(m)\nRETURN n, m\n\n-- REPEATABLE ELEMENTS with TRAIL\nMATCH REPEATABLE ELEMENTS TRAIL (n)-[]->(m)\nRETURN n, m"
+    },
+    {
+      "code": "-- Multiple WALK patterns (star pattern)\nMATCH WALK (n)-[]->(a), WALK (n)-[]->(b)\nRETURN n, a, b\n\n-- Mixed path modes (both must be WALK/TRAIL for multi-path)\nMATCH WALK (n)-[]->(a), TRAIL (n)-[]->(b)\nRETURN n, a, b"
+    },
+    {
+      "code": "MATCH (user:User)-[:SUSPICIOUS_ACTIVITY]->(target)\nWHERE user.id = 'user123'\nRETURN COUNT(*) > 0 AS HasSuspiciousActivity"
+    },
+    {
+      "code": "MATCH (entity)\nRETURN entity.name, labels(entity)"
+    },
+    {
+      "code": "MATCH (n)-[e]->(target)\nRETURN n.name, labels(n) AS n_labels, labels(e) AS edge_labels, target.name"
+    }
+  ],
+  "source_file": "graph-query-language-reference.md"
+}

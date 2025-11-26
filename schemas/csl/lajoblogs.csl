@@ -1,0 +1,52 @@
+// Schema for LAJobLogs
+//
+// Description:
+//   Provides information about jobs executions (e.g. Export Job) within Log Analytics workspace. Including job status, duration, and errors.
+//
+// Table Attributes:
+//   resource_types: microsoft.operationalinsights/workspaces
+//   categories: Azure Resources
+//   solutions: LogManagement
+//   basic_log: true
+//   ingestion_time_transformation: true
+//   sample_queries: true
+//
+// Generated from Microsoft Learn documentation
+// Generated at: 2025-11-24T13:31:40.632331Z
+
+.create-merge table LAJobLogs (
+    // The record size in bytes
+    _BilledSize: real,
+    // The correlation ID of the Job action. Can be used to reference with logs from other tables, like AzureActivity, or included in support cases.
+    CorrelationId: string,
+    // The destination information based on the JobType. e.g. 'Export' includes the export target container name and storage Accounts.
+    Destination: dynamic,
+    // Specifies whether ingesting the data is billable. When _IsBillable is `false` ingestion isn't billed to your Azure account
+    _IsBillable: string,
+    // The ID of the job. Can be used as operationId in the operation resource URI (in request response) to get the job's status or cancel a job.
+    JobId: string,
+    // The type of the job. e.g. 'Export'.
+    JobType: string,
+    // A message describing the job's operation or error.
+    Message: string,
+    // A unique identifier for the resource that the record is associated with
+    _ResourceId: string,
+    // The results volume in Gigabytes. e.g. the number of Gigabytes exported to Storage Account.
+    ResultsGB: real,
+    // The number of records in the job's result.
+    ResultsRecordCount: long,
+    // The type of agent the event was collected by. For example, `OpsManager` for Windows agent, either direct connect or Operations Manager, `Linux` for all Linux agents, or `Azure` for Azure Diagnostics
+    SourceSystem: string,
+    // The table(s) used in the job's query.
+    SourceTable: string,
+    // The job's status, including 'Started', 'Succeeded', 'Canceled, 'Failed'.
+    Status: string,
+    // A unique identifier for the subscription that the record is associated with
+    _SubscriptionId: string,
+    // The Log Analytics workspace ID
+    TenantId: string,
+    // The time (UTC) of each status change in the job.
+    TimeGenerated: datetime,
+    // The name of the table
+    Type: string
+)

@@ -1,0 +1,15 @@
+{
+  "name": "pi()",
+  "category": "scalar_function",
+  "description": "Returns the constant value of Pi.",
+  "syntax": {
+    "pattern": "pi()",
+    "input_type": "",
+    "output_type": "real"
+  },
+  "parameters": [],
+  "related_entities": [],
+  "common_patterns": [],
+  "examples": [],
+  "source_file": "pi-function.md"
+}

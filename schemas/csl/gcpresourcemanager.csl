@@ -1,0 +1,214 @@
+// Schema for GCPResourceManager
+//
+// Description:
+//   The Google Cloud Platform Resource Manager data connector provides the capability to ingest Resource Manager [Admin Activity and Data Access Audit logs](https://cloud.google.com/resource-manager/docs/audit-logging) into Microsoft Sentinel using the Cloud Resource Manager API. Refer the [Product overview](https://cloud.google.com/resource-manager/docs/cloud-platform-resource-hierarchy) document for more details.
+//
+// Table Attributes:
+//   resource_types: -
+//   categories: Security
+//   solutions: SecurityInsights
+//   basic_log: true
+//   ingestion_time_transformation: true
+//   sample_queries: -
+//
+// Generated from Microsoft Learn documentation
+// Generated at: 2025-11-24T13:31:40.619700Z
+
+.create-merge table GCPResourceManager (
+    // The email address of the authenticated principal making the request.
+    AuthenticationInfoPrincipalEmail: string,
+    // The unique subject identifier for the principal (useful for federated identities).
+    AuthenticationInfoPrincipalSubject: string,
+    // The resource name of the service account key used to authenticate the request.
+    AuthenticationInfoServiceAccountKeyName: string,
+    // Details on the authorization checks performed, including the permissions evaluated.
+    AuthorizationInfo: string,
+    // The record size in bytes
+    _BilledSize: real,
+    // The name of the resource that the operation is acting on.
+    GCPResourceName: string,
+    // The type of resource involved in the operation (e.g., project, folder, organization).
+    GCPResourceType: string,
+    // A unique ID for the log entry used for deduplication.
+    InsertID: string,
+    // Specifies whether ingesting the data is billable. When _IsBillable is `false` ingestion isn't billed to your Azure account
+    _IsBillable: string,
+    // The full resource name of the log (e.g., projects/[PROJECT_ID]/logs/[LOG_ID]).
+    LogName: string,
+    // The destination parent ID when a resource moves between parents (e.g., folder or org).
+    MetadataParentDeltaDestinationParentId: string,
+    // The type of destination parent (e.g., folder, organization).
+    MetadataParentDeltaDestinationParentType: string,
+    // The original parent ID of the resource before the move.
+    MetadataParentDeltaSourceParentId: string,
+    // The type of source parent (e.g., folder, organization).
+    MetadataParentDeltaSourceParentType: string,
+    // The type of metadata associated with the log entry.
+    MetadataType: string,
+    // The API method that was called (e.g., google.cloud.resourcemanager.v3.Projects.CreateProject).
+    MethodName: string,
+    // The number of items returned in the response, if applicable.
+    NumResponseItems: string,
+    // Indicates whether this is the first log entry for a long-running operation.
+    OperationFirst: bool,
+    // An identifier for a long-running operation shared across related log entries.
+    OperationID: string,
+    // Indicates whether this is the last log entry for a long-running operation.
+    OperationLast: bool,
+    // The name of the producer of the operation (e.g., the GCP service executing the operation).
+    OperationProducer: string,
+    // The type of the log payload (e.g., protoPayload, textPayload).
+    PayloadType: string,
+    // The time the log entry was received by Cloud Logging.
+    ReceiveTimestamp: datetime,
+    // The Org Policy constraint specified in the request.
+    RequestConstraint: string,
+    // The timestamp when the resource was created as specified in the request.
+    RequestCreateTime: datetime,
+    // Custom constraint configuration specified in the request.
+    RequestCustomConstraint: string,
+    // The resource name of the destination parent, used in resource moves.
+    RequestDestinationParent: string,
+    // The display name of the folder provided in the request.
+    RequestFolderDisplayName: string,
+    // The parent resource of the folder specified in the request.
+    RequestFolderParent: string,
+    // The lifecycle state of the resource in the request (e.g., ACTIVE, DELETE_REQUESTED).
+    RequestLifecycleState: string,
+    // A list of values specified in the request (e.g., tags, constraints).
+    RequestListValue: string,
+    // The IP address of the caller who made the request.
+    RequestMetadataCallerIP: string,
+    // The user agent String provided by the caller's client application.
+    RequestMetadataCallerSuppliedUserAgent: string,
+    // Metadata about the request destination, such as port or protocol.
+    RequestMetadataDestinationAttributes: string,
+    // Authentication attributes related to the request, such as authority selector or principal email.
+    RequestMetadataRequestAttributesAuth: string,
+    // The reason or justification for making the request (if provided).
+    RequestMetadataRequestAttributesReason: string,
+    // The timestamp when the request was made.
+    RequestMetadataRequestAttributesTime: datetime,
+    // The name or ID of the resource targeted by the request.
+    RequestName: string,
+    // The version of the IAM policy format requested.
+    RequestOptionsRequestedPolicyVersion: string,
+    // The number of results to return per page in a list request.
+    RequestPageSize: string,
+    // The parent resource (e.g., folder or org) under which the request is being made.
+    RequestParent: string,
+    // The audit configuration settings defined in the policy request.
+    RequestPolicyAuditConfigs: string,
+    // A list of role bindings defined in the IAM policy request.
+    RequestPolicyBindings: string,
+    // The ETag used for concurrency control in the policy request.
+    RequestPolicyEtag: string,
+    // The resource name of the policy being modified in the request.
+    RequestPolicyName: string,
+    // Detailed specification of the Org Policy being applied.
+    RequestPolicySpec: string,
+    // The time the project was created as per the request.
+    RequestProjectCreateTime: datetime,
+    // The project ID associated with the request.
+    RequestProjectId: string,
+    // Key-value labels assigned to the project in the request.
+    RequestProjectLabels: string,
+    // The lifecycle state of the project (e.g., ACTIVE, DELETE_REQUESTED).
+    RequestProjectLifecycleState: string,
+    // The display name of the project specified in the request.
+    RequestProjectName: string,
+    // The parent resource (folder or organization) under which the project is created.
+    RequestProjectParent: string,
+    // The unique project ID provided in the request.
+    RequestProjectProjectId: string,
+    // The numerical project identifier.
+    RequestProjectProjectNumber: string,
+    // A query String used for filtering results (e.g., in search or list operations).
+    RequestQuery: string,
+    // The full representation of the resource included in the request.
+    RequestResource: string,
+    // The full name of the resource to which the tag is being bound.
+    RequestTagBindingParent: string,
+    // The tag value being bound to a resource in the request.
+    RequestTagBindingTagValue: string,
+    // The full resource name of the tag key referenced in the request.
+    RequestTagKeyName: string,
+    // The full resource name of the tag value in the request.
+    RequestTagValueName: string,
+    // The type of request being made (e.g., Create, Update, Delete).
+    RequestType: string,
+    // A comma-separated list specifying the fields to be updated in a partial update request.
+    RequestUpdateMask: string,
+    // The folder ID associated with the resource.
+    ResourceLabelsFolderId: string,
+    // The method name label used for filtering in logs.
+    ResourceLabelsMethod: string,
+    // The organization ID associated with the resource.
+    ResourceLabelsOrganizationId: string,
+    // The project ID associated with the resource.
+    ResourceLabelsProjectId: string,
+    // The service name label used for filtering in logs.
+    ResourceLabelsService: string,
+    // The audit configurations returned in the response.
+    ResponseAuditConfigs: string,
+    // The IAM role bindings included in the response.
+    ResponseBindings: string,
+    // The timestamp when the resource was created, as returned in the response.
+    ResponseCreateTime: datetime,
+    // A description of the resource or result returned in the response.
+    ResponseDescription: string,
+    // The display name of the resource returned in the response.
+    ResponseDisplayName: string,
+    // The ETag used for concurrency control in the response.
+    ResponseEtag: string,
+    // The key-value labels attached to the resource in the response.
+    ResponseLabels: string,
+    // The lifecycle state of the resource in the response (e.g., ACTIVE, DELETE_REQUESTED).
+    ResponseLifecycleState: string,
+    // The full resource name returned in the response.
+    ResponseName: string,
+    // A namespaced identifier for the resource (used in tagging).
+    ResponseNamespacedName: string,
+    // The parent resource name associated with the response.
+    ResponseParent: string,
+    // The policy specification returned in the response (Org Policy or IAM policy).
+    ResponsePolicySpec: string,
+    // The project ID returned in the response.
+    ResponseProjectId: string,
+    // The project ID returned in the response.
+    ResponseProjectNumber: string,
+    // The short, user-defined name of the resource returned in the response.
+    ResponseShortName: string,
+    // The current state of the resource (e.g., ACTIVE, DELETED).
+    ResponseState: string,
+    // The tag key associated with the resource returned in the response.
+    ResponseTagKey: string,
+    // The tag value associated with the resource in the response.
+    ResponseTagValue: string,
+    // A fully qualified name (including tag key) for the tag value.
+    ResponseTagValueNamespacedName: string,
+    // The type of the response payload.
+    ResponseType: string,
+    // The time when the resource was last updated, as per the response.
+    ResponseUpdateTime: datetime,
+    // Changes (additions or removals) to IAM bindings as part of the policy delta.
+    ServiceDataPolicyDeltaBindingDeltas: string,
+    // The type of service-specific data returned in the response.
+    ServiceDataType: string,
+    // The name of the GCP service handling the request (e.g., cloudresourcemanager.googleapis.com).
+    ServiceName: string,
+    // Log level indicating the severity of the event (e.g., INFO, ERROR).
+    Severity: string,
+    // The type of agent the event was collected by. For example, `OpsManager` for Windows agent, either direct connect or Operations Manager, `Linux` for all Linux agents, or `Azure` for Azure Diagnostics
+    SourceSystem: string,
+    // The status of the request, including error codes and messages if the operation failed.
+    Status: string,
+    // The Log Analytics workspace ID
+    TenantId: string,
+    // The time the log entry was received by logging.
+    TimeGenerated: datetime,
+    // The time the event described by the log entry occurred.
+    Timestamp: datetime,
+    // The name of the table
+    Type: string
+)

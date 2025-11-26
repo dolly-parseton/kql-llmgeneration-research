@@ -1,0 +1,56 @@
+// Schema for DeviceTvmSoftwareVulnerabilities
+//
+// Description:
+//   Captures various identity-related events, like password changes, password expiration, and user principal name (UPN) changes.
+//
+// Table Attributes:
+//   resource_types: -
+//   categories: Security
+//   solutions: SecurityInsights
+//   basic_log: true
+//   ingestion_time_transformation: true
+//   sample_queries: true
+//
+// Generated from Microsoft Learn documentation
+// Generated at: 2025-11-24T13:31:40.608045Z
+
+.create-merge table DeviceTvmSoftwareVulnerabilities (
+    // The record size in bytes
+    _BilledSize: real,
+    // Unique identifier assigned to the security vulnerability under the Common Vulnerabilities and Exposures (CVE) system
+    CveId: string,
+    // Array of tags relevant to the CVE; example: ZeroDay, NoSecurityUpdate
+    CveTags: dynamic,
+    // Unique identifier for the device in the service
+    DeviceId: string,
+    // Fully qualified domain name (FQDN) of the device
+    DeviceName: string,
+    // Specifies whether ingesting the data is billable. When _IsBillable is `false` ingestion isn't billed to your Azure account
+    _IsBillable: string,
+    // Architecture of the operating system running on the machine
+    OSArchitecture: string,
+    // Platform of the operating system running on the device. This indicates specific operating systems, including variations within the same family, such as Windows 10 and Windows 7
+    OSPlatform: string,
+    // Version of the operating system running on the machine
+    OSVersion: string,
+    // Name or description of the security update provided by the software vendor to address the vulnerability
+    RecommendedSecurityUpdate: string,
+    // Identifier of the applicable security updates or identifier for the corresponding guidance or knowledge base (KB) articles
+    RecommendedSecurityUpdateId: string,
+    // Name of the software product
+    SoftwareName: string,
+    // Name of the software vendor
+    SoftwareVendor: string,
+    // Version number of the software product
+    SoftwareVersion: string,
+    // The type of agent the event was collected by. For example, `OpsManager` for Windows agent, either direct connect or Operations Manager, `Linux` for all Linux agents, or `Azure` for Azure Diagnostics
+    SourceSystem: string,
+    // The Log Analytics workspace ID
+    TenantId: string,
+    // Date and time when the record was generated
+    TimeGenerated: datetime,
+    // The name of the table
+    Type: string,
+    // Severity level assigned to the security vulnerability based on the CVSS score and dynamic factors influenced by the threat landscape
+    VulnerabilitySeverityLevel: string
+)

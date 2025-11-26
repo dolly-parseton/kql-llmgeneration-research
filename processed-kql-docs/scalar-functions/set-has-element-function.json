@@ -1,0 +1,34 @@
+{
+  "name": "set_has_element()",
+  "category": "scalar_function",
+  "description": "Determines whether the specified set contains the specified element.",
+  "syntax": {
+    "pattern": "set_has_element(`set`, `value`)",
+    "input_type": "dynamic",
+    "output_type": "bool"
+  },
+  "parameters": [
+    {
+      "name": "set",
+      "type": "dynamic",
+      "required": true,
+      "description": "The input array to search."
+    },
+    {
+      "name": "value",
+      "type": "varies",
+      "required": true,
+      "description": "The value for which to search. The value should be of type `long`, `int`, `double`, `datetime`, `timespan`, `decimal`, `string`, `guid`, or `bool`."
+    }
+  ],
+  "related_entities": [
+    "array_index_of"
+  ],
+  "common_patterns": [],
+  "examples": [
+    {
+      "code": "print arr=dynamic([\"this\", \"is\", \"an\", \"example\"]) \n| project Result=set_has_element(arr, \"example\")"
+    }
+  ],
+  "source_file": "set-has-element-function.md"
+}

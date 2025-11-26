@@ -1,0 +1,29 @@
+{
+  "name": "base64_decode_toarray()",
+  "category": "scalar_function",
+  "description": "Decodes a base64 string to an array of long values.",
+  "syntax": {
+    "pattern": "base64_decode_toarray(`base64_string`)",
+    "input_type": "string",
+    "output_type": "array of long"
+  },
+  "parameters": [
+    {
+      "name": "base64_string",
+      "type": "string",
+      "required": true,
+      "description": "The value to decode from base64 to an array of long values."
+    }
+  ],
+  "related_entities": [
+    "base64_decode_tostring()",
+    "base64_encode_tostring()"
+  ],
+  "common_patterns": [],
+  "examples": [
+    {
+      "code": "print Quine=base64_decode_toarray(\"S3VzdG8=\")  \n// 'K', 'u', 's', 't', 'o'"
+    }
+  ],
+  "source_file": "base64-decode-toarray-function.md"
+}

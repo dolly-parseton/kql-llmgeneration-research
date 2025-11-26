@@ -1,0 +1,86 @@
+{
+  "$comment": "Template for Tier 2 primitives (string, logic, joins, ordering, etc.)",
+
+  "primitive_id": "operator.type_variant.semantic_variant",
+  "operator": "extend|where|summarize|join|sort|top|take|distinct|...",
+  "description": "Clear description of what this primitive does",
+  "type_variant": "string|logic|temporal|aggregation|inner|leftouter|ordering|...",
+  "semantic_variant": "tostring|split|has|regex|countif|single_key|...",
+  "complexity": "simple|moderate|complex",
+
+  "input_requirements": {
+    "required_columns": [
+      {
+        "slot": "col_name",
+        "types": ["string", "int", "long", "real", "datetime", "bool", "guid", "dynamic"],
+        "cardinality": "single|multiple",
+        "description": "What this column represents",
+        "table": "left|right"
+      }
+    ],
+    "optional_columns": [
+      {
+        "slot": "optional_col",
+        "types": ["any"],
+        "description": "Optional column"
+      }
+    ],
+    "required_values": [
+      {
+        "slot": "value_name",
+        "type": "string|numeric|timespan|identifier|bool_expression|array|object",
+        "examples": ["example1", "example2"],
+        "description": "What this value represents"
+      }
+    ],
+    "optional_values": [],
+    "required_tables": [
+      {
+        "slot": "table_name",
+        "description": "Required table (for joins)"
+      }
+    ]
+  },
+
+  "output_schema": {
+    "new_columns": [
+      {
+        "slot": "result_col",
+        "type": "string|int|long|real|datetime|dynamic|...",
+        "description": "Description of output column"
+      }
+    ],
+    "result": "Description of result (for operators like sort, distinct)"
+  },
+
+  "kql_template": "| operator {slots}",
+  "kql_fragment": "function({slots})",
+
+  "scalar_functions": ["function1", "function2"],
+  "aggregation_functions": ["count", "sum", "avg", "..."],
+
+  "examples": [
+    {
+      "description": "What this example demonstrates",
+      "bound_to_schema": {
+        "table": "TableName",
+        "tables": {
+          "left": "LeftTable",
+          "right": "RightTable"
+        },
+        "columns": {
+          "slot_name": "ActualColumnName"
+        }
+      },
+      "bindings": {
+        "slot_name": "actual_value"
+      },
+      "kql": "TableName\n| operator ActualColumnName actual_value"
+    }
+  ],
+
+  "tags": ["category1", "category2", "operator-type"],
+  "usage_frequency": "very_high|high|moderate|low|very_low",
+  "notes": "Additional information, usage patterns, performance notes",
+  "related_primitives": ["related.primitive.id"]
+}

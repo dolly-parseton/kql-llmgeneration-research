@@ -1,0 +1,64 @@
+// Schema for MicrosoftDataShareReceivedSnapshotLog
+//
+// Description:
+//   Data Share consumer side synchronization logs.
+//
+// Table Attributes:
+//   resource_types: microsoft.datashare/accounts
+//   categories: Azure Resources
+//   solutions: LogManagement
+//   basic_log: false
+//   ingestion_time_transformation: true
+//   sample_queries: true
+//
+// Generated from Microsoft Learn documentation
+// Generated at: 2025-11-24T13:31:40.654568Z
+
+.create-merge table MicrosoftDataShareReceivedSnapshotLog (
+    // The record size in bytes
+    _BilledSize: real,
+    // The name of the log that belongs to
+    Category: string,
+    // CorrelationId of the event, this can be use as a reference to join with other tables
+    CorrelationId: string,
+    // Indicating the dataSetMapping type, this can be Blob/container/bolbfolder,etc
+    DataSetMappingType: string,
+    // Name of provider source dataset
+    DataSetName: string,
+    // Indicating the dataSet type, this can be Blob/container/bolbfolder,etc
+    DataSetType: string,
+    // This shows the event details. Can be empty if synchronization is not finished
+    DetailMessage: string,
+    // Datashare synchronization end time, can be empty if job not finished
+    EndTime: string,
+    // Number of files read from source
+    FilesRead: string,
+    // Number of files written into sink
+    FilesWritten: string,
+    // Specifies whether ingesting the data is billable. When _IsBillable is `false` ingestion isn't billed to your Azure account
+    _IsBillable: string,
+    // The name of the operation represented by this event
+    OperationName: string,
+    // A unique identifier for the resource that the record is associated with
+    _ResourceId: string,
+    // Size of files read from source
+    SizeRead: string,
+    // Size of files into sink in bytes
+    SizeWritten: string,
+    // The type of agent the event was collected by. For example, `OpsManager` for Windows agent, either direct connect or Operations Manager, `Linux` for all Linux agents, or `Azure` for Azure Diagnostics
+    SourceSystem: string,
+    // Datashare synchronization start time
+    StartTime: string,
+    // Synchronization status, can be inprogress/succeed/failed
+    Status: string,
+    // A unique identifier for the subscription that the record is associated with
+    _SubscriptionId: string,
+    // The Log Analytics workspace ID
+    TenantId: string,
+    // The time (UTC) when the event is generated
+    TimeGenerated: datetime,
+    // Indicating whether the trigger is on-demand trigger or manual trigger
+    TriggerType: string,
+    // The name of the table
+    Type: string
+)

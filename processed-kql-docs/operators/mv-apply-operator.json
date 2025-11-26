@@ -1,0 +1,85 @@
+{
+  "name": "mv-apply operator",
+  "category": "tabular_operator",
+  "description": "Applies a subquery to each record and returns the union of the results of all subqueries. The mv-apply operator can be thought of as a generalization of the mv-expand operator.",
+  "syntax": {
+    "pattern": "*T* | mv-apply [*ItemIndex*] *ColumnsToExpand* [*RowLimit*] on ( *SubQuery* )",
+    "input_type": "table",
+    "output_type": "table"
+  },
+  "parameters": [
+    {
+      "name": "ItemIndex",
+      "type": "string",
+      "required": false,
+      "description": "Indicates the name of a column of type long that's appended to the input as part of the array-expansion phase and indicates the 0-based array index of the expanded value."
+    },
+    {
+      "name": "Name",
+      "type": "string",
+      "required": false,
+      "description": "The name to assign the array-expanded values of each array-expanded expression. If not specified, the name of the column is used if available. A random name is generated if ArrayExpression isn't a simple column name."
+    },
+    {
+      "name": "ArrayExpression",
+      "type": "dynamic",
+      "required": true,
+      "description": "The array whose values are array-expanded. If the expression is the name of a column in the input, the input column is removed from the input and a new column of the same name, or ColumnName if specified, appears in the output."
+    },
+    {
+      "name": "Typename",
+      "type": "string",
+      "required": false,
+      "description": "The name of the type that the individual elements of the dynamic array ArrayExpression take. Elements that don't conform to this type are replaced by a null value. If unspecified, dynamic is used by default."
+    },
+    {
+      "name": "RowLimit",
+      "type": "int",
+      "required": false,
+      "description": "A limit on the number of records to generate from each record of the input. If unspecified, 2147483647 is used."
+    },
+    {
+      "name": "SubQuery",
+      "type": "string",
+      "required": true,
+      "description": "A tabular query expression with an implicit tabular source that gets applied to each array-expanded subtable."
+    }
+  ],
+  "related_entities": [
+    "mv-expand",
+    "array-iff"
+  ],
+  "common_patterns": [
+    "mv-apply operator applies a subquery to each record and unions the results",
+    "mv-apply can be used to find top elements in arrays",
+    "mv-apply supports with_itemindex for tracking array indices",
+    "mv-apply can work with multiple columns and arrays"
+  ],
+  "examples": [
+    {
+      "code": "T | mv-apply Metric to typeof(real) on \n(\n   top 2 by Metric desc\n)"
+    },
+    {
+      "code": "let data = datatable (index: int, Arr: dynamic)\n[\n    0, dynamic([7]),\n    1, dynamic([6, 11, 7])\n];\ndata\n| mv-apply Arr2=Arr to typeof(long) on \n    (\n       take 100\n    )"
+    },
+    {
+      "code": "let data = datatable (index: int, Arr: dynamic)\n[\n    0, dynamic([1, 5, 3]),\n    1, dynamic([10, 2, 5, 7])\n];\ndata\n| mv-apply topElem=Arr to typeof(long) on \n    (\n    top 1 by topElem\n    )"
+    },
+    {
+      "code": "let data = datatable (index: int, Arr: dynamic)\n[\n    0, dynamic([5, 1, 3]),\n    1, dynamic([4, 10, 8, 7])\n];\ndata\n| mv-apply Arr2=Arr to typeof(long) on \n    (\n    top 2 by Arr2\n    | summarize Top2=make_list(Arr2)\n    )"
+    },
+    {
+      "code": "datatable (Val:int, Arr1:dynamic, Arr2:dynamic)\n[ 1, dynamic(['A1', 'A2', 'A3']),       dynamic([10, 30, 7]), \n  7, dynamic(['B1', 'B2', 'B5']),       dynamic([15, 11, 50]),\n  3, dynamic(['C1', 'C2', 'C3', 'C4']), dynamic([6, 40, 20, 8])\n] \n| mv-apply NewArr1=Arr1, NewArr2=Arr2 to typeof(long) on (\n top 2 by NewArr2\n | summarize NewArr1=make_list(NewArr1), NewArr2=make_list(NewArr2)\n)"
+    },
+    {
+      "code": "let data = datatable (row: int, Arr: dynamic)\n[\n    0, dynamic([5, 1, 3]),\n    1, dynamic([4, 10, 8, 7])\n];\ndata\n| mv-apply with_itemindex=index value=Arr to typeof(long) on \n  (\n    // here you have 'index' column\n    where index >= 2\n  )"
+    },
+    {
+      "code": "datatable (Val: int, Arr1: dynamic, Arr2: dynamic)\n[\n    1, dynamic(['A1', 'A2']), dynamic(['B1', 'B2', 'B3']), \n    5, dynamic(['C1', 'C2']), dynamic(['D1'])\n] \n| mv-apply T1=Arr1, T2=Arr2 on (\n    extend Out = strcat(T1, \"_\", T2)\n    | summarize Out= make_list(Out)\n  )"
+    },
+    {
+      "code": "datatable(Source: string, Target: string, Count: long)\n[\n    '555-1234', '555-1212', 46,\n    '555-2424', '', int(null)\n]\n| extend Pack = pack_all()\n| mv-apply removeProperties = Pack on \n    (\n    mv-expand kind = array Pack\n    | where Pack[1] !startswith \"555\"\n    | summarize propsToRemove = make_set(Pack[0])\n    )\n| extend values = bag_remove_keys(Pack, propsToRemove)\n| project-away propsToRemove"
+    }
+  ],
+  "source_file": "mv-apply-operator.md"
+}

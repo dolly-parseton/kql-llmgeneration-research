@@ -1,0 +1,29 @@
+{
+  "name": "string_size()",
+  "category": "scalar_function",
+  "description": "Returns the size, in bytes, of the input string.",
+  "syntax": {
+    "pattern": "string_size(`*source*`)",
+    "input_type": "string",
+    "output_type": "int"
+  },
+  "parameters": [
+    {
+      "name": "source",
+      "type": "string",
+      "required": true,
+      "description": "The string for which to return the byte size."
+    }
+  ],
+  "related_entities": [],
+  "common_patterns": [],
+  "examples": [
+    {
+      "code": "print size = string_size(\"hello\")"
+    },
+    {
+      "code": "print size = string_size(\"⒦⒰⒮⒯⒪\")"
+    }
+  ],
+  "source_file": "string-size-function.md"
+}

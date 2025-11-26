@@ -1,0 +1,26 @@
+{
+  "name": "dayofmonth()",
+  "category": "scalar_function",
+  "description": "Returns an integer representing the day of the month from a specified datetime value.",
+  "syntax": {
+    "pattern": "dayofmonth(`*date*`)",
+    "input_type": "datetime",
+    "output_type": "int"
+  },
+  "parameters": [
+    {
+      "name": "date",
+      "type": "datetime",
+      "required": true,
+      "description": "The datetime used to extract the day number."
+    }
+  ],
+  "related_entities": [],
+  "common_patterns": [],
+  "examples": [
+    {
+      "code": "dayofmonth(datetime(2015-12-14))"
+    }
+  ],
+  "source_file": "day-of-month-function.md"
+}

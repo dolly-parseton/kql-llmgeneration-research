@@ -1,0 +1,58 @@
+// Schema for ASRv2HealthEvents
+//
+// Description:
+//   This table contains records of Azure Site Recovery v2 (ASRv2) health related events.
+//
+// Table Attributes:
+//   resource_types: microsoft.datareplication/replicationvaults
+//   categories: Audit
+//   solutions: LogManagement
+//   basic_log: true
+//   ingestion_time_transformation: true
+//   sample_queries: -
+//
+// Generated from Microsoft Learn documentation
+// Generated at: 2025-11-24T13:31:40.565219Z
+
+.create-merge table ASRv2HealthEvents (
+    // The affected resource Id.
+    AffectedResourceId: string,
+    // The affected resource name.
+    AffectedResourceName: string,
+    // The record size in bytes
+    _BilledSize: real,
+    // The category of the log.
+    Category: string,
+    // The correlation Id of the event.
+    CorrelationId: string,
+    // The health event name.
+    EventName: string,
+    // The health event severity.
+    EventSeverity: string,
+    // The health event type.
+    EventType: string,
+    // The errors associated with the health event.
+    HealthErrors: dynamic,
+    // Specifies whether ingesting the data is billable. When _IsBillable is `false` ingestion isn't billed to your Azure account
+    _IsBillable: string,
+    // The event log Id for the health event.
+    LogId: string,
+    // The name of the operation.
+    OperationName: string,
+    // A unique identifier for the resource that the record is associated with
+    _ResourceId: string,
+    // The type of agent the event was collected by. For example, `OpsManager` for Windows agent, either direct connect or Operations Manager, `Linux` for all Linux agents, or `Azure` for Azure Diagnostics
+    SourceSystem: string,
+    // A unique identifier for the subscription that the record is associated with
+    _SubscriptionId: string,
+    // The Log Analytics workspace ID
+    TenantId: string,
+    // The timestamp (UTC) when the log was generated.
+    TimeGenerated: datetime,
+    // The time of occurrence of the event.
+    TimeOfOccurrence: datetime,
+    // The name of the table
+    Type: string,
+    // The version for the event properties.
+    Version: string
+)

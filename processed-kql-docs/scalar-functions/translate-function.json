@@ -1,0 +1,44 @@
+{
+  "name": "translate()",
+  "category": "scalar_function",
+  "description": "Replaces a set of characters ('searchList') with another set of characters ('replacementList') in a given string. The function searches for characters in the 'searchList' and replaces them with the corresponding characters in 'replacementList'",
+  "syntax": {
+    "pattern": "translate(`searchList`, replacementList, source)`",
+    "input_type": "string",
+    "output_type": "string"
+  },
+  "parameters": [
+    {
+      "name": "searchList",
+      "type": "string",
+      "required": true,
+      "description": "The list of characters that should be replaced."
+    },
+    {
+      "name": "replacementList",
+      "type": "string",
+      "required": true,
+      "description": "The list of characters that should replace the characters in *searchList*."
+    },
+    {
+      "name": "source",
+      "type": "string",
+      "required": true,
+      "description": "A string to search."
+    }
+  ],
+  "related_entities": [],
+  "common_patterns": [],
+  "examples": [
+    {
+      "code": "translate(\"abc\", \"x\", \"abc\")"
+    },
+    {
+      "code": "translate(\"abc\", \"\", \"ab\")"
+    },
+    {
+      "code": "translate(\"krasp\", \"otsku\", \"spark\")"
+    }
+  ],
+  "source_file": "translate-function.md"
+}

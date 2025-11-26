@@ -1,0 +1,110 @@
+// Schema for AddonAzureBackupPolicy
+//
+// Description:
+//   Attribute | Value
+//
+// Table Attributes:
+//   resource_types: microsoft.recoveryservices/vaults
+//   categories: IT & Management Tools, Azure Resources
+//   solutions: LogManagement
+//   basic_log: false
+//   ingestion_time_transformation: true
+//   sample_queries: -
+//
+// Generated from Microsoft Learn documentation
+// Generated at: 2025-11-24T13:31:40.530753Z
+
+.create-merge table AddonAzureBackupPolicy (
+    ArchiveTierDailyRetentionDuration: int,
+    ArchiveTierDefaultRetentionDuration: int,
+    ArchiveTieringDuration: int,
+    ArchiveTieringDurationType: string,
+    ArchiveTieringMode: string,
+    ArchiveTierMonthlyRetentionDuration: int,
+    ArchiveTierStorageReplicationType: string,
+    ArchiveTierWeeklyRetentionDuration: int,
+    ArchiveTierYearlyRetentionDuration: int,
+    AzureDataCenter: string,
+    BackupDaysOfTheWeek: string,
+    BackupFrequency: string,
+    BackupIntervalInHours: int,
+    BackupManagementServerUniqueId: string,
+    BackupManagementType: string,
+    BackupTimes: string,
+    // The record size in bytes
+    _BilledSize: real,
+    Category: string,
+    DailyRetentionDuration: int,
+    DailyRetentionTimes: string,
+    DatasourceType: string,
+    DiffBackupDaysofTheWeek: string,
+    DiffBackupFormat: string,
+    DiffBackupRetentionDuration: int,
+    DiffBackupTime: string,
+    DifferentialBackupDaysOfTheWeek: string,
+    DifferentialBackupFrequency: string,
+    DifferentialBackupTimes: string,
+    ExtendedProperties: dynamic,
+    FullBackupDaysOfTheWeek: string,
+    FullBackupFrequency: string,
+    FullBackupTimes: string,
+    IncrementalBackupDaysOfTheWeek: string,
+    IncrementalBackupFrequency: string,
+    IncrementalBackupTimes: string,
+    // Specifies whether ingesting the data is billable. When _IsBillable is `false` ingestion isn't billed to your Azure account
+    _IsBillable: string,
+    LogBackupFrequency: int,
+    LogBackupRetentionDuration: int,
+    MonthlyRetentionDaysOfTheMonth: string,
+    MonthlyRetentionDaysOfTheWeek: string,
+    MonthlyRetentionDuration: int,
+    MonthlyRetentionFormat: string,
+    MonthlyRetentionTimes: string,
+    MonthlyRetentionWeeksOfTheMonth: string,
+    OperationName: string,
+    PolicyId: string,
+    PolicyName: string,
+    PolicySubType: string,
+    PolicyTimeZone: string,
+    PolicyUniqueId: string,
+    ResourceGroupName: string,
+    ResourceId: string,
+    // A unique identifier for the resource that the record is associated with
+    _ResourceId: string,
+    RetentionDuration: int,
+    RetentionType: string,
+    ScheduleWindowDuration: int,
+    ScheduleWindowStartTime: datetime,
+    SchemaVersion: string,
+    SnapshotTierDailyRetentionDuration: int,
+    SnapshotTierDefaultRetentionDuration: int,
+    SnapshotTierMonthlyRetentionDuration: int,
+    SnapshotTierWeeklyRetentionDuration: int,
+    SnapshotTierYearlyRetentionDuration: int,
+    // The type of agent the event was collected by. For example, `OpsManager` for Windows agent, either direct connect or Operations Manager, `Linux` for all Linux agents, or `Azure` for Azure Diagnostics
+    SourceSystem: string,
+    StandardTierDefaultRetentionDuration: int,
+    State: string,
+    StorageReplicationType: string,
+    SubscriptionId: string,
+    // A unique identifier for the subscription that the record is associated with
+    _SubscriptionId: string,
+    SynchronisationFrequencyPerDay: string,
+    TimeGenerated: datetime,
+    // The name of the table
+    Type: string,
+    VaultName: string,
+    VaultTags: string,
+    VaultType: string,
+    VaultUniqueId: string,
+    WeeklyRetentionDaysOfTheWeek: string,
+    WeeklyRetentionDuration: int,
+    WeeklyRetentionTimes: string,
+    YearlyRetentionDaysOfTheMonth: string,
+    YearlyRetentionDaysOfTheWeek: string,
+    YearlyRetentionDuration: int,
+    YearlyRetentionFormat: string,
+    YearlyRetentionMonthsOfTheYear: string,
+    YearlyRetentionTimes: string,
+    YearlyRetentionWeeksOfTheMonth: string
+)

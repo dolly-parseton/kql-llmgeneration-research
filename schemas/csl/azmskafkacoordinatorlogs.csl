@@ -1,0 +1,46 @@
+// Schema for AZMSKafkaCoordinatorLogs
+//
+// Description:
+//   Captures kafka coordinator operations related to Event Hubs.
+//
+// Table Attributes:
+//   resource_types: microsoft.eventhub/namespaces
+//   categories: Azure Resources, Audit
+//   solutions: LogManagement
+//   basic_log: true
+//   ingestion_time_transformation: true
+//   sample_queries: -
+//
+// Generated from Microsoft Learn documentation
+// Generated at: 2025-11-24T13:31:40.575234Z
+
+.create-merge table AZMSKafkaCoordinatorLogs (
+    // The record size in bytes
+    _BilledSize: real,
+    // The client ID.
+    ClientId: string,
+    // Specifies whether ingesting the data is billable. When _IsBillable is `false` ingestion isn't billed to your Azure account
+    _IsBillable: string,
+    // The Informational or warning message, which provides detailes about actions done during the group coordiantion.
+    Message: string,
+    // The namespace name.
+    NamespaceName: string,
+    // The name of operation that done during the group coordination.
+    Operation: string,
+    // Event provider name. Possible values: eventhub, relay, and servicebus.
+    Provider: string,
+    // The request ID, which is used for tracking purposes.
+    RequestId: string,
+    // A unique identifier for the resource that the record is associated with
+    _ResourceId: string,
+    // The type of agent the event was collected by. For example, `OpsManager` for Windows agent, either direct connect or Operations Manager, `Linux` for all Linux agents, or `Azure` for Azure Diagnostics
+    SourceSystem: string,
+    // A unique identifier for the subscription that the record is associated with
+    _SubscriptionId: string,
+    // The Log Analytics workspace ID
+    TenantId: string,
+    // The event generation time(UTC).
+    TimeGenerated: datetime,
+    // The name of the table
+    Type: string
+)

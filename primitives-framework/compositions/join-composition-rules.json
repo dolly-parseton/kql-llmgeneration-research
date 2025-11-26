@@ -1,0 +1,459 @@
+{
+  "$comment": "Join composition rules - Multi-table patterns",
+  "compositions": [
+
+    {
+      "composition_id": "filter_join_inner",
+      "description": "Filter both tables then inner join - basic enrichment pattern",
+      "pattern_type": "join",
+      "primitives_used": [
+        {
+          "primitive_type": "where.*",
+          "order": 1,
+          "cardinality": "one_or_more",
+          "side": "left"
+        },
+        {
+          "primitive_type": "join.inner.*",
+          "order": 2,
+          "cardinality": "one"
+        }
+      ],
+      "constraints": {
+        "ordering_rules": [
+          {
+            "before": "where (left)",
+            "after": "join",
+            "reason": "Filter before join reduces data volume"
+          }
+        ],
+        "shared_bindings": {
+          "columns": ["Join key columns must exist in both tables"]
+        }
+      },
+      "template": "{left_table}\n| where {left_filters}\n| join kind=inner (\n    {right_table}\n    | where {right_filters}\n  ) on {join_keys}",
+      "examples": [
+        {
+          "description": "Enrich security events with identity information",
+          "bound_to_schema": {
+            "tables": {
+              "left": "SecurityEvent",
+              "right": "IdentityInfo"
+            }
+          },
+          "primitives_applied": [
+            {
+              "primitive_id": "where.temporal.relative_past",
+              "bindings": {
+                "time_col": "TimeGenerated",
+                "duration": "1h"
+              }
+            },
+            {
+              "primitive_id": "join.inner.single_key",
+              "bindings": {
+                "right_table": "IdentityInfo",
+                "left_key": "Account",
+                "right_key": "AccountName"
+              }
+            }
+          ],
+          "kql": "SecurityEvent\n| where TimeGenerated >= ago(1h)\n| join kind=inner (\n    IdentityInfo\n  ) on $left.Account == $right.AccountName"
+        },
+        {
+          "description": "Join sign-ins with user risk data for risky users only",
+          "bound_to_schema": {
+            "tables": {
+              "left": "SigninLogs",
+              "right": "AADUserRiskEvents"
+            }
+          },
+          "primitives_applied": [
+            {
+              "primitive_id": "where.temporal.relative_past",
+              "bindings": {
+                "time_col": "TimeGenerated",
+                "duration": "24h"
+              }
+            },
+            {
+              "primitive_id": "join.inner.single_key",
+              "bindings": {
+                "right_table": "AADUserRiskEvents",
+                "left_key": "UserPrincipalName",
+                "right_key": "UserPrincipalName"
+              }
+            }
+          ],
+          "kql": "SigninLogs\n| where TimeGenerated >= ago(24h)\n| join kind=inner (\n    AADUserRiskEvents\n    | where TimeGenerated >= ago(24h)\n    | where RiskLevel == \"High\"\n  ) on UserPrincipalName"
+        }
+      ],
+      "complexity": "moderate",
+      "frequency": "very_common",
+      "tags": ["join", "inner", "enrichment", "filter"],
+      "notes": "Most common join pattern - filter both sides before joining"
+    },
+
+    {
+      "composition_id": "join_with_preaggregation",
+      "description": "Aggregate right table before joining - enrich with metrics",
+      "pattern_type": "join",
+      "primitives_used": [
+        {
+          "primitive_type": "where.*",
+          "order": 1,
+          "cardinality": "one_or_more",
+          "side": "left"
+        },
+        {
+          "primitive_type": "summarize.*",
+          "order": 2,
+          "cardinality": "one_or_more",
+          "side": "right"
+        },
+        {
+          "primitive_type": "join.*",
+          "order": 3,
+          "cardinality": "one"
+        }
+      ],
+      "constraints": {
+        "ordering_rules": [
+          {
+            "before": "summarize (right)",
+            "after": "join",
+            "reason": "Aggregate right table to reduce cardinality"
+          }
+        ],
+        "shared_bindings": {
+          "columns": ["Right table group-by column must match join key"]
+        }
+      },
+      "template": "{left_table}\n| where {left_filters}\n| join kind=inner (\n    {right_table}\n    | where {right_filters}\n    | summarize {aggregations} by {join_key}\n  ) on {join_keys}",
+      "examples": [
+        {
+          "description": "Join sign-ins with per-user event counts",
+          "bound_to_schema": {
+            "tables": {
+              "left": "SigninLogs",
+              "right": "SecurityEvent"
+            }
+          },
+          "primitives_applied": [
+            {
+              "primitive_id": "where.temporal.relative_past",
+              "bindings": {
+                "time_col": "TimeGenerated",
+                "duration": "1h"
+              }
+            },
+            {
+              "primitive_id": "summarize.count",
+              "bindings": {
+                "result_col": "EventCount",
+                "group_col": "Account"
+              }
+            },
+            {
+              "primitive_id": "join.inner.single_key",
+              "bindings": {
+                "right_table": "SecurityEvent",
+                "left_key": "UserPrincipalName",
+                "right_key": "Account"
+              }
+            }
+          ],
+          "kql": "SigninLogs\n| where TimeGenerated >= ago(1h)\n| join kind=inner (\n    SecurityEvent\n    | where TimeGenerated >= ago(24h)\n    | summarize EventCount = count() by Account\n  ) on $left.UserPrincipalName == $right.Account"
+        }
+      ],
+      "complexity": "complex",
+      "frequency": "common",
+      "tags": ["join", "aggregate", "pre-aggregation", "metrics"],
+      "notes": "Pattern mentioned in composition docs - aggregate right table before joining"
+    },
+
+    {
+      "composition_id": "join_post_aggregate",
+      "description": "Join tables then aggregate results - correlate metrics across tables",
+      "pattern_type": "join",
+      "primitives_used": [
+        {
+          "primitive_type": "where.*",
+          "order": 1,
+          "cardinality": "one_or_more"
+        },
+        {
+          "primitive_type": "join.*",
+          "order": 2,
+          "cardinality": "one"
+        },
+        {
+          "primitive_type": "summarize.*",
+          "order": 3,
+          "cardinality": "one_or_more"
+        }
+      ],
+      "constraints": {
+        "ordering_rules": [
+          {
+            "before": "join",
+            "after": "summarize",
+            "reason": "Join creates combined dataset to aggregate"
+          }
+        ]
+      },
+      "template": "{left_table}\n| where {left_filters}\n| join kind=inner (\n    {right_table}\n    | where {right_filters}\n  ) on {join_keys}\n| summarize {aggregations} by {dimensions}",
+      "examples": [
+        {
+          "description": "Join events with identity info then count by department",
+          "bound_to_schema": {
+            "tables": {
+              "left": "SecurityEvent",
+              "right": "IdentityInfo"
+            }
+          },
+          "primitives_applied": [
+            {
+              "primitive_id": "where.temporal.relative_past",
+              "bindings": {
+                "time_col": "TimeGenerated",
+                "duration": "24h"
+              }
+            },
+            {
+              "primitive_id": "join.inner.single_key",
+              "bindings": {
+                "right_table": "IdentityInfo",
+                "left_key": "Account",
+                "right_key": "AccountName"
+              }
+            },
+            {
+              "primitive_id": "summarize.count",
+              "bindings": {
+                "result_col": "EventCount",
+                "group_col": "Department"
+              }
+            }
+          ],
+          "kql": "SecurityEvent\n| where TimeGenerated >= ago(24h)\n| join kind=inner (\n    IdentityInfo\n  ) on $left.Account == $right.AccountName\n| summarize EventCount = count() by Department"
+        }
+      ],
+      "complexity": "complex",
+      "frequency": "common",
+      "tags": ["join", "aggregate", "post-join", "correlation"],
+      "notes": "Join then aggregate to correlate metrics across tables"
+    },
+
+    {
+      "composition_id": "leftanti_exclusion",
+      "description": "Use leftanti join for exclusion filtering - 'not in' pattern",
+      "pattern_type": "join",
+      "primitives_used": [
+        {
+          "primitive_type": "where.*",
+          "order": 1,
+          "cardinality": "one_or_more",
+          "side": "left"
+        },
+        {
+          "primitive_type": "join.leftanti.*",
+          "order": 2,
+          "cardinality": "one"
+        }
+      ],
+      "constraints": {
+        "ordering_rules": [
+          {
+            "before": "where (left)",
+            "after": "join",
+            "reason": "Filter left table first"
+          }
+        ]
+      },
+      "template": "{left_table}\n| where {left_filters}\n| join kind=leftanti (\n    {right_table}\n    | where {right_filters}\n  ) on {join_keys}",
+      "examples": [
+        {
+          "description": "Find sign-ins from users not in approved list",
+          "bound_to_schema": {
+            "tables": {
+              "left": "SigninLogs",
+              "right": "ApprovedUsers"
+            }
+          },
+          "primitives_applied": [
+            {
+              "primitive_id": "where.temporal.relative_past",
+              "bindings": {
+                "time_col": "TimeGenerated",
+                "duration": "1h"
+              }
+            },
+            {
+              "primitive_id": "join.leftanti.single_key",
+              "bindings": {
+                "right_table": "ApprovedUsers",
+                "left_key": "UserPrincipalName",
+                "right_key": "UserPrincipalName"
+              }
+            }
+          ],
+          "kql": "SigninLogs\n| where TimeGenerated >= ago(1h)\n| join kind=leftanti (\n    ApprovedUsers\n  ) on UserPrincipalName"
+        },
+        {
+          "description": "Find computers without recent heartbeat",
+          "bound_to_schema": {
+            "tables": {
+              "left": "SecurityEvent",
+              "right": "Heartbeat"
+            }
+          },
+          "primitives_applied": [
+            {
+              "primitive_id": "where.temporal.relative_past",
+              "bindings": {
+                "time_col": "TimeGenerated",
+                "duration": "24h"
+              }
+            },
+            {
+              "primitive_id": "join.leftanti.single_key",
+              "bindings": {
+                "right_table": "Heartbeat",
+                "left_key": "Computer",
+                "right_key": "Computer"
+              }
+            }
+          ],
+          "kql": "SecurityEvent\n| where TimeGenerated >= ago(24h)\n| distinct Computer\n| join kind=leftanti (\n    Heartbeat\n    | where TimeGenerated >= ago(1h)\n  ) on Computer"
+        }
+      ],
+      "complexity": "moderate",
+      "frequency": "common",
+      "tags": ["join", "leftanti", "exclusion", "not-in", "filter"],
+      "notes": "More efficient than 'where !in()' for large datasets. Returns left rows without matches in right."
+    },
+
+    {
+      "composition_id": "leftouter_enrichment",
+      "description": "Use leftouter join for optional enrichment - keep all left rows",
+      "pattern_type": "join",
+      "primitives_used": [
+        {
+          "primitive_type": "where.*",
+          "order": 1,
+          "cardinality": "one_or_more",
+          "side": "left"
+        },
+        {
+          "primitive_type": "join.leftouter.*",
+          "order": 2,
+          "cardinality": "one"
+        },
+        {
+          "primitive_type": "extend.*",
+          "order": 3,
+          "cardinality": "zero_or_more",
+          "optional": true
+        }
+      ],
+      "constraints": {
+        "ordering_rules": [
+          {
+            "before": "join",
+            "after": "extend (optional)",
+            "reason": "Use coalesce() to provide defaults for null values from right table"
+          }
+        ]
+      },
+      "template": "{left_table}\n| where {left_filters}\n| join kind=leftouter (\n    {right_table}\n    | where {right_filters}\n  ) on {join_keys}\n| extend {default_values}",
+      "examples": [
+        {
+          "description": "Enrich alerts with optional threat intelligence",
+          "bound_to_schema": {
+            "tables": {
+              "left": "SecurityAlert",
+              "right": "ThreatIntelligenceIndicator"
+            }
+          },
+          "primitives_applied": [
+            {
+              "primitive_id": "where.temporal.relative_past",
+              "bindings": {
+                "time_col": "TimeGenerated",
+                "duration": "24h"
+              }
+            },
+            {
+              "primitive_id": "join.leftouter.single_key",
+              "bindings": {
+                "right_table": "ThreatIntelligenceIndicator",
+                "left_key": "CompromisedEntity",
+                "right_key": "NetworkIP"
+              }
+            }
+          ],
+          "kql": "SecurityAlert\n| where TimeGenerated >= ago(24h)\n| join kind=leftouter (\n    ThreatIntelligenceIndicator\n    | where TimeGenerated >= ago(30d)\n  ) on $left.CompromisedEntity == $right.NetworkIP\n| extend ThreatLevel = coalesce(ThreatType, \"Unknown\")"
+        },
+        {
+          "description": "Enrich sign-ins with optional location data",
+          "bound_to_schema": {
+            "tables": {
+              "left": "SigninLogs",
+              "right": "IPGeolocation"
+            }
+          },
+          "primitives_applied": [
+            {
+              "primitive_id": "where.temporal.relative_past",
+              "bindings": {
+                "time_col": "TimeGenerated",
+                "duration": "1h"
+              }
+            },
+            {
+              "primitive_id": "join.leftouter.single_key",
+              "bindings": {
+                "right_table": "IPGeolocation",
+                "left_key": "IPAddress",
+                "right_key": "IP"
+              }
+            }
+          ],
+          "kql": "SigninLogs\n| where TimeGenerated >= ago(1h)\n| join kind=leftouter (\n    IPGeolocation\n  ) on $left.IPAddress == $right.IP\n| extend Location = coalesce(City, \"Unknown\")"
+        }
+      ],
+      "complexity": "moderate",
+      "frequency": "very_common",
+      "tags": ["join", "leftouter", "enrichment", "optional-data", "null-handling"],
+      "notes": "Use for optional enrichment where you want all left rows regardless of match. Combine with coalesce() for defaults."
+    }
+
+  ],
+  "metadata": {
+    "version": "1.0.0",
+    "description": "Join composition rules for multi-table patterns",
+    "total_compositions": 5,
+    "based_on_analysis": "Join usage from 14,291 analytics rules (10.4% usage, 1,488 files)",
+    "join_coverage": {
+      "inner": "Most common - enrichment with required matches",
+      "leftouter": "Very common - optional enrichment",
+      "leftanti": "Common - exclusion patterns",
+      "leftsemi": "Moderate - filter by existence (covered in Tier 2 primitives)",
+      "rightouter": "Rare - usually swap tables and use leftouter"
+    },
+    "common_patterns": {
+      "enrichment": "filter_join_inner, leftouter_enrichment - add columns from reference table",
+      "metrics": "join_with_preaggregation, join_post_aggregate - combine metrics from multiple tables",
+      "exclusion": "leftanti_exclusion - filter by non-existence",
+      "correlation": "join_post_aggregate - aggregate across joined tables"
+    },
+    "performance_tips": [
+      "Filter both tables before join to reduce data volume",
+      "Pre-aggregate right table when possible",
+      "Use leftanti/leftsemi instead of 'where in()' for large datasets",
+      "Place smaller table on right side when possible",
+      "Use distinct before join to deduplicate"
+    ]
+  }
+}

@@ -1,0 +1,67 @@
+{
+  "name": "in operator",
+  "category": "tabular_operator",
+  "description": "Filters a record set for data with a case-sensitive string.",
+  "syntax": {
+    "pattern": "{T} | where {col} in ({expression}, ...)",
+    "input_type": "table",
+    "output_type": "table"
+  },
+  "parameters": [
+    {
+      "name": "T",
+      "type": "string",
+      "required": true,
+      "description": "The tabular input to filter."
+    },
+    {
+      "name": "col",
+      "type": "string",
+      "required": true,
+      "description": "The column by which to filter."
+    },
+    {
+      "name": "expression",
+      "type": "scalar or tabular",
+      "required": true,
+      "description": "An expression that specifies the values for which to search. Each expression can be a scalar value or a tabular expression that produces a set of values. If a tabular expression has multiple columns, the first column is used. The search considers up to 1,000,000 distinct values."
+    }
+  ],
+  "related_entities": [
+    "in~ operator",
+    "!in~ operator",
+    "!in operator",
+    "contains_cs operator",
+    "has_cs operator"
+  ],
+  "common_patterns": [
+    "Use with list of scalar values",
+    "Use with dynamic array",
+    "Use with tabular expression",
+    "Use with predefined lists from functions"
+  ],
+  "examples": [
+    {
+      "code": "StormEvents \n| where State in (\"FLORIDA\", \"GEORGIA\", \"NEW YORK\") \n| count"
+    },
+    {
+      "code": "let states = dynamic(['FLORIDA', 'ATLANTIC SOUTH', 'GEORGIA']);\nStormEvents \n| where State in (states)\n| count"
+    },
+    {
+      "code": "let Top_5_States = \n    StormEvents\n    | summarize count() by State\n    | top 5 by count_; \nStormEvents \n| where State in (Top_5_States) \n| count"
+    },
+    {
+      "code": "StormEvents \n| where State in (\n    StormEvents\n    | summarize count() by State\n    | top 5 by count_\n    ) \n| count"
+    },
+    {
+      "code": "let Lightning_By_State = materialize(StormEvents\n    | summarize lightning_events = countif(EventType == 'Lightning') by State);\nlet Top_5_States = Lightning_By_State | top 5 by lightning_events | project State; \nLightning_By_State\n| extend State = iff(State in (Top_5_States), State, \"Other\")\n| summarize sum(lightning_events) by State "
+    },
+    {
+      "code": "StormEvents \n| where State in (InterestingStates()) \n| count"
+    },
+    {
+      "code": ".show function InterestingStates"
+    }
+  ],
+  "source_file": "in-cs-operator.md"
+}

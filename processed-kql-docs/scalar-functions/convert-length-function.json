@@ -1,0 +1,38 @@
+{
+  "name": "convert_length",
+  "category": "scalar_function",
+  "description": "Converts a length value from one unit to another.",
+  "syntax": {
+    "pattern": "convert_length(`value`, `from`, `to`)",
+    "input_type": "varies",
+    "output_type": "real"
+  },
+  "parameters": [
+    {
+      "name": "value",
+      "type": "real",
+      "required": true,
+      "description": "The value to be converted."
+    },
+    {
+      "name": "from",
+      "type": "string",
+      "required": true,
+      "description": "The unit to convert from. For possible values, see Conversion units."
+    },
+    {
+      "name": "to",
+      "type": "string",
+      "required": true,
+      "description": "The unit to convert to. For possible values, see Conversion units."
+    }
+  ],
+  "related_entities": [],
+  "common_patterns": [],
+  "examples": [
+    {
+      "code": "print result = convert_length(1.2, 'Meter', 'Foot')"
+    }
+  ],
+  "source_file": "convert-length-function.md"
+}

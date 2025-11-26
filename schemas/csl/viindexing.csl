@@ -1,0 +1,64 @@
+// Schema for VIIndexing
+//
+// Description:
+//   Indexing logs from Video Indexer.
+//
+// Table Attributes:
+//   resource_types: microsoft.videoindexer/accounts
+//   categories: Azure Resources
+//   solutions: LogManagement
+//   basic_log: false
+//   ingestion_time_transformation: true
+//   sample_queries: true
+//
+// Generated from Microsoft Learn documentation
+// Generated at: 2025-11-24T13:31:40.696619Z
+
+.create-merge table VIIndexing (
+    // Video Indexer account ID.
+    AccountId: string,
+    // Video Indexer account name.
+    AccountName: string,
+    // The record size in bytes
+    _BilledSize: real,
+    // A unique record identifier.
+    CorrelationId: string,
+    // The operation duration in milliseconds.
+    DurationMs: int,
+    // The error code if the operation failed
+    ErrorCode: string,
+    // The description of the error code .
+    ErrorDescription: string,
+    // Caller external user Id.
+    ExternalUserId: string,
+    // Properties of the indexing operation request.
+    IndexingProperties: dynamic,
+    // Specifies whether ingesting the data is billable. When _IsBillable is `false` ingestion isn't billed to your Azure account
+    _IsBillable: string,
+    // Video Indexer resource location.
+    Location: string,
+    // The name of the operation that triggered the event.
+    OperationName: string,
+    // Video Indexer operations API version.
+    OperationVersion: string,
+    // A unique identifier for the resource that the record is associated with
+    _ResourceId: string,
+    // The type of agent the event was collected by. For example, `OpsManager` for Windows agent, either direct connect or Operations Manager, `Linux` for all Linux agents, or `Azure` for Azure Diagnostics
+    SourceSystem: string,
+    // Status of the operation, for example: Success, Failure, Warning, Informational or PartialSuccess.
+    Status: string,
+    // A unique identifier for the subscription that the record is associated with
+    _SubscriptionId: string,
+    // The Log Analytics workspace ID
+    TenantId: string,
+    // The timestamp (UTC) of when the event was generated.
+    TimeGenerated: datetime,
+    // The name of the table
+    Type: string,
+    // Caller email.
+    Upn: string,
+    // Video Indexer video ID.
+    VideoId: string,
+    // Video Indexer resource ID.
+    VideoIndexerResourceId: string
+)

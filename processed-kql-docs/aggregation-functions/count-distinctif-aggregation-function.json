@@ -1,0 +1,39 @@
+{
+  "name": "count_distinctif",
+  "category": "aggregation_function",
+  "description": "Conditionally counts unique values specified by the scalar expression per summary group, or the total number of unique values if the summary group is omitted. Only records for which predicate evaluates to true are counted.",
+  "syntax": {
+    "pattern": "count_distinctif(``expr``, predicate)`",
+    "input_type": "table",
+    "output_type": "int"
+  },
+  "parameters": [
+    {
+      "name": "expr",
+      "type": "scalar",
+      "required": true,
+      "description": "The expression whose unique values are to be counted."
+    },
+    {
+      "name": "predicate",
+      "type": "string",
+      "required": true,
+      "description": "The expression used to filter records to be aggregated."
+    }
+  ],
+  "related_entities": [
+    "count_distinct",
+    "countif",
+    "dcountif"
+  ],
+  "common_patterns": [
+    "Used within summarize operator to count unique values conditionally",
+    "Only counts records where predicate evaluates to true"
+  ],
+  "examples": [
+    {
+      "code": "StormEvents\n| summarize UniqueFatalEvents=count_distinctif(EventType,(DeathsDirect + DeathsIndirect)>0) by State\n| where UniqueFatalEvents > 0\n| top 5 by UniqueFatalEvents"
+    }
+  ],
+  "source_file": "count-distinctif-aggregation-function.md"
+}

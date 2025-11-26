@@ -1,0 +1,50 @@
+// Schema for AZFWFlowTrace
+//
+// Description:
+//   Flow logs across Azure Firewall instances. Log contains flow information, flags and the time period when the flows were recorded. Please follow the documentation to enable flow trace logging and details on how it is recorded.
+//
+// Table Attributes:
+//   resource_types: microsoft.network/azurefirewalls
+//   categories: Azure Resources
+//   solutions: LogManagement
+//   basic_log: true
+//   ingestion_time_transformation: true
+//   sample_queries: true
+//
+// Generated from Microsoft Learn documentation
+// Generated at: 2025-11-24T13:31:40.572397Z
+
+.create-merge table AZFWFlowTrace (
+    // Action taken by the firewall to log additional flow information.
+    Action: string,
+    // The reason for the action performed by the firewall. For example: when additional logging is enabled it shows `Additional TCP Log`.
+    ActionReason: string,
+    // The record size in bytes
+    _BilledSize: real,
+    // Flow's destination IP address.
+    DestinationIp: string,
+    // Flow's destination port.
+    DestinationPort: int,
+    // Flags set in the connection. For example: FIN, FIN-ACK, SYN-ACK, RST, INVALID.
+    Flag: string,
+    // Specifies whether ingesting the data is billable. When _IsBillable is `false` ingestion isn't billed to your Azure account
+    _IsBillable: string,
+    // Flow's network protocol. For example: UDP, TCP.
+    Protocol: string,
+    // A unique identifier for the resource that the record is associated with
+    _ResourceId: string,
+    // Flow's source IP address.
+    SourceIp: string,
+    // Flow's source port.
+    SourcePort: int,
+    // The type of agent the event was collected by. For example, `OpsManager` for Windows agent, either direct connect or Operations Manager, `Linux` for all Linux agents, or `Azure` for Azure Diagnostics
+    SourceSystem: string,
+    // A unique identifier for the subscription that the record is associated with
+    _SubscriptionId: string,
+    // The Log Analytics workspace ID
+    TenantId: string,
+    // Timestamp (UTC) when the data plane log was created.
+    TimeGenerated: datetime,
+    // The name of the table
+    Type: string
+)

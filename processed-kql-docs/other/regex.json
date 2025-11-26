@@ -1,0 +1,27 @@
+{
+  "name": "Regex syntax",
+  "category": "other",
+  "description": "Learn about the regular expression syntax supported by Kusto Query Language (KQL).",
+  "syntax": {
+    "pattern": "",
+    "input_type": "",
+    "output_type": ""
+  },
+  "parameters": [],
+  "related_entities": [
+    "matches regex",
+    "parse",
+    "replace_regex()"
+  ],
+  "common_patterns": [
+    "Regular expressions must be encoded as string literals",
+    "The extra backslash indicates that the other backslash is part of the regular expression",
+    "KQL regex provides first class support for Unicode"
+  ],
+  "examples": [
+    {
+      "code": "    [0-9A-Za-z_]\n    (?-u:\\w)\n    [[:word:]]\n    [\\w&&\\p{ascii}]\n    "
+    }
+  ],
+  "source_file": "regex.md"
+}

@@ -1,0 +1,56 @@
+// Schema for AZFWNetworkRule
+//
+// Description:
+//   Contains all Network Rule log data. Each match between data plane and network rule creates a log entry with the data plane packet and the matched rule's attributes.
+//
+// Table Attributes:
+//   resource_types: microsoft.network/azurefirewalls
+//   categories: Security
+//   solutions: LogManagement
+//   basic_log: true
+//   ingestion_time_transformation: true
+//   sample_queries: true
+//
+// Generated from Microsoft Learn documentation
+// Generated at: 2025-11-24T13:31:40.573238Z
+
+.create-merge table AZFWNetworkRule (
+    // Action taken by the firewall following the match with this Network Rule. For example: Firewall may Allow/Deny this specific packet.
+    Action: string,
+    // When no rule is triggered for a packet, this field contains the reason for the action performed by the firewall. For example: a packet dropped because no rule matched will show `Default Action`.
+    ActionReason: string,
+    // The record size in bytes
+    _BilledSize: real,
+    // Packet's destination IP address.
+    DestinationIp: string,
+    // Packet's destination port.
+    DestinationPort: int,
+    // Specifies whether ingesting the data is billable. When _IsBillable is `false` ingestion isn't billed to your Azure account
+    _IsBillable: string,
+    // Name of the policy in which the triggered rule resides.
+    Policy: string,
+    // Packet's network protocol. For example: UDP, TCP.
+    Protocol: string,
+    // A unique identifier for the resource that the record is associated with
+    _ResourceId: string,
+    // Name of the triggered rule.
+    Rule: string,
+    // Name of the rule collection in which the triggered rule resides.
+    RuleCollection: string,
+    // Name of the rule collection group in which the triggered rule resides.
+    RuleCollectionGroup: string,
+    // Packet's source IP address.
+    SourceIp: string,
+    // Packet's source port.
+    SourcePort: int,
+    // The type of agent the event was collected by. For example, `OpsManager` for Windows agent, either direct connect or Operations Manager, `Linux` for all Linux agents, or `Azure` for Azure Diagnostics
+    SourceSystem: string,
+    // A unique identifier for the subscription that the record is associated with
+    _SubscriptionId: string,
+    // The Log Analytics workspace ID
+    TenantId: string,
+    // Timestamp (UTC) when the data plane log was created.
+    TimeGenerated: datetime,
+    // The name of the table
+    Type: string
+)

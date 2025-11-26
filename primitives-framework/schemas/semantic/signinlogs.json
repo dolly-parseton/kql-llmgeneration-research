@@ -1,0 +1,357 @@
+{
+  "$comment": "Semantic schema for SigninLogs - Azure AD sign-in events",
+  "table": "SigninLogs",
+  "csl_schema": "csl/signinlogs.csl",
+  "description": "Azure AD sign-in events including authentication attempts, risk assessment, conditional access evaluation, and location data",
+
+  "temporal": {
+    "primary_timestamp": "TimeGenerated",
+    "normalization_required": false,
+    "description": "When the sign-in was initiated (UTC)"
+  },
+
+  "dimensions": [
+    {
+      "column": "UserPrincipalName",
+      "type": "string",
+      "pattern": "email",
+      "cardinality": "high",
+      "role": "primary_identity",
+      "description": "User identity in UPN format (user@domain.com)"
+    },
+    {
+      "column": "UserId",
+      "type": "string",
+      "pattern": "guid",
+      "cardinality": "high",
+      "role": "primary_identity",
+      "description": "Unique identifier for the user (GUID)"
+    },
+    {
+      "column": "UserDisplayName",
+      "type": "string",
+      "pattern": "string",
+      "cardinality": "high",
+      "role": "secondary_identity",
+      "description": "Display name of the user"
+    },
+    {
+      "column": "IPAddress",
+      "type": "string",
+      "pattern": "ipv4",
+      "cardinality": "high",
+      "role": "source",
+      "description": "Source IP address of the sign-in"
+    },
+    {
+      "column": "Location",
+      "type": "string",
+      "pattern": "string",
+      "cardinality": "medium",
+      "role": "source",
+      "description": "2-letter country code or city/region"
+    },
+    {
+      "column": "AppDisplayName",
+      "type": "string",
+      "pattern": "string",
+      "cardinality": "medium",
+      "role": "target",
+      "description": "Application name displayed in Azure Portal"
+    },
+    {
+      "column": "AppId",
+      "type": "string",
+      "pattern": "guid",
+      "cardinality": "medium",
+      "role": "target",
+      "description": "Application identifier (GUID)"
+    },
+    {
+      "column": "ResourceDisplayName",
+      "type": "string",
+      "pattern": "string",
+      "cardinality": "medium",
+      "role": "target",
+      "description": "Resource that the user signed in to"
+    },
+    {
+      "column": "RiskLevel",
+      "type": "string",
+      "pattern": "string",
+      "cardinality": "low",
+      "role": "category",
+      "description": "Risk level: none, low, medium, high, hidden"
+    },
+    {
+      "column": "RiskState",
+      "type": "string",
+      "pattern": "string",
+      "cardinality": "low",
+      "role": "category",
+      "description": "Risk state: none, confirmedSafe, remediated, dismissed, atRisk, confirmedCompromised"
+    },
+    {
+      "column": "ConditionalAccessStatus",
+      "type": "string",
+      "pattern": "string",
+      "cardinality": "low",
+      "role": "category",
+      "description": "Conditional access policy status: success, failure, notApplied"
+    }
+  ],
+
+  "semantic_values": {
+    "ResultType": {
+      "column": "ResultType",
+      "value_type": "error_code",
+      "known_values": {
+        "0": {
+          "meaning": "Success",
+          "category": "success"
+        },
+        "50074": {
+          "meaning": "MFA challenge failed",
+          "category": "auth_failure"
+        },
+        "50058": {
+          "meaning": "Silent sign-in failed (app tried without user interaction)",
+          "category": "auth_failure"
+        },
+        "50126": {
+          "meaning": "Invalid username or password",
+          "category": "auth_failure"
+        },
+        "50053": {
+          "meaning": "Account locked",
+          "category": "account_issue"
+        },
+        "50057": {
+          "meaning": "User account is disabled",
+          "category": "account_issue"
+        },
+        "53003": {
+          "meaning": "Blocked by conditional access",
+          "category": "policy_block"
+        }
+      },
+      "success_condition": "ResultType == '0'",
+      "failure_condition": "ResultType != '0'",
+      "extensible": true,
+      "extensibility_note": "Azure AD has 100+ result codes. The known_values list includes the most common codes seen in analytics rules. Additional codes can be added as they are discovered in real queries or Microsoft documentation."
+    },
+    "RiskLevel": {
+      "column": "RiskLevel",
+      "value_type": "categorical",
+      "known_values": {
+        "none": "No risk detected",
+        "low": "Low risk level",
+        "medium": "Medium risk level",
+        "high": "High risk level",
+        "hidden": "Risk level hidden (user not enabled for Identity Protection)"
+      },
+      "extensible": false
+    },
+    "RiskState": {
+      "column": "RiskState",
+      "value_type": "categorical",
+      "known_values": {
+        "none": "No risk state",
+        "confirmedSafe": "Admin confirmed sign-in is safe",
+        "remediated": "Risk has been remediated",
+        "dismissed": "Admin dismissed the risk",
+        "atRisk": "Currently at risk",
+        "confirmedCompromised": "Admin confirmed sign-in is compromised"
+      },
+      "extensible": false
+    },
+    "ConditionalAccessStatus": {
+      "column": "ConditionalAccessStatus",
+      "value_type": "categorical",
+      "known_values": {
+        "success": "Conditional access policies succeeded",
+        "failure": "Conditional access policies failed",
+        "notApplied": "No conditional access policies applied"
+      },
+      "extensible": false
+    }
+  },
+
+  "semantic_concepts": {
+    "authentication_failure": {
+      "description": "Any sign-in failure (non-zero result code)",
+      "filter": "ResultType != '0'"
+    },
+    "authentication_success": {
+      "description": "Successful sign-in (result code 0)",
+      "filter": "ResultType == '0'"
+    },
+    "risky_signin": {
+      "description": "High-risk sign-in attempt or currently at risk",
+      "filter": "RiskLevel == 'high' or RiskState == 'atRisk'"
+    },
+    "mfa_failure": {
+      "description": "MFA challenge specifically failed",
+      "filter": "ResultType == '50074'"
+    },
+    "silent_signin_failure": {
+      "description": "App attempted silent sign-in without user interaction",
+      "filter": "ResultType == '50058'"
+    },
+    "invalid_credentials": {
+      "description": "User provided invalid username or password",
+      "filter": "ResultType == '50126'"
+    },
+    "account_locked_or_disabled": {
+      "description": "Account is locked or disabled",
+      "filter": "ResultType in ('50053', '50057')"
+    },
+    "blocked_by_conditional_access": {
+      "description": "Sign-in blocked by conditional access policy",
+      "filter": "ResultType == '53003' or ConditionalAccessStatus == 'failure'"
+    },
+    "confirmed_compromised": {
+      "description": "Admin confirmed this sign-in is compromised",
+      "filter": "RiskState == 'confirmedCompromised'"
+    },
+    "interactive_signin": {
+      "description": "User provided authentication factor directly",
+      "filter": "IsInteractive == true"
+    },
+    "non_interactive_signin": {
+      "description": "Client app authenticated on user's behalf",
+      "filter": "IsInteractive == false"
+    }
+  },
+
+  "column_groups": {
+    "identity": [
+      "UserPrincipalName",
+      "UserId",
+      "UserDisplayName",
+      "Identity"
+    ],
+    "authentication": [
+      "ResultType",
+      "ResultDescription",
+      "AuthenticationMethodsUsed",
+      "AuthenticationDetails",
+      "AuthenticationRequirement",
+      "IsInteractive"
+    ],
+    "location": [
+      "IPAddress",
+      "Location",
+      "LocationDetails",
+      "AutonomousSystemNumber"
+    ],
+    "risk": [
+      "RiskLevel",
+      "RiskLevelAggregated",
+      "RiskLevelDuringSignIn",
+      "RiskState",
+      "RiskDetail",
+      "RiskEventTypes_V2",
+      "IsRisky"
+    ],
+    "application": [
+      "AppDisplayName",
+      "AppId",
+      "ResourceDisplayName",
+      "ResourceId",
+      "ResourceIdentity"
+    ],
+    "conditional_access": [
+      "ConditionalAccessStatus",
+      "ConditionalAccessPolicies",
+      "AppliedConditionalAccessPolicies"
+    ],
+    "device": [
+      "DeviceDetail",
+      "ClientAppUsed",
+      "UserAgent"
+    ],
+    "session": [
+      "CorrelationId",
+      "SessionId",
+      "OriginalRequestId"
+    ]
+  },
+
+  "dynamic_columns": {
+    "DeviceDetail": {
+      "type": "dynamic",
+      "common_fields": [
+        "deviceId",
+        "operatingSystem",
+        "browser",
+        "displayName",
+        "trustType",
+        "isCompliant"
+      ],
+      "description": "Device information including OS, browser, compliance status"
+    },
+    "LocationDetails": {
+      "type": "dynamic",
+      "common_fields": [
+        "city",
+        "state",
+        "countryOrRegion",
+        "geoCoordinates"
+      ],
+      "description": "Detailed location including city, state, country, coordinates"
+    },
+    "Status": {
+      "type": "dynamic",
+      "common_fields": [
+        "errorCode",
+        "failureReason",
+        "additionalDetails"
+      ],
+      "description": "Sign-in status with error code and description"
+    },
+    "ConditionalAccessPolicies": {
+      "type": "dynamic",
+      "common_fields": [
+        "[*].id",
+        "[*].displayName",
+        "[*].result"
+      ],
+      "description": "Array of conditional access policies evaluated"
+    },
+    "AuthenticationDetails": {
+      "type": "dynamic",
+      "common_fields": [
+        "authenticationMethod",
+        "succeeded",
+        "authenticationStepDateTime"
+      ],
+      "description": "Collection of authentication steps and methods"
+    }
+  },
+
+  "notes": {
+    "result_type_complexity": "ResultType '0' indicates the authentication step succeeded, but the overall sign-in may still fail due to conditional access or other policies. Check ConditionalAccessStatus for full picture.",
+    "identity_protection": "RiskLevel and RiskState fields return 'hidden' for tenants without Azure AD Premium P2. Many queries filter 'hidden' values.",
+    "interactive_vs_non_interactive": "IsInteractive distinguishes user-provided auth factors from token-based auth. Non-interactive sign-ins are common for service-to-service scenarios."
+  },
+
+  "metadata": {
+    "version": "1.0.0",
+    "created": "2025-11-24",
+    "last_updated": "2025-11-24",
+    "sources": [
+      "primitives-framework/schemas/csl/signinlogs.csl",
+      "microsoft-docs/azure-monitor-docs/articles/azure-monitor/reference/queries/signinlogs.md",
+      "Microsoft Entra sign-in logs documentation"
+    ],
+    "coverage": {
+      "total_columns": 94,
+      "documented_dimensions": 11,
+      "semantic_values": 4,
+      "semantic_concepts": 11,
+      "column_groups": 8,
+      "dynamic_columns": 5
+    }
+  }
+}

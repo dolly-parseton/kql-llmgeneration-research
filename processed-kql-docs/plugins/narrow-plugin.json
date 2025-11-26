@@ -1,0 +1,24 @@
+{
+  "name": "narrow plugin",
+  "category": "plugin",
+  "description": "The `narrow` plugin \"unpivots\" a wide table into a table with three columns: Row number, Column type, and Column value (as `string`). The plugin is designed mainly for display purposes, allowing wide tables to be displayed comfortably without horizontal scrolling.",
+  "syntax": {
+    "pattern": "T | evaluate narrow()",
+    "input_type": "table",
+    "output_type": "table"
+  },
+  "parameters": [],
+  "related_entities": [
+    "evaluate"
+  ],
+  "common_patterns": [
+    "Used with evaluate operator to transform wide tables into narrow format for better display",
+    "Transforms single-row, multi-column tables into three-column format"
+  ],
+  "examples": [
+    {
+      "code": ".show diagnostics\n | evaluate narrow()"
+    }
+  ],
+  "source_file": "narrow-plugin.md"
+}

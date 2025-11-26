@@ -1,0 +1,56 @@
+// Schema for AzureMetricsV2
+//
+// Description:
+//   Azure native platform metrics that can help to measure health and performance. AzureMetricsV2 includes metric categories and dimensions, improving upon legacy AzureMetrics table.
+//
+// Table Attributes:
+//   resource_types: microsoft.operationalinsights/workspaces
+//   categories: Azure Resources, Azure Monitor
+//   solutions: LogManagement
+//   basic_log: true
+//   ingestion_time_transformation: false
+//   sample_queries: -
+//
+// Generated from Microsoft Learn documentation
+// Generated at: 2025-11-24T13:31:40.577905Z
+
+.create-merge table AzureMetricsV2 (
+    // Average value collected during in the time range.
+    Average: real,
+    // The record size in bytes
+    _BilledSize: real,
+    // Number of samples collected during the time range.
+    Count: real,
+    // Associated dimension of the metric in JSON format.
+    Dimension: dynamic,
+    // Specifies whether ingesting the data is billable. When _IsBillable is `false` ingestion isn't billed to your Azure account
+    _IsBillable: string,
+    // Maximum value collected during in the time range.
+    Maximum: real,
+    // Category name of the metric.
+    MetricCategory: string,
+    // Display name of the metric.
+    MetricName: string,
+    // Resource type of the Azure resource reporting the metric.
+    MetricResourceType: string,
+    // Minimum value collected during in the time range.
+    Minimum: real,
+    // A unique identifier for the resource that the record is associated with
+    _ResourceId: string,
+    // The type of agent the event was collected by. For example, `OpsManager` for Windows agent, either direct connect or Operations Manager, `Linux` for all Linux agents, or `Azure` for Azure Diagnostics
+    SourceSystem: string,
+    // A unique identifier for the subscription that the record is associated with
+    _SubscriptionId: string,
+    // The Log Analytics workspace ID
+    TenantId: string,
+    // Timestamp (UTC) when the record was generated.
+    TimeGenerated: datetime,
+    // Time grain of the metric.
+    TimeGrain: string,
+    // Sum of all of the values in the time range.
+    Total: real,
+    // The name of the table
+    Type: string,
+    // Unit of the metric.
+    UnitName: string
+)

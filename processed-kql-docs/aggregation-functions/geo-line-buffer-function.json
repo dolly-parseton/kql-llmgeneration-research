@@ -1,0 +1,63 @@
+{
+  "name": "geo_line_buffer()",
+  "category": "aggregation_function",
+  "description": "Calculates polygon or multipolygon that contains all points within the given radius of the input line or multiline on Earth.",
+  "syntax": {
+    "pattern": "geo_line_buffer(`*lineString*`, `*radius*`, `*tolerance*`)",
+    "input_type": "varies",
+    "output_type": "varies"
+  },
+  "parameters": [
+    {
+      "name": "lineString",
+      "type": "dynamic",
+      "required": true,
+      "description": "A LineString or MultiLineString in the GeoJSON format."
+    },
+    {
+      "name": "radius",
+      "type": "real",
+      "required": true,
+      "description": "Buffer radius in meters. Valid value must be positive.",
+      "constraints": {
+        "min": 0,
+        "max": 1.7976931348623157e+308
+      }
+    },
+    {
+      "name": "tolerance",
+      "type": "real",
+      "required": false,
+      "description": "Defines the tolerance in meters that determines how much a polygon can deviate from the ideal radius. If unspecified, the default value 10 is used. Tolerance should be no lower than 0.0001% of the radius. Specifying tolerance bigger than radius lowers the tolerance to biggest possible value below the radius.",
+      "constraints": {
+        "min": 0.0001,
+        "max": 1.7976931348623157e+308
+      }
+    }
+  ],
+  "related_entities": [
+    "geo_line_densify()"
+  ],
+  "common_patterns": [
+    "Calculates polygon or multipolygon that contains all points within the given radius of the input line or multiline on Earth",
+    "The geospatial coordinates are interpreted as represented by the WGS-84 coordinate reference system",
+    "The geodetic datum used to measure distance on Earth is a sphere",
+    "Endcaps of the lines are round",
+    "Both sides of the lines are buffered"
+  ],
+  "examples": [
+    {
+      "code": "let line = dynamic({\"type\":\"LineString\",\"coordinates\":[[-80.66634997047466,24.894526340592122],[-80.67373241820246,24.890808090321286]]});\nprint buffer = geo_line_buffer(line, 4, 0.1)"
+    },
+    {
+      "code": "datatable(line:dynamic)\n[\n    dynamic({\"type\":\"LineString\",\"coordinates\":[[14.429214068940496,50.10043066548272],[14.431184174126173,50.10046525983731]]}),\n    dynamic({\"type\":\"LineString\",\"coordinates\":[[14.43030222687753,50.100780677801936],[14.4303847111523,50.10020274910934]]})\n]\n| project buffer = geo_line_buffer(line, 2, 0.1)\n| summarize polygons = make_list(buffer)\n| project result = geo_union_polygons_array(polygons)"
+    },
+    {
+      "code": "print buffer = isnull(geo_line_buffer(dynamic({\"type\":\"LineString\"}), 5))"
+    },
+    {
+      "code": "print buffer = isnull(geo_line_buffer(dynamic({\"type\":\"LineString\",\"coordinates\":[[0,0],[1,1]]}), 0))"
+    }
+  ],
+  "source_file": "geo-line-buffer-function.md"
+}

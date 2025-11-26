@@ -1,0 +1,50 @@
+// Schema for AppPlatformContainerEventLogs
+//
+// Description:
+//   Azure Spring Cloud container event logs of user applications.
+//
+// Table Attributes:
+//   resource_types: microsoft.appplatform/spring
+//   categories: Azure Resources
+//   solutions: LogManagement
+//   basic_log: false
+//   ingestion_time_transformation: false
+//   sample_queries: -
+//
+// Generated from Microsoft Learn documentation
+// Generated at: 2025-11-24T13:31:40.555711Z
+
+.create-merge table AppPlatformContainerEventLogs (
+    // The name of the application that emitted the container event.
+    App: string,
+    // The record size in bytes
+    _BilledSize: real,
+    // The count of this container event happened.
+    Count: int,
+    // The name of the deployment that emitted the container event.
+    Deployment: string,
+    // The name of container event, including: 'Backoff', 'Pulled', 'Created', 'Started', 'Unhealty' and so on.
+    Event: string,
+    // The timestamp when this container event was first seen.
+    FirstTimestamp: datetime,
+    // The name of the instance that emitted the container event.
+    Instance: string,
+    // Specifies whether ingesting the data is billable. When _IsBillable is `false` ingestion isn't billed to your Azure account
+    _IsBillable: string,
+    // The timestamp when this container event was last seen.
+    LastTimestamp: datetime,
+    // The detailed message of the container event.
+    Message: string,
+    // A unique identifier for the resource that the record is associated with
+    _ResourceId: string,
+    // The type of agent the event was collected by. For example, `OpsManager` for Windows agent, either direct connect or Operations Manager, `Linux` for all Linux agents, or `Azure` for Azure Diagnostics
+    SourceSystem: string,
+    // A unique identifier for the subscription that the record is associated with
+    _SubscriptionId: string,
+    // The Log Analytics workspace ID
+    TenantId: string,
+    // The timestamp (UTC) when the log is collected by Azure Spring Cloud.
+    TimeGenerated: datetime,
+    // The type of container event, including: 'Error', 'Warning' and 'Normal'.
+    Type: string
+)

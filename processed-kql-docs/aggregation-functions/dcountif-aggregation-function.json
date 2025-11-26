@@ -1,0 +1,45 @@
+{
+  "name": "dcountif",
+  "category": "aggregation_function",
+  "description": "Returns an estimate of the number of distinct values of an expression for rows where the predicate evaluates to true.",
+  "syntax": {
+    "pattern": "dcountif (expr, predicate, [, accuracy])",
+    "input_type": "varies",
+    "output_type": "int"
+  },
+  "parameters": [
+    {
+      "name": "expr",
+      "type": "string",
+      "required": true,
+      "description": "The expression used for the aggregation calculation."
+    },
+    {
+      "name": "predicate",
+      "type": "string",
+      "required": true,
+      "description": "The expression used to filter rows."
+    },
+    {
+      "name": "accuracy",
+      "type": "int",
+      "required": false,
+      "description": "The control between speed and accuracy. If unspecified, the default value is `1`. See [Estimation accuracy](#estimation-accuracy) for supported values."
+    }
+  ],
+  "related_entities": [
+    "dcount",
+    "countif",
+    "count_distinctif"
+  ],
+  "common_patterns": [
+    "Used with summarize operator to count distinct values based on a condition",
+    "Estimates cardinality of filtered data"
+  ],
+  "examples": [
+    {
+      "code": "StormEvents\n| summarize DifferentFatalEvents=dcountif(EventType,(DeathsDirect + DeathsIndirect)>0) by State\n| where DifferentFatalEvents > 0\n| order by DifferentFatalEvents "
+    }
+  ],
+  "source_file": "dcountif-aggregation-function.md"
+}

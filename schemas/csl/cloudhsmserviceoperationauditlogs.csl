@@ -1,0 +1,58 @@
+// Schema for CloudHsmServiceOperationAuditLogs
+//
+// Description:
+//   This table contains HSM Commands send to your Azure Cloud HSM resource's HSM partitions. These logs capture all HSM operations performed by Customer over E2E channel on each HSM partition of that Cloud HSM resource. They can be used to monitor events and configure necessary alerts on your Cloud HSM resource.
+//
+// Table Attributes:
+//   resource_types: microsoft.hardwaresecuritymodules/cloudhsmclusters
+//   categories: Azure Resources, Audit
+//   solutions: LogManagement
+//   basic_log: true
+//   ingestion_time_transformation: true
+//   sample_queries: true
+//
+// Generated from Microsoft Learn documentation
+// Generated at: 2025-11-24T13:31:40.583223Z
+
+.create-merge table CloudHsmServiceOperationAuditLogs (
+    // The record size in bytes
+    _BilledSize: real,
+    // IP address of the client that made the request.
+    CallerIpAddress: string,
+    // User agent information.
+    ClientInfo: string,
+    // Version of the client SDK package.
+    ClientSdkPackageVersion: string,
+    // Time it took to service the request, in milliseconds. This does not include the network latency, so the time you measure on the client side might not match this time.
+    DurationMs: int,
+    // Specifies whether ingesting the data is billable. When _IsBillable is `false` ingestion isn't billed to your Azure account
+    _IsBillable: string,
+    // Member ID of HSM in the Cloud HSM cluster.
+    MemberId: string,
+    // Operation code in HEX string format.
+    Opcode: string,
+    // Name of the operation
+    OperationName: string,
+    // Cloud HSM pool type.
+    PoolType: string,
+    // A unique identifier for the resource that the record is associated with
+    _ResourceId: string,
+    // More detailed description of the result.
+    ResultDescription: string,
+    // Short signature of the result.
+    ResultSignature: string,
+    // Result of the request.
+    ResultType: string,
+    // Information about the Cloud HSM SKU including family and name.
+    Sku: dynamic,
+    // The type of agent the event was collected by. For example, `OpsManager` for Windows agent, either direct connect or Operations Manager, `Linux` for all Linux agents, or `Azure` for Azure Diagnostics
+    SourceSystem: string,
+    // A unique identifier for the subscription that the record is associated with
+    _SubscriptionId: string,
+    // The Log Analytics workspace ID
+    TenantId: string,
+    // Timestamp (UTC) when operation occured.
+    TimeGenerated: datetime,
+    // The name of the table
+    Type: string
+)

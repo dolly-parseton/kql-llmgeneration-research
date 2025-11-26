@@ -1,0 +1,48 @@
+{
+  "name": "make_list",
+  "category": "aggregation_function",
+  "description": "Creates a dynamic array of all the values of expr in the group.",
+  "syntax": {
+    "pattern": "make_list(`expr` [, `maxSize`])",
+    "input_type": "varies",
+    "output_type": "dynamic"
+  },
+  "parameters": [
+    {
+      "name": "expr",
+      "type": "dynamic",
+      "required": true,
+      "description": "The expression used for the aggregation calculation."
+    },
+    {
+      "name": "maxSize",
+      "type": "int",
+      "required": false,
+      "description": "The maximum number of elements returned. The default and max value is 1048576.",
+      "constraints": {
+        "default": 1048576
+      }
+    }
+  ],
+  "related_entities": [
+    "make_list_if",
+    "make_bag"
+  ],
+  "common_patterns": [
+    "Used with summarize operator to aggregate values into a dynamic array",
+    "Can be used with maxSize parameter to limit array size",
+    "Order of elements in resulting array is undefined if input is not sorted"
+  ],
+  "examples": [
+    {
+      "code": "let shapes = datatable (name: string, sideCount: int)\n[\n    \"triangle\", 3,\n    \"square\", 4,\n    \"rectangle\", 4,\n    \"pentagon\", 5,\n    \"hexagon\", 6,\n    \"heptagon\", 7,\n    \"octagon\", 8,\n    \"nonagon\", 9,\n    \"decagon\", 10\n];\nshapes\n| summarize mylist = make_list(name)"
+    },
+    {
+      "code": "let shapes = datatable (name: string, sideCount: int)\n[\n    \"triangle\", 3,\n    \"square\", 4,\n    \"rectangle\", 4,\n    \"pentagon\", 5,\n    \"hexagon\", 6,\n    \"heptagon\", 7,\n    \"octagon\", 8,\n    \"nonagon\", 9,\n    \"decagon\", 10\n];\nshapes\n| summarize mylist = make_list(name) by isEvenSideCount = sideCount % 2 == 0"
+    },
+    {
+      "code": "let shapes = datatable (name: string, sideCount: int)\n[\n    \"triangle\", 3,\n    \"square\", 4,\n    \"rectangle\", 4,\n    \"pentagon\", 5,\n    \"hexagon\", 6,\n    \"heptagon\", 7,\n    \"octagon\", 8,\n    \"nonagon\", 9,\n    \"decagon\", 10\n];\nshapes\n| extend d = bag_pack(\"name\", name, \"sideCount\", sideCount)\n| summarize mylist = make_list(d) by isEvenSideCount = sideCount % 2 == 0"
+    }
+  ],
+  "source_file": "make-list-aggregation-function.md"
+}

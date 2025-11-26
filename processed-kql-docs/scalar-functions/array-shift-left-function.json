@@ -1,0 +1,52 @@
+{
+  "name": "array_shift_left()",
+  "category": "scalar_function",
+  "description": "Shifts the values inside a dynamic array to the left.",
+  "syntax": {
+    "pattern": "array_shift_left(`array`, `shift_count` [, `default_value` ])",
+    "input_type": "dynamic",
+    "output_type": "dynamic"
+  },
+  "parameters": [
+    {
+      "name": "array",
+      "type": "dynamic",
+      "required": true,
+      "description": "The array to shift."
+    },
+    {
+      "name": "shift_count",
+      "type": "int",
+      "required": true,
+      "description": "The number of positions that array elements are shifted to the left. If the value is negative, the elements are shifted to the right."
+    },
+    {
+      "name": "default_value",
+      "type": "scalar",
+      "required": false,
+      "description": "The value used for an element that was shifted and removed. The default is null or an empty string depending on the type of elements in the *array*."
+    }
+  ],
+  "related_entities": [
+    "array_shift_right()",
+    "array_rotate_right()",
+    "array_rotate_left()"
+  ],
+  "common_patterns": [
+    "Shifts array elements by specified count",
+    "Handles negative shift counts for right shifting",
+    "Uses default value for newly created elements"
+  ],
+  "examples": [
+    {
+      "code": "print arr=dynamic([1,2,3,4,5])\n| extend arr_shift=array_shift_left(arr, 2)"
+    },
+    {
+      "code": "print arr=dynamic([1,2,3,4,5])\n| extend arr_shift=array_shift_left(arr, 2, -1)"
+    },
+    {
+      "code": "print arr=dynamic([1,2,3,4,5])\n| extend arr_shift=array_shift_left(arr, -2, -1)"
+    }
+  ],
+  "source_file": "array-shift-left-function.md"
+}

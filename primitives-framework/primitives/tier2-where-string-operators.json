@@ -1,0 +1,490 @@
+{
+  "$comment": "Tier 2 Where String Operators - Additional string filtering operators for where clauses",
+  "primitives": [
+
+    {
+      "primitive_id": "where.string.has",
+      "operator": "where",
+      "description": "Filter for rows where string column contains term (word boundary matching)",
+      "type_variant": "string",
+      "semantic_variant": "has",
+      "complexity": "simple",
+      "input_requirements": {
+        "required_columns": [
+          {
+            "slot": "col",
+            "types": ["string"],
+            "description": "String column to search"
+          }
+        ],
+        "optional_columns": [],
+        "required_values": [
+          {
+            "slot": "term",
+            "type": "string",
+            "examples": ["error", "failed", "admin"],
+            "description": "Term to search for (matches whole words)"
+          }
+        ],
+        "optional_values": []
+      },
+      "output_schema": {
+        "filtered_rows": "Rows where column contains term as whole word"
+      },
+      "kql_template": "| where {col} has \"{term}\"",
+      "scalar_functions": [],
+      "examples": [
+        {
+          "description": "Find events with 'error' as whole word in message",
+          "bound_to_schema": {
+            "table": "Syslog",
+            "columns": {
+              "SyslogMessage": "string"
+            }
+          },
+          "bindings": {
+            "col": "SyslogMessage",
+            "term": "error"
+          },
+          "kql": "Syslog\n| where SyslogMessage has \"error\""
+        },
+        {
+          "description": "Filter for process names containing 'powershell'",
+          "bound_to_schema": {
+            "table": "SecurityEvent",
+            "columns": {
+              "ProcessName": "string"
+            }
+          },
+          "bindings": {
+            "col": "ProcessName",
+            "term": "powershell"
+          },
+          "kql": "SecurityEvent\n| where ProcessName has \"powershell\""
+        }
+      ],
+      "tags": ["filter", "string", "term-match", "where"],
+      "usage_frequency": "very_high",
+      "notes": "Appears in 2709 analytics rules (19.0%)! Different from 'contains' - matches whole words only. Case-insensitive by default. More efficient than contains for word searches."
+    },
+
+    {
+      "primitive_id": "where.string.endswith",
+      "operator": "where",
+      "description": "Filter for rows where string column ends with suffix",
+      "type_variant": "string",
+      "semantic_variant": "endswith",
+      "complexity": "simple",
+      "input_requirements": {
+        "required_columns": [
+          {
+            "slot": "col",
+            "types": ["string"],
+            "description": "String column to check"
+          }
+        ],
+        "optional_columns": [],
+        "required_values": [
+          {
+            "slot": "suffix",
+            "type": "string",
+            "examples": [".exe", ".dll", ".ps1", "@contoso.com"],
+            "description": "Suffix to match"
+          }
+        ],
+        "optional_values": []
+      },
+      "output_schema": {
+        "filtered_rows": "Rows where column ends with suffix"
+      },
+      "kql_template": "| where {col} endswith \"{suffix}\"",
+      "scalar_functions": [],
+      "examples": [
+        {
+          "description": "Filter for executable files",
+          "bound_to_schema": {
+            "table": "DeviceFileEvents",
+            "columns": {
+              "FileName": "string"
+            }
+          },
+          "bindings": {
+            "col": "FileName",
+            "suffix": ".exe"
+          },
+          "kql": "DeviceFileEvents\n| where FileName endswith \".exe\""
+        },
+        {
+          "description": "Filter for corporate email domain",
+          "bound_to_schema": {
+            "table": "SigninLogs",
+            "columns": {
+              "UserPrincipalName": "string"
+            }
+          },
+          "bindings": {
+            "col": "UserPrincipalName",
+            "suffix": "@contoso.com"
+          },
+          "kql": "SigninLogs\n| where UserPrincipalName endswith \"@contoso.com\""
+        }
+      ],
+      "tags": ["filter", "string", "suffix", "where"],
+      "usage_frequency": "low",
+      "notes": "Appears in 260 analytics rules (1.8%). Case-insensitive. Common for file extension filtering and domain matching."
+    },
+
+    {
+      "primitive_id": "where.string.regex_match",
+      "operator": "where",
+      "description": "Filter using regex pattern with =~ operator",
+      "type_variant": "string",
+      "semantic_variant": "regex_match",
+      "complexity": "moderate",
+      "input_requirements": {
+        "required_columns": [
+          {
+            "slot": "col",
+            "types": ["string"],
+            "description": "String column to match against"
+          }
+        ],
+        "optional_columns": [],
+        "required_values": [
+          {
+            "slot": "pattern",
+            "type": "string",
+            "examples": ["@'^\\d{3}-\\d{2}-\\d{4}$'", "@'[A-Z]{2}\\d{4}'", "@'\\b(?:25[0-5]|2[0-4][0-9]|[01]?[0-9][0-9]?)\\.(?:25[0-5]|2[0-4][0-9]|[01]?[0-9][0-9]?)\\.(?:25[0-5]|2[0-4][0-9]|[01]?[0-9][0-9]?)\\.(?:25[0-5]|2[0-4][0-9]|[01]?[0-9][0-9]?)\\b'"],
+            "description": "Regex pattern (use @'pattern' for verbatim strings)"
+          }
+        ],
+        "optional_values": []
+      },
+      "output_schema": {
+        "filtered_rows": "Rows where column matches regex pattern"
+      },
+      "kql_template": "| where {col} =~ @'{pattern}'",
+      "scalar_functions": [],
+      "examples": [
+        {
+          "description": "Match IP addresses in message field",
+          "bound_to_schema": {
+            "table": "Syslog",
+            "columns": {
+              "SyslogMessage": "string"
+            }
+          },
+          "bindings": {
+            "col": "SyslogMessage",
+            "pattern": "@'\\b(?:[0-9]{1,3}\\.){3}[0-9]{1,3}\\b'"
+          },
+          "kql": "Syslog\n| where SyslogMessage =~ @'\\b(?:[0-9]{1,3}\\.){3}[0-9]{1,3}\\b'"
+        },
+        {
+          "description": "Match social security number pattern",
+          "bound_to_schema": {
+            "table": "SecurityEvent",
+            "columns": {
+              "CommandLine": "string"
+            }
+          },
+          "bindings": {
+            "col": "CommandLine",
+            "pattern": "@'^\\d{3}-\\d{2}-\\d{4}$'"
+          },
+          "kql": "SecurityEvent\n| where CommandLine =~ @'^\\d{3}-\\d{2}-\\d{4}$'"
+        }
+      ],
+      "tags": ["filter", "string", "regex", "pattern", "where"],
+      "usage_frequency": "high",
+      "notes": "Appears in 1579 analytics rules (11.0%). =~ is case-insensitive regex match. Use @'pattern' to avoid double-escaping. Alternative syntax to 'matches regex'."
+    },
+
+    {
+      "primitive_id": "where.string.matches_regex",
+      "operator": "where",
+      "description": "Filter using regex pattern with 'matches regex' operator",
+      "type_variant": "string",
+      "semantic_variant": "matches_regex",
+      "complexity": "moderate",
+      "input_requirements": {
+        "required_columns": [
+          {
+            "slot": "col",
+            "types": ["string"],
+            "description": "String column to match against"
+          }
+        ],
+        "optional_columns": [],
+        "required_values": [
+          {
+            "slot": "pattern",
+            "type": "string",
+            "examples": ["@'^\\d{3}-\\d{2}-\\d{4}$'", "@'[A-Z]{2}\\d{4}'"],
+            "description": "Regex pattern (use @'pattern' for verbatim strings)"
+          }
+        ],
+        "optional_values": []
+      },
+      "output_schema": {
+        "filtered_rows": "Rows where column matches regex pattern"
+      },
+      "kql_template": "| where {col} matches regex @'{pattern}'",
+      "scalar_functions": [],
+      "examples": [
+        {
+          "description": "Match email pattern in user field",
+          "bound_to_schema": {
+            "table": "SecurityEvent",
+            "columns": {
+              "Account": "string"
+            }
+          },
+          "bindings": {
+            "col": "Account",
+            "pattern": "@'^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\\.[a-zA-Z]{2,}$'"
+          },
+          "kql": "SecurityEvent\n| where Account matches regex @'^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\\.[a-zA-Z]{2,}$'"
+        },
+        {
+          "description": "Match UUID pattern",
+          "bound_to_schema": {
+            "table": "AzureActivity",
+            "columns": {
+              "CorrelationId": "string"
+            }
+          },
+          "bindings": {
+            "col": "CorrelationId",
+            "pattern": "@'^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$'"
+          },
+          "kql": "AzureActivity\n| where CorrelationId matches regex @'^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$'"
+        }
+      ],
+      "tags": ["filter", "string", "regex", "pattern", "where"],
+      "usage_frequency": "low",
+      "notes": "Appears in 327 analytics rules (2.3%). Alternative syntax to =~ operator. More verbose but clearer intent. Case-sensitive by default."
+    },
+
+    {
+      "primitive_id": "where.string.case_insensitive_in",
+      "operator": "where",
+      "description": "Filter for rows where string is in list (case-insensitive) using in~ operator",
+      "type_variant": "string",
+      "semantic_variant": "case_insensitive_in",
+      "complexity": "simple",
+      "input_requirements": {
+        "required_columns": [
+          {
+            "slot": "col",
+            "types": ["string"],
+            "description": "String column to check"
+          }
+        ],
+        "optional_columns": [],
+        "required_values": [
+          {
+            "slot": "values",
+            "type": "array<string>",
+            "examples": [["admin", "administrator"], ["error", "warning", "critical"], ["powershell.exe", "cmd.exe", "bash"]],
+            "description": "List of values to match against (case-insensitive)"
+          }
+        ],
+        "optional_values": []
+      },
+      "output_schema": {
+        "filtered_rows": "Rows where column value is in list (case-insensitive)"
+      },
+      "kql_template": "| where {col} in~ ({values})",
+      "scalar_functions": [],
+      "examples": [
+        {
+          "description": "Match administrative account names case-insensitively",
+          "bound_to_schema": {
+            "table": "SecurityEvent",
+            "columns": {
+              "Account": "string"
+            }
+          },
+          "bindings": {
+            "col": "Account",
+            "values": ["Administrator", "Admin", "Root"]
+          },
+          "kql": "SecurityEvent\n| where Account in~ (\"Administrator\", \"Admin\", \"Root\")"
+        },
+        {
+          "description": "Filter for specific process names regardless of case",
+          "bound_to_schema": {
+            "table": "DeviceProcessEvents",
+            "columns": {
+              "FileName": "string"
+            }
+          },
+          "bindings": {
+            "col": "FileName",
+            "values": ["powershell.exe", "cmd.exe", "bash.exe"]
+          },
+          "kql": "DeviceProcessEvents\n| where FileName in~ (\"powershell.exe\", \"cmd.exe\", \"bash.exe\")"
+        }
+      ],
+      "tags": ["filter", "string", "list", "case-insensitive", "where"],
+      "usage_frequency": "moderate",
+      "notes": "Appears in 696 analytics rules (4.9%). in~ is case-insensitive variant of 'in' operator. Useful for matching across different case conventions."
+    },
+
+    {
+      "primitive_id": "where.string.has_any",
+      "operator": "where",
+      "description": "Filter for rows where string contains any term from list",
+      "type_variant": "string",
+      "semantic_variant": "has_any",
+      "complexity": "simple",
+      "input_requirements": {
+        "required_columns": [
+          {
+            "slot": "col",
+            "types": ["string"],
+            "description": "String column to search"
+          }
+        ],
+        "optional_columns": [],
+        "required_values": [
+          {
+            "slot": "terms",
+            "type": "array<string>",
+            "examples": [["error", "warning", "critical"], ["admin", "administrator", "root"]],
+            "description": "List of terms to search for (any match)"
+          }
+        ],
+        "optional_values": []
+      },
+      "output_schema": {
+        "filtered_rows": "Rows where column contains any of the terms"
+      },
+      "kql_template": "| where {col} has_any ({terms})",
+      "scalar_functions": [],
+      "examples": [
+        {
+          "description": "Find messages containing any error-related terms",
+          "bound_to_schema": {
+            "table": "Syslog",
+            "columns": {
+              "SyslogMessage": "string"
+            }
+          },
+          "bindings": {
+            "col": "SyslogMessage",
+            "terms": ["error", "failed", "exception", "critical"]
+          },
+          "kql": "Syslog\n| where SyslogMessage has_any (\"error\", \"failed\", \"exception\", \"critical\")"
+        },
+        {
+          "description": "Match multiple suspicious process names",
+          "bound_to_schema": {
+            "table": "SecurityEvent",
+            "columns": {
+              "ProcessName": "string"
+            }
+          },
+          "bindings": {
+            "col": "ProcessName",
+            "terms": ["mimikatz", "procdump", "pwdump"]
+          },
+          "kql": "SecurityEvent\n| where ProcessName has_any (\"mimikatz\", \"procdump\", \"pwdump\")"
+        }
+      ],
+      "tags": ["filter", "string", "term-match", "list", "where"],
+      "usage_frequency": "moderate",
+      "notes": "Efficient way to check for multiple terms. More performant than multiple 'or' conditions with 'has'."
+    },
+
+    {
+      "primitive_id": "where.string.contains_cs",
+      "operator": "where",
+      "description": "Filter for rows where string contains substring (case-sensitive)",
+      "type_variant": "string",
+      "semantic_variant": "contains_cs",
+      "complexity": "simple",
+      "input_requirements": {
+        "required_columns": [
+          {
+            "slot": "col",
+            "types": ["string"],
+            "description": "String column to search"
+          }
+        ],
+        "optional_columns": [],
+        "required_values": [
+          {
+            "slot": "substring",
+            "type": "string",
+            "examples": ["ERROR", "Admin", "SQL"],
+            "description": "Substring to search for (case-sensitive)"
+          }
+        ],
+        "optional_values": []
+      },
+      "output_schema": {
+        "filtered_rows": "Rows where column contains substring (exact case)"
+      },
+      "kql_template": "| where {col} contains_cs \"{substring}\"",
+      "scalar_functions": [],
+      "examples": [
+        {
+          "description": "Find uppercase 'ERROR' in logs (case-sensitive)",
+          "bound_to_schema": {
+            "table": "Syslog",
+            "columns": {
+              "SyslogMessage": "string"
+            }
+          },
+          "bindings": {
+            "col": "SyslogMessage",
+            "substring": "ERROR"
+          },
+          "kql": "Syslog\n| where SyslogMessage contains_cs \"ERROR\""
+        },
+        {
+          "description": "Match case-sensitive command line arguments",
+          "bound_to_schema": {
+            "table": "DeviceProcessEvents",
+            "columns": {
+              "ProcessCommandLine": "string"
+            }
+          },
+          "bindings": {
+            "col": "ProcessCommandLine",
+            "substring": "-EncodedCommand"
+          },
+          "kql": "DeviceProcessEvents\n| where ProcessCommandLine contains_cs \"-EncodedCommand\""
+        }
+      ],
+      "tags": ["filter", "string", "substring", "case-sensitive", "where"],
+      "usage_frequency": "low",
+      "notes": "Case-sensitive variant of 'contains'. Useful when case matters (e.g., command flags, environment variables)."
+    }
+
+  ],
+  "metadata": {
+    "version": "1.0.0",
+    "tier": "tier2",
+    "category": "where_string_operators",
+    "description": "Tier 2 where string operators - Additional string filtering operations for where clauses",
+    "total_primitives": 7,
+    "based_on_analysis": "String operator usage from 14,291 analytics rules",
+    "coverage_contribution": "String operators are critical for log filtering. 'has' operator alone appears in 19% of rules!",
+    "usage_range": "260-2709 rules (1.8%-19.0%)",
+    "key_findings": [
+      "'has' operator is extremely common (2709 rules, 19.0%) - word boundary matching",
+      "Regex matching has two syntaxes: =~ (1579 rules) and 'matches regex' (327 rules)",
+      "Case-insensitive 'in~' operator used in 696 rules (4.9%)",
+      "has_any and contains_cs provide performance and precision options"
+    ],
+    "operator_variants": {
+      "regex": ["=~", "matches regex"],
+      "case_sensitivity": ["contains (ci)", "contains_cs (cs)", "in (cs)", "in~ (ci)"],
+      "term_matching": ["has (word boundary)", "contains (substring)"]
+    },
+    "cumulative_coverage": "Combined with Tier 1 and other Tier 2 primitives, targeting 70-80% reconstruction coverage"
+  }
+}

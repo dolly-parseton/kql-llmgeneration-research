@@ -1,0 +1,66 @@
+{
+  "name": "pivot plugin",
+  "category": "plugin",
+  "description": "Rotates a table by turning the unique values from one column in the input table into multiple columns in the output table and performs aggregations as required on any remaining column values that will appear in the final output.",
+  "syntax": {
+    "pattern": "T | evaluate pivot( *pivotColumn* [, *aggregationFunction*] [, *column1* [, *column2* ... ]]) [: *OutputSchema*]",
+    "input_type": "table",
+    "output_type": "table"
+  },
+  "parameters": [
+    {
+      "name": "pivotColumn",
+      "type": "string",
+      "required": true,
+      "description": "The column to rotate. Each unique value from this column will be a column in the output table."
+    },
+    {
+      "name": "aggregationFunction",
+      "type": "string",
+      "required": false,
+      "description": "An aggregation function used to aggregate multiple rows in the input table to a single row in the output table. Currently supported functions: min(), max(), take_any(), sum(), dcount(), avg(), stdev(), variance(), make_list(), make_bag(), make_set(), count(). The default is count()."
+    },
+    {
+      "name": "column1",
+      "type": "string",
+      "required": false,
+      "description": "A column name or comma-separated list of column names. The output table will contain an additional column per each specified column. The default is all columns other than the pivoted column and the aggregation column."
+    },
+    {
+      "name": "column2",
+      "type": "string",
+      "required": false,
+      "description": "A column name or comma-separated list of column names. The output table will contain an additional column per each specified column. The default is all columns other than the pivoted column and the aggregation column."
+    },
+    {
+      "name": "OutputSchema",
+      "type": "varies",
+      "required": false,
+      "description": "The names and types for the expected columns of the pivot plugin output. Syntax: ( ColumnName : ColumnType [, ...] ) Specifying the expected schema optimizes query execution by not having to first run the actual query to explore the schema. An error is raised if the run-time schema doesn't match the OutputSchema schema."
+    }
+  ],
+  "related_entities": [],
+  "common_patterns": [
+    "Pivot by a column to rotate unique values into columns",
+    "Use aggregation functions to compute values in pivoted columns",
+    "Specify OutputSchema for optimized query execution and schema validation"
+  ],
+  "examples": [
+    {
+      "code": "StormEvents\n| project State, EventType\n| where State startswith \"AL\"\n| where EventType has \"Wind\"\n| evaluate pivot(State)"
+    },
+    {
+      "code": "StormEvents\n| where State startswith \"AR\"\n| project State, EventType, DeathsDirect\n| where DeathsDirect > 0\n| evaluate pivot(State, sum(DeathsDirect))"
+    },
+    {
+      "code": "StormEvents\n| where State startswith \"AR\"\n| project State, EventType, DeathsDirect\n| where DeathsDirect > 0\n| evaluate pivot(State, sum(DeathsDirect), EventType)"
+    },
+    {
+      "code": "StormEvents\n| where State startswith \"AR\"\n| where DeathsDirect > 0\n| evaluate pivot(State, sum(DeathsDirect), EventType, Source)"
+    },
+    {
+      "code": "StormEvents\n| project State, EventType\n| where EventType has \"Wind\"\n| evaluate pivot(State): (EventType:string, ALABAMA:long, ALASKA:long)"
+    }
+  ],
+  "source_file": "pivot-plugin.md"
+}

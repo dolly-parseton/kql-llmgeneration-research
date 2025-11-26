@@ -1,0 +1,32 @@
+{
+  "name": "pow()",
+  "category": "scalar_function",
+  "description": "Returns a result of raising to power.",
+  "syntax": {
+    "pattern": "pow(base, exponent)",
+    "input_type": "varies",
+    "output_type": "real"
+  },
+  "parameters": [
+    {
+      "name": "base",
+      "type": "int, real, or long",
+      "required": true,
+      "description": "The base value."
+    },
+    {
+      "name": "exponent",
+      "type": "int, real, or long",
+      "required": true,
+      "description": "The exponent value."
+    }
+  ],
+  "related_entities": [],
+  "common_patterns": [],
+  "examples": [
+    {
+      "code": "print result=pow(2, 3)"
+    }
+  ],
+  "source_file": "pow-function.md"
+}

@@ -1,0 +1,46 @@
+{
+  "name": "rows_near",
+  "category": "plugin",
+  "description": "Finds rows near a specified condition. The plugin is invoked with the evaluate operator.",
+  "syntax": {
+    "pattern": "*T* | evaluate rows_near(*Condition*, *NumRows*[, *RowsAfter*])",
+    "input_type": "table",
+    "output_type": "table"
+  },
+  "parameters": [
+    {
+      "name": "T",
+      "type": "string",
+      "required": true,
+      "description": "The input tabular expression."
+    },
+    {
+      "name": "Condition",
+      "type": "bool",
+      "required": true,
+      "description": "Represents the condition to find rows around."
+    },
+    {
+      "name": "NumRows",
+      "type": "int",
+      "required": true,
+      "description": "The number of rows to find before and after the condition."
+    },
+    {
+      "name": "RowsAfter",
+      "type": "int",
+      "required": false,
+      "description": "When specified, overrides the number of rows to find after the condition."
+    }
+  ],
+  "related_entities": [
+    "evaluate"
+  ],
+  "common_patterns": [],
+  "examples": [
+    {
+      "code": "datatable (Timestamp:datetime, Value:long, State:string )\n[\n    datetime(2021-06-01), 1, \"Success\",\n    datetime(2021-06-02), 4, \"Success\",\n    datetime(2021-06-03), 3, \"Success\",\n    datetime(2021-06-04), 11, \"Success\",\n    datetime(2021-06-05), 15, \"Success\",\n    datetime(2021-06-06), 2, \"Success\",\n    datetime(2021-06-07), 19, \"Error\",\n    datetime(2021-06-08), 12, \"Success\",\n    datetime(2021-06-09), 7, \"Success\",\n    datetime(2021-06-10), 9, \"Success\",\n    datetime(2021-06-11), 4, \"Success\",\n    datetime(2021-06-12), 1, \"Success\",\n]\n| sort by Timestamp asc \n| evaluate rows_near(State == \"Error\", 2)"
+    }
+  ],
+  "source_file": "rows-near-plugin.md"
+}

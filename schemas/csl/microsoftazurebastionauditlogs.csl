@@ -1,0 +1,67 @@
+// Schema for MicrosoftAzureBastionAuditLogs
+//
+// Description:
+//   Microsoft Azure Bastion Audit Logs
+//
+// Table Attributes:
+//   resource_types: microsoft.network/bastionhosts
+//   categories: Azure Resources
+//   solutions: LogManagement
+//   basic_log: false
+//   ingestion_time_transformation: true
+//   sample_queries: -
+//
+// Generated from Microsoft Learn documentation
+// Generated at: 2025-11-24T13:31:40.654378Z
+
+.create-merge table MicrosoftAzureBastionAuditLogs (
+    // The record size in bytes
+    _BilledSize: real,
+    // Browser IP Address that was used to log into the VirtualMachine from Bastion
+    ClientIpAddress: string,
+    // Browser Port Number that was used to log into the VirtualMachine from Bastion
+    ClientPort: int,
+    // Duration in milliseconds where the Bastion Session lasted (available only when the Bastion Session ended)
+    Duration: int,
+    // Specifies whether ingesting the data is billable. When _IsBillable is `false` ingestion isn't billed to your Azure account
+    _IsBillable: string,
+    // The location of the server that processed the request (e.g., South Central US).
+    Location: string,
+    // Additonal text that's assoicated of this event
+    Message: string,
+    // The name of the operation represented by this event
+    OperationName: string,
+    // Protocol (could be ssh or rdp) that was used to log into the VirtualMachine from Bastion
+    Protocol: string,
+    // A unique identifier for the resource that the record is associated with
+    _ResourceId: string,
+    // Resource Type that was accessed during the session. This could be a VM/VMSS/BSL/etc.
+    ResourceType: string,
+    // Timestamp (UTC) of when the Bastion Session was ended
+    SessionEndTime: string,
+    // Timestamp (UTC) of when the Bastion Session was started
+    SessionStartTime: datetime,
+    // The type of agent the event was collected by. For example, `OpsManager` for Windows agent, either direct connect or Operations Manager, `Linux` for all Linux agents, or `Azure` for Azure Diagnostics
+    SourceSystem: string,
+    // A unique identifier for the subscription that the record is associated with
+    _SubscriptionId: string,
+    // ResourceID of the VirtualMachine where the Bastion was connected to
+    TargetResourceId: string,
+    // IP Address of VirtualMachine where the Bastion was connected to
+    TargetVMIPAddress: string,
+    // The Log Analytics workspace ID
+    TenantId: string,
+    // The timestamp (UTC) of the log
+    Time: datetime,
+    TimeGenerated: datetime,
+    // Internal Bastion Connection GUID
+    TunnelId: string,
+    // The name of the table
+    Type: string,
+    // Browser User Agent that the request was sent
+    UserAgent: string,
+    // UserEmail account that was used to log into the VirtualMachine
+    UserEmail: string,
+    // UserName that was used to log into the VirtualMachine from Bastion
+    UserName: string
+)

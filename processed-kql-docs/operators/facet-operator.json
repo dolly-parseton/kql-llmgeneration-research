@@ -1,0 +1,35 @@
+{
+  "name": "facet operator",
+  "category": "tabular_operator",
+  "description": "Returns a set of tables, one for each column specified in the facet clause. Each table contains the list of values taken by its column.",
+  "syntax": {
+    "pattern": "*T* | facet by *ColumnName* [, *ColumnName2*, ...] [`with (` *filterPipe* `)`]",
+    "input_type": "table",
+    "output_type": "table"
+  },
+  "parameters": [
+    {
+      "name": "ColumnName",
+      "type": "string",
+      "required": true,
+      "description": "The column name, or list of column names, to be summarized."
+    },
+    {
+      "name": "filterPipe",
+      "type": "string",
+      "required": false,
+      "description": "A query expression applied to the input table."
+    }
+  ],
+  "related_entities": [],
+  "common_patterns": [
+    "facet operator returns multiple tables - one for each specified column",
+    "facet operator can include optional 'with' clause to apply filter to input table"
+  ],
+  "examples": [
+    {
+      "code": "StormEvents\n| where State startswith \"A\" and EventType has \"Heavy\"\n| facet by State, EventType\n    with \n    (\n    where StartTime between(datetime(2007-01-04) .. 7d) \n    | project State, StartTime, Source, EpisodeId, EventType\n    | take 5\n    )"
+    }
+  ],
+  "source_file": "facet-operator.md"
+}

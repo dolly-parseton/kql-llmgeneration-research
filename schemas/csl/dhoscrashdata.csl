@@ -1,0 +1,32 @@
+// Schema for DHOSCrashData
+//
+// Description:
+//   Attribute | Value
+//
+// Table Attributes:
+//   resource_types: -
+//   categories: Desktop Analytics
+//   solutions: DeviceHealthProd
+//   basic_log: false
+//   ingestion_time_transformation: false
+//   sample_queries: -
+//
+// Generated from Microsoft Learn documentation
+// Generated at: 2025-11-24T13:31:40.609068Z
+
+.create-merge table DHOSCrashData (
+    // The record size in bytes
+    _BilledSize: real,
+    Computer: string,
+    ComputerID: string,
+    DriverName: string,
+    DriverVersion: string,
+    // Specifies whether ingesting the data is billable. When _IsBillable is `false` ingestion isn't billed to your Azure account
+    _IsBillable: string,
+    KernelModeCrashBugCheckCode: string,
+    KernelModeCrashCount: int,
+    KernelModeCrashFailureId: string,
+    TimeGenerated: datetime,
+    // The name of the table
+    Type: string
+)

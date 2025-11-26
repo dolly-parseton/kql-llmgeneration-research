@@ -1,0 +1,26 @@
+{
+  "name": "bag_pack_columns()",
+  "category": "scalar_function",
+  "description": "Creates a dynamic property bag object from a list of columns.",
+  "syntax": {
+    "pattern": "bag_pack_columns(`column1`, column2, ... )",
+    "input_type": "varies",
+    "output_type": "dynamic"
+  },
+  "parameters": [
+    {
+      "name": "column",
+      "type": "scalar",
+      "required": true,
+      "description": "A column to pack. The name of the column is the property name in the property bag."
+    }
+  ],
+  "related_entities": [],
+  "common_patterns": [],
+  "examples": [
+    {
+      "code": "datatable(Id: string, Value: string, Other: long)\n[\n    \"A\", \"val_a\", 1,\n    \"B\", \"val_b\", 2,\n    \"C\", \"val_c\", 3\n]\n| extend Packed = bag_pack_columns(Id, Value)"
+    }
+  ],
+  "source_file": "bag-pack-columns-function.md"
+}

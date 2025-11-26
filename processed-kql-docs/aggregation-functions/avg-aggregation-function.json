@@ -1,0 +1,31 @@
+{
+  "name": "avg()",
+  "category": "aggregation_function",
+  "description": "Calculates the average (arithmetic mean) of expr across the group.",
+  "syntax": {
+    "pattern": "avg(`expr`)",
+    "input_type": "varies",
+    "output_type": "real"
+  },
+  "parameters": [
+    {
+      "name": "expr",
+      "type": "string",
+      "required": true,
+      "description": "The expression used for aggregation calculation. Records with `null` values are ignored and not included in the calculation."
+    }
+  ],
+  "related_entities": [
+    "aggregation-functions",
+    "min-aggregation-function",
+    "max-aggregation-function",
+    "percentiles-aggregation-function"
+  ],
+  "common_patterns": [],
+  "examples": [
+    {
+      "code": "StormEvents\n| summarize AvgDamageToCrops = avg(DamageCrops) by State"
+    }
+  ],
+  "source_file": "avg-aggregation-function.md"
+}

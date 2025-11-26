@@ -1,0 +1,66 @@
+// Schema for ACSRoomsIncomingOperations
+//
+// Description:
+//   Communication Services logs of incoming requests to rooms operations, with summaries of room object, lifespan, participants and roles count etc.
+//
+// Table Attributes:
+//   resource_types: microsoft.communication/communicationservices
+//   categories: Azure Resources
+//   solutions: LogManagement
+//   basic_log: true
+//   ingestion_time_transformation: true
+//   sample_queries: true
+//
+// Generated from Microsoft Learn documentation
+// Generated at: 2025-11-24T13:31:40.529613Z
+
+.create-merge table ACSRoomsIncomingOperations (
+    // The count of participants added to a room.
+    AddedRoomParticipantsCount: int,
+    // The record size in bytes
+    _BilledSize: real,
+    // The unique ID of the request.
+    CorrelationId: string,
+    // Specifies whether ingesting the data is billable. When _IsBillable is `false` ingestion isn't billed to your Azure account
+    _IsBillable: string,
+    // The severity level of the operation.
+    Level: string,
+    // The operation associated with log record. e.g., CreateRoom, PatchRoom, GetRoom, ListRooms, DeleteRoom, GetParticipants, AddParticipants, UpdateParticipants, or RemoveParticipants.
+    OperationName: string,
+    // The API-version associated with the operation or version of the operation (if there is no API version).
+    OperationVersion: string,
+    // Flag to true if, at the time of the call, dial out to a PSTN number is enabled in a particular room.
+    PstnDialOutEnabled: bool,
+    // The count of participants removed in a room.
+    RemovedRoomParticipantsCount: int,
+    // A unique identifier for the resource that the record is associated with
+    _ResourceId: string,
+    // The sub status of the operation. If this operation corresponds to a REST API call, this field is the HTTP status code of the corresponding REST call.
+    ResultSignature: string,
+    // The status of the operation.
+    ResultType: string,
+    // The ID of the room.
+    RoomId: string,
+    // The Room lifespan in minutes.
+    RoomLifespan: int,
+    // The participants count with attendee role.
+    RoomParticipantsAttendee: int,
+    // The participants count with consumer role.
+    RoomParticipantsConsumer: int,
+    // The count of participants in a room.
+    RoomParticipantsCount: int,
+    // The participants count with presenter role.
+    RoomParticipantsPresenter: int,
+    // The type of agent the event was collected by. For example, `OpsManager` for Windows agent, either direct connect or Operations Manager, `Linux` for all Linux agents, or `Azure` for Azure Diagnostics
+    SourceSystem: string,
+    // A unique identifier for the subscription that the record is associated with
+    _SubscriptionId: string,
+    // The Log Analytics workspace ID
+    TenantId: string,
+    // The timestamp (UTC) of when the log was generated.
+    TimeGenerated: datetime,
+    // The name of the table
+    Type: string,
+    // The count of participants upserted in a room.
+    UpsertedRoomParticipantsCount: int
+)

@@ -1,0 +1,47 @@
+// Schema for AZMSDiagnosticErrorLogs
+//
+// Description:
+//   Captures aggregated diagnostic information such as client errors , server busy errors and quota exceeded errors for various data plane access operations (such as send or receive messages) in Azure Event Hubs and Azure Service Bus.
+//
+// Table Attributes:
+//   resource_types: microsoft.servicebus/namespaces,
+//
+// Generated from Microsoft Learn documentation
+// Generated at: 2025-11-24T13:31:40.574896Z
+
+.create-merge table AZMSDiagnosticErrorLogs (
+    // A randomly generated UUID that ensures uniqueness for the audit activity.
+    ActivityId: string,
+    // Operation name.
+    ActivityName: string,
+    // The record size in bytes
+    _BilledSize: real,
+    // Entity name.
+    EntityName: string,
+    // Entity type.
+    EntityType: string,
+    // Count of identical errors during the aggregation period of 1 minute.
+    ErrorCount: int,
+    // Detailed error message.
+    ErrorMessage: string,
+    // Specifies whether ingesting the data is billable. When _IsBillable is `false` ingestion isn't billed to your Azure account
+    _IsBillable: string,
+    // Namespace name.
+    NamespaceName: string,
+    // Type of error (clienterror or serverbusy or quotaexceeded).
+    OperationResult: string,
+    // Event provider name. Possible values: eventhub, relay, and servicebus.
+    Provider: string,
+    // A unique identifier for the resource that the record is associated with
+    _ResourceId: string,
+    // The type of agent the event was collected by. For example, `OpsManager` for Windows agent, either direct connect or Operations Manager, `Linux` for all Linux agents, or `Azure` for Azure Diagnostics
+    SourceSystem: string,
+    // A unique identifier for the subscription that the record is associated with
+    _SubscriptionId: string,
+    // The Log Analytics workspace ID
+    TenantId: string,
+    // The event generation time (UTC).
+    TimeGenerated: datetime,
+    // The name of the table
+    Type: string
+)

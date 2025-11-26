@@ -1,0 +1,40 @@
+{
+  "name": "project-keep operator",
+  "category": "tabular_operator",
+  "description": "Selects columns from the input to keep in the output. Only the columns that are specified as arguments will be shown in the result. The other columns are excluded.",
+  "syntax": {
+    "pattern": "*T* | project-keep *ColumnNameOrPattern* [, ...]",
+    "input_type": "table",
+    "output_type": "table"
+  },
+  "parameters": [
+    {
+      "name": "T",
+      "type": "string",
+      "required": true,
+      "description": "The tabular input from which to keep columns."
+    },
+    {
+      "name": "ColumnNameOrPattern",
+      "type": "string",
+      "required": true,
+      "description": "One or more column names or column wildcard-patterns to be kept in the output."
+    }
+  ],
+  "related_entities": [
+    "project-away",
+    "project-rename",
+    "project-reorder"
+  ],
+  "common_patterns": [
+    "Select specific columns by name or pattern",
+    "Maintains original column order from input table",
+    "Excludes all other columns not specified in arguments"
+  ],
+  "examples": [
+    {
+      "code": "ConferenceSessions\n| project-keep session*"
+    }
+  ],
+  "source_file": "project-keep-operator.md"
+}

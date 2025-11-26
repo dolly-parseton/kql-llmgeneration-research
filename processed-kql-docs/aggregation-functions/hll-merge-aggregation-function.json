@@ -1,0 +1,34 @@
+{
+  "name": "hll_merge()",
+  "category": "aggregation_function",
+  "description": "Merges HLL results across the group into a single HLL value.",
+  "syntax": {
+    "pattern": "hll_merge (hll)",
+    "input_type": "table",
+    "output_type": "dynamic"
+  },
+  "parameters": [
+    {
+      "name": "hll",
+      "type": "string",
+      "required": true,
+      "description": "The column name containing HLL values to merge."
+    }
+  ],
+  "related_entities": [
+    "hll()",
+    "dcount_hll_function",
+    "hll_if()"
+  ],
+  "common_patterns": [
+    "Merges HLL results across the group into a single HLL value",
+    "Results of hll(), hll_if(), and hll_merge() can be stored and later retrieved",
+    "Use dcount_hll function to calculate the dcount from hll() and hll_merge() aggregation functions"
+  ],
+  "examples": [
+    {
+      "code": "StormEvents\n| summarize hllRes = hll(DamageProperty) by bin(StartTime,10m)\n| summarize hllMerged = hll_merge(hllRes)"
+    }
+  ],
+  "source_file": "hll-merge-aggregation-function.md"
+}

@@ -1,0 +1,39 @@
+// Schema for UADriverProblemCodes
+//
+// Description:
+//   Attribute | Value
+//
+// Table Attributes:
+//   resource_types: -
+//   categories: Desktop Analytics
+//   solutions: CompatibilityAssessment
+//   basic_log: false
+//   ingestion_time_transformation: false
+//   sample_queries: -
+//
+// Generated from Microsoft Learn documentation
+// Generated at: 2025-11-24T13:31:40.691714Z
+
+.create-merge table UADriverProblemCodes (
+    // The record size in bytes
+    _BilledSize: real,
+    Computer: string,
+    ComputerID: string,
+    DriverAvailability: string,
+    DriverDate: string,
+    DriverName: string,
+    DriverVendor: string,
+    DriverVersion: string,
+    Guidance: string,
+    HardwareID: string,
+    HardwareName: string,
+    HardwareType: string,
+    // Specifies whether ingesting the data is billable. When _IsBillable is `false` ingestion isn't billed to your Azure account
+    _IsBillable: string,
+    ProblemCode: string,
+    // The type of agent the event was collected by. For example, `OpsManager` for Windows agent, either direct connect or Operations Manager, `Linux` for all Linux agents, or `Azure` for Azure Diagnostics
+    SourceSystem: string,
+    TimeGenerated: datetime,
+    // The name of the table
+    Type: string
+)

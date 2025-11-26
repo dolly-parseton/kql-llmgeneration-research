@@ -1,0 +1,49 @@
+{
+  "name": "evaluate plugin operator",
+  "category": "plugin",
+  "description": "Invokes a service-side query extension (plugin). The evaluate operator is a tabular operator that allows you to invoke query language extensions known as plugins. Unlike other language constructs, plugins can be enabled or disabled.",
+  "syntax": {
+    "pattern": "[*T* `|`] `evaluate` [ *evaluateParameters* ] *PluginName* `(`[ *PluginArgs* ]`)`",
+    "input_type": "table",
+    "output_type": "varies"
+  },
+  "parameters": [
+    {
+      "name": "T",
+      "type": "string",
+      "required": false,
+      "description": "A tabular input to the plugin. Some plugins don't take any input and act as a tabular data source."
+    },
+    {
+      "name": "evaluateParameters",
+      "type": "string",
+      "required": false,
+      "description": "Zero or more space-separated evaluate parameters in the form of Name = Value that control the behavior of the evaluate operation and execution plan. Each plugin may decide differently how to handle each parameter. Refer to each plugin's documentation for specific behavior."
+    },
+    {
+      "name": "PluginName",
+      "type": "string",
+      "required": true,
+      "description": "The mandatory name of the plugin being invoked."
+    },
+    {
+      "name": "PluginArgs",
+      "type": "string",
+      "required": false,
+      "description": "Zero or more comma-separated arguments to provide to the plugin."
+    }
+  ],
+  "related_entities": [
+    "invoke operator",
+    "bag_unpack plugin",
+    "pivot plugin"
+  ],
+  "common_patterns": [
+    "The evaluate operator is a tabular operator that allows you to invoke query language extensions known as plugins",
+    "Plugins aren't bound by the relational nature of the language",
+    "Plugins provided through the evaluate operator aren't bound by the regular rules of query execution or argument evaluation",
+    "Some plugins may have specific restrictions such as output schema that depends on the data"
+  ],
+  "examples": [],
+  "source_file": "evaluate-operator.md"
+}

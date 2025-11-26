@@ -1,0 +1,32 @@
+{
+  "name": "repeat()",
+  "category": "scalar_function",
+  "description": "Generates a dynamic array containing a series comprised of repeated numbers.",
+  "syntax": {
+    "pattern": "repeat(`value`, count)`",
+    "input_type": "varies",
+    "output_type": "dynamic"
+  },
+  "parameters": [
+    {
+      "name": "value",
+      "type": "varies",
+      "required": true,
+      "description": "The value of the element in the resulting array."
+    },
+    {
+      "name": "count",
+      "type": "int",
+      "required": true,
+      "description": "The count of the elements in the resulting array."
+    }
+  ],
+  "related_entities": [],
+  "common_patterns": [],
+  "examples": [
+    {
+      "code": "T | extend r = repeat(1, 3)"
+    }
+  ],
+  "source_file": "repeat-function.md"
+}

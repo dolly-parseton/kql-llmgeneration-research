@@ -1,0 +1,35 @@
+{
+  "name": "base64_decode_tostring()",
+  "category": "scalar_function",
+  "description": "Decodes a base64 string to a UTF-8 string.",
+  "syntax": {
+    "pattern": "base64_decode_tostring(`base64_string`)",
+    "input_type": "string",
+    "output_type": "string"
+  },
+  "parameters": [
+    {
+      "name": "base64_string",
+      "type": "string",
+      "required": true,
+      "description": "The value to decode from base64 to UTF-8 string."
+    }
+  ],
+  "related_entities": [
+    "base64_decode_toarray()",
+    "base64_encode_tostring()"
+  ],
+  "common_patterns": [
+    "Decodes base64 string to UTF-8 string",
+    "Returns null when decoding invalid UTF-8 encoding"
+  ],
+  "examples": [
+    {
+      "code": "print Quine=base64_decode_tostring(\"S3VzdG8=\")"
+    },
+    {
+      "code": "print Empty=base64_decode_tostring(\"U3RyaW5n0KHR0tGA0L7Rh9C60LA=\")"
+    }
+  ],
+  "source_file": "base64-decode-tostring-function.md"
+}

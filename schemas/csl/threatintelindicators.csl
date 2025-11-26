@@ -1,0 +1,70 @@
+// Schema for ThreatIntelIndicators
+//
+// Description:
+//   Threat Intelligence table that contains STIX indicators.
+//
+// Table Attributes:
+//   resource_types: microsoft.securityinsights/threatintelligence
+//   categories: Security
+//   solutions: SecurityInsights
+//   basic_log: true
+//   ingestion_time_transformation: true
+//   sample_queries: -
+//
+// Generated from Microsoft Learn documentation
+// Generated at: 2025-11-24T13:31:40.689816Z
+
+.create-merge table ThreatIntelIndicators (
+    // The type specifc fields that Sentinel adds. Contains the TLPLevel: white, green, amber, or red.
+    AdditionalFields: dynamic,
+    // The tenant that submitted the indicator.
+    AzureTenantId: string,
+    // The record size in bytes
+    _BilledSize: real,
+    // The confidence that the creator has in the correctness of their data. The value must be a number in the range of 0-100.
+    Confidence: int,
+    // The date when the indicator was created.
+    Created: datetime,
+    // All object properties, formatted according to the STIX specification (<https://docs.oasis-open.org/cti/stix/v2.1/os/stix-v2.1-os.pdf>).
+    Data: dynamic,
+    // A value that uniquely identifies the indicator STIX object. This value is usable with Sentinel APIs.
+    Id: string,
+    // A value that specifies if an indicator is active and valid for detections.
+    IsActive: bool,
+    // Specifies whether ingesting the data is billable. When _IsBillable is `false` ingestion isn't billed to your Azure account
+    _IsBillable: string,
+    // A value that indicates whether the data was deleted from Sentinel or not.
+    IsDeleted: bool,
+    // The component that last updated the indicator.
+    LastUpdateMethod: string,
+    // The date when the indicator was modified.
+    Modified: datetime,
+    // The entire left-hand side of an equality comparison from the pattern.
+    ObservableKey: string,
+    // The entire right-hand side of an equality comparison from the pattern.
+    ObservableValue: string,
+    // The detection pattern for this indicator MAY be expressed as a STIX pattern.
+    Pattern: string,
+    // A unique identifier for the resource that the record is associated with
+    _ResourceId: string,
+    // A value that specifies whether the indicator was revoked.
+    Revoked: bool,
+    // The type of agent the event was collected by. For example, `OpsManager` for Windows agent, either direct connect or Operations Manager, `Linux` for all Linux agents, or `Azure` for Azure Diagnostics
+    SourceSystem: string,
+    // A unique identifier for the subscription that the record is associated with
+    _SubscriptionId: string,
+    // Sentinel defined tags for the indicator.
+    Tags: string,
+    // The Log Analytics workspace ID
+    TenantId: string,
+    // The time of indicator ingestion.
+    TimeGenerated: datetime,
+    // The name of the table
+    Type: string,
+    // The time from which this indicator is considered a valid indicator of the behaviors it is related or represents.
+    ValidFrom: datetime,
+    // The time at which this indicator should no longer be considered a valid indicator of the bahviors it is related to or represents.
+    ValidUntil: datetime,
+    // The workspace that submitted the indicator.
+    WorkspaceId: string
+)

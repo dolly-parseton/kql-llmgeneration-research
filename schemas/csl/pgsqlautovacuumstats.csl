@@ -1,0 +1,84 @@
+// Schema for PGSQLAutovacuumStats
+//
+// Description:
+//   Information related to autovacuum and schema level statistics of an Azure Database for PostgreSQL Flexible Servers.
+//
+// Table Attributes:
+//   resource_types: microsoft.dbforpostgresql/flexibleservers
+//   categories: Audit, Azure Resources
+//   solutions: LogManagement
+//   basic_log: true
+//   ingestion_time_transformation: true
+//   sample_queries: true
+//
+// Generated from Microsoft Learn documentation
+// Generated at: 2025-11-24T13:31:40.670235Z
+
+.create-merge table PGSQLAutovacuumStats (
+    // Number of times tables have been manually analyzed in this schema.
+    AnalyzeCount: long,
+    // Number of times tables have been analyzed by the autovacuum daemon in this schema.
+    AutoanalyzeCount: long,
+    // Number of times tables have been vacuumed by the autovacuum daemon in this schema.
+    AutovacuumCount: long,
+    // The record size in bytes
+    _BilledSize: real,
+    // Name of the database the schema belongs to.
+    DatabaseName: string,
+    // Estimated number of dead rows of all tables in this schema.
+    DeadRowsCount: long,
+    // Number of index scans initiated on all tables in this schema.
+    IndexScansCount: long,
+    // Specifies whether ingesting the data is billable. When _IsBillable is `false` ingestion isn't billed to your Azure account
+    _IsBillable: string,
+    // Estimated number of live rows of all tables in this schema.
+    LiveRowsCount: long,
+    // Location of Azure Database for PostgreSQL Flexible server.
+    Location: string,
+    // Logical name of the instance.
+    LogicalServerName: string,
+    // Estimated number of rows modified from all tables since last analyzed of each individual table in this schema.
+    ModificationsSinceAnalyzeCount: long,
+    // Replica role example. Primary or secondary.
+    ReplicaRole: string,
+    // A unique identifier for the resource that the record is associated with
+    _ResourceId: string,
+    // Number of rows deleted from all tables in this schema.
+    RowsDeletedCount: long,
+    // Number of live rows fetched by index scans on all tables in this schema.
+    RowsFromIndexScansCount: long,
+    // Number of live rows fetched by sequential scans on all tables in this schema.
+    RowsFromSeqentialScansCount: long,
+    // Number of rows HOT updated from all tables in this schema (i.e., with no separate index update required).
+    RowsHotUpdatedCount: long,
+    // Number of rows inserted in all tables in this schema.
+    RowsInsertedCount: long,
+    // Number of rows updated from all tables in this schema (includes HOT updated rows).
+    RowsUpdatedCount: long,
+    // Name of the schema the statistics were collected from.
+    SchemaName: string,
+    // Number of sequential scans initiated on all tables in this schema.
+    SeqentialScansCount: long,
+    // The type of agent the event was collected by. For example, `OpsManager` for Windows agent, either direct connect or Operations Manager, `Linux` for all Linux agents, or `Azure` for Azure Diagnostics
+    SourceSystem: string,
+    // A unique identifier for the subscription that the record is associated with
+    _SubscriptionId: string,
+    // Number of tables that were manually analyzed in this schema.
+    TablesAnalyzedCount: long,
+    // Number of tables that were analyzed by the autovacuum daemon in this schema.
+    TablesAutoanalyzedCount: long,
+    // Number of tables that were vacuumed by the autovacuum daemon in this schema.
+    TablesAutovacuumedCount: long,
+    // Number of tables in this schema.
+    TablesCount: long,
+    // Number of tables that were manually vacuumed in this schema.
+    TablesVacuumedCount: long,
+    // The Log Analytics workspace ID
+    TenantId: string,
+    // The timestamp (UTC) of when the log was generated.
+    TimeGenerated: datetime,
+    // The name of the table
+    Type: string,
+    // Number of times tables have been manually vacuumed in this schema (not counting VACUUM FULL).
+    VacuumCount: long
+)

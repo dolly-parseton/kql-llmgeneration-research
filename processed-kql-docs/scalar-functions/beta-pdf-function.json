@@ -1,0 +1,45 @@
+{
+  "name": "beta_pdf()",
+  "category": "scalar_function",
+  "description": "Returns the probability density beta function. The beta distribution is commonly used to study variation in the percentage of something across samples, such as the fraction of the day people spend watching television.",
+  "syntax": {
+    "pattern": "beta_pdf(`x`, `alpha`, `beta`)",
+    "input_type": "varies",
+    "output_type": "real"
+  },
+  "parameters": [
+    {
+      "name": "x",
+      "type": "real",
+      "required": true,
+      "description": "A value at which to evaluate the function."
+    },
+    {
+      "name": "alpha",
+      "type": "real",
+      "required": true,
+      "description": "A parameter of the distribution."
+    },
+    {
+      "name": "beta",
+      "type": "real",
+      "required": true,
+      "description": "A parameter of the distribution."
+    }
+  ],
+  "related_entities": [
+    "beta-inv()",
+    "beta-cdf()"
+  ],
+  "common_patterns": [
+    "Returns NaN when x <= 0 or x >= 1",
+    "Returns NaN when alpha <= 0 or beta <= 0",
+    "Returns null when any argument is nonnumeric"
+  ],
+  "examples": [
+    {
+      "code": "datatable(x:double, alpha:double, beta:double, comment:string)\n[\n    0.5, 10.0, 20.0, \"Valid input\",\n    1.5, 10.0, 20.0, \"x > 1, yields NaN\",\n    double(-10), 10.0, 20.0, \"x < 0, yields NaN\",\n    0.1, double(-1.0), 20.0, \"alpha is < 0, yields NaN\"\n]\n| extend r = beta_pdf(x, alpha, beta)"
+    }
+  ],
+  "source_file": "beta-pdf-function.md"
+}

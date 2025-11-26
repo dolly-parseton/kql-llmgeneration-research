@@ -1,0 +1,67 @@
+{
+  "$comment": "Template for creating composition rule definitions",
+
+  "composition_id": "pattern_name",
+  "description": "Brief description of what this composition pattern achieves",
+  "pattern_type": "sequential|multi_operation|multi_aggregation|join|temporal_binning|...",
+
+  "primitives_used": [
+    {
+      "primitive_type": "operator.type.*",
+      "order": 1,
+      "cardinality": "one|one_or_more|zero_or_more",
+      "optional": false,
+      "side": "left|right",
+      "description": "Optional description of role in pattern"
+    }
+  ],
+
+  "constraints": {
+    "ordering_rules": [
+      {
+        "before": "primitive_type_1",
+        "after": "primitive_type_2",
+        "reason": "Why this ordering is required"
+      }
+    ],
+    "type_compatibility": {
+      "description": "Column type requirements across primitives"
+    },
+    "shared_bindings": {
+      "columns": ["Description of shared column usage"],
+      "values": ["Description of shared value usage"]
+    }
+  },
+
+  "template": "{table}\n| operator1 {slots}\n| operator2 {slots}",
+
+  "examples": [
+    {
+      "description": "What this example demonstrates",
+      "bound_to_schema": {
+        "table": "TableName",
+        "tables": {
+          "left": "LeftTable",
+          "right": "RightTable"
+        },
+        "columns": {}
+      },
+      "primitives_applied": [
+        {
+          "primitive_id": "full.primitive.id",
+          "bindings": {
+            "slot_name": "value"
+          },
+          "order": 1
+        }
+      ],
+      "kql": "TableName\n| operator1 ...\n| operator2 ..."
+    }
+  ],
+
+  "complexity": "simple|moderate|complex|very_complex",
+  "frequency": "very_common|common|moderate|low|very_low",
+  "tags": ["category1", "category2", "pattern-type"],
+  "notes": "Additional information about usage, performance, variations",
+  "related_compositions": ["other_pattern_id"]
+}

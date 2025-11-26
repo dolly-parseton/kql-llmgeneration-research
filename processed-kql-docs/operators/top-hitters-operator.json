@@ -1,0 +1,53 @@
+{
+  "name": "top-hitters operator",
+  "category": "tabular_operator",
+  "description": "Returns an approximation for the most popular distinct values, or the values with the largest sum, in the input. The operator uses an approximation algorithm optimized for performance when the input data is large, based on the Count-Min-Sketch algorithm.",
+  "syntax": {
+    "pattern": "T | top-hitters NumberOfValues of ValueExpression [by SummingExpression]",
+    "input_type": "table",
+    "output_type": "table"
+  },
+  "parameters": [
+    {
+      "name": "T",
+      "type": "string",
+      "required": true,
+      "description": "The input tabular expression."
+    },
+    {
+      "name": "NumberOfValues",
+      "type": "int",
+      "required": true,
+      "description": "The number of distinct values of ValueExpression."
+    },
+    {
+      "name": "ValueExpression",
+      "type": "string",
+      "required": true,
+      "description": "An expression over the input table T whose distinct values are returned."
+    },
+    {
+      "name": "SummingExpression",
+      "type": "string",
+      "required": false,
+      "description": "If specified, a numeric expression over the input table T whose sum per distinct value of ValueExpression establishes which values to emit. If not specified, the count of each distinct value of ValueExpression is used instead."
+    }
+  ],
+  "related_entities": [],
+  "common_patterns": [
+    "When SummingExpression is provided, the query is equivalent to: T | summarize S = sum(SummingExpression) by ValueExpression | top NumberOfValues by S desc",
+    "When SummingExpression is not provided, the query is equivalent to: T | summarize C = count() by ValueExpression | top NumberOfValues by C desc"
+  ],
+  "examples": [
+    {
+      "code": "StormEvents\n| summarize TotalEventId = sum(EventId) by EventType\n| top 2 by TotalEventId desc"
+    },
+    {
+      "code": "StormEvents\n| top-hitters 5 of EventType "
+    },
+    {
+      "code": "StormEvents\n| where EventType == \"Thunderstorm Wind\"\n| top-hitters 10 of State "
+    }
+  ],
+  "source_file": "top-hitters-operator.md"
+}

@@ -1,0 +1,21 @@
+{
+  "name": "rightsemi join",
+  "category": "tabular_operator",
+  "description": "The `rightsemi` join flavor returns all records from the right side that match a record from the left side. Only columns from the right side are returned.",
+  "syntax": {
+    "pattern": "*LeftTable* `|` `join` `kind=rightsemi` [ *Hints* ] *RightTable* `on` *Conditions*",
+    "input_type": "table",
+    "output_type": "table"
+  },
+  "parameters": [],
+  "related_entities": [
+    "join operator"
+  ],
+  "common_patterns": [],
+  "examples": [
+    {
+      "code": "let X = datatable(Key:string, Value1:long)\n[\n    'a',1,\n    'b',2,\n    'b',3,\n    'c',4\n];\nlet Y = datatable(Key:string, Value2:long)\n[\n    'b',10,\n    'c',20,\n    'c',30,\n    'd',40\n];\nX | join kind=rightsemi Y on Key"
+    }
+  ],
+  "source_file": "join-rightsemi.md"
+}

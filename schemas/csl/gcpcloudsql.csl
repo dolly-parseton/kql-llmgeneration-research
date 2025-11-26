@@ -1,0 +1,250 @@
+// Schema for GCPCloudSQL
+//
+// Description:
+//   The GCP Cloud SQL data connector provides the capability to ingest Audit logs into Microsoft Sentinel using the GCP Cloud SQL API. Refer to [GCP cloud SQL Audit Logs](https://cloud.google.com/sql/docs/mysql/audit-logging) documentation for more information.
+//
+// Table Attributes:
+//   resource_types: -
+//   categories: Security
+//   solutions: SecurityInsights
+//   basic_log: true
+//   ingestion_time_transformation: true
+//   sample_queries: -
+//
+// Generated from Microsoft Learn documentation
+// Generated at: 2025-11-24T13:31:40.616960Z
+
+.create-merge table GCPCloudSQL (
+    // The principal email address initiating the request.
+    AuthInfoPrincipalEmail: string,
+    // The subject associated with the principal.
+    AuthInfoPrincipalSubject: string,
+    // Name of the service account key used for the request.
+    AuthInfoServiceAccountKeyName: string,
+    // The record size in bytes
+    _BilledSize: real,
+    // Full resource name of the Cloud SQL instance.
+    GCPResourceName: string,
+    // Type of the resource.
+    GCPResourceType: string,
+    // Unique identifier for the log entry.
+    InsertId: string,
+    // Specifies whether ingesting the data is billable. When _IsBillable is `false` ingestion isn't billed to your Azure account
+    _IsBillable: string,
+    // Name of the log where the entry is recorded.
+    LogName: string,
+    // Type of metadata associated with the log entry.
+    MetadataType: string,
+    // Indicates if this is the first log entry in an operation.
+    OperationFirst: bool,
+    // Identifier of the associated operation.
+    OperationId: string,
+    // Timestamp when the operation was inserted.
+    OperationInsertTime: datetime,
+    // Indicates if this is the last log entry in an operation.
+    OperationLast: bool,
+    // The service that produced the operation.
+    OperationProducer: string,
+    // Type of the payload in the log entry.
+    PayloadType: string,
+    // Timestamp when the log was received.
+    ReceiveTimestamp: datetime,
+    // Backup configuration in the request body.
+    RequestBodyBackup: string,
+    // Destination instance name in clone context.
+    RequestBodyCloneContextDestinationInstanceName: string,
+    // Common name used for certificates.
+    RequestBodyCommonName: string,
+    // Description of the instance or operation.
+    RequestBodyDescription: string,
+    // Export context details.
+    RequestBodyExportContext: dynamic,
+    // Context for failover configuration.
+    RequestBodyFailoverContext: dynamic,
+    // Instance details in the request body.
+    RequestBodyInstance: string,
+    // The kind field in the request body.
+    RequestBodyKind: string,
+    // Location setting in the request body.
+    RequestBodyLocation: string,
+    // Number of nodes configured in the request.
+    RequestBodyNodeCount: string,
+    // Project ID in the request body.
+    RequestBodyProject: string,
+    // UID of the instance in restore settings.
+    RequestBodyRestoreInstanceSettingsInstanceUid: string,
+    // Instance name in restore settings.
+    RequestBodyRestoreInstanceSettingsName: string,
+    // Project ID in restore settings.
+    RequestBodyRestoreInstanceSettingsProject: string,
+    // Region in restore settings.
+    RequestBodyRestoreInstanceSettingsRegion: string,
+    // Server CA rotation configuration context.
+    RequestBodyRotateServerCaContext: dynamic,
+    // Activation policy for the instance.
+    RequestBodySettingsActivationPolicy: string,
+    // Active Directory configuration settings.
+    RequestBodySettingsActiveDirectoryConfig: string,
+    // Availability type setting.
+    RequestBodySettingsAvailabilityType: string,
+    // Indicates if backups are enabled.
+    RequestBodySettingsBackupEnabled: bool,
+    // Location for backups.
+    RequestBodySettingsBackupLocation: string,
+    // Flag for point-in-time recovery.
+    RequestBodySettingsBackupPointInTimeRecoveryEnabled: string,
+    // Scheduled start time for backups.
+    RequestBodySettingsBackupStartTime: string,
+    // Indicates if binary logging is enabled.
+    RequestBodySettingsBinaryLogEnabled: bool,
+    // Connection pool configuration.
+    RequestBodySettingsConnectionPoolConfig: string,
+    // Flag for enabling data cache.
+    RequestBodySettingsdataCacheConfigDataCacheEnabled: bool,
+    // Size of the data disk in GB.
+    RequestBodySettingsDataDiskSizeGb: string,
+    // Type of data disk used.
+    RequestBodySettingsDataDiskType: string,
+    // Indicates if deletion protection is enabled.
+    RequestBodySettingsDeletionProtectionEnabled: bool,
+    // Edition of the Cloud SQL instance.
+    RequestBodySettingsEdition: string,
+    // Flag to enable Google ML integration.
+    RequestBodySettingsEnableGoogleMlIntegration: bool,
+    // Insights configuration settings.
+    RequestBodySettingsInsightsConfig: dynamic,
+    // IP configuration settings.
+    RequestBodySettingsIPConfiguration: dynamic,
+    // Location preference for the instance.
+    RequestBodySettingsLocationPreference: string,
+    // Maintenance window configuration.
+    RequestBodySettingsMaintenanceWindow: dynamic,
+    // Flag to retain backups after deletion.
+    RequestBodySettingsRetainBackupsOnDelete: bool,
+    // Retention policy for backups.
+    RequestBodySettingsRetentinedBackup: string,
+    // Unit of retention for backups.
+    RequestBodySettingsRetentionUnit: string,
+    // Audit retention interval for SQL Server.
+    RequestBodySettingsSqlServerAuditConfigRetentionInterval: datetime,
+    // Audit upload interval for SQL Server.
+    RequestBodySettingsSqlServerAuditConfigUploadInterval: datetime,
+    // Indicates if storage auto-resize is enabled.
+    RequestBodySettingsStorageAutoResize: bool,
+    // Service tier of the instance.
+    RequestBodySettingsTier: string,
+    // Time zone settings for the instance.
+    RequestBodySettingsTmeZone: string,
+    // Retention period for transaction logs.
+    RequestBodySettingsTransactionLogRetentionDays: string,
+    // User backup label setting.
+    RequestBodySettingsUserbackuplable: string,
+    // Version information flag.
+    RequestBodySettingsVersion: bool,
+    // Database name specified in the request.
+    RequestDatabase: string,
+    // Indicates if final backup was enabled in the request.
+    RequestEnableFinalBackup: bool,
+    // Timestamp marking when the request processing completed
+    RequestEndTime: datetime,
+    // Filter used in the request to narrow results.
+    RequestFilter: string,
+    // Time to live (in days) for the final backup.
+    RequestFinalBackupTtlDays: string,
+    // Unique ID of the request.
+    RequestId: string,
+    // Instance identifier from the request.
+    RequestInstance: string,
+    // Maximum number of results requested.
+    RequestMaxResults: string,
+    // IP address of the caller.
+    RequestMetadataCallerIP: string,
+    // Authentication attributes of the request.
+    RequestMetadataRequestAttributesAuth: string,
+    // Destination attributes for the request.
+    RequestMetadataRequestAttributesDestinationAttributes: string,
+    // Reason for the request.
+    RequestMetadataRequestAttributesRequestReason: string,
+    // Timestamp when the request was made.
+    RequestMetadataRequestAttributesRequestTime: datetime,
+    // Name field from the request payload.
+    RequestName: string,
+    // The operation type included in the request.
+    RequestOperation: string,
+    // Page size specified in the request.
+    RequestPageSize: string,
+    // The parent resource under which the request is made.
+    RequestParent: string,
+    // Project associated with the request.
+    RequestProject: string,
+    // ID of the resource being requested.
+    RequestResourceId: string,
+    // SHA-1 fingerprint associated with the certificate.
+    RequestSha1Fingerprint: string,
+    // Start time specified in the request.
+    RequestStartTime: datetime,
+    // Database identifier from resource labels.
+    ResourceLabelsDatabaseId: string,
+    // Project ID from resource labels.
+    ResourceLabelsProjectId: string,
+    // Region from resource labels.
+    ResourceLabelsRegion: string,
+    // Backup ID from the response's backup context.
+    ResponseBackupContextBackupId: string,
+    // Kind of backup context returned.
+    ResponseBackupContextKind: string,
+    // Name in the backup context of the response.
+    ResponseBackupContextName: string,
+    // Client certificate in the response.
+    ResponseClientCert: string,
+    // Kind of ephemeral certificate in the response.
+    ResponseEphemeralCertKind: string,
+    // Instance UID returned in the response.
+    ResponseInstanceUid: string,
+    // Kind field of the response.
+    ResponseKind: string,
+    // Name included in the response.
+    ResponseName: string,
+    // Indicates the type of operation performed in the response.
+    ResponseOperation: string,
+    // Operation type in the response.
+    ResponseOperationType: string,
+    // Primary instance in the promote context.
+    ResponsePromoteContextPrimary: string,
+    // Replica instance in the promote context.
+    ResponsePromoteContextReplica: string,
+    // Self-link URL of the response resource.
+    ResponseSelfLink: string,
+    // PEM-encoded CA certificate from the server used for TLS validation
+    ResponseServerCaCert: string,
+    // Status of the response operation.
+    ResponseStatus: string,
+    // Target ID in the response.
+    ResponseTargetId: string,
+    // Target link URL in the response.
+    ResponseTargetLink: string,
+    // Project associated with the response target.
+    ResponseTargetProject: string,
+    // Type of the response.
+    ResponseType: string,
+    // User information from the response.
+    ResponseUser: string,
+    // Name of the GCP service handling the request.
+    ServiceName: string,
+    // Severity level of the log entry.
+    Severity: string,
+    // The type of agent the event was collected by. For example, `OpsManager` for Windows agent, either direct connect or Operations Manager, `Linux` for all Linux agents, or `Azure` for Azure Diagnostics
+    SourceSystem: string,
+    // Status code returned by the operation.
+    StatusCode: string,
+    // Message describing the status of the operation.
+    StatusMessage: string,
+    // The Log Analytics workspace ID
+    TenantId: string,
+    // Time when the log entry was generated.
+    TimeGenerated: datetime,
+    // Timestamp of the logged event.
+    Timestamp: datetime,
+    // The name of the table
+    Type: string
+)

@@ -1,0 +1,51 @@
+{
+  "name": "array_sort_desc()",
+  "category": "aggregation_function",
+  "description": "Sorts the first array in descending order and orders the remaining arrays to match the reordered first array.",
+  "syntax": {
+    "pattern": "array_sort_desc(`array1`[, ..., `argumentN`]`)",
+    "input_type": "dynamic",
+    "output_type": "dynamic"
+  },
+  "parameters": [
+    {
+      "name": "array1...arrayN",
+      "type": "dynamic",
+      "required": true,
+      "description": "The array or list of arrays to sort."
+    },
+    {
+      "name": "nulls_last",
+      "type": "bool",
+      "required": false,
+      "description": "Determines whether `null`s should be last."
+    }
+  ],
+  "related_entities": [
+    "array_sort_asc()",
+    "strcat_array()"
+  ],
+  "common_patterns": [
+    "Sorts arrays in descending order",
+    "Orders remaining arrays to match reordered first array",
+    "Handles null values with default behavior of putting them last"
+  ],
+  "examples": [
+    {
+      "code": "let array1 = dynamic([1,3,4,5,2]);\nlet array2 = dynamic([\"a\",\"b\",\"c\",\"d\",\"e\"]);\nprint array_sort_desc(array1,array2)"
+    },
+    {
+      "code": "let Names = \"John,Paul,Jane,Kayo\";\nlet SortedNames = strcat_array(array_sort_desc(split(Names, \",\")), \",\");\nprint result = SortedNames"
+    },
+    {
+      "code": "datatable(command:string, command_time:datetime, user_id:string)\n[\n    'chmod',   datetime(2019-07-15),   \"user1\",\n    'ls',      datetime(2019-07-02),   \"user1\",\n    'dir',     datetime(2019-07-22),   \"user1\",\n    'mkdir',   datetime(2019-07-14),   \"user1\",\n    'rm',      datetime(2019-07-27),   \"user1\",\n    'pwd',     datetime(2019-07-25),   \"user1\",\n    'rm',      datetime(2019-07-23),   \"user2\",\n    'pwd',     datetime(2019-07-25),   \"user2\",\n]\n| summarize timestamps = make_list(command_time), commands = make_list(command) by user_id\n| project user_id, commands_in_chronological_order = array_sort_desc(timestamps, commands)[1]"
+    },
+    {
+      "code": "print result=array_sort_desc(dynamic([null,\"blue\",\"yellow\",\"green\",null]))"
+    },
+    {
+      "code": "print result=array_sort_desc(dynamic([null,\"blue\",\"yellow\",\"green\",null]), false)"
+    }
+  ],
+  "source_file": "array-sort-desc-function.md"
+}

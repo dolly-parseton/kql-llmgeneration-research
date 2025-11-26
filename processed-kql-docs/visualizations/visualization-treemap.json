@@ -1,0 +1,43 @@
+{
+  "name": "Treemap",
+  "category": "visualization",
+  "description": "Treemaps display hierarchical data as a set of nested rectangles. Each level of the hierarchy is represented by a colored rectangle (branch) containing smaller rectangles (leaves).",
+  "syntax": {
+    "pattern": "{T} | render treemap [with (propertyName = propertyValue [, ...])]",
+    "input_type": "table",
+    "output_type": "table"
+  },
+  "parameters": [
+    {
+      "name": "T",
+      "type": "string",
+      "required": true,
+      "description": "Input table name."
+    },
+    {
+      "name": "propertyName",
+      "type": "string",
+      "required": false,
+      "description": "A comma-separated list of key-value property pairs. See supported properties."
+    },
+    {
+      "name": "propertyValue",
+      "type": "string",
+      "required": false,
+      "description": "A comma-separated list of key-value property pairs. See supported properties."
+    }
+  ],
+  "related_entities": [
+    "render operator"
+  ],
+  "common_patterns": [
+    "Used in the context of the render operator",
+    "Can only be used in Kusto.Explorer but isn't available in the Azure Data Explorer web UI"
+  ],
+  "examples": [
+    {
+      "code": "StormEvents\n| summarize StormEvents=count() by EventType, State\n| sort by StormEvents\n| limit 30\n| render treemap with(title=\"Storm Events by EventType and State\")"
+    }
+  ],
+  "source_file": "visualization-treemap.md"
+}

@@ -1,0 +1,72 @@
+// Schema for HDInsightJupyterNotebookEvents
+//
+// Description:
+//   Spark Events Log.
+//
+// Table Attributes:
+//   resource_types: microsoft.hdinsight/clusters
+//   categories: Azure Resources
+//   solutions: LogManagement
+//   basic_log: false
+//   ingestion_time_transformation: false
+//   sample_queries: -
+//
+// Generated from Microsoft Learn documentation
+// Generated at: 2025-11-24T13:31:40.624148Z
+
+.create-merge table HDInsightJupyterNotebookEvents (
+    // The record size in bytes
+    _BilledSize: real,
+    // The DNS name of the cluster running the application.
+    ClusterDnsName: string,
+    // The tenant ID of the cluster running the application.
+    ClusterTenantId: string,
+    // Varies based of of type of event.
+    Dim0: string,
+    // Varies based of of type of event.
+    Dim1: datetime,
+    // Varies based of of type of event.
+    Dim10: string,
+    // Varies based of of type of event.
+    Dim2: int,
+    // Varies based of of type of event.
+    Dim3: int,
+    // Varies based of of type of event.
+    Dim4: string,
+    // Varies based of of type of event.
+    Dim5: int,
+    // Varies based of of type of event.
+    Dim6: string,
+    // Varies based of of type of event.
+    Dim7: string,
+    // Varies based of of type of event.
+    Dim8: string,
+    // Varies based of of type of event.
+    Dim9: string,
+    // The name of the event.
+    EventName: string,
+    // The FQDN of the host.
+    Host: string,
+    // The IP Address of the node running the application.
+    IpAddress: string,
+    // Specifies whether ingesting the data is billable. When _IsBillable is `false` ingestion isn't billed to your Azure account
+    _IsBillable: string,
+    // The region of the cluster running the application.
+    Region: string,
+    // A unique identifier for the resource that the record is associated with
+    _ResourceId: string,
+    // The type of node the application running the application.
+    Role: string,
+    // The type of agent the event was collected by. For example, `OpsManager` for Windows agent, either direct connect or Operations Manager, `Linux` for all Linux agents, or `Azure` for Azure Diagnostics
+    SourceSystem: string,
+    // A unique identifier for the subscription that the record is associated with
+    _SubscriptionId: string,
+    // The Log Analytics workspace ID
+    TenantId: string,
+    // The timestamp (UTC) of when the log was generated.
+    TimeGenerated: datetime,
+    // The name of the table
+    Type: string,
+    // The subscription ID of the cluster running the application
+    UserSubscriptionId: string
+)

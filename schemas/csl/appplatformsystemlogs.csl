@@ -1,0 +1,54 @@
+// Schema for AppPlatformSystemLogs
+//
+// Description:
+//   Azure Spring Cloud System Logs.
+//
+// Table Attributes:
+//   resource_types: microsoft.appplatform/spring
+//   categories: Azure Resources
+//   solutions: LogManagement
+//   basic_log: false
+//   ingestion_time_transformation: true
+//   sample_queries: true
+//
+// Generated from Microsoft Learn documentation
+// Generated at: 2025-11-24T13:31:40.556301Z
+
+.create-merge table AppPlatformSystemLogs (
+    // The record size in bytes
+    _BilledSize: real,
+    // Log Category
+    Category: string,
+    // The instance name that emitted the log
+    InstanceName: string,
+    // Specifies whether ingesting the data is billable. When _IsBillable is `false` ingestion isn't billed to your Azure account
+    _IsBillable: string,
+    // The level of the log
+    Level: string,
+    // The log of the log
+    Log: string,
+    // The logger of the log
+    Logger: string,
+    // The type of the log
+    LogType: string,
+    // The name of the operation represented by this event
+    OperationName: string,
+    // A unique identifier for the resource that the record is associated with
+    _ResourceId: string,
+    // The service name that emitted the log
+    ServiceName: string,
+    // The type of agent the event was collected by. For example, `OpsManager` for Windows agent, either direct connect or Operations Manager, `Linux` for all Linux agents, or `Azure` for Azure Diagnostics
+    SourceSystem: string,
+    // The stack of the log
+    Stack: string,
+    // A unique identifier for the subscription that the record is associated with
+    _SubscriptionId: string,
+    // The Log Analytics workspace ID
+    TenantId: string,
+    // The thread of the log
+    Thread: string,
+    // The timestamp (UTC) when the log is collected by Azure Spring Cloud
+    TimeGenerated: datetime,
+    // The name of the table
+    Type: string
+)

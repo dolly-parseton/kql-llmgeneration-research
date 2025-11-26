@@ -1,0 +1,29 @@
+{
+  "name": "log()",
+  "category": "scalar_function",
+  "description": "Returns the natural logarithm of the input.",
+  "syntax": {
+    "pattern": "log(`number`)",
+    "input_type": "real",
+    "output_type": "real"
+  },
+  "parameters": [
+    {
+      "name": "number",
+      "type": "real",
+      "required": true,
+      "description": "The number for which to calculate the logarithm."
+    }
+  ],
+  "related_entities": [
+    "log10()",
+    "log2()"
+  ],
+  "common_patterns": [],
+  "examples": [
+    {
+      "code": "print result=log(5)"
+    }
+  ],
+  "source_file": "log-function.md"
+}

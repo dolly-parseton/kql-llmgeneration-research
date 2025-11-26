@@ -1,0 +1,45 @@
+{
+  "name": "!has_cs operator",
+  "category": "tabular_operator",
+  "description": "Filters a record set for data that doesn't have a matching case-sensitive string. `!has_cs` searches for indexed terms, where an indexed term is three or more characters. If your term is fewer than three characters, the query scans the values in the column, which is slower than looking up the term in the term index.",
+  "syntax": {
+    "pattern": "*T* | where *column* !has_cs (*expression*)",
+    "input_type": "table",
+    "output_type": "table"
+  },
+  "parameters": [
+    {
+      "name": "T",
+      "type": "string",
+      "required": true,
+      "description": "The tabular input whose records are to be filtered."
+    },
+    {
+      "name": "column",
+      "type": "string",
+      "required": true,
+      "description": "The column by which to filter."
+    },
+    {
+      "name": "expression",
+      "type": "scalar",
+      "required": true,
+      "description": "The scalar or literal expression for which to search."
+    }
+  ],
+  "related_entities": [
+    "has_cs",
+    "has"
+  ],
+  "common_patterns": [
+    "Used to filter records where a string column does not contain a specific case-sensitive substring",
+    "Performs fast lookup for terms with 3+ characters using term index",
+    "Scans column values for terms with fewer than 3 characters"
+  ],
+  "examples": [
+    {
+      "code": "StormEvents\n| summarize event_count=count() by State\n| where State !has_cs \"new\"\n| count"
+    }
+  ],
+  "source_file": "not-has-cs-operator.md"
+}

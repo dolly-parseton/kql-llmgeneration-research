@@ -1,0 +1,38 @@
+{
+  "name": "datetime_part()",
+  "category": "scalar_function",
+  "description": "Extracts the requested date part as an integer value.",
+  "syntax": {
+    "pattern": "datetime_part(`part`, `datetime`)",
+    "input_type": "varies",
+    "output_type": "int"
+  },
+  "parameters": [
+    {
+      "name": "part",
+      "type": "string",
+      "required": true,
+      "description": "Measurement of time to extract from date. See possible values."
+    },
+    {
+      "name": "datetime",
+      "type": "datetime",
+      "required": true,
+      "description": "The full date from which to extract part."
+    }
+  ],
+  "related_entities": [
+    "week_of_year",
+    "weekofyear"
+  ],
+  "common_patterns": [
+    "Extracts date components as integers",
+    "Uses ISO 8601 compliant week numbering for week_of_year"
+  ],
+  "examples": [
+    {
+      "code": "let dt = datetime(2017-10-30 01:02:03.7654321); \nprint \nyear = datetime_part(\"year\", dt),\nquarter = datetime_part(\"quarter\", dt),\nmonth = datetime_part(\"month\", dt),\nweekOfYear = datetime_part(\"week_of_year\", dt),\nday = datetime_part(\"day\", dt),\ndayOfYear = datetime_part(\"dayOfYear\", dt),\nhour = datetime_part(\"hour\", dt),\nminute = datetime_part(\"minute\", dt),\nsecond = datetime_part(\"second\", dt),\nmillisecond = datetime_part(\"millisecond\", dt),\nmicrosecond = datetime_part(\"microsecond\", dt),\nnanosecond = datetime_part(\"nanosecond\", dt)"
+    }
+  ],
+  "source_file": "datetime-part-function.md"
+}

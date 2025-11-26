@@ -1,0 +1,106 @@
+// Schema for CrowdStrikeAlerts
+//
+// Description:
+//   The CrowdStrikeAlerts table contains logs from the CrowdStrike Alerts API that have been ingested into Microsoft Sentinel.
+//
+// Table Attributes:
+//   resource_types: -
+//   categories: Security
+//   solutions: SecurityInsights
+//   basic_log: true
+//   ingestion_time_transformation: true
+//   sample_queries: true
+//
+// Generated from Microsoft Learn documentation
+// Generated at: 2025-11-24T13:31:40.587984Z
+
+.create-merge table CrowdStrikeAlerts (
+    // Unique identifier for the CrowdStrike agent that generated the alert.
+    AgentId: string,
+    // Identifier for aggregated alerts from the same source.
+    AggregateId: string,
+    // The type or category of the CrowdStrike alert.
+    AlertType: string,
+    // Name of the user assigned to handle the alert.
+    AssignedToName: string,
+    // User ID of the assigned user.
+    AssignedToUid: string,
+    // UUID of the assigned user.
+    AssignedToUuid: string,
+    // The record size in bytes
+    _BilledSize: real,
+    // Customer ID in the CrowdStrike platform.
+    Cid: string,
+    // Composite identifier combining multiple alert attributes.
+    CompositeId: string,
+    // Confidence score of the alert (0-100).
+    Confidence: int,
+    // Timestamp when the alert data was last crawled.
+    CrawledTimestamp: datetime,
+    // Timestamp when the alert was first created.
+    CreatedTimestamp: datetime,
+    // Domains associated with the alert.
+    DataDomains: dynamic,
+    // Detailed description of the alert.
+    Description: string,
+    // Human-readable name for the alert.
+    DisplayName: string,
+    // Indicates if an email notification was sent for this alert.
+    EmailSent: bool,
+    // Indicates if the alert originated from an external source.
+    External: bool,
+    // Unique identifier for the alert.
+    Id: string,
+    // Specifies whether ingesting the data is billable. When _IsBillable is `false` ingestion isn't billed to your Azure account
+    _IsBillable: string,
+    // Name of the alert.
+    Name: string,
+    // The attacker's presumed objective.
+    Objective: string,
+    // Identifier for the detection pattern that triggered the alert.
+    PatternId: int,
+    // Operating system or platform where the alert was detected.
+    Platform: string,
+    // CrowdStrike product that generated the alert.
+    Product: string,
+    // Security scenario that triggered the alert.
+    Scenario: string,
+    // Time in seconds from alert creation to resolution.
+    SecondsToResolved: int,
+    // Time in seconds from alert creation to triage.
+    SecondsToTriaged: int,
+    // Severity level of the alert.
+    Severity: int,
+    // Text representation of the severity level.
+    SeverityName: string,
+    // Indicates if the alert should be displayed in the user interface.
+    ShowInUi: bool,
+    // List of products that contributed to this alert.
+    SourceProducts: dynamic,
+    // The type of agent the event was collected by. For example, `OpsManager` for Windows agent, either direct connect or Operations Manager, `Linux` for all Linux agents, or `Azure` for Azure Diagnostics
+    SourceSystem: string,
+    // List of vendors associated with the alert sources.
+    SourceVendors: dynamic,
+    // Current status of the alert.
+    Status: string,
+    // MITRE ATT&CK tactic associated with the alert.
+    Tactic: string,
+    // Identifier of the MITRE ATT&CK tactic.
+    TacticId: string,
+    // Custom tags associated with the alert.
+    Tags: dynamic,
+    // MITRE ATT&CK technique associated with the alert.
+    Technique: string,
+    // Identifier of the MITRE ATT&CK technique.
+    TechniqueId: string,
+    // The Log Analytics workspace ID
+    TenantId: string,
+    // The timestamp (UTC) when the alert was generated.
+    TimeGenerated: datetime,
+    // Time when the alert event occurred.
+    Timestamp: datetime,
+    // The name of the table
+    Type: string,
+    // Time when the alert was last updated.
+    UpdatedTimestamp: datetime
+)

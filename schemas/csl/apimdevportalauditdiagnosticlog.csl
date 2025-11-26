@@ -1,0 +1,60 @@
+// Schema for APIMDevPortalAuditDiagnosticLog
+//
+// Description:
+//   Diagnostic Logs for API Management Developer Portal API.
+//
+// Table Attributes:
+//   resource_types: microsoft.apimanagement/service
+//   categories: -
+//   solutions: LogManagement
+//   basic_log: true
+//   ingestion_time_transformation: true
+//   sample_queries: -
+//
+// Generated from Microsoft Learn documentation
+// Generated at: 2025-11-24T13:31:40.552213Z
+
+.create-merge table APIMDevPortalAuditDiagnosticLog (
+    // An unique identifier represented as a GUID (Globally Unique Identifier). It serves as a globally distinctive label for tracking and correlating activities or events across systems and applications.
+    ActivityId: string,
+    // The field refers to the HTTP header X-Ms-Apim-Client sent by Developer Portal.
+    ApimClient: string,
+    // The record size in bytes
+    _BilledSize: real,
+    // Distinct group or type of record.
+    Category: string,
+    // The field represents a hashed or encrypted form of a user identifier.
+    HashedUserId: string,
+    // Specifies whether ingesting the data is billable. When _IsBillable is `false` ingestion isn't billed to your Azure account
+    _IsBillable: string,
+    // Field denotes the specific name or identifier of the operation being performed.
+    OperationName: string,
+    // The field indicates the geographical location or data center region within the Azure cloud infrastructure where a specific resource or service is deployed.
+    Region: string,
+    // The field indicates the type of HTTP method used in an incoming request.
+    RequestMethod: string,
+    // The field contains the path or endpoint of an incoming request.
+    RequestPath: string,
+    // A unique identifier for the resource that the record is associated with
+    _ResourceId: string,
+    // The field indicates the HTTP status code associated with the server's response to a client's request.
+    ResponseCode: int,
+    // This field signifies the outcome or type of result associated with this operation. It has two values: Succeeded or Failed
+    ResultType: string,
+    // API Management service name
+    ServiceName: string,
+    // The type of agent the event was collected by. For example, `OpsManager` for Windows agent, either direct connect or Operations Manager, `Linux` for all Linux agents, or `Azure` for Azure Diagnostics
+    SourceSystem: string,
+    // A unique identifier for the subscription that the record is associated with
+    _SubscriptionId: string,
+    // The Log Analytics workspace ID
+    TenantId: string,
+    // Represents the date and time when the associated event or record was generated.
+    TimeGenerated: datetime,
+    // The name of the table
+    Type: string,
+    // The field refers to the HTTP header that provides information about the user's browser or client application.
+    UserAgent: string,
+    // API Management version
+    Version: string
+)

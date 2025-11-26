@@ -1,0 +1,128 @@
+// Schema for HDInsightSparkTaskEvents
+//
+// Description:
+//   Spark Task Events.
+//
+// Table Attributes:
+//   resource_types: microsoft.hdinsight/clusters
+//   categories: Azure Resources
+//   solutions: LogManagement
+//   basic_log: false
+//   ingestion_time_transformation: true
+//   sample_queries: -
+//
+// Generated from Microsoft Learn documentation
+// Generated at: 2025-11-24T13:31:40.627277Z
+
+.create-merge table HDInsightSparkTaskEvents (
+    // The application ID of the application producing the record.
+    ApplicationId: string,
+    // The ID of task attempt.
+    AttemptId: string,
+    // The record size in bytes
+    _BilledSize: real,
+    // The number bytes read during the task.
+    BytesRead: long,
+    // The number of bytes written by the task.
+    BytesWritten: long,
+    // The DNS name of the cluster running the task.
+    ClusterDnsName: string,
+    // The tenant ID of the cluster running the task.
+    ClusterTenantId: string,
+    // The number of disk bytes spilled.
+    DiskBytesSpilled: long,
+    // Reason why the task ended.
+    EndReason: string,
+    // The CPU time consumed by the task executor.
+    ExecutorCPUTime: long,
+    // The CPU time the task executor spent deserializing.
+    ExecutorDeserializeCPUTime: long,
+    // The time the task executor spent deserializing.
+    ExecutorDeserializeTime: long,
+    // The ID executor.
+    ExecutorId: string,
+    // The time task executor spent running.
+    ExecutorRunTime: long,
+    // Boolean describing whether the task failed.
+    Failed: bool,
+    // The time (UTC) the task finished.
+    FinishTime: datetime,
+    // The FQDN of the host running the task.
+    Host: string,
+    // The metrics associated with the task input.
+    InputMetrics: long,
+    // The IP Address of the node running the task.
+    IpAddress: string,
+    // Specifies whether ingesting the data is billable. When _IsBillable is `false` ingestion isn't billed to your Azure account
+    _IsBillable: string,
+    // The time the JVM spent garbage collecting.
+    JvmGcTime: long,
+    // Boolean describing whether the task was killed.
+    Killed: bool,
+    // The time (UTC) the task was launched.
+    LaunchTime: datetime,
+    // The bytes of memory spilled.
+    MemoryBytesSpilled: long,
+    // The number updated block statuses during the task.
+    NumUpdatedBlockStatuses: long,
+    // The metrics associated with the task output.
+    OutputMetrics: long,
+    // The peak amount of memory used during execution.
+    PeakExecutionMemory: long,
+    // The number of records read during the task.
+    RecordsRead: long,
+    // The number of records written by the task.
+    RecordsWritten: long,
+    // The region of the cluster running the task.
+    Region: string,
+    // A unique identifier for the resource that the record is associated with
+    _ResourceId: string,
+    // The serialization time spent while getting the result.
+    ResultSerializationTime: long,
+    // Size of the result.
+    ResultSize: long,
+    // The type of node running the task.
+    Role: string,
+    // The amount of delay the scheduler experienced.
+    SchedulerDelay: long,
+    // The bytes written during the shuffle task.
+    ShuffleBytesWritten: long,
+    // The time spent waitng for fetching.
+    ShuffleFetchWaitTime: long,
+    // The number of local blocks fethced during the shuffle task.
+    ShuffleLocalBlocksFetched: long,
+    // The metrics associated with shuffle reads.
+    ShuffleReadMetrics: long,
+    // The number of records written during the shuffle task.
+    ShuffleRecordsWritten: long,
+    // The number of remote blocks fethced during the shuffle task.
+    ShuffleRemoteBlocksFetched: long,
+    // The number of blocks fethced during the shuffle task.
+    ShuffleTotalBlocksFetched: long,
+    // The number bytes read during the shuffle task.
+    ShuffleTotalBytesRead: long,
+    // The metrics associated with shuffle writes.
+    ShuffleWriteMetrics: long,
+    // The time spent writing during the shuffle task.
+    ShuffleWriteTime: long,
+    // The type of agent the event was collected by. For example, `OpsManager` for Windows agent, either direct connect or Operations Manager, `Linux` for all Linux agents, or `Azure` for Azure Diagnostics
+    SourceSystem: string,
+    // The ID of the stage associated with the task.
+    StageId: string,
+    // A unique identifier for the subscription that the record is associated with
+    _SubscriptionId: string,
+    // The ID of the task.
+    TaskId: string,
+    // The task type.
+    TaskType: string,
+    // The Log Analytics workspace ID
+    TenantId: string,
+    // The timestamp (UTC) of when the log was generated.
+    TimeGenerated: datetime,
+    // The name of the table
+    Type: string,
+    // The number of updated blocks.
+    UpdatedBlocks: long,
+    // The subscription ID of the cluster running the task
+    UserSubscriptionId: string
+)

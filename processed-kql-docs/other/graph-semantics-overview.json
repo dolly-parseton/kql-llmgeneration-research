@@ -1,0 +1,24 @@
+{
+  "name": "Graph semantics overview",
+  "category": "other",
+  "description": "Learn about graph semantics and the different approaches to create and query graphs. Graph semantics enables you to model and query data as interconnected networks, consisting of nodes (entities) and edges (relationships) that connect them.",
+  "syntax": {
+    "pattern": "",
+    "input_type": "",
+    "output_type": ""
+  },
+  "parameters": [],
+  "related_entities": [
+    "make-graph",
+    "graph-match",
+    "graph-shortest-paths",
+    "graph-to-table"
+  ],
+  "common_patterns": [
+    "Transient graphs are created dynamically using the make-graph operator",
+    "Persistent graphs use graph models and graph snapshots",
+    "Graph querying capabilities include graph-match, graph-shortest-paths, and graph-to-table operators"
+  ],
+  "examples": [],
+  "source_file": "graph-semantics-overview.md"
+}

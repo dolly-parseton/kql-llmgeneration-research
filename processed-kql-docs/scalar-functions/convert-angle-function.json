@@ -1,0 +1,41 @@
+{
+  "name": "convert_angle",
+  "category": "scalar_function",
+  "description": "Converts an angle value from one unit to another.",
+  "syntax": {
+    "pattern": "convert_angle(`value`,`from`,`to`)",
+    "input_type": "varies",
+    "output_type": "real"
+  },
+  "parameters": [
+    {
+      "name": "value",
+      "type": "real",
+      "required": true,
+      "description": "The value to be converted."
+    },
+    {
+      "name": "from",
+      "type": "string",
+      "required": true,
+      "description": "The unit to convert from. For possible values, see Conversion units."
+    },
+    {
+      "name": "to",
+      "type": "string",
+      "required": true,
+      "description": "The unit to convert to. For possible values, see Conversion units."
+    }
+  ],
+  "related_entities": [],
+  "common_patterns": [
+    "Converts angle values between different units such as degrees, radians, gradians, etc.",
+    "Supports various angular measurement units including Arcminute, Arcsecond, Centiradian, Deciradian, Degree, Gradian, Microdegree, Microradian, Millidegree, Milliradian, Nanodegree, Nanoradian, NatoMil, Radian, Revolution, and Tilt."
+  ],
+  "examples": [
+    {
+      "code": "print result = convert_angle(1.2, 'Degree', 'Arcminute')"
+    }
+  ],
+  "source_file": "convert-angle-function.md"
+}

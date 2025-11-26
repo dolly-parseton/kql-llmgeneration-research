@@ -1,0 +1,40 @@
+{
+  "name": "Table",
+  "category": "visualization",
+  "description": "The table visualization displays results as a tabular format. This visualization can only be used in the context of the render operator.",
+  "syntax": {
+    "pattern": "*T* | render table [with ( *propertyName* = *propertyValue* [, ...] )]",
+    "input_type": "table",
+    "output_type": "table"
+  },
+  "parameters": [
+    {
+      "name": "T",
+      "type": "string",
+      "required": true,
+      "description": "Input table name."
+    },
+    {
+      "name": "propertyName",
+      "type": "string",
+      "required": false,
+      "description": "A comma-separated list of key-value property pairs. See supported properties."
+    },
+    {
+      "name": "propertyValue",
+      "type": "string",
+      "required": false,
+      "description": "A comma-separated list of key-value property pairs. See supported properties."
+    }
+  ],
+  "related_entities": [
+    "render operator"
+  ],
+  "common_patterns": [],
+  "examples": [
+    {
+      "code": "StormEvents\n| take 10 \n| render table "
+    }
+  ],
+  "source_file": "visualization-table.md"
+}

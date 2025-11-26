@@ -1,0 +1,28 @@
+{
+  "name": "punycode_domain_to_string",
+  "category": "scalar_function",
+  "description": "Encodes Internationalized Domain Name in Applications (IDNA) string to Punycode form.",
+  "syntax": {
+    "pattern": "punycode_domain_to_string(`*domain*`)",
+    "input_type": "string",
+    "output_type": "string"
+  },
+  "parameters": [
+    {
+      "name": "domain",
+      "type": "string",
+      "required": true,
+      "description": "A string to be encoded to punycode form. The function accepts one string argument."
+    }
+  ],
+  "related_entities": [
+    "punycode_domain_from_string"
+  ],
+  "common_patterns": [],
+  "examples": [
+    {
+      "code": "datatable(domain:string )['Lê Lợi。Thuận Thiên。com', 'Riðill｡Skáldskaparmál｡org', \"Kaledvoulc'h.Artorījos.edu\"]\n| extend str=punycode_domain_to_string(domain)"
+    }
+  ],
+  "source_file": "punycode-domain-to-string-function.md"
+}

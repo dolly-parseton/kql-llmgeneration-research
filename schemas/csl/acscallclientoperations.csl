@@ -1,0 +1,62 @@
+// Schema for ACSCallClientOperations
+//
+// Description:
+//   Call client operation logs provide information regarding operations performed by clients using the Azure Communication Service Calling client SDK. It includes information regarding events raised by the SDK, such as state changes, e.g. createView, startAudio,DevicePermissionRequest. This log will be used by Call Diagnostics Center to visualize a call flow in a time series manner.
+//
+// Table Attributes:
+//   resource_types: microsoft.communication/communicationservices
+//   categories: Azure Resources
+//   solutions: LogManagement
+//   basic_log: true
+//   ingestion_time_transformation: true
+//   sample_queries: true
+//
+// Generated from Microsoft Learn documentation
+// Generated at: 2025-11-24T13:31:40.526092Z
+
+.create-merge table ACSCallClientOperations (
+    // The record size in bytes
+    _BilledSize: real,
+    // The timestamp (UTC) of when the call client log was generated.
+    CallClientTimeStamp: datetime,
+    // The identifier of the call used to correlate. Can be used to identify correlated events between multiple tables.
+    CallId: string,
+    // Client instance ID.
+    ClientInstanceId: string,
+    // Client operation duration in millisecond.
+    DurationMs: long,
+    // Azure Communication Service calling endpoint ID.
+    EndpointId: string,
+    // Specifies whether ingesting the data is billable. When _IsBillable is `false` ingestion isn't billed to your Azure account
+    _IsBillable: string,
+    // Client operation ID.
+    OperationId: string,
+    // The operation associated with log record.
+    OperationName: string,
+    // Azure Communication Service calling specific operation payload adhering to a defined schema.
+    OperationPayload: dynamic,
+    // Client operation type.
+    OperationType: string,
+    // ID of the participant.
+    ParticipantId: string,
+    // A unique identifier for the resource that the record is associated with
+    _ResourceId: string,
+    // Client operation event result network code.
+    ResultSignature: int,
+    // Client operation event result type.
+    ResultType: string,
+    // Azure Communication Service calling client SDK version associated with the log.
+    SdkVersion: string,
+    // The type of agent the event was collected by. For example, `OpsManager` for Windows agent, either direct connect or Operations Manager, `Linux` for all Linux agents, or `Azure` for Azure Diagnostics
+    SourceSystem: string,
+    // A unique identifier for the subscription that the record is associated with
+    _SubscriptionId: string,
+    // The Log Analytics workspace ID
+    TenantId: string,
+    // The timestamp (UTC) of when the log was generated.
+    TimeGenerated: datetime,
+    // The name of the table
+    Type: string,
+    // The user agent string of the client application.
+    UserAgent: string
+)

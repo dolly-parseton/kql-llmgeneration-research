@@ -1,0 +1,102 @@
+// Schema for AppRequests
+//
+// Description:
+//   Application Insights requests.
+//
+// Table Attributes:
+//   resource_types: microsoft.insights/components
+//   categories: Applications
+//   solutions: LogManagement
+//   basic_log: false
+//   ingestion_time_transformation: true
+//   sample_queries: true
+//
+// Generated from Microsoft Learn documentation
+// Generated at: 2025-11-24T13:31:40.556534Z
+
+.create-merge table AppRequests (
+    // Role instance of the application.
+    AppRoleInstance: string,
+    // Role name of the application.
+    AppRoleName: string,
+    // Version of the application.
+    AppVersion: string,
+    // The record size in bytes
+    _BilledSize: real,
+    // Browser running on the client device.
+    ClientBrowser: string,
+    // City where the client device is located.
+    ClientCity: string,
+    // Country or region where the client device is located.
+    ClientCountryOrRegion: string,
+    // IP address of the client device.
+    ClientIP: string,
+    // Model of the client device.
+    ClientModel: string,
+    // Operating system of the client device.
+    ClientOS: string,
+    // State or province where the client device is located.
+    ClientStateOrProvince: string,
+    // Type of the client device.
+    ClientType: string,
+    // Number of milliseconds it took the application to handle the request.
+    DurationMs: real,
+    // Application-generated, unique request ID.
+    Id: string,
+    // Instrumentation key of the Azure resource.
+    IKey: string,
+    // Specifies whether ingesting the data is billable. When _IsBillable is `false` ingestion isn't billed to your Azure account
+    _IsBillable: string,
+    // Number of telemetry items represented by a single sample item.
+    ItemCount: int,
+    // Application-defined measurements.
+    Measurements: dynamic,
+    // Human-readable name of the request.
+    Name: string,
+    // Application-defined operation ID.
+    OperationId: string,
+    // Application-defined name of the overall operation. The OperationName values typically match the Name values for AppRequests.
+    OperationName: string,
+    // ID of the parent operation.
+    ParentId: string,
+    // Application-defined properties.
+    Properties: dynamic,
+    // Id of the item with additional details about the request.
+    ReferencedItemId: string,
+    // Name of the table with additional details about the request.
+    ReferencedType: string,
+    // Unique, persistent identifier of an Azure resource.
+    ResourceGUID: string,
+    // A unique identifier for the resource that the record is associated with
+    _ResourceId: string,
+    // Result code returned by the application after handling the request.
+    ResultCode: string,
+    // Version of the SDK used by the application to generate this telemetry item.
+    SDKVersion: string,
+    // Application-defined session ID.
+    SessionId: string,
+    // Friendly name of the request source, when known. Source is based on the metadata supplied by the caller.
+    Source: string,
+    // The type of agent the event was collected by. For example, `OpsManager` for Windows agent, either direct connect or Operations Manager, `Linux` for all Linux agents, or `Azure` for Azure Diagnostics
+    SourceSystem: string,
+    // A unique identifier for the subscription that the record is associated with
+    _SubscriptionId: string,
+    // Indicates whether the application handled the request successfully.
+    Success: bool,
+    // Synthetic source of the operation.
+    SyntheticSource: string,
+    // The Log Analytics workspace ID
+    TenantId: string,
+    // Date and time when request processing started.
+    TimeGenerated: datetime,
+    // The name of the table
+    Type: string,
+    // URL of the request.
+    Url: string,
+    // Application-defined account associated with the user.
+    UserAccountId: string,
+    // Persistent string that uniquely represents each authenticated user in the application.
+    UserAuthenticatedId: string,
+    // Anonymous ID of a user accessing the application.
+    UserId: string
+)

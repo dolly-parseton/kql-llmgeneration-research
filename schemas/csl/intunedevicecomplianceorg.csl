@@ -1,0 +1,74 @@
+// Schema for IntuneDeviceComplianceOrg
+//
+// Description:
+//   Intune device compliance specialist report.
+//
+// Table Attributes:
+//   resource_types: -
+//   categories: IT & Management Tools
+//   solutions: LogManagement
+//   basic_log: false
+//   ingestion_time_transformation: false
+//   sample_queries: -
+//
+// Generated from Microsoft Learn documentation
+// Generated at: 2025-11-24T13:31:40.630347Z
+
+.create-merge table IntuneDeviceComplianceOrg (
+    // The record size in bytes
+    _BilledSize: real,
+    // The compliance state of the device.
+    ComplianceState: string,
+    // The device health threat level.
+    DeviceHealthThreatLevel: string,
+    // The Id of the device.
+    DeviceId: string,
+    // The name of the device.
+    DeviceName: string,
+    // The type of the device.
+    DeviceType: string,
+    // The international mobile equipment identifier of the device.
+    IMEI: string,
+    // The device grace period end time.
+    InGracePeriodUntil: string,
+    // Specifies whether ingesting the data is billable. When _IsBillable is `false` ingestion isn't billed to your Azure account
+    _IsBillable: string,
+    // The date and time of last contact.
+    LastContact: string,
+    // The management agents.
+    ManagementAgents: string,
+    // The operating system of the device.
+    OS: string,
+    // The operating system of the device.
+    OSDescription: string,
+    // The version of the operating system.
+    OSVersion: string,
+    // The type of owner.
+    OwnerType: string,
+    // A unique identifier for the resource that the record is associated with
+    _ResourceId: string,
+    // The result of the operation.
+    Result: string,
+    // The retire after date time.
+    RetireAfterDatetime: string,
+    // The serial number of the device
+    SerialNumber: string,
+    // The type of agent the event was collected by. For example, `OpsManager` for Windows agent, either direct connect or Operations Manager, `Linux` for all Linux agents, or `Azure` for Azure Diagnostics
+    SourceSystem: string,
+    // A unique identifier for the subscription that the record is associated with
+    _SubscriptionId: string,
+    // The Log Analytics workspace ID
+    TenantId: string,
+    // Date and time when the report was generated.
+    TimeGenerated: datetime,
+    // The name of the table
+    Type: string,
+    // The user principal name.
+    UPN: string,
+    // The user email address.
+    UserEmail: string,
+    // The Id of the user.
+    UserId: string,
+    // The user name.
+    UserName: string
+)

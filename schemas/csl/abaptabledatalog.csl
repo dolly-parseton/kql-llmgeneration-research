@@ -1,0 +1,72 @@
+// Schema for ABAPTableDataLog
+//
+// Description:
+//   SAP NetWeaver Application Server ABAP logs changes to tables. This log stores information about the changes made to selected tables, including the user who made the change, the date and time of the change, and the type of change that was made.
+//
+// Table Attributes:
+//   resource_types: -
+//   categories: Security
+//   solutions: SecurityInsights
+//   basic_log: true
+//   ingestion_time_transformation: false
+//   sample_queries: -
+//
+// Generated from Microsoft Learn documentation
+// Generated at: 2025-11-24T13:31:40.523175Z
+
+.create-merge table ABAPTableDataLog (
+    // Unique agent or integration suite identifier.
+    AgentId: string,
+    // The record size in bytes
+    _BilledSize: real,
+    // The ClientId is a three-digit number that identifies a specific client within an SAP system. The ClientId is used in various SAP transactions and configuration settings to identify the client and ensure that the correct client is being accessed or configured.
+    ClientId: string,
+    // The unique identifier of the database log.
+    DBLogId: string,
+    // The hostname of the SAP system.
+    Host: string,
+    // The Instance refers to a specific installation of an SAP system on a server. An SAP system can have multiple instances running on the same server, each with its own set of processes and resources. The Instance is identified by a unique name that is set during the installation of the SAP system, following syntax: <HOST>_< SYSID>_<SYSNR>.
+    Instance: string,
+    // Specifies whether ingesting the data is billable. When _IsBillable is `false` ingestion isn't billed to your Azure account
+    _IsBillable: string,
+    // The language of the event.
+    Language: string,
+    // The unique identifier of the log key.
+    LogKey: string,
+    // The new value of the field.
+    NewValue: string,
+    // The old value of the field.
+    OldValue: string,
+    // The type of operation that was performed, such as insert, update and delete.
+    OperationTypeSQL: string,
+    // The program that was executed.
+    Program: string,
+    // The type of agent the event was collected by. For example, `OpsManager` for Windows agent, either direct connect or Operations Manager, `Linux` for all Linux agents, or `Azure` for Azure Diagnostics
+    SourceSystem: string,
+    // The SystemId is a unique identifier for a specific SAP system. It is a three-character alphanumeric code that is used to distinguish between different SAP systems.
+    SystemId: string,
+    // The SystemNumber is a two-digit number that identifies a specific SAP system. It is set during the installation of an SAP system and cannot be changed afterwards. The SystemNumber is used in various SAP transactions and configuration settings to identify the system and ensure that the correct system is being accessed or configured.
+    SystemNumber: string,
+    // The SAP system's role.
+    SystemRole: string,
+    // Unique system identifier.
+    SystemUniqueId: string,
+    // The field of the table that produced the change.
+    TableField: string,
+    // The name of the table that produced the change.
+    TableName: string,
+    // The Log Analytics workspace ID
+    TenantId: string,
+    // Date and time when the record was generated.
+    TimeGenerated: datetime,
+    // The transaction code of the event.
+    TransactionCode: string,
+    // The name of the table
+    Type: string,
+    // The date and time of the event occured in the SAP system in UTC format.
+    UpdatedOn: datetime,
+    // The User who performed the a specific event or activity.
+    User: string,
+    // The version number of the event.
+    VersionNumber: string
+)

@@ -1,0 +1,52 @@
+{
+  "name": "array_index_of()",
+  "category": "scalar_function",
+  "description": "Searches an array for the specified item, and returns its position.",
+  "syntax": {
+    "pattern": "array_index_of(`array`, `value` [, `start` [, `length` [, `occurence` ]]]))",
+    "input_type": "dynamic",
+    "output_type": "int"
+  },
+  "parameters": [
+    {
+      "name": "array",
+      "type": "dynamic",
+      "required": true,
+      "description": "The array to search."
+    },
+    {
+      "name": "value",
+      "type": "varies",
+      "required": true,
+      "description": "The value to lookup."
+    },
+    {
+      "name": "start",
+      "type": "int",
+      "required": false,
+      "description": "The search start position. A negative value will offset the starting search value from the end of the array by `abs(`*start*`)` steps."
+    },
+    {
+      "name": "length",
+      "type": "int",
+      "required": false,
+      "description": "The number of values to examine. A value of -1 means unlimited length."
+    },
+    {
+      "name": "occurrence",
+      "type": "int",
+      "required": false,
+      "description": "The number of the occurrence. The default is 1."
+    }
+  ],
+  "related_entities": [
+    "set_has_element"
+  ],
+  "common_patterns": [],
+  "examples": [
+    {
+      "code": "let arr=dynamic([\"this\", \"is\", \"an\", \"example\", \"an\", \"example\"]);\nprint\n idx1 = array_index_of(arr,\"an\")    // lookup found in input string\n , idx2 = array_index_of(arr,\"example\",1,3) // lookup found in researched range \n , idx3 = array_index_of(arr,\"example\",1,2) // search starts from index 1, but stops after 2 values, so lookup can't be found\n , idx4 = array_index_of(arr,\"is\",2,4) // search starts after occurrence of lookup\n , idx5 = array_index_of(arr,\"example\",2,-1)  // lookup found\n , idx6 = array_index_of(arr, \"an\", 1, -1, 2)   // second occurrence found in input range\n , idx7 = array_index_of(arr, \"an\", 1, -1, 3)   // no third occurrence in input array\n , idx8 = array_index_of(arr, \"an\", -3)   // negative start index will look at last 3 elements\n , idx9 = array_index_of(arr, \"is\", -4)   // negative start index will look at last 3 elements"
+    }
+  ],
+  "source_file": "array-index-of-function.md"
+}

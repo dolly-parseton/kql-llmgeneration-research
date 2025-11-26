@@ -1,0 +1,42 @@
+// Schema for StorageMoverJobRunLogs
+//
+// Description:
+//   Logs associated with Storage Mover job runs.
+//
+// Table Attributes:
+//   resource_types: microsoft.storagemover/storagemovers
+//   categories: Azure Resources
+//   solutions: LogManagement
+//   basic_log: true
+//   ingestion_time_transformation: true
+//   sample_queries: -
+//
+// Generated from Microsoft Learn documentation
+// Generated at: 2025-11-24T13:31:40.684274Z
+
+.create-merge table StorageMoverJobRunLogs (
+    // The record size in bytes
+    _BilledSize: real,
+    // Specifies whether ingesting the data is billable. When _IsBillable is `false` ingestion isn't billed to your Azure account
+    _IsBillable: string,
+    // JobRunName
+    JobRunName: string,
+    // The log level. Can be Informational, Warning or Error.
+    Level: string,
+    // Log message.
+    Message: string,
+    // A unique identifier for the resource that the record is associated with
+    _ResourceId: string,
+    // The type of agent the event was collected by. For example, `OpsManager` for Windows agent, either direct connect or Operations Manager, `Linux` for all Linux agents, or `Azure` for Azure Diagnostics
+    SourceSystem: string,
+    // Status code associated with the log message.
+    StatusCode: string,
+    // A unique identifier for the subscription that the record is associated with
+    _SubscriptionId: string,
+    // The Log Analytics workspace ID
+    TenantId: string,
+    // Time in UTC when the log was generated on the Storage Mover agent.
+    TimeGenerated: datetime,
+    // The name of the table
+    Type: string
+)

@@ -1,0 +1,59 @@
+{
+  "name": "geo_h3cell_parent()",
+  "category": "scalar_function",
+  "description": "Calculates the H3 cell parent. Read more about H3 Cell.",
+  "syntax": {
+    "pattern": "geo_h3cell_parent(`h3cell`, `resolution`)",
+    "input_type": "string",
+    "output_type": "string"
+  },
+  "parameters": [
+    {
+      "name": "h3cell",
+      "type": "string",
+      "required": true,
+      "description": "An H3 Cell token value as it was calculated by geo_point_to_h3cell().",
+      "constraints": {}
+    },
+    {
+      "name": "resolution",
+      "type": "int",
+      "required": false,
+      "description": "Defines the requested children cells resolution. Supported values are in the range [0, 14]. If unspecified, an immediate children token will be calculated.",
+      "constraints": {
+        "allowed_values": [
+          0,
+          14
+        ]
+      }
+    }
+  ],
+  "related_entities": [
+    "geo_point_to_h3cell()"
+  ],
+  "common_patterns": [],
+  "examples": [
+    {
+      "code": "print parent_cell = geo_h3cell_parent('862a1072fffffff')"
+    },
+    {
+      "code": "print parent_cell = geo_h3cell_parent('862a1072fffffff', 1)"
+    },
+    {
+      "code": "print parent_res = geo_h3cell_level(geo_h3cell_parent((geo_point_to_h3cell(1,1,10))))"
+    },
+    {
+      "code": "print parent_res = geo_h3cell_level(geo_h3cell_parent(geo_point_to_h3cell(1,1,10), 3))"
+    },
+    {
+      "code": "print invalid = isempty(geo_h3cell_parent('123'))"
+    },
+    {
+      "code": "print invalid = isempty(geo_h3cell_parent('862a1072fffffff', 100))"
+    },
+    {
+      "code": "print invalid = isempty(geo_h3cell_parent('862a1072fffffff', 15))"
+    }
+  ],
+  "source_file": "geo-h3cell-parent-function.md"
+}

@@ -1,0 +1,99 @@
+{
+  "name": "series_decompose_anomalies()",
+  "category": "scalar_function",
+  "description": "Anomaly Detection is based on series decomposition. The function takes an expression containing a series (dynamic numerical array) as input, and extracts anomalous points with scores.",
+  "syntax": {
+    "pattern": "series_decompose_anomalies ( Series , [ Threshold , Seasonality , Trend , Test_points , AD_method , Seasonality_threshold ] )",
+    "input_type": "dynamic",
+    "output_type": "dynamic"
+  },
+  "parameters": [
+    {
+      "name": "Series",
+      "type": "dynamic",
+      "required": true,
+      "description": "An array of numeric values, typically the resulting output of make-series or make_list operators."
+    },
+    {
+      "name": "Threshold",
+      "type": "real",
+      "required": false,
+      "description": "The anomaly threshold. The default is 1.5, k value, for detecting mild or stronger anomalies.",
+      "constraints": {
+        "default": "1.5"
+      }
+    },
+    {
+      "name": "Seasonality",
+      "type": "int",
+      "required": false,
+      "description": "Controls the seasonal analysis. The possible values are: -1: Autodetect seasonality using series_periods_detect. This is the default value. Integer time period: A positive integer specifying the expected period in number of bins. For example, if the series is in 1h bins, a weekly period is 168 bins. 0: No seasonality, so skip extracting this component.",
+      "constraints": {
+        "default": "-1"
+      }
+    },
+    {
+      "name": "Trend",
+      "type": "string",
+      "required": false,
+      "description": "Controls the trend analysis. The possible values are: avg: Define trend component as average(x). This is the default. linefit: Extract trend component using linear regression. none: No trend, so skip extracting this component.",
+      "constraints": {
+        "default": "avg"
+      }
+    },
+    {
+      "name": "Test_points",
+      "type": "int",
+      "required": false,
+      "description": "A positive integer specifying the number of points at the end of the series to exclude from the learning, or regression, process. This parameter should be set for forecasting purposes. The default value is 0.",
+      "constraints": {
+        "default": "0"
+      }
+    },
+    {
+      "name": "AD_method",
+      "type": "string",
+      "required": false,
+      "description": "Controls the anomaly detection method on the residual time series, containing one of the following values: ctukey: Tukey's fence test with custom 10th-90th percentile range. This is the default. tukey: Tukey's fence test with standard 25th-75th percentile range. For more information on residual time series, see series_outliers.",
+      "constraints": {
+        "default": "ctukey"
+      }
+    },
+    {
+      "name": "Seasonality_threshold",
+      "type": "real",
+      "required": false,
+      "description": "The threshold for seasonality score when Seasonality is set to autodetect. The default score threshold is 0.6. For more information, see series_periods_detect.",
+      "constraints": {
+        "default": "0.6"
+      }
+    }
+  ],
+  "related_entities": [
+    "series_decompose()",
+    "series_outliers()",
+    "series_periods_detect()",
+    "make-series",
+    "make_list"
+  ],
+  "common_patterns": [
+    "Autodetects seasonality using series_periods_detect when Seasonality is -1",
+    "Uses series_outliers with ctukey or tukey methods for anomaly detection on residuals",
+    "Returns three components: ad_flag, ad_score, and baseline"
+  ],
+  "examples": [
+    {
+      "code": "let ts=range t from 1 to 24*7*5 step 1 \n| extend Timestamp = datetime(2018-03-01 05:00) + 1h * t \n| extend y = 2*rand() + iff((t/24)%7>=5, 10.0, 15.0) - (((t%24)/10)*((t%24)/10)) // generate a series with weekly seasonality\n| extend y=iff(t==150 or t==200 or t==780, y-8.0, y) // add some dip outliers\n| extend y=iff(t==300 or t==400 or t==600, y+8.0, y) // add some spike outliers\n| summarize Timestamp=make_list(Timestamp, 10000),y=make_list(y, 10000);\nts \n| extend series_decompose_anomalies(y)\n| render timechart  "
+    },
+    {
+      "code": "let ts=range t from 1 to 24*7*5 step 1 \n| extend Timestamp = datetime(2018-03-01 05:00) + 1h * t \n| extend y = 2*rand() + iff((t/24)%7>=5, 5.0, 15.0) - (((t%24)/10)*((t%24)/10)) + t/72.0 // generate a series with weekly seasonality and ongoing trend\n| extend y=iff(t==150 or t==200 or t==780, y-8.0, y) // add some dip outliers\n| extend y=iff(t==300 or t==400 or t==600, y+8.0, y) // add some spike outliers\n| summarize Timestamp=make_list(Timestamp, 10000),y=make_list(y, 10000);\nts \n| extend series_decompose_anomalies(y)\n| extend series_decompose_anomalies_y_ad_flag = \nseries_multiply(10, series_decompose_anomalies_y_ad_flag) // multiply by 10 for visualization purposes\n| render timechart"
+    },
+    {
+      "code": "let ts=range t from 1 to 24*7*5 step 1 \n| extend Timestamp = datetime(2018-03-01 05:00) + 1h * t \n| extend y = 2*rand() + iff((t/24)%7>=5, 5.0, 15.0) - (((t%24)/10)*((t%24)/10)) + t/72.0 // generate a series with weekly seasonality and ongoing trend\n| extend y=iff(t==150 or t==200 or t==780, y-8.0, y) // add some dip outliers\n| extend y=iff(t==300 or t==400 or t==600, y+8.0, y) // add some spike outliers\n| summarize Timestamp=make_list(Timestamp, 10000),y=make_list(y, 10000);\nts \n| extend series_decompose_anomalies(y, 1.5, -1, 'linefit')\n| extend series_decompose_anomalies_y_ad_flag = \nseries_multiply(10, series_decompose_anomalies_y_ad_flag) // multiply by 10 for visualization purposes\n| render timechart  "
+    },
+    {
+      "code": "let ts=range t from 1 to 24*7*5 step 1 \n| extend Timestamp = datetime(2018-03-01 05:00) + 1h * t \n| extend y = 2*rand() + iff((t/24)%7>=5, 5.0, 15.0) - (((t%24)/10)*((t%24)/10)) + t/72.0 // generate a series with weekly seasonality and onlgoing trend\n| extend y=iff(t==150 or t==200 or t==780, y-8.0, y) // add some dip outliers\n| extend y=iff(t==300 or t==400 or t==600, y+8.0, y) // add some spike outliers\n| summarize Timestamp=make_list(Timestamp, 10000),y=make_list(y, 10000);\nts \n| extend series_decompose_anomalies(y, 2.5, -1, 'linefit')\n| extend series_decompose_anomalies_y_ad_flag = \nseries_multiply(10, series_decompose_anomalies_y_ad_flag) // multiply by 10 for visualization purposes\n| render timechart  "
+    }
+  ],
+  "source_file": "series-decompose-anomalies-function.md"
+}

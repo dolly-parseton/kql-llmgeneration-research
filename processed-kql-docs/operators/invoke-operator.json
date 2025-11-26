@@ -1,0 +1,46 @@
+{
+  "name": "invoke operator",
+  "category": "tabular_operator",
+  "description": "Invokes a lambda expression that receives the source of invoke as a tabular argument.",
+  "syntax": {
+    "pattern": "*T* | invoke *function*(*param1*, *param2*)",
+    "input_type": "table",
+    "output_type": "table"
+  },
+  "parameters": [
+    {
+      "name": "T",
+      "type": "string",
+      "required": true,
+      "description": "The tabular source."
+    },
+    {
+      "name": "function",
+      "type": "string",
+      "required": true,
+      "description": "The name of the lambda let expression or stored function name to be evaluated."
+    },
+    {
+      "name": "param1",
+      "type": "string",
+      "required": false,
+      "description": "Any additional lambda arguments to pass to the function."
+    },
+    {
+      "name": "param2",
+      "type": "string",
+      "required": false,
+      "description": "Any additional lambda arguments to pass to the function."
+    }
+  ],
+  "related_entities": [
+    "let statements"
+  ],
+  "common_patterns": [],
+  "examples": [
+    {
+      "code": "// clipped_average(): calculates percentiles limits, and then makes another \n//                    pass over the data to calculate average with values inside the percentiles\nlet clipped_average = (T:(x: long), lowPercentile:double, upPercentile:double)\n{\n   let high = toscalar(T | summarize percentiles(x, upPercentile));\n   let low = toscalar(T | summarize percentiles(x, lowPercentile));\n   T \n   | where x > low and x < high\n   | summarize avg(x) \n};\nrange x from 1 to 100 step 1\n| invoke clipped_average(5, 99)"
+    }
+  ],
+  "source_file": "invoke-operator.md"
+}

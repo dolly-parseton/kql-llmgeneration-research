@@ -1,0 +1,43 @@
+{
+  "name": "format_ipv4_mask()",
+  "category": "scalar_function",
+  "description": "Parses the input with a netmask and returns a string representing the IPv4 address in CIDR notation.",
+  "syntax": {
+    "pattern": "format_ipv4_mask(`*ip*` [`,` `*prefix*`])",
+    "input_type": "string",
+    "output_type": "string"
+  },
+  "parameters": [
+    {
+      "name": "ip",
+      "type": "string",
+      "required": true,
+      "description": "The IPv4 address as CIDR notation. The format may be a string or number representation in big-endian order."
+    },
+    {
+      "name": "prefix",
+      "type": "int",
+      "required": false,
+      "description": "An integer from 0 to 32 representing the number of most-significant bits that are taken into account. If unspecified, all 32 bit-masks are used.",
+      "constraints": {
+        "min": 0,
+        "max": 32
+      }
+    }
+  ],
+  "related_entities": [
+    "format_ipv4()",
+    "scalar-functions.md#ipv4ipv6-functions"
+  ],
+  "common_patterns": [
+    "Converts IPv4 address with netmask to CIDR notation",
+    "Handles both IP address and prefix parameters",
+    "Returns empty string on conversion failure"
+  ],
+  "examples": [
+    {
+      "code": "datatable(address:string, mask:long)\n[\n '192.168.1.1', 24,          \n '192.168.1.1', 32,          \n '192.168.1.1/24', 32,       \n '192.168.1.1/24', long(-1), \n]\n| extend result = format_ipv4(address, mask), \n         result_mask = format_ipv4_mask(address, mask)"
+    }
+  ],
+  "source_file": "format-ipv4-mask-function.md"
+}

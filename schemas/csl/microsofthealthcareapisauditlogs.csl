@@ -1,0 +1,62 @@
+// Schema for MicrosoftHealthcareApisAuditLogs
+//
+// Description:
+//   Azure API for FHIR audit logs
+//
+// Table Attributes:
+//   resource_types: microsoft.healthcareapis/services
+//   categories: Azure Resources, Audit
+//   solutions: LogManagement
+//   basic_log: false
+//   ingestion_time_transformation: true
+//   sample_queries: -
+//
+// Generated from Microsoft Learn documentation
+// Generated at: 2025-11-24T13:31:40.655315Z
+
+.create-merge table MicrosoftHealthcareApisAuditLogs (
+    // The record size in bytes
+    _BilledSize: real,
+    // The caller's identity.
+    CallerIdentity: dynamic,
+    // The JWD token Issuer.
+    CallerIdentityIssuer: string,
+    // The AAD object ID.
+    CallerIdentityObjectId: string,
+    // The IP address of the caller.
+    CallerIPAddress: string,
+    // The correlation id of the request.
+    CorrelationId: string,
+    // The resource type the operation was executed for.
+    FhirResourceType: string,
+    // Specifies whether ingesting the data is billable. When _IsBillable is `false` ingestion isn't billed to your Azure account
+    _IsBillable: string,
+    // The location of the server that processed the request (e.g., South Central US).
+    Location: string,
+    // The audit event category.
+    LogCategory: string,
+    // The duration of the operation in ms.
+    OperationDuration: int,
+    // The name of the operation represented by this event.
+    OperationName: string,
+    // Additional properties.
+    Properties: dynamic,
+    // The URI of the request.
+    RequestUri: string,
+    // A unique identifier for the resource that the record is associated with
+    _ResourceId: string,
+    // The result type.
+    ResultType: string,
+    // The type of agent the event was collected by. For example, `OpsManager` for Windows agent, either direct connect or Operations Manager, `Linux` for all Linux agents, or `Azure` for Azure Diagnostics
+    SourceSystem: string,
+    // The HTTP status code.
+    StatusCode: int,
+    // A unique identifier for the subscription that the record is associated with
+    _SubscriptionId: string,
+    // The Log Analytics workspace ID
+    TenantId: string,
+    // The timestamp (UTC) of the log.
+    TimeGenerated: datetime,
+    // The name of the table
+    Type: string
+)

@@ -1,0 +1,142 @@
+// Schema for OktaSystemLogs
+//
+// Description:
+//   Okta System Logs data connector provides the capability to ingest audit and event logs from the Okta Sysem Log API into Microsoft Sentinel. The data connector is built on Microsoft Sentinel Codeless Connector Platform and uses the Okta System Log API to fetch the events. The connector supports DCR-based [ingestion time transformations](/en-us/azure/azure-monitor/logs/custom-logs-overview) that parses the received security event data into a custom columns so that queries don't need to parse it again, thus resulting in better performance.
+//
+// Table Attributes:
+//   resource_types: -
+//   categories: Security
+//   solutions: SecurityInsights
+//   basic_log: true
+//   ingestion_time_transformation: true
+//   sample_queries: true
+//
+// Generated from Microsoft Learn documentation
+// Generated at: 2025-11-24T13:31:40.667084Z
+
+.create-merge table OktaSystemLogs (
+    // The name of the application initiating the action.
+    ActingAppName: string,
+    // The type of the application initiating the action (e.g., Browser, API client).
+    ActingAppType: string,
+    // Detailed information about the actor performing the action, if available.
+    ActorDetailEntry: dynamic,
+    // The display name of the actor performing the action.
+    ActorDisplayName: string,
+    // The session ID associated with the actor performing the action.
+    ActorSessionId: string,
+    // The user ID of the actor performing the action, if applicable.
+    ActorUserId: string,
+    // The type of user ID for the actor (e.g., OktaId).
+    ActorUserIdType: string,
+    // The username of the actor performing the action.
+    ActorUsername: string,
+    // The type of username for the actor (e.g., UPN).
+    ActorUsernameType: string,
+    // The type of the actor (e.g., Regular, System Principal).
+    ActorUserType: string,
+    // The authentication provider used in the context of the action.
+    AuthenticationContextAuthenticationProvider: string,
+    // The step in the authentication process when the action occurred.
+    AuthenticationContextAuthenticationStep: int,
+    // The credential provider used during the authentication process.
+    AuthenticationContextCredentialProvider: string,
+    // The interface used during the authentication process (e.g., web, mobile).
+    AuthenticationContextInterface: string,
+    // The ID of the issuer involved in the authentication process.
+    AuthenticationContextIssuerId: string,
+    // The type of the issuer involved in the authentication process.
+    AuthenticationContextIssuerType: string,
+    // The record size in bytes
+    _BilledSize: real,
+    // Additional debugging data related to the event.
+    DebugData: dynamic,
+    // The result of the device action (e.g., Allow, Deny, Partial).
+    DvcAction: string,
+    // A descriptive message associated with the event.
+    EventMessage: string,
+    // Details of the original result of the event outcome.
+    EventOriginalResultDetails: string,
+    // The original type of the event before transformation.
+    EventOriginalType: string,
+    // The unique identifier for the original event.
+    EventOriginalUid: string,
+    // The high-level result of the event (e.g., Success, Failure).
+    EventResult: string,
+    // The severity level of the event (e.g., Informational, High).
+    EventSeverity: string,
+    // The raw user-agent string of the client initiating the event.
+    HttpUserAgent: string,
+    // Specifies whether ingesting the data is billable. When _IsBillable is `false` ingestion isn't billed to your Azure account
+    _IsBillable: string,
+    // The legacy type identifier for the event, if applicable.
+    LegacyEventType: string,
+    // The method used for logging in (e.g., password, token).
+    LogonMethod: string,
+    // The alternate ID of the actor in the original event data.
+    OriginalActorAlternateId: string,
+    // The type of client device initiating the event (e.g., Computer).
+    OriginalClientDevice: string,
+    // The raw outcome result of the original event.
+    OriginalOutcomeResult: string,
+    // The raw severity level of the original event.
+    OriginalSeverity: string,
+    // The original target(s) involved in the event.
+    OriginalTarget: dynamic,
+    // The original user ID in the event data.
+    OriginalUserId: string,
+    // The type of user in the original event data.
+    OriginalUserType: string,
+    // Details of the request associated with the event.
+    Request: dynamic,
+    // The autonomous system (AS) number in the security context.
+    SecurityContextAsNumber: int,
+    // The organization associated with the AS number in the security context.
+    SecurityContextAsOrg: string,
+    // The domain involved in the security context.
+    SecurityContextDomain: string,
+    // Indicates whether a proxy is used in the security context.
+    SecurityContextIsProxy: bool,
+    // The type of agent the event was collected by. For example, `OpsManager` for Windows agent, either direct connect or Operations Manager, `Linux` for all Linux agents, or `Azure` for Azure Diagnostics
+    SourceSystem: string,
+    // The type of the source device (e.g., Computer).
+    SrcDeviceType: string,
+    // The unique identifier for the source device.
+    SrcDvcId: string,
+    // The type of source device ID (e.g., OktaId).
+    SrcDvcIdType: string,
+    // The operating system of the source device.
+    SrcDvcOs: string,
+    // The city of the source device's geographic location.
+    SrcGeoCity: string,
+    // The country of the source device's geographic location.
+    SrcGeoCountry: string,
+    // The latitude of the source device's geographic location.
+    SrcGeoLatitude: real,
+    // The longitude of the source device's geographic location.
+    SrcGeoLongtitude: real,
+    // The postal code of the source device's geographic location.
+    SrcGeoPostalCode: string,
+    // The region/state of the source device's geographic location.
+    SrcGeoRegion: string,
+    // The IP address of the source device.
+    SrcIpAddr: string,
+    // The Internet Service Provider (ISP) of the source device.
+    SrcIsp: string,
+    // The network zone of the source device.
+    SrcZone: string,
+    // The Log Analytics workspace ID
+    TenantId: string,
+    // The time the event was generated.
+    TimeGenerated: datetime,
+    // Details about the transaction associated with the event.
+    TransactionDetail: dynamic,
+    // The unique identifier of the transaction.
+    TransactionId: string,
+    // The type of transaction associated with the event.
+    TransactionType: string,
+    // The name of the table
+    Type: string,
+    // The version of the event format or schema.
+    Version: string
+)

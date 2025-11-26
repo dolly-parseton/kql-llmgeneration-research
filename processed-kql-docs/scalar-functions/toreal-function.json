@@ -1,0 +1,29 @@
+{
+  "name": "toreal()",
+  "category": "scalar_function",
+  "description": "Converts the input expression to a value of type real.",
+  "syntax": {
+    "pattern": "toreal(`*Expr*`)",
+    "input_type": "varies",
+    "output_type": "real"
+  },
+  "parameters": [
+    {
+      "name": "value",
+      "type": "scalar",
+      "required": true,
+      "description": "The value to convert to real."
+    }
+  ],
+  "related_entities": [
+    "todecimal()",
+    "toint()"
+  ],
+  "common_patterns": [],
+  "examples": [
+    {
+      "code": "toreal(\"123.4\") == 123.4"
+    }
+  ],
+  "source_file": "toreal-function.md"
+}

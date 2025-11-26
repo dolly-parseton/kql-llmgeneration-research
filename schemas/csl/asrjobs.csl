@@ -1,0 +1,82 @@
+// Schema for ASRJobs
+//
+// Description:
+//   This table contains records of Azure Site Recovery (ASR) jobs such as failover, test failover, reprotection etc., with key details for monitoring and diagnostics, such as the replicated item information, duration, status, description and so on. Whenever an ASR job is completed (i.e., succeeded or failed), a corresponding record for the job is sent to this table. You can view history of ASR jobs by querying this table over a larger time range, provided your workspace has the required retention configured.
+//
+// Table Attributes:
+//   resource_types: microsoft.recoveryservices/vaults
+//   categories: Audit
+//   solutions: LogManagement
+//   basic_log: false
+//   ingestion_time_transformation: true
+//   sample_queries: true
+//
+// Generated from Microsoft Learn documentation
+// Generated at: 2025-11-24T13:31:40.564776Z
+
+.create-merge table ASRJobs (
+    // The record size in bytes
+    _BilledSize: real,
+    // The category of the log.
+    Category: string,
+    // Correlation ID associated with the ASR job for debugging purposes.
+    CorrelationId: string,
+    // Duration of the ASR job.
+    DurationMs: int,
+    // End time of the ASR job.
+    EndTime: datetime,
+    // Specifies whether ingesting the data is billable. When _IsBillable is `false` ingestion isn't billed to your Azure account
+    _IsBillable: string,
+    // Unique ID of the ASR job.
+    JobUniqueId: string,
+    // Type of ASR job, for example, Test failover.
+    OperationName: string,
+    // Friendly name of the replication policy applied to the replicated item (if applicable).
+    PolicyFriendlyName: string,
+    // ARM ID of the replication policy applied to the replicated item (if applicable).
+    PolicyId: string,
+    // Unique ID of the replication policy applied to the replicated item (if applicable).
+    PolicyUniqueId: string,
+    // Friendly name of replicated item associated with the ASR job (if applicable).
+    ReplicatedItemFriendlyName: string,
+    // ARM ID of the replicated item associated with the ASR job (if applicable).
+    ReplicatedItemId: string,
+    // Unique ID of the replicated item associated with the ASR job (if applicable).
+    ReplicatedItemUniqueId: string,
+    // Field used to identify whether the replication is being done for an Azure resource or an on-premises resource.
+    ReplicationScenario: string,
+    // A unique identifier for the resource that the record is associated with
+    _ResourceId: string,
+    // Result of the ASR job.
+    ResultDescription: string,
+    // Friendly name of the resource on which the ASR job was executed.
+    SourceFriendlyName: string,
+    // Resource Group of the source.
+    SourceResourceGroup: string,
+    // ARM ID of the resource on which the ASR job was executed.
+    SourceResourceId: string,
+    // The type of agent the event was collected by. For example, `OpsManager` for Windows agent, either direct connect or Operations Manager, `Linux` for all Linux agents, or `Azure` for Azure Diagnostics
+    SourceSystem: string,
+    // Type of resource on which the ASR job was executed.
+    SourceType: string,
+    // Start time of the ASR job.
+    StartTime: datetime,
+    // Status of the ASR job.
+    Status: string,
+    // A unique identifier for the subscription that the record is associated with
+    _SubscriptionId: string,
+    // The Log Analytics workspace ID
+    TenantId: string,
+    // The timestamp (UTC) when the log was generated.
+    TimeGenerated: datetime,
+    // The name of the table
+    Type: string,
+    // Location of the vault associated with the ASR job.
+    VaultLocation: string,
+    // Name of the vault associated with the ASR job.
+    VaultName: string,
+    // Type of the vault associated with the ASR job.
+    VaultType: string,
+    // The API version.
+    Version: string
+)

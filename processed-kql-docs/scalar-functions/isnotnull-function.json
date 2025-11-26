@@ -1,0 +1,30 @@
+{
+  "name": "isnotnull()",
+  "category": "scalar_function",
+  "description": "Returns true if the argument isn't null.",
+  "syntax": {
+    "pattern": "isnotnull(`*value*`)",
+    "input_type": "varies",
+    "output_type": "bool"
+  },
+  "parameters": [
+    {
+      "name": "value",
+      "type": "scalar",
+      "required": true,
+      "description": "The value to check if not null."
+    }
+  ],
+  "related_entities": [
+    "notnull()"
+  ],
+  "common_patterns": [
+    "Check if a value is not null"
+  ],
+  "examples": [
+    {
+      "code": "StormEvents\n| where isnotnull(BeginLat) and isnotnull(BeginLon)"
+    }
+  ],
+  "source_file": "isnotnull-function.md"
+}

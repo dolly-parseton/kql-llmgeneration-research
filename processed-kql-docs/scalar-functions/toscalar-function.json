@@ -1,0 +1,42 @@
+{
+  "name": "toscalar()",
+  "category": "scalar_function",
+  "description": "Returns a scalar constant value of the evaluated expression. This function is useful for queries that require staged calculations, such as calculating a total count of events and then using the result to filter groups that exceed a certain percent of all events.",
+  "syntax": {
+    "pattern": "toscalar(`*expression*`)",
+    "input_type": "varies",
+    "output_type": "scalar"
+  },
+  "parameters": [
+    {
+      "name": "expression",
+      "type": "string",
+      "required": true,
+      "description": "The value to convert to a scalar value."
+    }
+  ],
+  "related_entities": [
+    "let statement",
+    "scalar functions"
+  ],
+  "common_patterns": [
+    "Used for staged calculations",
+    "Converts tabular results to scalar values",
+    "Useful for setting constants in queries"
+  ],
+  "examples": [
+    {
+      "code": "let _dataset1 = datatable(x:long)[1,2,3,4,5];\nlet _dataset2 = datatable(x:long, y:long) [ 1, 2, 3, 4, 5, 6];\nlet tg = (x_: long)\n{\n    toscalar(_dataset2| where x == x_ | project y);\n};\n_dataset1\n| extend y = tg(x)"
+    },
+    {
+      "code": "let _dataset1 = datatable(x: long)[1, 2, 3, 4, 5];\nlet _dataset2 = datatable(x: long, y: long) [1, 2, 3, 4, 5, 6];\n_dataset1\n| join (_dataset2) on x \n| project x, y"
+    },
+    {
+      "code": "let Start = toscalar(print x=1);\nlet End = toscalar(range x from 1 to 9 step 1 | count);\nlet Step = toscalar(2);\nrange z from Start to End step Step | extend start=Start, end=End, step=Step"
+    },
+    {
+      "code": "let g1 = toscalar(new_guid());\nlet g2 = new_guid();\nrange x from 1 to 2 step 1\n| extend x=g1, y=g2"
+    }
+  ],
+  "source_file": "toscalar-function.md"
+}

@@ -1,0 +1,39 @@
+{
+  "name": "parse_ipv6_mask()",
+  "category": "scalar_function",
+  "description": "Converts IPv6/IPv4 string and netmask to a canonical IPv6 string representation.",
+  "syntax": {
+    "pattern": "parse_ipv6_mask(`ip`, prefix)`",
+    "input_type": "varies",
+    "output_type": "string"
+  },
+  "parameters": [
+    {
+      "name": "ip",
+      "type": "string",
+      "required": false,
+      "description": "The IPv6/IPv4 network address to convert to canonical IPv6 representation. The value may include net-mask using IP-prefix notation."
+    },
+    {
+      "name": "prefix",
+      "type": "int",
+      "required": false,
+      "description": "An integer from 0 to 128 representing the number of most-significant bits that are taken into account.",
+      "constraints": {
+        "min": 0,
+        "max": 128
+      }
+    }
+  ],
+  "related_entities": [],
+  "common_patterns": [
+    "IP-prefix notation is supported",
+    "Returns canonical IPv6 representation"
+  ],
+  "examples": [
+    {
+      "code": "datatable(ip_string: string, netmask: long)\n[\n    // IPv4 addresses\n    '192.168.255.255', 120,  // 120-bit netmask is used\n    '192.168.255.255/24', 124,  // 120-bit netmask is used, as IPv4 address doesn't use upper 8 bits\n    '255.255.255.255', 128,  // 128-bit netmask is used\n    // IPv6 addresses\n    'fe80::85d:e82c:9446:7994', 128,     // 128-bit netmask is used\n    'fe80::85d:e82c:9446:7994/120', 124, // 120-bit netmask is used\n    // IPv6 with IPv4 notation\n    '::192.168.255.255', 128,  // 128-bit netmask is used\n    '::192.168.255.255/24', 128,  // 120-bit netmask is used, as IPv4 address doesn't use upper 8 bits\n]\n| extend ip6_canonical = parse_ipv6_mask(ip_string, netmask)"
+    }
+  ],
+  "source_file": "parse-ipv6-mask-function.md"
+}

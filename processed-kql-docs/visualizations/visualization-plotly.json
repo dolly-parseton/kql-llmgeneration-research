@@ -1,0 +1,28 @@
+{
+  "name": "Plotly visualization",
+  "category": "visualization",
+  "description": "This article describes how to visualize data using the Plotly graphics library, which supports ~80 chart types including geographic, scientific, machine learning, 3d, animation, and many other chart types.",
+  "syntax": {
+    "pattern": "evaluate python(typeof(plotly:string), {{PYTHON_SCRIPT}})",
+    "input_type": "table",
+    "output_type": "table"
+  },
+  "parameters": [],
+  "related_entities": [
+    "plotly_anomaly_fl()",
+    "plotly_scatter3d_fl()",
+    "python() plugin",
+    "get_packages_version_fl()"
+  ],
+  "common_patterns": [
+    "Use python() plugin to generate Plotly JSON string in Python",
+    "Use preprepared Plotly templates stored in tables",
+    "Generate Plotly JSON using Plotly package with plotly.express"
+  ],
+  "examples": [
+    {
+      "code": "let plotly_scatter3d_fl=(tbl:(*), x_col:string, y_col:string, z_col:string, aggr_col:string='', chart_title:string='3D Scatter chart')\n{\n    let scatter3d_chart = toscalar(PlotlyTemplate | where name == \"scatter3d\" | project plotly);\n    let tbl_ex = tbl | extend _x = column_ifexists(x_col, 0.0), _y = column_ifexists(y_col, 0.0), _z = column_ifexists(z_col, 0.0), _aggr = column_ifexists(aggr_col, 'ALL');\n    tbl_ex\n    | serialize \n    | summarize _x=pack_array(make_list(_x)), _y=pack_array(make_list(_y)), _z=pack_array(make_list(_z)) by _aggr\n    | summarize _aggr=make_list(_aggr), _x=make_list(_x), _y=make_list(_y), _z=make_list(_z)\n    | extend plotly = scatter3d_chart\n    | extend plotly=replace_string(plotly, '$CLASS1$', tostring(_aggr[0]))\n    | extend plotly=replace_string(plotly, '$CLASS2$', tostring(_aggr[1]))\n    | extend plotly=replace_string(plotly, '$CLASS3$', tostring(_aggr[2]))\n    | extend plotly=replace_string(plotly, '$X_NAME$', x_col)\n    | extend plotly=replace_string(plotly, '$Y_NAME$', y_col)\n    | extend plotly=replace_string(plotly, '$Z_NAME$', z_col)\n    | extend plotly=replace_string(plotly, '$CLASS1_X$', tostring(_x[0]))\n    | extend plotly=replace_string(plotly, '$CLASS1_Y$', tostring(_y[0]))\n    | extend plotly=replace_string(plotly, '$CLASS1_Z$', tostring(_z[0]))\n    | extend plotly=replace_string(plotly, '$CLASS2_X$', tostring(_x[1]))\n    | extend plotly=replace_string(plotly, '$CLASS2_Y$', tostring(_y[1]))\n    | extend plotly=replace_string(plotly, '$CLASS2_Z$', tostring(_z[1]))\n    | extend plotly=replace_string(plotly, '$CLASS3_X$', tostring(_x[2]))\n    | extend plotly=replace_string(plotly, '$CLASS3_Y$', tostring(_y[2]))\n    | extend plotly=replace_string(plotly, '$CLASS3_Z$', tostring(_z[2]))\n    | extend plotly=replace_string(plotly, '$TITLE$', chart_title)\n    | project plotly\n};\nIris\n| invoke plotly_scatter3d_fl(x_col='SepalLength', y_col='PetalLength', z_col='SepalWidth', aggr_col='Class', chart_title='3D scatter chart using plotly_scatter3d_fl()')\n| render plotly"
+    }
+  ],
+  "source_file": "visualization-plotly.md"
+}

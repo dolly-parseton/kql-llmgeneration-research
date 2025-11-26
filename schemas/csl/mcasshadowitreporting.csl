@@ -1,0 +1,50 @@
+// Schema for McasShadowItReporting
+//
+// Description:
+//   McasShadowItReporting
+//
+// Table Attributes:
+//   resource_types: -
+//   categories: Security
+//   solutions: SecurityInsights
+//   basic_log: false
+//   ingestion_time_transformation: true
+//   sample_queries: -
+//
+// Generated from Microsoft Learn documentation
+// Generated at: 2025-11-24T13:31:40.638918Z
+
+.create-merge table McasShadowItReporting (
+    AadTenantId: string,
+    AppCategory: string,
+    AppId: string,
+    AppInstance: string,
+    AppName: string,
+    AppScore: int,
+    AppTags: dynamic,
+    // The record size in bytes
+    _BilledSize: real,
+    BlockedEvents: int,
+    Date: datetime,
+    DownloadedBytes: int,
+    EnrichedUserName: string,
+    IpAddress: string,
+    // Specifies whether ingesting the data is billable. When _IsBillable is `false` ingestion isn't billed to your Azure account
+    _IsBillable: string,
+    MachineId: string,
+    MachineName: string,
+    RawUserName: string,
+    RichUserName: string,
+    // The type of agent the event was collected by. For example, `OpsManager` for Windows agent, either direct connect or Operations Manager, `Linux` for all Linux agents, or `Azure` for Azure Diagnostics
+    SourceSystem: string,
+    StreamName: string,
+    // The Log Analytics workspace ID
+    TenantId: string,
+    TimeGenerated: datetime,
+    TotalBytes: int,
+    TotalEvents: int,
+    // The name of the table
+    Type: string,
+    UploadedBytes: int,
+    UserName: string
+)

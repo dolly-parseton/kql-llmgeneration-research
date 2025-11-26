@@ -1,0 +1,37 @@
+{
+  "name": "Set statement",
+  "category": "other",
+  "description": "The `set` statement is used to set a request property for the duration of the query. Request properties control how a query executes and returns results.",
+  "syntax": {
+    "pattern": "set OptionName [= OptionValue]",
+    "input_type": "varies",
+    "output_type": "varies"
+  },
+  "parameters": [
+    {
+      "name": "OptionName",
+      "type": "string",
+      "required": true,
+      "description": "The name of the request property."
+    },
+    {
+      "name": "OptionValue",
+      "type": "varies",
+      "required": true,
+      "description": "The value of the request property."
+    }
+  ],
+  "related_entities": [
+    "request property"
+  ],
+  "common_patterns": [
+    "Set statements affect only the tabular expression statements that trail them in the program order",
+    "A query may contain zero, one, or more set statements"
+  ],
+  "examples": [
+    {
+      "code": "set query_take_max_records=100;\nStormEvents"
+    }
+  ],
+  "source_file": "set-statement.md"
+}
